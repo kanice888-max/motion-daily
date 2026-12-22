@@ -31,5 +31,16 @@
     "hint": "拖动或甩动珠子到左边计数；点一下翻过去，聚焦后用左右方向键。",
     "react": "<BeadCount onChange={c => console.log(c)} />",
     "element": "<md-muse-bead-count></md-muse-bead-count>"
+  },
+  {
+    "slug": "muse-seat-ribbon",
+    "collection": "muse",
+    "category": "layout",
+    "title": "Seat Ribbon",
+    "date": "2026-12-22",
+    "description": "影院选座先选人数，点任意座位即预览一整条连座丝带：自动避开孤座、连座合并成一条，确认后锁定并倒计时。",
+    "hint": "先选人数，再点任意座位预览连座（再点一次或按确认选座锁定）；方向键移动焦点。",
+    "react": "<SeatRibbon defaultParty={2} onChange={c => console.log(c)} />",
+    "element": "<md-muse-seat-ribbon party=\"2\"></md-muse-seat-ribbon>"
   }
 ]
