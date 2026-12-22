@@ -1,0 +1,13 @@
+.loom{background:#f4efdf;color:#2c2b26;border:1px solid #d6ceba;border-radius:8px}
+.loom-title{font:500 clamp(26px,7vw,45px)/1.1 Georgia,serif;letter-spacing:-.055em;border-bottom:2px solid #2c2b26;padding-bottom:14px}
+.loom-title span{color:#2449e8}.loom-title i{font-weight:400}
+.loom-stats{display:flex;align-items:center;justify-content:space-between;margin:14px 0 20px}.loom-stats>b{font:500 34px/1 system-ui}.loom-stats small{font:11px monospace}.loom-stats>span{font:11px/1.5 monospace;text-align:right}
+.loom-plane{position:relative;height:240px;border-left:1px solid #aba28c;border-bottom:1px solid #aba28c;font:clamp(11px,3.2vw,16px)/1.4 monospace;cursor:ew-resize;color:#262921}
+.loom-guides{position:absolute;inset:0;pointer-events:none}.loom-guides i{position:absolute;border-left:1px solid #dcd4c2;height:100%}
+.loom-ruler{position:absolute;top:0;bottom:0;z-index:2;border-left:2px solid #2449e8;transition:left .16s ease-out;pointer-events:none}
+.loom-ruler span{position:absolute;top:-9px;left:-10px;color:white;background:#2449e8;padding:2px 5px;border-radius:3px;font-size:10px}
+.loom-word{position:absolute;left:0;top:0;transform:translate(var(--x),var(--y));margin-top:4px;white-space:nowrap;transition:left .3s,top .3s;pointer-events:none}
+.loom-word{transform:none;left:var(--x);top:var(--y)}
+.loom{container-type:inline-size}.loom-plane{font-size:calc(100cqw / 19.2)}
+
+.loom-plane{background:repeating-linear-gradient(to bottom,transparent 0,transparent 30px,#d4cbb655 30px,#d4cbb655 31px)}

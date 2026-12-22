@@ -1,0 +1,4 @@
+.rake{background:#c5c7b6;color:#292f24;border-radius:5px;border:1px solid #a8ab9d}
+.rake-sample{position:relative;overflow:hidden;border:8px solid #777d6b;box-shadow:inset 0 0 20px #333;cursor:crosshair;border-radius:5px}.rake-sample svg{display:block;width:100%;height:auto}
+.rake-light{position:absolute;inset:0;mix-blend-mode:overlay;pointer-events:none}
+.rake-source{position:absolute;display:grid;place-items:center;width:32px;height:32px;transform:translate(-50%,-50%);font:22px/1 Georgia;color:#fffce3;background:#343d2abc;border:1px solid #fffce3;border-radius:50%;box-shadow:0 0 8px #fffce3;pointer-events:none}

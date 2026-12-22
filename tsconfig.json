@@ -3,5 +3,5 @@
     "target": "ES2022", "jsx": "react-jsx", "module": "ESNext",
     "moduleResolution": "Bundler", "strict": true, "skipLibCheck": true
   },
-  "include": ["components", "trials/dot-check", "trials/dot-check-2", "trials/muse-gear-dial"]
+  "include": ["components", "trials/dot-check", "trials/dot-check-2", "trials/muse-gear-dial", "trials/dot-ten"]
 }

@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "dot-paragraph-loom",
+    "collection": "dot",
+    "category": "type",
+    "title": "Paragraph Loom",
+    "date": "2026-12-22",
+    "description": "文字像活字一样重新排版：拖动蓝色边线改变文字列宽，词组在行间连续移动，可观察排版密度和行长。",
+    "hint": "拖动右边蓝线改变列宽；方向键微调，点击 Reset 恢复。",
+    "react": "<ParagraphLoom />",
+    "element": "<md-dot-paragraph-loom></md-dot-paragraph-loom>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-sweep-select",
+    "collection": "dot",
+    "category": "inputs",
+    "title": "Sweep Select",
+    "date": "2026-12-22",
+    "description": "把多项选择变成一笔可撤回的画刷：从任意格开始决定选择／取消，扫过多格实时生效，不必逐个点击。",
+    "hint": "按住格子扫过其他格子，松手形成一次操作；Undo 撤销整笔。",
+    "react": "<SweepSelect />",
+    "element": "<md-dot-sweep-select></md-dot-sweep-select>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-rail-atlas",
+    "collection": "dot",
+    "category": "layout",
+    "title": "Rail Atlas",
+    "date": "2026-12-22",
+    "description": "空间导航用可伸缩的连续分区保存邻接关系：沿下方轨道滑动，把焦点移向目标空间，邻区仍以窄条留在原位。",
+    "hint": "点选或拖动底部轨道；方向键切换相邻空间。",
+    "react": "<RailAtlas />",
+    "element": "<md-dot-rail-atlas></md-dot-rail-atlas>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-peel-ticket",
+    "collection": "dot",
+    "category": "cards",
+    "title": "Peel Ticket",
+    "date": "2026-12-22",
+    "description": "账单的明细藏在票面折页下。拖动折页逐层露出费用来源，折痕随着手势前进，主金额保留不动。",
+    "hint": "按住票面下方折页上下拖动，或按方向键打开与收起。",
+    "react": "<PeelTicket />",
+    "element": "<md-dot-peel-ticket></md-dot-peel-ticket>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-proof-lens",
+    "collection": "dot",
+    "category": "media",
+    "title": "Proof Lens",
+    "date": "2026-12-22",
+    "description": "图像调色局部校对：把可移动的透镜滑过同一张图像，透镜内显示原始色彩，外部保持校色结果。",
+    "hint": "拖动圆形透镜比较图像；方向键移动，切换镜头尺寸。",
+    "react": "<ProofLens />",
+    "element": "<md-dot-proof-lens></md-dot-proof-lens>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-light-rake",
+    "collection": "dot",
+    "category": "fx",
+    "title": "Light Rake",
+    "date": "2026-12-22",
+    "description": "以斜射光检查虚拟压纹样本；调光位置让凹凸轮廓、凹陷和高光随之改变，便于辨认低对比几何结构。",
+    "hint": "拖动光源，或用方向键移动；可还原中央光位。",
+    "react": "<LightRake />",
+    "element": "<md-dot-light-rake></md-dot-light-rake>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-orbit-order",
+    "collection": "dot",
+    "category": "physics",
+    "title": "Orbit Order",
+    "date": "2026-12-22",
+    "description": "轨道上的队列可直接环形重排。拖动一个节点，其他节点保持顺序并为候选位置让位，松手完成重排。",
+    "hint": "拖动轨道上的任意点跨越槽位；键盘选择节点后用左右键移动。",
+    "react": "<OrbitOrder />",
+    "element": "<md-dot-orbit-order></md-dot-orbit-order>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-depth-chronicle",
+    "collection": "dot",
+    "category": "scroll",
+    "title": "Depth Chronicle",
+    "date": "2026-12-22",
+    "description": "横向滚动的分层叙事：深度指针与剖面色阶跟随水平滚动，连续展示海洋光照层级并保留相邻章节预览。",
+    "hint": "横向滚动或滑动卡片，或点击章节按钮；深度标记跟随滚动。",
+    "react": "<DepthChronicle />",
+    "element": "<md-dot-depth-chronicle></md-dot-depth-chronicle>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-trace-receipt",
+    "collection": "dot",
+    "category": "feedback",
+    "title": "Trace Receipt",
+    "date": "2026-12-22",
+    "description": "用分段执行轨迹表达任务失败与恢复：错误停在具体阶段，重试只续跑未完成部分，已完成阶段保持不动。",
+    "hint": "点击 Run 开始模拟，遇到暂停后点 Retry；Reset 恢复初始状态。",
+    "react": "<TraceReceipt />",
+    "element": "<md-dot-trace-receipt></md-dot-trace-receipt>",
+    "batch": "dot-ten"
+  },
+  {
+    "slug": "dot-range-echo",
+    "collection": "dot",
+    "category": "data",
+    "title": "Range Echo",
+    "date": "2026-12-22",
+    "description": "拖动当前数据窗口时，上一等长时间段以镜像式对照标记跟随移动，平均值及变化百分比实时重算。",
+    "hint": "拖动图表选区左／右边缘改变窗口，抓住中央平移；键盘方向键调节。",
+    "react": "<RangeEcho />",
+    "element": "<md-dot-range-echo></md-dot-range-echo>",
+    "batch": "dot-ten"
+  }
+]
