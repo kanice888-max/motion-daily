@@ -180,7 +180,6 @@ export function BeadCount({
     <div className="bc-stage">
       <div className="bc-head">
         <div>
-          <div className="bc-title">{title}</div>
           <div className="bc-hint">把珠子拨到左边计数 · 甩动会撞进珠串 · 点一下也能翻过去</div>
         </div>
         <div className="bc-readout" aria-live="polite">
