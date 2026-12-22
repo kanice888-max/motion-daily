@@ -29,3 +29,12 @@ import { SweepSelect } from "./SweepSelect"
 二次 Review 检查添加与取消两种轨迹，松手才把增减提交为一次 Undo，pointercancel 或失去捕获还原起始状态；中途清楚显示新增/移除数量，轨迹在释放后消失。
 
 复验脚本：[`tests/dot-polish-smoke.py`](../../../tests/dot-polish-smoke.py)，桌面与触屏、React 和 HTML 两个入口均通过。
+
+
+## 2026-12-22 · design.md 视觉改版
+- **设计取舍**：对照 Crest Slider 的主读数与强调色，以及 Gear Dial 的可触感边缘。比较分散圆角标签和紧凑独立实体键矩阵；键之间规整的路径更容易扫过，一眼看到钴蓝已选键、白色未选键与可点击方形勾选位置。参考 [Apple HIG Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures/) 的手势可预判与反馈原则。
+- **实际差距**：旧版缩到约 265px 只见黑底外框和小字标题，选中焦点较弱，顶部意图与底部文案拥挤。
+- **修改与复测**：去掉通用卡片，改为独立亮面键阵和单条必要读数/Undo 控制；主状态由钴蓝/白色与勾选实形双重表达。扫选时橙色触点和轨迹跟指针，新增与移除立即显示增减；取消/失去捕获回到起始状态，松手记录一次可撤回笔画。减少空闲说明并保留无障碍状态，视觉压键层次随状态而变。快速扫过、移除、反向、取消及一笔撤回均重新测试。
+- **验收范围**：约265px 缩略、1440/390/320 的 React、HTML、Docs 及普通同步嵌入，鼠标、实际触摸、键盘、主题、减少动态。其他浏览器或物理设备未验证；固定演示十二项，没有真实外部选项数据。
+
+回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。

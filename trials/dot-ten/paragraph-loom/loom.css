@@ -1,23 +1,32 @@
-.loom{background:#f4efdf;color:#252b37;border:1px solid #d6ceba;border-radius:8px;container-type:inline-size}
-.loom .ten-head{color:#555c66}
-.loom-title{font:500 clamp(28px,8vw,47px)/1.1 Georgia,serif;letter-spacing:-.055em;border-bottom:2px solid #252b37;padding-bottom:13px;display:flex;align-items:baseline;gap:7px}
-.loom-title>span{color:#2449e8}.loom-title i{font-weight:400}.loom-title .loom-edition{font:10px/1.1 monospace;letter-spacing:.08em;color:#575e67;align-self:center;margin-left:auto;text-align:right}
-.loom-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 20px}
-.loom-stats{display:flex;align-items:center;gap:10px;min-width:0}.loom-stats>b{font:500 clamp(27px,8cqw,38px)/1 system-ui;letter-spacing:-.06em;white-space:nowrap}.loom-stats small{font:10px monospace;letter-spacing:0}.loom-stats>span{font:11px/1.5 monospace;white-space:nowrap;color:#595d68}.loom-stats>span>b{color:#252b37}
-.loom-segment{display:flex;flex-shrink:0;border:1px solid #b9b6aa;border-radius:4px;overflow:hidden;align-self:center}
-.loom-segment button{padding:7px 10px;border:0;color:#4d5560;background:transparent;font-size:11px}
-.loom-segment button[aria-pressed=true]{background:#2449e8;color:#fff}
-.loom-measure{display:flex;justify-content:space-between;padding:0 0 8px;font:9px/1 monospace;color:#5a616b}
-.loom-plane{position:relative;height:226px;border-left:1px solid #a6a195;border-bottom:1px solid #a6a195;font:calc(100cqw / 19.2)/25px monospace;cursor:ew-resize;color:#252b37;background:repeating-linear-gradient(to bottom,transparent 0,transparent 28px,#c8bfa94f 28px,#c8bfa94f 29px)}
-.loom-column{position:absolute;inset-block:0;left:0;background:#2449e808;transition:width .16s ease-out;pointer-events:none}
-.loom-guides{position:absolute;inset:0;pointer-events:none}.loom-guides i{position:absolute;border-left:1px solid #dcd4c2;height:100%}
-.loom-ruler{position:absolute;top:0;bottom:0;z-index:2;border-left:2px solid #2449e8;transition:left .16s ease-out;pointer-events:none}
-.loom-ruler span{position:absolute;top:-6px;left:-11px;color:white;background:#2449e8;padding:2px 6px;border-radius:3px;font:12px/1.1 monospace;box-shadow:0 2px 6px #2543b02b}
-.loom-rag{position:absolute;border-top:1px dashed #c45f32;opacity:.8;transition:left .26s,width .26s;pointer-events:none}
-.loom-word{position:absolute;left:var(--x);top:var(--y);margin-top:4px;white-space:nowrap;animation:loom-word-enter .2s ease-out both;pointer-events:none}
-.loom-legend{display:inline-block;vertical-align:middle;width:13px;border-top:1px dashed #c45f32;margin-right:4px}
-@container(max-width:272px){.loom-controls{flex-wrap:wrap;gap:9px}.loom-title{gap:4px}.loom-segment button{padding:6px 9px}}
-
-@keyframes loom-word-enter{from{opacity:.2;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
-.loom[data-aligning=true] .loom-word{transition:left .24s ease-out}
+.loom,.loom *{box-sizing:border-box}
+.loom{width:min(100%,500px);margin:auto;font:13px/1.4 Arial,system-ui,sans-serif;container-type:inline-size;color:#f7f7f1}
+.loom-poster{background:#18191d;color:#f7f7f1;border:1px solid #353740;border-radius:8px;padding:clamp(15px,4.5cqw,24px);box-shadow:0 8px 25px #181b2b21}
+.loom-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:#c3c7d4;gap:8px}.loom-top>span{font:10px ui-monospace,monospace;letter-spacing:.11em}.loom-top>strong{font:500 29px/1 Arial;letter-spacing:-.06em;color:#f8f7f0;font-variant-numeric:tabular-nums}.loom-top sup{font-size:12px;vertical-align:top;margin-left:2px;letter-spacing:0}
+.loom-plane{position:relative;touch-action:none;user-select:none;cursor:ew-resize;outline:none}
+.loom-plane:focus-visible{outline:2px solid #ff602f;outline-offset:5px}
+.loom-type,.loom-ghost-measure{font-size:clamp(24px,11.5cqw,57px);line-height:1;font-weight:600;letter-spacing:-.065em;white-space:nowrap}
+.loom-type.bold{font-family:Arial,sans-serif;font-weight:750;letter-spacing:-.055em}
+.loom-type.italic{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.065em;color:#e9eafd}
+.loom-ghost-measure{position:absolute;top:0;left:0;display:flex;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.loom-ghost-measure>*{flex:0 0 auto}
+.loom-word{position:absolute;left:var(--x);top:var(--y);animation:loom-word-enter .18s ease-out both;pointer-events:none}
+.loom[data-aligning=true] .loom-word{transition:left .26s ease-out}
+@keyframes loom-word-enter{from{opacity:.25;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
+.loom-ruler{position:absolute;top:-2px;bottom:0;z-index:3;border-left:1.5px solid #a9b7ff;transition:left .13s ease-out;pointer-events:none}
+.loom-ruler span{position:absolute;top:40%;left:-13px;color:#161728;background:#afbcff;padding:3px 6px;border-radius:3px;font:600 13px/1 Arial,sans-serif;box-shadow:0 2px 6px #0004}
+.loom[data-dragging=true] .loom-ruler span{background:#ff602f;color:#21160e}
 .loom[data-dragging=true] .loom-ruler,.loom[data-dragging=true] .loom-column,.loom[data-dragging=true] .loom-rag{transition:none}
+.loom-column{position:absolute;inset-block:0;left:0;background:#7b8bff12;pointer-events:none}
+.loom-guides{position:absolute;inset:0;pointer-events:none}.loom-guides i{position:absolute;border-left:1px solid #b1baff31;height:100%}
+.loom-rag{position:absolute;border-top:1px dashed #ff946d;pointer-events:none;opacity:.8}
+.loom-detail{font:10px/1.4 ui-monospace,monospace;color:#ffb093;margin-top:5px}
+.loom-baseline{height:1px;background:#4e5364;margin-top:4px}
+.loom-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;border-radius:5px;background:#24252c;border:1px solid #414450;padding:7px}
+.loom-segment,.loom-secondary{display:flex;align-items:center;min-width:0;gap:3px}
+.loom-segment{border:1px solid #4b5061;border-radius:4px;padding:2px}
+.loom-tools button{border:0;background:none;padding:7px 10px;color:#ebeef7;font:12px/1 Arial,sans-serif;min-height:34px;cursor:pointer;border-radius:3px;white-space:nowrap;-webkit-tap-highlight-color:transparent;user-select:none}
+.loom-segment button[aria-pressed=true]{background:#aebaff;color:#1b2350}
+.loom-measure-btn[aria-pressed=true]{color:#ffb093}
+.loom-tools button:focus-visible{outline:2px solid #ff602f;outline-offset:2px}
+@container(max-width:300px){.loom-tools{gap:4px;padding:4px}.loom-tools button{padding:7px 6px;font-size:11px}.loom-type,.loom-ghost-measure{font-size:clamp(22px,11.5cqw,57px)}}
+@media(prefers-reduced-motion:reduce){.loom *{transition:none!important;animation:none!important}}

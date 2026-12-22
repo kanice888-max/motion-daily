@@ -48,3 +48,12 @@ CHROMIUM_BIN=/path/to/chromium python trials/dot-check-2/smoke.py http://127.0.0
 ```
 
 运行共享测试 `tests/trial-review.py` 可验证悬停不提交、拖动焦点、比例切换保持焦点、边界约束及键盘恢复。
+
+
+### 2026-12-22 · design.md 视觉改版
+- **设计取舍**：对照 Crest Slider 的位置、读数与强调色同步，参考 [Adobe Lightroom Crop and Geometry](https://helpx.adobe.com/lightroom/desktop/edit-photos/crop-rotate-geometry.html) 的可视构图框。比较原图与裁切并排的双预览、单幅大画面叠加裁切框；选择后者，焦点、候选构图及边缘约束可在一个空间内直接比较，不重复画面。
+- **实际差距**：旧版缩略后大面积通用深色卡片、两行说明与状态占据可见区域，主图较小；焦点点位、裁切角和说明过多使用同一强调色。
+- **修改与复测**：取消套卡，主画面扩展为独立取景器；全新手写冷蓝与橘色建筑景观提供可辨的视觉主体，橙色十字锚点和白色裁切角分层，边界提示只在约束出现时显示。将比例和像素读数收为单条控制板，仍保留 Reset focus 和可预览比例。拖动位置跟手，中断、反向、比例切换维持锚点；切换到竖幅后实际裁切比例、边界坐标正确，触摸后重置可靠。
+- **验收范围**：默认态 265px 等比例对照首页样例；实际桌面 1440、移动390/320；React 详情、HTML、Docs 与普通嵌入；真实触屏、键盘、快速反向、悬停候选、松手、主题及减少动态。未验证其他浏览器或物理设备；仅是构图预览，不执行裁切导出。
+
+回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。

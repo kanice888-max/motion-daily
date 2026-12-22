@@ -96,7 +96,7 @@ with sync_playwright() as p:
   for item in manifest:
    page.locator('[data-category="'+item['category']+'"]').click()
    assert page.locator('.gallery-item:visible').count()==sum(x['category']==item['category'] for x in formal)
-   page.locator('#work-'+item['slug']+' .ten').wait_for()
+   page.locator('#work-'+item['slug']+' .gallery-demo [data-testid]').wait_for()
   page.locator('[data-category=""]').click()
   assert page.locator('.gallery-item:visible').count()==len(formal)
   assert not errors,errors

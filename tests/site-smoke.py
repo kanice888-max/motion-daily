@@ -25,12 +25,16 @@ with sync_playwright() as p:
    component=page.locator('#demo').locator('.md-crest,.md-tuck,.md-frame')
    component.wait_for()
    bg=component.evaluate('e=>getComputedStyle(e).backgroundColor')
-   assert bg in ['rgb(25, 62, 205)','rgb(238, 238, 230)','rgb(23, 26, 28)'],(path,bg)
+   # Tuck and Frame now use standalone objects, not a colored wrapper.
+   assert bg in ['rgb(25, 62, 205)','rgba(0, 0, 0, 0)'],(path,bg)
+   surface=component.locator('.md-tuck-pocket-front,.md-frame-controls')
+   surface_bg=surface.evaluate('e=>getComputedStyle(e).backgroundImage+getComputedStyle(e).backgroundColor') if surface.count() else None
    initial=page.locator('html').get_attribute('data-theme')
    page.locator('#theme-toggle').click()
    changed=page.locator('html').get_attribute('data-theme')
    assert initial!=changed
    assert component.evaluate('e=>getComputedStyle(e).backgroundColor')==bg
+   if surface_bg is not None: assert surface.evaluate('e=>getComputedStyle(e).backgroundImage+getComputedStyle(e).backgroundColor')==surface_bg
    if width==1440 and path=='' and '--screenshots' in argv:
     page.screenshot(path='/tmp/md-layout-'+changed+'.png',full_page=True)
    page.reload(wait_until='networkidle')
