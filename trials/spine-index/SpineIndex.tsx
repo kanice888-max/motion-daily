@@ -1,5 +1,7 @@
 import {
   useCallback,
+  useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -33,6 +35,8 @@ export interface SpineIndexProps {
   hidePreview?: boolean
   ariaLabel?: string
   className?: string
+  disabled?: boolean
+  emptyText?: string
 }
 
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n))
@@ -51,7 +55,11 @@ export function SpineIndex({
   hidePreview = false,
   ariaLabel = "章节索引",
   className,
+  disabled = false,
+  emptyText = "No sections",
 }: SpineIndexProps) {
+  const scope = useId()
+  const optionId = (id:string) => scope + "-opt-" + encodeURIComponent(id)
   const isControlled = value !== undefined
   const [internalValue, setInternalValue] = useState(() => defaultValue ?? items[0]?.id ?? "")
   const activeId = isControlled ? value : internalValue
@@ -60,6 +68,9 @@ export function SpineIndex({
     return idx >= 0 ? idx : 0
   }, [items, activeId])
 
+  const actualActiveId = items[activeIndex]?.id
+  const lastEmitted = useRef(actualActiveId)
+  useEffect(()=>{lastEmitted.current=actualActiveId},[actualActiveId])
   const maxWeight = useMemo(
     () => Math.max(1, ...items.map(item => (Number.isFinite(item.weight) && item.weight > 0 ? item.weight : 1))),
     [items],
@@ -75,13 +86,14 @@ export function SpineIndex({
   const selectIndex = useCallback(
     (idx: number) => {
       const item = items[clamp(idx, 0, items.length - 1)]
-      if (!item) return
-      if (item.id !== activeId) {
+      if (disabled || !item) return
+      if (item.id !== lastEmitted.current) {
+        lastEmitted.current = item.id
         if (!isControlled) setInternalValue(item.id)
         onValueChange?.(item.id, item)
       }
     },
-    [items, activeId, isControlled, onValueChange],
+    [items, disabled, isControlled, onValueChange],
   )
 
   const indexFromClientY = useCallback(
@@ -90,25 +102,31 @@ export function SpineIndex({
       if (!rail || !items.length) return null
       const rect = rail.getBoundingClientRect()
       if (rect.height <= 0) return null
-      const ratio = clamp((clientY - rect.top) / rect.height, 0, 1)
-      return ratio * (items.length - 1)
+      const rows = Array.from(rail.querySelectorAll<HTMLElement>(".md-si__item"))
+      const centers = rows.map(row=>{const box=row.getBoundingClientRect();return box.top+box.height/2})
+      if (!centers.length) return null
+      if (clientY<=centers[0]) return 0
+      for(let i=1;i<centers.length;i++) if(clientY<=centers[i]) return i-1+(clientY-centers[i-1])/(centers[i]-centers[i-1])
+      return centers.length-1
     },
     [items.length],
   )
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if(disabled) return
     const idxFloat = indexFromClientY(e.clientY)
     if (idxFloat === null) return
     setPointerIdx(idxFloat)
-    if (scrubbing && pointerIdRef.current === e.pointerId) {
+    if (pointerIdRef.current === e.pointerId) {
       selectIndex(Math.round(idxFloat))
     }
   }
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return
+    if (disabled || pointerIdRef.current !== null || (e.pointerType === "mouse" && e.button !== 0)) return
     const idxFloat = indexFromClientY(e.clientY)
     if (idxFloat === null) return
+    lastEmitted.current=actualActiveId
     e.currentTarget.setPointerCapture?.(e.pointerId)
     pointerIdRef.current = e.pointerId
     setScrubbing(true)
@@ -119,12 +137,14 @@ export function SpineIndex({
   const handlePointerEnd = (e: PointerEvent<HTMLDivElement>) => {
     if (pointerIdRef.current === e.pointerId) {
       pointerIdRef.current = null
+      lastEmitted.current=actualActiveId
       setScrubbing(false)
+      setPointerIdx(null)
     }
   }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (!items.length) return
+    if (disabled || !items.length) return
     let next = activeIndex
     if (e.key === "ArrowDown" || e.key === "ArrowRight") next = Math.min(items.length - 1, activeIndex + 1)
     else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = Math.max(0, activeIndex - 1)
@@ -132,9 +152,11 @@ export function SpineIndex({
     else if (e.key === "End") next = items.length - 1
     else return
     e.preventDefault()
+    lastEmitted.current=actualActiveId
     selectIndex(next)
   }
 
+  useEffect(()=>{if(disabled){pointerIdRef.current=null;setScrubbing(false);setPointerIdx(null)}},[disabled])
   const activeItem = items[activeIndex]
   const previewNode =
     !hidePreview && activeItem
@@ -148,21 +170,25 @@ export function SpineIndex({
   return (
     <div
       className={rootClass}
+      data-disabled={disabled || undefined}
       data-hide-preview={hidePreview || undefined}
       data-scrubbing={scrubbing || undefined}
       data-hovering={pointerIdx !== null || undefined}
     >
-      <div
+      {!items.length ? <div className="md-si__empty" role="status">{emptyText}</div> : <div
         ref={railRef}
         className="md-si__rail"
         role="listbox"
-        tabIndex={0}
+        tabIndex={disabled?-1:0}
+        aria-disabled={disabled}
         aria-label={ariaLabel}
-        aria-activedescendant={activeItem ? `md-si-opt-${activeItem.id}` : undefined}
+        aria-activedescendant={activeItem ? optionId(activeItem.id) : undefined}
         onPointerMove={handlePointerMove}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
+        onLostPointerCapture={handlePointerEnd}
+        onBlur={()=>{pointerIdRef.current=null;setScrubbing(false);setPointerIdx(null)}}
         onPointerLeave={() => {
           if (!scrubbing) setPointerIdx(null)
         }}
@@ -175,18 +201,19 @@ export function SpineIndex({
           // Gaussian fish-eye wave radiating from the cursor or active item
           const wave = Math.exp(-(dist * dist) / 2.2)
           const hoverActive = pointerIdx !== null && Math.round(pointerIdx) === idx
-          const normalizedWeight = clamp(item.weight / maxWeight, 0.16, 1)
+          const normalizedWeight = clamp((Number.isFinite(item.weight)?Math.max(0,item.weight):0) / maxWeight, 0.16, 1)
 
           // Rib width combines intrinsic section weight + fish-eye lift
           const basePx = 18 + normalizedWeight * 40
           const liftPx = pointerIdx !== null ? wave * 28 : selected ? 14 : 0
           const ribWidth = Math.round(basePx + liftPx)
-          const rowGap = pointerIdx !== null ? 2 + wave * 8 : 2
+          const rowGap = 4
 
           return (
             <div
               key={item.id}
-              id={`md-si-opt-${item.id}`}
+              id={optionId(item.id)}
+              title={item.label}
               role="option"
               aria-selected={selected}
               className="md-si__item"
@@ -201,13 +228,13 @@ export function SpineIndex({
                   className="md-si__rib"
                   style={{
                     width: `${ribWidth}px`,
-                    opacity: selected || hoverActive ? 1 : 0.32 + wave * 0.48,
+                    opacity: selected || hoverActive ? 1 : 0.65 + wave * 0.3,
                   }}
                 />
                 {selected && (
                   <span
                     className="md-si__caliper"
-                    style={{ left: `${Math.round(safeProgress * ribWidth)}px` }}
+                    style={{ left: `min(${Math.round(safeProgress * ribWidth)}px, ${safeProgress*100}%)` }}
                   />
                 )}
               </span>
@@ -215,7 +242,7 @@ export function SpineIndex({
               <span
                 className="md-si__label-wrap"
                 style={{
-                  opacity: selected || hoverActive ? 1 : pointerIdx !== null ? 0.28 + wave * 0.56 : 0.5,
+                  opacity: selected || hoverActive ? 1 : pointerIdx !== null ? 0.86 + wave * 0.14 : 0.86,
                   transform: `translate3d(${Math.round(wave * (pointerIdx !== null ? 6 : 0))}px, 0, 0)`,
                 }}
               >
@@ -227,10 +254,10 @@ export function SpineIndex({
             </div>
           )
         })}
-      </div>
+      </div>}
 
       {previewNode !== null && previewNode !== undefined && activeItem && (
-        <div key={activeItem.id} className="md-si__preview">
+        <div className="md-si__preview">
           <div className="md-si__preview-head">
             <span className="md-si__preview-title">{activeItem.label}</span>
             {activeItem.meta && <span className="md-si__preview-meta">{activeItem.meta}</span>}

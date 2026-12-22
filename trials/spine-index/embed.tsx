@@ -1,28 +1,25 @@
 import { createRoot, type Root } from "react-dom/client"
 import { SpineIndex, type SpineItem } from "./SpineIndex"
 
-const FALLBACK_ITEMS: SpineItem[] = [
-  { id: "overview", label: "Overview", weight: 220, meta: "220 w", content: "Quick summary of the page structure and key goals." },
-  { id: "architecture", label: "Architecture", weight: 980, meta: "980 w", content: "Data flow, state boundaries, and reusable primitives." },
-  { id: "api", label: "API Reference", weight: 1240, meta: "1.2k w", content: "Props, events, CSS variables, and integration snippets." },
-  { id: "faq", label: "FAQ", weight: 360, meta: "360 w", content: "Common edge cases and migration tips." },
-]
-
 function parseItems(raw: string | null): SpineItem[] {
-  if (!raw) return FALLBACK_ITEMS
+  if (!raw) return []
   try {
     const parsed = JSON.parse(raw)
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed
+    if (Array.isArray(parsed)) return parsed.filter(x=>x && typeof x.id==="string" && typeof x.label==="string" && typeof x.weight==="number")
   } catch {
     // Fallback when attribute JSON is invalid.
   }
-  return FALLBACK_ITEMS
+  return []
 }
 
 class SpineIndexElement extends HTMLElement {
-  static observedAttributes = ["value", "progress", "hide-preview", "items", "aria-label"]
+  static observedAttributes = ["value", "progress", "hide-preview", "items", "aria-label", "disabled", "empty-text"]
   private root?: Root
   private customItems?: SpineItem[]
+  private selected?:string
+
+  get value(){return this.selected??this.getAttribute("value")??this.items[0]?.id??""}
+  set value(id:string){this.selected=undefined;this.setAttribute("value",id);this.renderSpine()}
 
   get items(): SpineItem[] {
     return this.customItems ?? parseItems(this.getAttribute("items"))
@@ -35,11 +32,15 @@ class SpineIndexElement extends HTMLElement {
 
   connectedCallback() {
     if (this.root) return
+    // Properties assigned before customElements.define must survive upgrade.
+    for(const key of ["items","value"] as const)if(Object.prototype.hasOwnProperty.call(this,key)){const v=(this as any)[key];delete (this as any)[key];(this as any)[key]=v}
     this.root = createRoot(this)
     this.renderSpine()
   }
 
-  attributeChangedCallback() {
+  attributeChangedCallback(name:string) {
+    if(name==="items")this.customItems=undefined
+    if(name==="value")this.selected=undefined
     this.renderSpine()
   }
 
@@ -48,12 +49,14 @@ class SpineIndexElement extends HTMLElement {
     this.root?.render(
       <SpineIndex
         items={this.items}
-        defaultValue={this.getAttribute("value") || undefined}
+        value={this.value}
+        disabled={this.hasAttribute("disabled")}
+        emptyText={this.getAttribute("empty-text")??undefined}
         progress={Number.isFinite(rawProgress) ? rawProgress : 0}
         hidePreview={this.hasAttribute("hide-preview")}
         ariaLabel={this.getAttribute("aria-label") || "章节索引"}
         onValueChange={(id, item) => {
-          this.dispatchEvent(new CustomEvent("spine-change", { detail: { id, item }, bubbles: true }))
+          if(this.dispatchEvent(new CustomEvent("spine-change", { detail: { id, item }, bubbles: true, cancelable: true }))) {this.selected=id;this.renderSpine()}
         }}
       />,
     )

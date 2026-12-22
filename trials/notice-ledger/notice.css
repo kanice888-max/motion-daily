@@ -11,8 +11,8 @@
 .md-notice-ledger .nl-body{position:relative;padding-bottom:0}
 .md-notice-ledger[data-expanded=false]:has(.nl-sheets) .nl-body{padding-bottom:12px}
 .md-notice-ledger .nl-list{list-style:none;padding:0;margin:0;position:relative;z-index:1;border:1px solid var(--nl-border);border-top:0;border-radius:0 0 var(--nl-radius) var(--nl-radius);background:var(--nl-surface);overflow:hidden;box-shadow:0 8px 18px #121a2510}
-.md-notice-ledger .nl-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:start;position:relative;padding:14px 10px 14px 14px;min-height:76px;animation:nl-enter 180ms cubic-bezier(.22,.75,.25,1) both}
-.md-notice-ledger .nl-row+.nl-row{border-top:1px solid var(--nl-border)}
+.md-notice-ledger .nl-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:start;position:relative;padding:14px 10px 14px 14px;min-height:76px;}
+.md-notice-ledger .nl-slot+.nl-slot .nl-row{border-top:1px solid var(--nl-border)}
 .md-notice-ledger .nl-row[data-tone=info]{--nl-tone:var(--nl-accent)}
 .md-notice-ledger .nl-row[data-tone=success]{--nl-tone:var(--nl-good)}
 .md-notice-ledger .nl-row[data-tone=warning]{--nl-tone:var(--nl-warn)}
@@ -33,3 +33,8 @@
 .md-notice-ledger .nl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @keyframes nl-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.md-notice-ledger *{animation:none!important;transition:none!important}}
+
+.md-notice-ledger .nl-slot{display:grid;grid-template-rows:1fr;opacity:1;min-height:0;transition:grid-template-rows 180ms cubic-bezier(.22,.75,.25,1),opacity 150ms ease;overflow:hidden}
+.md-notice-ledger .nl-slot[data-visible=false]{grid-template-rows:0fr;opacity:0;pointer-events:none}
+.md-notice-ledger .nl-slot .nl-row{min-height:0;overflow:hidden;padding-block:14px;transition:padding-block 180ms cubic-bezier(.22,.75,.25,1)}
+.md-notice-ledger .nl-slot[data-visible=false] .nl-row{padding-block:0;border-top-width:0}

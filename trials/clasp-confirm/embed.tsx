@@ -1,5 +1,5 @@
 import { createRoot, type Root } from "react-dom/client"
-import { ClaspConfirm, type ClaspConfirmSize, type ClaspConfirmTone } from "./ClaspConfirm"
+import { ClaspConfirm, type ClaspConfirmSize, type ClaspConfirmTone, type ClaspStatus } from "./ClaspConfirm"
 
 class ClaspConfirmElement extends HTMLElement {
   static observedAttributes = [
@@ -8,12 +8,14 @@ class ClaspConfirmElement extends HTMLElement {
     "threshold-label",
     "done-label",
     "hold-duration",
+    "review-duration",
     "detent-at",
     "undo-duration",
     "undo-label",
     "tone",
     "size",
     "disabled",
+    "status", "pending-label", "error-label",
   ]
   private root?: Root
 
@@ -39,12 +41,16 @@ class ClaspConfirmElement extends HTMLElement {
         thresholdLabel={this.getAttribute("threshold-label") || undefined}
         doneLabel={this.getAttribute("done-label") || undefined}
         holdDuration={Number.isFinite(holdDuration) ? holdDuration : 1100}
+        reviewDuration={Number(this.getAttribute("review-duration")??500)}
         detentAt={Number.isFinite(detentAt) ? detentAt : 0.72}
         undoDuration={Number.isFinite(undoDuration) ? undoDuration : 0}
         undoLabel={this.getAttribute("undo-label") || "撤销"}
         tone={(this.getAttribute("tone") || "danger") as ClaspConfirmTone}
         size={(this.getAttribute("size") || "md") as ClaspConfirmSize}
         disabled={this.hasAttribute("disabled")}
+        status={(this.getAttribute("status")??"idle") as ClaspStatus}
+        pendingLabel={this.getAttribute("pending-label")??undefined}
+        errorLabel={this.getAttribute("error-label")??undefined}
         onConfirm={() => this.dispatchEvent(new CustomEvent("clasp-confirm", { bubbles: true }))}
         onCancel={() => this.dispatchEvent(new CustomEvent("clasp-cancel", { bubbles: true }))}
         onUndo={
