@@ -3,7 +3,7 @@
   --si-fg: var(--md-si-fg,var(--md-fg,#18181b));
   --si-fg-muted: var(--md-si-fg-muted,var(--md-muted,#71717a));
   --si-accent: var(--md-si-accent,var(--md-accent,#193ecd));
-  --si-rib: var(--md-si-rib,color-mix(in srgb,var(--si-fg) 36%,transparent));
+  --si-rib: var(--md-si-rib,color-mix(in srgb,var(--si-fg) 48%,transparent));
   --si-border: var(--md-si-border,var(--md-border,rgba(24, 24, 27, 0.11)));
   --si-radius: var(--md-si-radius,var(--md-radius,16px));
   --si-font: var(--md-si-font,inherit);
@@ -15,7 +15,7 @@
   gap: 20px;
   width: 100%;
   max-width: 620px;
-  align-items: start;
+  align-items: center;
   font-family: var(--si-font);
   color: var(--si-fg);
 }
@@ -51,8 +51,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 40px;
-
+  min-height: 27px;
+  transition: padding 180ms var(--si-ease);
 }
 
 .md-si__rib-wrap {
@@ -61,6 +61,7 @@
   display: inline-flex;
   align-items: center;
   height: 12px;
+  max-width:38%;
 }
 
 .md-si__rib {
@@ -242,16 +243,25 @@
 .md-si__preview-title,.md-si__preview-body{min-width:0;overflow-wrap:anywhere}
 .md-si__preview-body{max-height:260px;overflow:auto}
 
-.md-si__rail{background:var(--si-surface);border:1px solid var(--si-border);padding:10px;border-radius:var(--si-radius)}
-.md-si__rib{background:var(--si-rib,color-mix(in srgb,var(--si-fg) 35%,transparent))}
-/* Fixed title column, weighted ink stays visibly distinct without pushing text. */
-.md-si__item{padding-inline:5px 6px;border-radius:7px}
-.md-si__item[data-selected]{background:color-mix(in srgb,var(--si-accent) 9%,var(--si-surface))}
-.md-si__item[data-focus]:not([data-selected]){background:color-mix(in srgb,var(--si-fg) 4%,var(--si-surface))}
-.md-si__rib-wrap{flex:0 0 min(88px,34%);min-width:0}
-.md-si__rib{height:3px;max-width:100%}
-.md-si__item[data-focus] .md-si__rib{height:3px}
-.md-si__item[data-selected] .md-si__rib{height:4px}
-.md-si__caliper{left:min(var(--si-caliper,100%),100%);width:9px;height:9px}
-.md-si__label-wrap{flex:1;gap:7px}
-.md-si__preview{box-shadow:0 3px 12px color-mix(in srgb,var(--si-fg) 5%,transparent);align-self:stretch}
+
+/* A free-form typographic spine, not a conventional tab/list card.
+   The end of each weighted rib is the anchor of its own label. */
+.md-si__rail{
+  background:var(--md-si-surface,var(--md-surface,transparent));
+  border:0;
+  padding:10px 10px 10px 5px;
+  border-radius:var(--si-radius);
+}
+.md-si__item{padding-inline:4px 6px;min-width:0}
+.md-si__rib{max-width:100%}
+.md-si__label-wrap{flex:1;gap:7px;flex-wrap:wrap;row-gap:2px}
+.md-si__label{min-width:0;max-width:100%}
+.md-si__preview{box-shadow:0 5px 18px color-mix(in srgb,var(--si-fg) 5%,transparent);align-self:center}
+.md-si__preview-head{gap:6px 10px}
+@media(pointer:coarse){
+  .md-si__item{min-height:40px}
+  .md-si__rail{padding-block:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .md-si__item,.md-si__rib,.md-si__caliper,.md-si__label-wrap{transition:none}
+}
