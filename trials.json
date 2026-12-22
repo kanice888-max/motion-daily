@@ -1,0 +1,16 @@
+[
+  {
+    "slug":"dot-check","category":"cards","title":"Tuck Card","date":"2026-12-22",
+    "description":"把归档变成一个有方向的动作。卡片收进槽内时依然可见，撤销时沿原路返回。",
+    "hint":"点击 Archive，再点 Restore。也支持 Tab、Enter、Space。",
+    "react":"<TuckCard />",
+    "element":"<md-tuck-card title=\"Field notes\" description=\"A little space for ideas.\"></md-tuck-card>"
+  },
+  {
+    "slug":"dot-check-2","category":"media","title":"Frame Shift","date":"2026-12-22",
+    "description":"在宽幅、方形与竖幅之间切换，取景框沿构图线平滑变形。原画面保持稳定。",
+    "hint":"选择 16:9、1:1 或 4:5；也可使用方向键切换。",
+    "react":"<FrameShift initialRatio=\"16:9\" />",
+    "element":"<md-frame-shift ratio=\"16:9\"></md-frame-shift>"
+  }
+]
