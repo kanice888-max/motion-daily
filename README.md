@@ -2,11 +2,17 @@
 
 每天探索一种有用的交互动效。每个作品都提供 React + TypeScript 源码和普通网页可直接使用的嵌入包。
 
-**[在线体验](https://kanice888-max.github.io/motion-daily/) · [按类别浏览](https://kanice888-max.github.io/motion-daily/#archive)**
+**[Dot 作品库](https://kanice888-max.github.io/motion-daily/) · [Muse 作品库](https://kanice888-max.github.io/motion-daily/muse/) · [按类别浏览](https://kanice888-max.github.io/motion-daily/#archive)**
 
 | 日期 · 北京时间 | 组件 | 分类 | 使用 |
 | --- | --- | --- | --- |
 | 2026-12-22 | [Crest Slider](https://kanice888-max.github.io/motion-daily/crest/) | 按钮与输入 | [源码与说明](components/inputs/crest/) · [HTML](https://kanice888-max.github.io/motion-daily/crest/demo.html) |
+
+## 双作品库
+
+Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。首页为 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验仍与正式目录分开。
+
+Muse 每日创作任务书见 [MUSE.md](MUSE.md)。
 
 ## 本地运行
 
@@ -35,4 +41,4 @@ npm run preview
 
 在 `components/<category>/<slug>/` 下维护组件、样式、README、`demo.tsx` 和 `embed.tsx`（统一使用 `#demo` 作为 React 挂载点）。两个入口复用同一组件，分别输出 demo 和 embed 的 JS 与 CSS。构建会自动生成独立 HTML，使用相对路径引用嵌入包；无需手写展示页面。新增类别标识请参考 `build.mjs` 的 categories 表。
 
-追加一条 `catalog.json` 记录，沿用既有字段，使用唯一的英文短名和北京时间发布日期。构建时生成首页、分类筛选、固定详情页和独立 HTML 预览。为保持链接有效，请保留已发布的短名。检查 React 和普通网页两种用法，再提交到 main。GitHub Actions 将构建并发布 dist 到 Pages。
+追加一条 `catalog.json` 记录，沿用既有字段，使用全库唯一的英文短名、对应的 collection 及北京时间发布日期。构建时生成首页、分类筛选、固定详情页和独立 HTML 预览。为保持链接有效，请保留已发布的短名。检查 React 和普通网页两种用法，再提交到 main。GitHub Actions 将构建并发布 dist 到 Pages。
