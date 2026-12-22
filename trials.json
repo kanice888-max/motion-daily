@@ -9,5 +9,16 @@
     "hint": "点「播放节奏」听四拍，再在敲击区原样敲回来；也可以聚焦敲击区用空格键，或长按底部按钮确认。",
     "react": "<EchoGate actionLabel=\"永久删除相册\" onConfirm={r => console.log(r)} />",
     "element": "<md-muse-echo-gate action-label=\"永久删除相册\"></md-muse-echo-gate>"
+  },
+  {
+    "slug": "muse-split-bar",
+    "collection": "muse",
+    "category": "data",
+    "title": "Split Bar",
+    "date": "2026-12-22",
+    "description": "朋友聚餐分账不用算：拖动色块之间的把手，谁多吃谁多付，金额实时变、总额永远不变。",
+    "hint": "拖动把手调整每个人付多少；双击把手让相邻两人平分，聚焦把手后用方向键微调。",
+    "react": "<SplitBar title=\"周五晚餐\" total={360} onChange={c => console.log(c)} />",
+    "element": "<md-muse-split-bar title=\"周五晚餐\" total=\"360\"></md-muse-split-bar>"
   }
 ]
