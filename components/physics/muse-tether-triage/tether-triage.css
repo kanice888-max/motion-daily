@@ -17,7 +17,7 @@
 }
 .md-tether *, .md-tether *::before, .md-tether *::after { box-sizing: border-box; }
 .md-tether__head {
-  display: flex; justify-content: space-between; align-items: baseline;
+  display: flex; justify-content: flex-end; align-items: baseline;
   padding: 2px 4px 14px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
 }
 .md-tether__head span:last-child { color: rgba(247, 241, 227, .58); letter-spacing: .08em; }
