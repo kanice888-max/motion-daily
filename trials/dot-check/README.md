@@ -1,4 +1,6 @@
-# Tuck Card · isolated Dot trial
+# Tuck Card · Dot instance
+
+2026-12-22：经用户确认，原隔离试验已收录到 Dot 正式实例，旧地址与源码路径保留。 [正式演示](https://kanice888-max.github.io/motion-daily/tuck-card/)。
 
 A reversible archive gesture: directly drag a note into its pocket, then pull its exposed title tab back out. The note keeps its original dimensions, follows pointer movement continuously and settles only when the gesture crosses a threshold. A shorter drag returns to the starting position. The action button and keyboard provide equivalent controls; reduced-motion users get instant settling.
 

@@ -1,18 +1,86 @@
 [
   {
-    "slug":"crest", "collection":"dot", "category":"inputs", "title":"Crest Slider", "date":"2026-12-22",
-    "description":"把滑杆变成一排有弹性的刻度。波峰对准当前值，尾迹跟随拖动速度改变方向与长度。",
-    "hint":"拖动刻度，或按 Tab 聚焦后用方向键微调。",
-    "react":"<Crest label=\"Intensity\" defaultValue={64} />",
-    "element":"<md-crest label=\"Intensity\" value=\"64\"></md-crest>",
-    "tags":["滑杆","速度反馈","触控"]
+    "slug": "crest",
+    "collection": "dot",
+    "category": "inputs",
+    "title": "Crest Slider",
+    "date": "2026-12-22",
+    "description": "把滑杆变成一排有弹性的刻度。波峰对准当前值，尾迹跟随拖动速度改变方向与长度。",
+    "hint": "拖动刻度，或按 Tab 聚焦后用方向键微调。",
+    "react": "<Crest label=\"Intensity\" defaultValue={64} />",
+    "element": "<md-crest label=\"Intensity\" value=\"64\"></md-crest>",
+    "tags": [
+      "滑杆",
+      "速度反馈",
+      "触控"
+    ]
   },
   {
-    "slug":"muse-tether-triage", "collection":"muse", "category":"physics", "title":"Tether Triage", "date":"2026-12-22",
-    "description":"任务卡被两条弹性牵引带拴住：拉动方向决定动作，距离与松手速度决定力度，松手前实时预览结果。",
-    "hint":"向四边拖动或甩出卡片；也可以聚焦后用方向键，Shift 加方向键为强力度。",
-    "react":"<TetherTriage label=\"任务分诊\" onDecision={d => console.log(d)} />",
-    "element":"<md-muse-tether-triage label=\"任务分诊\"></md-muse-tether-triage>",
-    "tags":["手势分诊","速度反馈","弹簧物理","触控"]
+    "slug": "muse-tether-triage",
+    "collection": "muse",
+    "category": "physics",
+    "title": "Tether Triage",
+    "date": "2026-12-22",
+    "description": "任务卡被两条弹性牵引带拴住：拉动方向决定动作，距离与松手速度决定力度，松手前实时预览结果。",
+    "hint": "向四边拖动或甩出卡片；也可以聚焦后用方向键，Shift 加方向键为强力度。",
+    "react": "<TetherTriage label=\"任务分诊\" onDecision={d => console.log(d)} />",
+    "element": "<md-muse-tether-triage label=\"任务分诊\"></md-muse-tether-triage>",
+    "tags": [
+      "手势分诊",
+      "速度反馈",
+      "弹簧物理",
+      "触控"
+    ]
+  },
+  {
+    "slug": "tuck-card",
+    "category": "cards",
+    "title": "Tuck Card",
+    "date": "2026-12-22",
+    "description": "拖动便签进入收纳槽，尺寸保持不变，到达阈值才归档；拉住露出的标题即可连续恢复。",
+    "hint": "向下拖动便签归档，向上拉出恢复；也可以点击 Archive / Restore。",
+    "react": "<TuckCard />",
+    "element": "<md-tuck-card title=\"Field notes\" description=\"A little space for ideas.\"></md-tuck-card>",
+    "collection": "dot",
+    "tags": [
+      "归档",
+      "拖动",
+      "物理遮挡"
+    ],
+    "promotedFrom": "dot-check"
+  },
+  {
+    "slug": "frame-shift",
+    "category": "media",
+    "title": "Frame Shift",
+    "date": "2026-12-22",
+    "description": "锁定画面中的构图焦点，比例变换围绕焦点展开；临近边界时有牵引提示，悬停可比较其他比例。",
+    "hint": "拖动画面中的焦点，悬停预览比例，点击确认；聚焦画面后使用方向键移动焦点。",
+    "react": "<FrameShift initialRatio=\"16:9\" />",
+    "element": "<md-frame-shift ratio=\"16:9\"></md-frame-shift>",
+    "collection": "dot",
+    "tags": [
+      "构图",
+      "比例切换",
+      "焦点"
+    ],
+    "promotedFrom": "dot-check-2"
+  },
+  {
+    "slug": "muse-gear-dial",
+    "collection": "muse",
+    "category": "inputs",
+    "title": "Gear Dial",
+    "date": "2026-12-22",
+    "description": "一个旋钮三档变速：外圈微调、内圈快速，同一手势滑到不同圈即可换挡，甩动带惯性。",
+    "hint": "按住旋钮画圈拖动；外圈慢、内圈快。聚焦后方向键微调，Shift 加方向键大步。",
+    "react": "<GearDial label=\"亮度\" unit=\"%\" defaultValue={42} onChange={c => console.log(c)} />",
+    "element": "<md-muse-gear-dial label=\"亮度\" unit=\"%\" value=\"42\"></md-muse-gear-dial>",
+    "tags": [
+      "旋钮",
+      "变速",
+      "惯性"
+    ],
+    "promotedFrom": "muse-gear-dial"
   }
 ]
