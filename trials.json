@@ -16,10 +16,11 @@
     "category": "inputs",
     "title": "Clasp Confirm",
     "date": "2026-12-22",
-    "description": "双向钳口合拢的危险操作确认按钮：72% 棘齿处阻力卡顿并揭示真实后果，松手弹簧回弹取消，合拢后原位提供内联撤销。",
-    "hint": "按住按钮（或聚焦后按住空格/回车）感受棘齿过坎与后果揭示；过坎前松手可回弹取消。",
-    "react": "<ClaspConfirm label=\"按住删除工作区\" thresholdLabel=\"将永久删除 18 个项目\" undoDuration={4000} onConfirm={fn} onUndo={undo} />",
-    "element": "<md-clasp-confirm label=\"按住发布至生产\" threshold-label=\"松手取消，合拢立即发版\" done-label=\"已发布 v2.4\" undo-duration=\"4000\" tone=\"primary\"></md-clasp-confirm>"
+    "description": "双向棘齿合拢确认，按住时逐步揭示后果；合拢只提交请求，待宿主返回成功或失败，再展示对应反馈和可撤销操作。",
+    "hint": "按住按钮，松手或 Esc 取消；合拢后等待宿主状态。示例按钮可返回成功、失败或复位。",
+    "react": "<ClaspConfirm label=\"按住移入回收站\" thresholdLabel=\"将移入 18 个项目\" status={status} onConfirm={requestArchive} onUndo={requestRestore} />",
+    "element": "<div class=\"clasp-html-example\" style=\"width:100%;max-width:440px;display:grid;gap:12px\"><md-clasp-confirm label=\"按住发布至生产\" threshold-label=\"松手取消，合拢提交发布请求\" pending-label=\"等待发布结果…\" error-label=\"发布失败，按住重试\" done-label=\"已发布 v2.4\" undo-duration=\"4000\" tone=\"primary\"></md-clasp-confirm><div style=\"display:flex;flex-wrap:wrap;justify-content:center;gap:8px\"><button type=\"button\" data-result=\"success\">宿主返回成功</button><button type=\"button\" data-result=\"error\">宿主返回失败</button><button type=\"button\" data-result=\"idle\">重置</button></div><script>(()=>{const host=document.currentScript.parentElement,w=host.querySelector(\"md-clasp-confirm\"),buttons=host.querySelectorAll(\"[data-result]\");function status(s){w.setAttribute(\"status\",s);buttons.forEach(b=>{b.disabled=b.dataset.result!==\"idle\"&&s!==\"pending\"})}w.addEventListener(\"clasp-confirm\",()=>status(\"pending\"));w.addEventListener(\"clasp-undo\",()=>status(\"idle\"));buttons.forEach(b=>b.addEventListener(\"click\",()=>status(b.dataset.result)));status(\"idle\")})()</script></div>",
+    "track": "original"
   },
   {
     "slug": "spine-index",
@@ -27,10 +28,11 @@
     "category": "layout",
     "title": "Spine Index",
     "date": "2026-12-22",
-    "description": "权重可视化书脊目录：刻度长度编码真实章节体量，手指滑动触发高斯鱼眼波浪扫选，激活刻度上直接显示章内进度游标。",
+    "description": "以刻度长度呈现真实章节体量，轻触或滑动激活章节；高斯波纹强调邻近刻度，章内游标显示真实阅读进度。窄容器自动改为上下布局。",
     "hint": "在左侧书脊刻度上上下滑动或拖动扫选，也可用键盘上下方向键 / Home / End 切换。",
-    "react": "<SpineIndex items={sections} value={active} progress={0.45} onValueChange={setActive} />",
-    "element": "<md-spine-index progress=\"0.45\"></md-spine-index>"
+    "react": "<SpineIndex items={sections} value={active} progress={0.45} disabled={loading} onValueChange={setActive} />",
+    "element": "<md-spine-index progress=\"0.45\" items='[{\"id\":\"overview\",\"label\":\"Overview\",\"weight\":220,\"meta\":\"220 w\",\"content\":\"Quick summary of the page structure and key goals.\"},{\"id\":\"architecture\",\"label\":\"Architecture\",\"weight\":980,\"meta\":\"980 w\",\"content\":\"Data flow, state boundaries, and reusable primitives.\"},{\"id\":\"api\",\"label\":\"API Reference\",\"weight\":1240,\"meta\":\"1.2k w\",\"content\":\"Props, events, CSS variables, and integration snippets.\"},{\"id\":\"faq\",\"label\":\"FAQ\",\"weight\":360,\"meta\":\"360 w\",\"content\":\"Common edge cases and migration tips.\"}]'></md-spine-index>",
+    "track": "original"
   },
   {
     "slug": "muse-quiet-toast",
@@ -75,7 +77,7 @@
     "title": "Balance Rail",
     "date": "2026-12-22",
     "track": "original",
-    "description": "拖动预算分界线，在相邻两项间实时转移额度；总量守恒、各项最低值约束。",
+    "description": "拖动分界线，在相邻两项间转移额度；总量守恒，遵守最低值。分界线靠得太近时自动错层呈现独立手柄，零值仍可直接触控调整。",
     "hint": "拖动分界手柄；方向键微调，Home/End 到边界，触摸中断恢复原值。",
     "react": "<BalanceRail items={channels} value={allocation} unit=\"%\" label=\"Campaign budget\" onChange={setAllocation} />",
     "element": "<md-balance-rail label=\"Campaign budget\" unit=\"%\" value='[42,34,24]' items='[{\"id\":\"search\",\"label\":\"Search\",\"minimum\":10},{\"id\":\"social\",\"label\":\"Social\",\"minimum\":8},{\"id\":\"content\",\"label\":\"Content\",\"minimum\":10}]'></md-balance-rail>"

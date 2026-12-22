@@ -28,8 +28,8 @@ with sync_playwright() as p:
     w.screenshot(path=str(shot/f'{slug}-{width}-{suffix or "react"}-start.png'))
     if slug=='notice-ledger':
      assert w.get_attribute('data-count')=='3'
-     assert w.locator('.nl-row').count()==1
-     click(w.locator('.nl-heading'),touch);assert w.locator('.nl-row').count()==3
+     assert w.locator('.nl-slot[data-visible=true] .nl-row').count()==1
+     click(w.locator('.nl-heading'),touch);assert w.locator('.nl-slot[data-visible=true] .nl-row').count()==3
      page.wait_for_timeout(220);w.screenshot(path=str(shot/f'notice-ledger-{width}-{suffix or "react"}-open.png'))
      button=w.get_by_role('button',name='Dismiss Design review requested')
      button.focus();button.press('Enter');expect(w).to_have_attribute('data-count','2')

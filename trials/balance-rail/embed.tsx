@@ -9,7 +9,7 @@ class BalanceElement extends HTMLElement{
  get value(){return this.amounts??this.parse<number>("value")}
  set value(v:number[]){this.amounts=v;this.renderRail()}
  attributeChangedCallback(name:string){if(name==="items")this.data=undefined;if(name==="value")this.amounts=undefined;this.renderRail()}
- connectedCallback(){if(!this.root)this.root=createRoot(this);this.renderRail()}
+ connectedCallback(){if(!this.root){for(const key of ["items","value"] as const)if(Object.prototype.hasOwnProperty.call(this,key)){const v=(this as any)[key];delete (this as any)[key];(this as any)[key]=v}this.root=createRoot(this)}this.renderRail()}
  disconnectedCallback(){this.root?.unmount();this.root=undefined}
  private renderRail(){this.root?.render(<BalanceRail items={this.items} value={this.value} label={this.getAttribute("label")??"Allocation"} unit={this.getAttribute("unit")??""} step={Number(this.getAttribute("step")??1)} disabled={this.hasAttribute("disabled")} onChange={next=>{if(this.dispatchEvent(new CustomEvent("balance-change",{detail:{value:next},bubbles:true,cancelable:true}))){this.amounts=next;this.renderRail()}}} onCommit={next=>this.dispatchEvent(new CustomEvent("balance-commit",{detail:{value:next},bubbles:true}))}/>)}
 }

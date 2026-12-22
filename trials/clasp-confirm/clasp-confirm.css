@@ -1,36 +1,36 @@
 .md-cc {
-  --md-cc-bg: #ffffff;
-  --md-cc-fg: #18181b;
-  --md-cc-border: rgba(24, 24, 27, 0.16);
-  --md-cc-accent: #dc2626;
-  --md-cc-accent-deep: #991b1b;
-  --md-cc-accent-fg: #ffffff;
-  --md-cc-tooth: rgba(24, 24, 27, 0.16);
-  --md-cc-notch: rgba(220, 38, 38, 0.55);
-  --md-cc-done-bg: #18181b;
-  --md-cc-done-fg: #fafafa;
-  --md-cc-radius: 12px;
-  --md-cc-font: inherit;
+  --cc-bg: var(--md-cc-bg,var(--md-surface,#ffffff));
+  --cc-fg: var(--md-cc-fg,var(--md-fg,#18181b));
+  --cc-border: var(--md-cc-border,var(--md-border,rgba(24, 24, 27, 0.16)));
+  --cc-accent: var(--md-cc-accent,var(--md-accent,#dc2626));
+  --cc-accent-deep: var(--md-cc-accent-deep,#991b1b);
+  --cc-accent-fg: var(--md-cc-accent-fg,#ffffff);
+  --cc-tooth: var(--md-cc-tooth,rgba(24, 24, 27, 0.16));
+  --cc-notch: var(--md-cc-notch,rgba(220, 38, 38, 0.55));
+  --cc-done-bg: var(--md-cc-done-bg,#18181b);
+  --cc-done-fg: var(--md-cc-done-fg,#fafafa);
+  --cc-radius: var(--md-cc-radius,var(--md-radius,12px));
+  --cc-font: var(--md-cc-font,inherit);
 
   box-sizing: border-box;
   display: inline-flex;
   align-items: stretch;
   gap: 8px;
   max-width: 100%;
-  font-family: var(--md-cc-font);
+  font-family: var(--cc-font);
   vertical-align: middle;
 }
 
 .md-cc[data-tone="primary"] {
-  --md-cc-accent: #1d4ed8;
-  --md-cc-accent-deep: #1e3a8a;
-  --md-cc-notch: rgba(29, 78, 216, 0.55);
+  --cc-accent: var(--md-cc-accent,var(--md-accent,#1d4ed8));
+  --cc-accent-deep: var(--md-cc-accent-deep,#1e3a8a);
+  --cc-notch: var(--md-cc-notch,rgba(29, 78, 216, 0.55));
 }
 
 .md-cc[data-tone="neutral"] {
-  --md-cc-accent: #18181b;
-  --md-cc-accent-deep: #09090b;
-  --md-cc-notch: rgba(24, 24, 27, 0.45);
+  --cc-accent: var(--md-cc-accent,var(--md-accent,#18181b));
+  --cc-accent-deep: var(--md-cc-accent-deep,#09090b);
+  --cc-notch: var(--md-cc-notch,rgba(24, 24, 27, 0.45));
 }
 
 .md-cc *,
@@ -47,10 +47,10 @@
   height: 48px;
   min-width: 224px;
   overflow: hidden;
-  border: 1px solid var(--md-cc-border);
-  border-radius: var(--md-cc-radius);
-  background: var(--md-cc-bg);
-  color: var(--md-cc-fg);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  background: var(--cc-bg);
+  color: var(--cc-fg);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -76,11 +76,11 @@
 }
 
 .md-cc__btn:hover:not(:disabled) {
-  border-color: color-mix(in srgb, var(--md-cc-accent) 42%, var(--md-cc-border));
+  border-color: color-mix(in srgb, var(--cc-accent) 42%, var(--cc-border));
 }
 
 .md-cc__btn:focus-visible {
-  outline: 2px solid var(--md-cc-accent);
+  outline: 2px solid var(--cc-accent);
   outline-offset: 2px;
 }
 
@@ -92,13 +92,13 @@
 /* Tactile compression while jaws wind inward */
 .md-cc[data-phase="holding"] .md-cc__btn {
   transform: scale(0.985, 0.96);
-  border-color: color-mix(in srgb, var(--md-cc-accent) 55%, var(--md-cc-border));
+  border-color: color-mix(in srgb, var(--cc-accent) 55%, var(--cc-border));
 }
 
 .md-cc[data-phase="detent"] .md-cc__btn {
   transform: scale(0.972, 0.945);
-  border-color: var(--md-cc-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-cc-accent) 18%, transparent);
+  border-color: var(--cc-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc-accent) 18%, transparent);
 }
 
 .md-cc[data-detent-pulse] .md-cc__btn {
@@ -106,9 +106,9 @@
 }
 
 .md-cc[data-phase="done"] .md-cc__btn {
-  background: var(--md-cc-done-bg);
-  color: var(--md-cc-done-fg);
-  border-color: var(--md-cc-done-bg);
+  background: var(--cc-done-bg);
+  color: var(--cc-done-fg);
+  border-color: var(--cc-done-bg);
 }
 
 /* Bilateral closing jaws */
@@ -119,7 +119,7 @@
   width: 50.5%;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--md-cc-accent-deep), var(--md-cc-accent));
+  background: linear-gradient(90deg, var(--cc-accent-deep), var(--cc-accent));
   will-change: transform;
 }
 
@@ -130,7 +130,7 @@
 
 .md-cc__jaw--right {
   right: 0;
-  background: linear-gradient(270deg, var(--md-cc-accent-deep), var(--md-cc-accent));
+  background: linear-gradient(270deg, var(--cc-accent-deep), var(--cc-accent));
   transform-origin: right center;
 }
 
@@ -150,7 +150,7 @@
   opacity: 0.7;
   background-image: repeating-linear-gradient(
     to right,
-    var(--md-cc-tooth) 0 1px,
+    var(--cc-tooth) 0 1px,
     transparent 1px 10px
   );
   transition: opacity 180ms ease;
@@ -169,7 +169,7 @@
   opacity: 1;
   background-image: repeating-linear-gradient(
     to right,
-    color-mix(in srgb, var(--md-cc-accent-fg) 42%, var(--md-cc-tooth)) 0 1.5px,
+    color-mix(in srgb, var(--cc-accent-fg) 42%, var(--cc-tooth)) 0 1.5px,
     transparent 1.5px 9px
   );
 }
@@ -188,9 +188,9 @@
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    var(--md-cc-notch) 0 16%,
+    var(--cc-notch) 0 16%,
     transparent 16% 84%,
-    var(--md-cc-notch) 84% 100%
+    var(--cc-notch) 84% 100%
   );
   opacity: 0.85;
   transition: opacity 160ms ease, background-color 160ms ease;
@@ -199,9 +199,9 @@
 .md-cc[data-phase="detent"] .md-cc__notch {
   background: linear-gradient(
     to bottom,
-    var(--md-cc-accent-fg) 0 24%,
+    var(--cc-accent-fg) 0 24%,
     transparent 24% 76%,
-    var(--md-cc-accent-fg) 76% 100%
+    var(--cc-accent-fg) 76% 100%
   );
   opacity: 1;
 }
@@ -244,12 +244,12 @@
 
 .md-cc[data-phase="holding"] .md-cc__content,
 .md-cc[data-phase="detent"] .md-cc__content {
-  color: var(--md-cc-accent-fg);
+  color: var(--cc-accent-fg);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 .md-cc[data-canceled] .md-cc__label {
-  color: var(--md-cc-accent);
+  color: var(--cc-accent);
 }
 
 .md-cc__label {
@@ -290,10 +290,10 @@
   margin: 0;
   padding: 0 14px;
   overflow: hidden;
-  border: 1px solid var(--md-cc-border);
-  border-radius: var(--md-cc-radius);
-  background: var(--md-cc-bg);
-  color: var(--md-cc-fg);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius);
+  background: var(--cc-bg);
+  color: var(--cc-fg);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -303,7 +303,7 @@
 }
 
 .md-cc__undo:hover {
-  border-color: var(--md-cc-fg);
+  border-color: var(--cc-fg);
 }
 
 .md-cc__undo-bar {
@@ -312,7 +312,7 @@
   right: 0;
   bottom: 0;
   height: 2.5px;
-  background: var(--md-cc-accent);
+  background: var(--cc-accent);
   transform-origin: left center;
 }
 
@@ -381,3 +381,33 @@
     transition: none !important;
   }
 }
+
+.md-cc{position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,440px);gap:8px}
+.md-cc__btn,.md-cc[data-size="sm"] .md-cc__btn{height:auto;min-width:0;min-height:48px;width:100%;padding:14px 18px;display:grid;grid-template-areas:"stack";align-items:center;line-height:1.35}
+.md-cc[data-size="sm"] .md-cc__btn{min-height:40px;padding:10px 14px}
+.md-cc__sizer,.md-cc__content{grid-area:stack;min-width:0;max-width:100%;position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;white-space:normal}
+.md-cc__sizer{visibility:hidden;pointer-events:none;display:grid;padding-inline:24px}
+.md-cc__sizer>span{grid-area:1/1;overflow-wrap:anywhere}
+.md-cc__content{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;padding:2px 4px}
+.md-cc__label{overflow-wrap:anywhere;min-width:0;max-width:100%;line-height:1.35}
+.md-cc[data-phase="holding"] .md-cc__content,.md-cc[data-phase="detent"] .md-cc__content{color:var(--cc-fg);text-shadow:none;background:var(--cc-bg);padding:4px 8px;border-radius:5px;justify-self:center}
+.md-cc__pct{background:color-mix(in srgb,var(--cc-fg) 10%,transparent);color:var(--cc-fg)}
+.md-cc[data-phase="pending"] .md-cc__btn,.md-cc[data-phase="error"] .md-cc__btn{background:var(--cc-bg);color:var(--cc-fg);border-color:var(--cc-accent)}
+.md-cc[data-phase="pending"] .md-cc__content{background:var(--cc-bg);border-radius:5px;justify-self:center;padding:3px 8px}
+.md-cc[data-phase="pending"] .md-cc__btn{cursor:wait}
+.md-cc[data-phase="error"] .md-cc__label{color:var(--cc-accent)}
+.md-cc__undo{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.md-cc__undo:disabled{opacity:.5;cursor:default}
+
+.clasp-html-example [data-result]{appearance:none;border:1px solid #9998;background:transparent;color:inherit;border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
+.clasp-html-example [data-result]:disabled{opacity:.5;cursor:default}
+.md-cc__btn:disabled{opacity:1;background:color-mix(in srgb,var(--cc-bg) 88%,var(--cc-fg));color:var(--cc-fg);cursor:default}
+/* Machined rails: the hold control's resting shape explains the closing mechanism. */
+.md-cc{width:min(100%,360px)}
+.md-cc__btn{box-shadow:0 1px 2px color-mix(in srgb,var(--cc-fg) 13%,transparent),inset 0 1px 0 color-mix(in srgb,var(--cc-bg) 76%,white);border-width:1px}
+.md-cc[data-phase="idle"] .md-cc__btn:not(:disabled){background:linear-gradient(180deg,var(--cc-bg),color-mix(in srgb,var(--cc-bg) 93%,var(--cc-fg)))}
+.md-cc__btn::before,.md-cc__btn::after{content:"";position:absolute;top:50%;height:15px;width:5px;transform:translateY(-50%);z-index:3;border-inline:1px solid color-mix(in srgb,var(--cc-fg) 25%,transparent);pointer-events:none}
+.md-cc__btn::before{left:10px}.md-cc__btn::after{right:10px}
+.md-cc[data-phase="holding"] .md-cc__btn::before,.md-cc[data-phase="holding"] .md-cc__btn::after,.md-cc[data-phase="detent"] .md-cc__btn::before,.md-cc[data-phase="detent"] .md-cc__btn::after{border-color:color-mix(in srgb,var(--cc-accent-fg) 55%,transparent)}
+.md-cc[data-phase="done"] .md-cc__btn::before,.md-cc[data-phase="done"] .md-cc__btn::after{opacity:0}
+.md-cc__undo{justify-self:end;min-width:100px;padding-inline:14px}
