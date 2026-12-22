@@ -1,0 +1,32 @@
+.md-balance-rail{--br-surface:var(--md-surface,#f7f6f2);--br-fg:var(--md-fg,#242822);--br-muted:var(--md-muted,#656962);--br-border:var(--md-border,#dadcd3);--br-accent:var(--md-accent,#526c52);--br-secondary:var(--md-secondary,#e0b658);--br-tertiary:var(--md-tertiary,#8ca6b6);--br-radius:var(--md-radius,12px);box-sizing:border-box;width:min(100%,490px);margin:auto;color:var(--br-fg);font-family:inherit;border:1px solid var(--br-border);background:var(--br-surface);border-radius:var(--br-radius);padding:clamp(14px,4%,24px);text-align:left;isolation:isolate;container-type:inline-size}
+.md-balance-rail *{box-sizing:border-box}
+.md-balance-rail .br-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:21px}
+.md-balance-rail .br-head>span{font-size:13px;line-height:1.35;font-weight:550;min-width:0;overflow-wrap:anywhere;color:var(--br-muted)}
+.md-balance-rail .br-head>b{line-height:1;font-size:clamp(26px,10cqw,40px);font-weight:550;letter-spacing:-.07em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.md-balance-rail .br-track{position:relative;height:76px;margin:0 10px;touch-action:none;user-select:none;isolation:isolate}
+.md-balance-rail .br-segments{height:100%;display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--br-border);background:var(--br-border)}
+.md-balance-rail .br-segment,.md-balance-rail .br-legend i{--br-color:var(--br-accent);background:var(--br-color)}
+.md-balance-rail [data-index="1"],.md-balance-rail .br-legend li:nth-child(2)>i{--br-color:var(--br-secondary)}
+.md-balance-rail [data-index="2"],.md-balance-rail .br-legend li:nth-child(3)>i{--br-color:var(--br-tertiary)}
+.md-balance-rail .br-segment:nth-child(4),.md-balance-rail .br-legend li:nth-child(4)>i{--br-color:color-mix(in srgb,var(--br-accent) 45%,var(--br-surface))}
+.md-balance-rail .br-segment:nth-child(n+5),.md-balance-rail .br-legend li:nth-child(n+5)>i{--br-color:color-mix(in srgb,var(--br-secondary) 50%,var(--br-tertiary))}
+.md-balance-rail .br-segment{display:grid;place-items:center;min-width:0;overflow:hidden;border-right:1px solid var(--br-surface);position:relative;transition:width 150ms ease-out,filter 120ms;container-type:inline-size}
+.md-balance-rail .br-segment:last-child{border-right:0}
+.md-balance-rail .br-segment>span{background:var(--br-surface);color:var(--br-fg);padding:3px 6px;border-radius:3px;font-size:12px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+@container(max-width:78px){.md-balance-rail .br-segment>span{visibility:hidden}}
+.md-balance-rail[data-active]:not([data-active=""]) .br-segment{transition:filter 120ms}
+.md-balance-rail[data-active]:not([data-active=""]) .br-segment[data-neighbor=false]{filter:saturate(.65) brightness(.91)}
+.md-balance-rail .br-seam{position:absolute;top:0;height:100%;width:44px;transform:translateX(-50%);display:grid;place-items:center;cursor:ew-resize;z-index:2;touch-action:none}
+.md-balance-rail .br-seam:focus-visible{outline:none;z-index:5}
+.md-balance-rail .br-seam>span{display:grid;place-items:center;height:48px;width:24px;border:1px solid var(--br-border);border-radius:7px;background:var(--br-surface);color:var(--br-fg);box-shadow:0 3px 6px #19231638;transition:transform 140ms ease-out,box-shadow 140ms}
+.md-balance-rail .br-seam>span svg{width:18px;height:18px}
+.md-balance-rail .br-seam:focus-visible>span{outline:2px solid var(--br-fg);outline-offset:2px}
+.md-balance-rail .br-seam:active{z-index:6}.md-balance-rail .br-seam:active>span{transform:scale(1.07);box-shadow:0 5px 12px #19231655}
+.md-balance-rail .br-seam[aria-disabled=true]{cursor:default;opacity:.6}
+.md-balance-rail .br-legend{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
+.md-balance-rail .br-legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:34px;padding:6px 5px;border-radius:4px;font-size:13px}
+.md-balance-rail .br-legend i{width:11px;height:11px;border-radius:3px;border:1px solid var(--br-border)}
+.md-balance-rail .br-legend span{min-width:0;overflow-wrap:anywhere}
+.md-balance-rail .br-legend b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.md-balance-rail[data-active]:not([data-active=""]) .br-legend li[data-neighbor=true]{background:color-mix(in srgb,var(--br-accent) 9%,var(--br-surface))}
+@media(prefers-reduced-motion:reduce){.md-balance-rail *{transition:none!important;animation:none!important}}
