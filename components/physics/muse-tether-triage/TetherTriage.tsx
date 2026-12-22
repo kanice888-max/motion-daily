@@ -20,10 +20,19 @@ export interface TetherDecision {
   label: string
 }
 
+export interface TetherActionConfig {
+  /** Button / marker name, e.g. rename snooze to 延后处理 for a ticket queue. */
+  name?: string
+  /** Result labels for magnitude 1 / 2 / 3, shown in preview and status. */
+  labels?: [string, string, string]
+}
+
 export interface TetherTriageProps {
   /** Queue to triage. Pass an empty array for the explicit empty state. */
   items: TetherItem[]
   label?: string
+  /** Rename the four directions for the host queue; defaults are task triage. */
+  actions?: Partial<Record<TetherAction, TetherActionConfig>>
   /** Scoped CSS-variable overrides, e.g. `{ "--mdt-bg": "#fff" }`. */
   style?: CSSProperties
   onDecision?: (decision: TetherDecision) => void
@@ -58,22 +67,26 @@ function magnitudeFor(distance: number, velocity: number): 1 | 2 | 3 {
   return 1
 }
 
-function decisionLabel(action: TetherAction, magnitude: 1 | 2 | 3): string {
-  if (action === "snooze") return ["稍后 1 小时", "稍后 4 小时", "明天再看"][magnitude - 1]
-  if (action === "pin") return ["置顶到今天", "置顶并提醒", "立即处理"][magnitude - 1]
-  if (action === "later") return ["降为低优先级", "移到本周末", "移出本月计划"][magnitude - 1]
-  return ["归档", "归档并标记完成", "归档并关闭提醒"][magnitude - 1]
+const DEFAULT_LABELS: Record<TetherAction, [string, string, string]> = {
+  archive: ["归档", "归档并标记完成", "归档并关闭提醒"],
+  snooze: ["稍后 1 小时", "稍后 4 小时", "明天再看"],
+  pin: ["置顶到今天", "置顶并提醒", "立即处理"],
+  later: ["降为低优先级", "移到本周末", "移出本月计划"],
 }
 
 interface Sample { x: number; y: number; t: number }
 
-export function TetherTriage({ items, label = "任务分诊", style, onDecision, onComplete, onUndo, onReset }: TetherTriageProps) {
+export function TetherTriage({ items, label = "任务分诊", actions, style, onDecision, onComplete, onUndo, onReset }: TetherTriageProps) {
+  const actionName = (a: TetherAction) => actions?.[a]?.name ?? ACTIONS[a].name
+  const decisionLabel = (a: TetherAction, m: 1 | 2 | 3) => actions?.[a]?.labels?.[m - 1] ?? DEFAULT_LABELS[a][m - 1]
   const [index, setIndex] = useState(0)
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [phase, setPhase] = useState<"idle" | "drag" | "return" | "exit">("idle")
   const [status, setStatus] = useState("")
   const [history, setHistory] = useState<TetherDecision[]>([])
-  const [stage, setStage] = useState({ w: 480, h: 340 })
+  const [stage, setStage] = useState({ w: 480, h: 260 })
+  const [hint, setHint] = useState(true)
+  useEffect(() => { const t = setTimeout(() => setHint(false), 2600); return () => clearTimeout(t) }, [])
   const stageRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = stageRef.current
@@ -259,7 +272,7 @@ export function TetherTriage({ items, label = "任务分诊", style, onDecision,
   const rotate = Math.max(-9, Math.min(9, pos.x * 0.045))
   // Dual elastic bands from the stage's side anchors to the card's edges:
   // the trailing band stretches taut, the leading band sags slack.
-  const cardHalf = Math.min(300, stage.w * 0.68) / 2
+  const cardHalf = Math.min(320, stage.w * 0.72) / 2
   const cy = stage.h / 2 + pos.y
   const leftEdge = stage.w / 2 + pos.x - cardHalf
   const rightEdge = stage.w / 2 + pos.x + cardHalf
@@ -283,8 +296,8 @@ export function TetherTriage({ items, label = "任务分诊", style, onDecision,
 
       <div className="md-tether__stage" ref={stageRef}>
         {(Object.keys(ACTIONS) as TetherAction[]).map(action => (
-          <span key={action} aria-hidden="true" className={`md-tether__edge md-tether__edge--${action}${preview === action ? " is-on" : ""}`}>
-            {ACTIONS[action].hint}
+          <span key={action} aria-hidden="true" className={`md-tether__edge md-tether__edge--${action}${preview === action ? " is-on" : ""}${hint && !preview ? " is-hint" : ""}`}>
+            <i>{ACTIONS[action].hint}</i><em>{actionName(action)}</em>
           </span>
         ))}
         <svg className="md-tether__line" viewBox={`0 0 ${stage.w} ${stage.h}`} aria-hidden="true">
@@ -353,7 +366,7 @@ export function TetherTriage({ items, label = "任务分诊", style, onDecision,
       <div className="md-tether__controls">
         {(Object.keys(ACTIONS) as TetherAction[]).map(action => (
           <button key={action} type="button" disabled={!item || phase === "exit"} onClick={() => commit(action, 1, 0)}>
-            {ACTIONS[action].hint} {ACTIONS[action].name}
+            {ACTIONS[action].hint} {actionName(action)}
           </button>
         ))}
         <button type="button" disabled={!history.length || phase === "exit"} onClick={undo}>撤销</button>

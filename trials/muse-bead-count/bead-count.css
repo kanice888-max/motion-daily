@@ -11,6 +11,7 @@
   --bc-track: #cbbfa6;
   --bc-focus: #1f6feb;
   --bc-radius: 20px;
+  --bc-bead-size: 17px;
   --bc-row-1: #d95d39;
   --bc-row-2: #d99a06;
   --bc-row-3: #2e9e6b;
@@ -19,7 +20,7 @@
   box-sizing: border-box;
   max-width: 640px;
   margin: 0 auto;
-  padding: 22px 18px 18px;
+  padding: 20px 18px 16px;
   border: 1px solid var(--bc-border);
   border-radius: var(--bc-radius);
   background: var(--bc-bg);
@@ -40,42 +41,42 @@
 .bc-value { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .bc-unit { font-size: 15px; color: var(--bc-muted); margin-left: 4px; font-variant-numeric: tabular-nums; }
 .bc-frame {
-  padding: 10px 14px;
+  padding: 12px 14px;
   border: 1px solid var(--bc-border);
   border-radius: calc(var(--bc-radius) - 6px);
   background: var(--bc-frame);
 }
 .bc-row {
   display: grid;
-  grid-template-columns: 56px 1fr 40px auto;
+  grid-template-columns: 56px 1fr 34px auto;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .bc-rowlabel {
   font-size: 13px; font-weight: 650; color: var(--bc-text);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.bc-track { position: relative; height: 48px; min-width: 0; }
+.bc-track { position: relative; height: 44px; min-width: 0; }
 .bc-track::before {
   content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px;
   transform: translateY(-50%); border-radius: 2px; background: var(--bc-track);
 }
 .bc-divider {
   position: absolute; left: 50%; top: 7px; bottom: 7px;
-  border-left: 2px dashed var(--bc-border);
+  border-left: 2px dashed var(--bc-track); opacity: .65;
 }
 .bc-bead {
-  position: absolute; top: 50%; width: 26px; height: 26px; padding: 0;
+  position: absolute; top: 50%; width: var(--bc-bead-size); height: var(--bc-bead-size); padding: 0;
   border: none; border-radius: 50%;
   transform: translate(-50%, -50%);
   cursor: grab; touch-action: none;
   background:
-    radial-gradient(circle at 32% 28%, rgba(255,255,255,0.8), transparent 42%),
-    radial-gradient(circle at 50% 50%, var(--bc-row-color), var(--bc-row-color) 78%);
-  box-shadow: inset -3px -5px 9px rgba(0,0,0,0.22), inset 3px 4px 6px rgba(255,255,255,0.3), 0 3px 7px rgba(0,0,0,0.18);
-  filter: saturate(0.4) brightness(1.14);
+    radial-gradient(circle at 34% 30%, rgba(255,255,255,0.55), transparent 46%),
+    var(--bc-row-color);
+  box-shadow: inset -2px -3px 6px rgba(0,0,0,0.18), 0 2px 5px rgba(0,0,0,0.16);
+  filter: saturate(0.25) brightness(1.22);
 }
-.bc-bead.bc-counted { filter: none; }
+.bc-bead.bc-counted { filter: none; box-shadow: inset -2px -3px 6px rgba(0,0,0,0.24), inset 0 0 0 1.5px rgba(0,0,0,0.14), 0 2px 5px rgba(0,0,0,0.16); }
 .bc-bead:focus-visible { outline: 3px solid var(--bc-focus); outline-offset: 2px; z-index: 3; }
 .bc-bead.bc-dragging { cursor: grabbing; scale: 1.12; z-index: 2; }
 .bc-rowcount {
@@ -85,7 +86,7 @@
 .bc-rowmax { font-size: 12px; font-weight: 600; color: var(--bc-muted); }
 .bc-steppers { display: inline-flex; gap: 6px; }
 .bc-steppers button {
-  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  width: 27px; height: 27px; padding: 0; border-radius: 50%;
   border: 1px solid var(--bc-border); background: var(--bc-surface);
   color: var(--bc-text); font: inherit; font-size: 16px; line-height: 1; cursor: pointer;
 }
@@ -103,12 +104,12 @@
 .bc-steppers button:focus-visible { outline: 3px solid var(--bc-focus); outline-offset: 2px; }
 @media (max-width: 520px) {
   .bc-stage { padding: 18px 14px 16px; }
-  .bc-row { grid-template-columns: 54px 1fr 38px auto; gap: 7px; }
+  .bc-row { grid-template-columns: 52px 1fr 32px auto; gap: 5px; }
   .bc-rowlabel { font-size: 12px; }
-  .bc-bead { width: 28px; height: 28px; }
-  .bc-track { height: 42px; }
+  .bc-stage { --bc-bead-size: 15px; }
+  .bc-track { height: 40px; }
   .bc-value { font-size: 32px; }
-  .bc-steppers button { width: 27px; height: 27px; }
+  .bc-steppers button { width: 25px; height: 25px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bc-bead { transition: none; }
