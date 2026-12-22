@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useRef, useState} from "react"
+import {useCallback, useEffect, useRef, useState, type CSSProperties} from "react"
 import "./gear-dial.css"
 
 export type GearName = "fine" | "standard" | "coarse"
@@ -13,7 +13,14 @@ export interface GearDialProps {
   unit?: string
   min?: number
   max?: number
+  /** Controlled value. When set, the host owns the state via `onChange`. */
+  value?: number
+  /** Initial value when uncontrolled. Defaults to the middle of the range. */
   defaultValue?: number
+  disabled?: boolean
+  /** Host theming entry: override the `--md-gear-*` variables here. */
+  style?: CSSProperties
+  className?: string
   onChange?: (change: GearDialChange) => void
 }
 
@@ -27,16 +34,21 @@ const GEARS: Record<GearName, {ratio: number; text: string}> = {
 const UNITS_PER_DEGREE = 0.5 / 360
 
 export function GearDial({
-  label = "亮度",
+  label = "调节",
   unit = "%",
   min = 0,
   max = 100,
-  defaultValue = 42,
+  value: controlledValue,
+  defaultValue,
+  disabled = false,
+  style,
+  className,
   onChange,
 }: GearDialProps) {
   const range = max - min
   const clamp = useCallback((v: number) => Math.min(max, Math.max(min, v)), [min, max])
-  const [value, setValue] = useState(() => clamp(defaultValue))
+  const [innerValue, setInnerValue] = useState(() => clamp(defaultValue ?? min + range / 2))
+  const value = controlledValue === undefined ? innerValue : clamp(controlledValue)
   const [gear, setGear] = useState<GearName>("standard")
   const [dragging, setDragging] = useState(false)
   const [spinning, setSpinning] = useState(false)
@@ -48,22 +60,31 @@ export function GearDial({
   const rafRef = useRef(0)
   const reduced = useRef(false)
 
+  const stopSpin = useCallback(() => {
+    cancelAnimationFrame(rafRef.current)
+    setSpinning(false)
+  }, [])
+
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     return () => cancelAnimationFrame(rafRef.current)
   }, [])
+
+  useEffect(() => {
+    if (disabled) stopSpin()
+  }, [disabled, stopSpin])
 
   const apply = useCallback(
     (next: number, g: GearName) => {
       const clamped = clamp(next)
       const prevRounded = Math.round(valueRef.current)
       valueRef.current = clamped
-      setValue(clamped)
+      if (controlledValue === undefined) setInnerValue(clamped)
       if (Math.round(clamped) !== prevRounded) setDetent(d => d + 1)
       onChange?.({value: Math.round(clamped), gear: g})
       return clamped
     },
-    [clamp, onChange],
+    [clamp, controlledValue, onChange],
   )
 
   const gearAt = (e: React.PointerEvent): {gear: GearName; angle: number} | null => {
@@ -79,12 +100,8 @@ export function GearDial({
     return {gear: g, angle: (Math.atan2(dy, dx) * 180) / Math.PI}
   }
 
-  const stopSpin = () => {
-    cancelAnimationFrame(rafRef.current)
-    setSpinning(false)
-  }
-
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (disabled) return
     const hit = gearAt(e)
     if (!hit) return
     stopSpin()
@@ -115,7 +132,11 @@ export function GearDial({
     const dv = delta * UNITS_PER_DEGREE * range * GEARS[hit.gear].ratio
     const now = performance.now()
     const dt = Math.max(8, now - drag.lastT)
-    drag.vel = Math.max(-range * 0.001, Math.min(range * 0.001, drag.vel * 0.6 + (dv / dt) * 0.4))
+    // Time-weighted smoothing: sparse events weigh less, so the release
+    // velocity reflects the last ~60ms of motion, not one jumpy sample.
+    const alpha = 1 - Math.exp(-dt / 60)
+    const cap = range * 0.00055
+    drag.vel = Math.max(-cap, Math.min(cap, drag.vel * (1 - alpha) + (dv / dt) * alpha))
     drag.lastT = now
     apply(valueRef.current + dv, hit.gear)
   }
@@ -125,17 +146,25 @@ export function GearDial({
     if (!drag || drag.id !== e.pointerId) return
     dragRef.current = null
     setDragging(false)
-    const vel = drag.vel
-    if (reduced.current || Math.abs(vel) < 0.02) return
+    // A pointer held still before release must not fling: the velocity
+    // estimate goes stale, so drop it after a short pause.
+    const stale = performance.now() - drag.lastT > 90
+    const vel = stale ? 0 : drag.vel
+    if (disabled || reduced.current || Math.abs(vel) < range * 0.0002) return
     setSpinning(true)
     let v = vel
     let last = performance.now()
+    const stopVelocity = range * 0.00004
     const step = (now: number) => {
       const dt = Math.min(32, now - last)
       last = now
-      v *= Math.pow(0.0035, dt / 1000)
-      const next = apply(valueRef.current + v * dt, drag.gear)
-      if (Math.abs(v) < 0.004 || next === min || next === max) {
+      // Stronger decay than the first version: the glide settles in about
+      // 150ms of visible travel instead of coasting past the target.
+      v *= Math.pow(0.0012, dt / 1000)
+      const raw = valueRef.current + v * dt
+      const next = apply(raw, drag.gear)
+      // Hitting either end stops dead on the bound: no bounce, no drift.
+      if (Math.abs(v) < stopVelocity || next !== raw) {
         setSpinning(false)
         return
       }
@@ -144,7 +173,18 @@ export function GearDial({
     rafRef.current = requestAnimationFrame(step)
   }
 
+  // A cancelled pointer (system gesture, capture loss) ends the drag
+  // without inertia — the user did not choose to fling.
+  const cancelDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag || drag.id !== e.pointerId) return
+    dragRef.current = null
+    setDragging(false)
+    stopSpin()
+  }
+
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (disabled) return
     const step = e.shiftKey ? range / 10 : range / 100
     const keys: Record<string, number> = {
       ArrowRight: step,
@@ -175,9 +215,9 @@ export function GearDial({
   const ticks = Array.from({length: 41}, (_, i) => i)
 
   return (
-    <div className="md-gear">
+    <div className={`md-gear${disabled ? " is-disabled" : ""}${className ? ` ${className}` : ""}`} style={style}>
       <div className="md-gear__head">
-        <span>{label}</span>
+        <span className="md-gear__label">{label}</span>
         <span className={`md-gear__gear md-gear__gear--${gear}${dragging || spinning ? " is-live" : ""}`}>
           {GEARS[gear].text}
         </span>
@@ -186,8 +226,10 @@ export function GearDial({
         ref={dialRef}
         className={`md-gear__dial md-gear__dial--${gear}${dragging ? " is-dragging" : ""}${dragging || spinning ? " is-live" : ""}`}
         role="slider"
-        tabIndex={0}
+        tabIndex={disabled ? -1 : 0}
         aria-label={label}
+        aria-description="画圈拖动调节：外圈微调，中圈标准，中心快速"
+        aria-disabled={disabled || undefined}
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={Math.round(value)}
@@ -195,7 +237,7 @@ export function GearDial({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerCancel={cancelDrag}
         onKeyDown={onKeyDown}
       >
         <svg className="md-gear__rings" viewBox="0 0 100 100" aria-hidden="true">
@@ -237,12 +279,6 @@ export function GearDial({
           <small>{unit}</small>
         </div>
       </div>
-      <div className="md-gear__legend" aria-hidden="true">
-        <span className={gear === "fine" ? "is-on" : ""}>外圈 · 微调 ×0.25</span>
-        <span className={gear === "standard" ? "is-on" : ""}>中圈 · 标准 ×1</span>
-        <span className={gear === "coarse" ? "is-on" : ""}>中心 · 快速 ×4</span>
-      </div>
-      <p className="md-gear__hint">在外圈转是微调，越靠近中心档位越快；一次手势里滑到不同圈即可换挡，甩动带惯性。</p>
     </div>
   )
 }

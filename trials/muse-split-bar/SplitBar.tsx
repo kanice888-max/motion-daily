@@ -1,32 +1,32 @@
-import {useCallback, useEffect, useRef, useState} from "react"
+import {useCallback, useEffect, useRef, useState, type CSSProperties} from "react"
 import "./split-bar.css"
 
 export type SplitPerson = {id: string; name: string; color: string}
 export type SplitChange = {amounts: Record<string, number>; total: number}
 
-type Props = {
+export interface SplitBarProps {
   title?: string
   total?: number
-  people?: SplitPerson[]
+  /** Parties sharing the total. At least two; fewer shows an empty state. */
+  people: SplitPerson[]
+  /** Minimum amount per party. Default 20. */
+  min?: number
+  /** Adjustment step. Default 5. */
+  step?: number
+  /** Scoped CSS-variable overrides, e.g. `{ "--msb-bg": "#fff" }`. */
+  style?: CSSProperties
   onChange?: (change: SplitChange) => void
 }
 
-const DEFAULT_PEOPLE: SplitPerson[] = [
-  {id: "me", name: "A", color: "#2f9e6e"},
-  {id: "lin", name: "B", color: "#f0a832"},
-  {id: "zhe", name: "C", color: "#5b83d6"},
-]
-const MIN = 20
-const STEP = 5
-
-function equalSplit(total: number, count: number): number[] {
-  const base = Math.floor(total / count / STEP) * STEP
+function equalSplit(total: number, count: number, step: number): number[] {
+  if (count <= 0 || total <= 0) return Array.from({length: Math.max(0, count)}, () => 0)
+  const base = Math.floor(total / count / step) * step
   const amounts = Array.from({length: count}, () => base)
   let rest = total - base * count
   let i = 0
-  while (rest >= STEP) {
-    amounts[i % count] += STEP
-    rest -= STEP
+  while (rest >= step) {
+    amounts[i % count] += step
+    rest -= step
     i++
   }
   if (rest > 0) amounts[0] += rest
@@ -36,24 +36,41 @@ function equalSplit(total: number, count: number): number[] {
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}: Props) {
-  const [amounts, setAmounts] = useState<number[]>(() => equalSplit(total, people.length))
-  // Visual amounts chase the logical amounts through an under-damped spring:
-  // segments squeeze, bulge and settle like jelly, numbers roll, and the
-  // total stays conserved because every transfer is pairwise.
-  const [visual, setVisual] = useState<number[]>(() => equalSplit(total, people.length))
+export function SplitBar({title, total = 360, people, min = 20, step = 5, style, onChange}: SplitBarProps) {
+  const MIN = Math.max(0, min)
+  const STEP = step > 0 ? step : 5
+  const usable = people.length >= 2 && total >= MIN * people.length && total > 0
+  const [amounts, setAmounts] = useState<number[]>(() => equalSplit(total, people.length, STEP))
+  // Visual amounts chase the logical amounts through a lightly damped
+  // spring so numbers roll and a compressed segment bulges slightly
+  // (scaleY capped at +6%): the deformation only signals which side is
+  // being squeezed. The total stays conserved; every transfer is pairwise.
+  const [visual, setVisual] = useState<number[]>(() => equalSplit(total, people.length, STEP))
   const [dragging, setDragging] = useState<number | null>(null)
   const [stretch, setStretch] = useState(0)
   const [detent, setDetent] = useState<{handle: number; tick: number} | null>(null)
+  // Transient minimum-limit feedback: which party hit the floor, and via
+  // which handle, so the handle can show its at-limit state.
+  const [limit, setLimit] = useState<{handle: number; name: string} | null>(null)
   const barRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<{handle: number; startX: number; lastX: number; startAmounts: number[]} | null>(null)
   const amountsRef = useRef(amounts)
   amountsRef.current = amounts
   const visualRef = useRef(visual)
   const velocityRef = useRef<number[]>(people.map(() => 0))
-  const targetRef = useRef<number[]>(equalSplit(total, people.length))
+  const targetRef = useRef<number[]>(equalSplit(total, people.length, STEP))
   const rafRef = useRef<number | null>(null)
   const detentTimer = useRef<number | undefined>(undefined)
+  const limitTimer = useRef<number | undefined>(undefined)
+  const showLimit = useCallback((handle: number, name: string, hold = false) => {
+    setLimit({handle, name})
+    window.clearTimeout(limitTimer.current)
+    if (!hold) limitTimer.current = window.setTimeout(() => setLimit(null), 1800)
+  }, [])
+  const clearLimitSoon = useCallback(() => {
+    window.clearTimeout(limitTimer.current)
+    limitTimer.current = window.setTimeout(() => setLimit(null), 1600)
+  }, [])
 
   const runSpring = useCallback(() => {
     if (rafRef.current != null) return
@@ -62,7 +79,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
       const dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000))
       last = now
       const stiffness = 190
-      const damping = 13.5
+      const damping = 16.5
       let active = false
       const next = visualRef.current.map((value, i) => {
         const diff = targetRef.current[i] - value
@@ -119,6 +136,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
         if (handle != null && !reducedMotion()) {
           setDetent(d => ({handle, tick: (d?.tick ?? 0) + 1}))
           window.clearTimeout(detentTimer.current)
+      window.clearTimeout(limitTimer.current)
           detentTimer.current = window.setTimeout(() => setDetent(null), 180)
         }
       }
@@ -135,7 +153,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
     next[handle] += delta
     next[handle + 1] -= delta
     return next
-  }, [])
+  }, [MIN, STEP])
 
   const onPointerDown = (handle: number) => (event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault()
@@ -164,8 +182,14 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
     // overshoot with resistance; on release the spring snaps it back.
     const applied = next[drag.handle] - drag.startAmounts[drag.handle]
     const excess = rawDelta - applied
+    if (Math.abs(excess) > STEP) {
+      // Dragging past the floor: name the party that cannot give more.
+      showLimit(drag.handle, excess > 0 ? people[drag.handle + 1].name : people[drag.handle].name, true)
+    } else if (limit?.handle === drag.handle) {
+      setLimit(null)
+    }
     if (Math.abs(excess) > STEP && !reducedMotion()) {
-      const over = Math.sign(excess) * Math.min(16, (Math.abs(excess) - STEP) * 0.22)
+      const over = Math.sign(excess) * Math.min(8, (Math.abs(excess) - STEP) * 0.12)
       const target = [...next]
       target[drag.handle] += over
       target[drag.handle + 1] -= over
@@ -178,35 +202,47 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
     setDragging(null)
     setStretch(0)
     setTarget(amountsRef.current)
+    if (limit) clearLimitSoon()
   }
 
   const onKeyDown = (handle: number) => (event: React.KeyboardEvent) => {
     const unit = event.shiftKey ? STEP * 4 : STEP
+    const pair = amountsRef.current[handle] + amountsRef.current[handle + 1]
     let delta = 0
     if (event.key === "ArrowRight" || event.key === "ArrowUp") delta = unit
     else if (event.key === "ArrowLeft" || event.key === "ArrowDown") delta = -unit
+    else if (event.key === "Home") delta = MIN - amountsRef.current[handle]
+    else if (event.key === "End") delta = pair - MIN - amountsRef.current[handle]
     else return
     event.preventDefault()
-    apply(moveBoundary(handle, delta, amountsRef.current), handle)
+    const next = moveBoundary(handle, delta, amountsRef.current)
+    const applied = next[handle] - amountsRef.current[handle]
+    if (applied !== Math.round(delta / STEP) * STEP && delta !== 0) {
+      showLimit(handle, delta > 0 ? people[handle + 1].name : people[handle].name)
+    } else {
+      setLimit(null)
+    }
+    apply(next, handle)
   }
 
   const equalizePair = (handle: number) => {
     const pair = amountsRef.current[handle] + amountsRef.current[handle + 1]
     const next = [...amountsRef.current]
-    next[handle] = Math.round(pair / 2 / STEP) * STEP
+    next[handle] = Math.max(MIN, Math.min(pair - MIN, Math.round(pair / 2 / STEP) * STEP))
     next[handle + 1] = pair - next[handle]
+    setLimit(null)
     apply(next, handle)
   }
 
   useEffect(() => {
-    const next = equalSplit(total, people.length)
+    const next = equalSplit(total, people.length, STEP)
     setAmounts(next)
     amountsRef.current = next
     visualRef.current = [...next]
     velocityRef.current = next.map(() => 0)
     targetRef.current = next
     setVisual(next)
-  }, [total, people.length])
+  }, [total, people.length, STEP])
 
   useEffect(
     () => () => {
@@ -216,8 +252,24 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
     [],
   )
 
+  if (!usable) {
+    return (
+      <div className="msb-root" style={style}>
+        <div className="msb-head">
+          {title ? <div className="msb-title">{title}</div> : <span />}
+          <div className="msb-total" aria-label={`总量 ${total} 元`}>¥{total}</div>
+        </div>
+        <p className="msb-empty" role="status">
+          {people.length < 2
+            ? "至少需要两方才能分配"
+            : `总量不足以满足每方最低 ¥${MIN}`}
+        </p>
+      </div>
+    )
+  }
+
   return (
-    <div className="msb-root">
+    <div className="msb-root" style={style}>
       <div className="msb-head">
         {title ? <div className="msb-title">{title}</div> : <span />}
         <div className="msb-total" aria-label={`总量 ${total} 元`}>
@@ -230,7 +282,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
           const pct = (visual[i] / total) * 100
           // Strain: how far the visual segment lags its logical size.
           // Compressed segments bulge taller, stretched ones go thinner.
-          const strain = Math.max(-1, Math.min(1, (visual[i] - amounts[i]) / 55))
+          const strain = Math.max(-1, Math.min(1, (visual[i] - amounts[i]) / 90))
           return (
             <div
               key={person.id}
@@ -239,13 +291,16 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
                 {
                   width: `${pct}%`,
                   "--msb-c": person.color,
-                  transform: `scaleY(${1 + Math.abs(strain) * 0.17})`,
+                  transform: `scaleY(${1 + Math.abs(strain) * 0.06})`,
                 } as React.CSSProperties
               }
               data-person={person.id}
             >
               <span className="msb-seg-name">{person.name}</span>
-              <span className="msb-seg-amount">¥{Math.round(visual[i])}</span>
+              <span className="msb-seg-amount">
+                ¥{Math.round(visual[i])}
+                <small className="msb-seg-pct">{Math.round((amounts[i] / total) * 100)}%</small>
+              </span>
             </div>
           )
         })}
@@ -255,15 +310,15 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
           return (
             <div
               key={person.id}
-              className={`msb-handle${dragging === handle ? " is-dragging" : ""}${isDetent ? " is-detent" : ""}`}
+              className={`msb-handle${dragging === handle ? " is-dragging" : ""}${isDetent ? " is-detent" : ""}${limit?.handle === handle ? " is-limit" : ""}`}
               style={{left: `${left}%`}}
               role="slider"
               tabIndex={0}
               aria-label={`${people[handle].name}与${people[handle + 1].name}之间的分界，${people[handle].name}占 ${amounts[handle]} 元`}
               aria-valuemin={MIN}
-              aria-valuemax={total - MIN * (people.length - 1)}
+              aria-valuemax={amounts[handle] + amounts[handle + 1] - MIN}
               aria-valuenow={amounts[handle]}
-              aria-valuetext={`${people[handle].name} ¥${amounts[handle]}，${people[handle + 1].name} ¥${amounts[handle + 1]}`}
+              aria-valuetext={`${people[handle].name} ¥${amounts[handle]}，${people[handle + 1].name} ¥${amounts[handle + 1]}${amounts[handle] <= MIN ? `，${people[handle].name}已到最低 ¥${MIN}` : amounts[handle + 1] <= MIN ? `，${people[handle + 1].name}已到最低 ¥${MIN}` : ""}`}
               data-handle={handle}
               onPointerDown={onPointerDown(handle)}
               onPointerMove={onPointerMove}
@@ -278,7 +333,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
                 key={isDetent ? detent.tick : "idle"}
                 style={
                   dragging === handle
-                    ? {transform: `scale(1.18) scaleX(${1 + Math.abs(stretch) / 46}) rotate(${stretch * 0.45}deg)`}
+                    ? {transform: `scale(1.08) scaleX(${1 + Math.abs(stretch) / 90}) rotate(${stretch * 0.2}deg)`}
                     : undefined
                 }
               >
@@ -290,20 +345,18 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
         })}
       </div>
 
-      <div className="msb-readouts" aria-hidden="true">
-        {people.map((person, i) => (
-          <div key={person.id} className="msb-readout">
-            <span className="msb-dot" style={{background: person.color}} />
-            <span className="msb-readout-name">{person.name}</span>
-            <span className="msb-readout-amount">¥{amounts[i]}</span>
-            <span className="msb-readout-pct">{Math.round((amounts[i] / total) * 100)}%</span>
-          </div>
-        ))}
-      </div>
-
       <div className="msb-foot">
-        <span className="msb-hint">拖动把手重新分配 · 双击平分 · 总额不变</span>
-        <button type="button" className="msb-btn" onClick={() => apply(equalSplit(total, people.length))}>
+        <span className="msb-limit-note" aria-live="polite">
+          {limit ? `${limit.name} 已到最低 ¥${MIN}` : ""}
+        </span>
+        <button
+          type="button"
+          className="msb-btn"
+          onClick={() => {
+            setLimit(null)
+            apply(equalSplit(total, people.length, STEP))
+          }}
+        >
           平均分配
         </button>
       </div>
