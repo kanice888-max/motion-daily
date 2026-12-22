@@ -45,3 +45,10 @@ With Python Playwright and its Chromium installed, serve the site (e.g. `python 
 - **验收范围**：真实默认态按比例缩小与首页四样例并排看；实际桌面 1440、移动390及320，React、HTML 独立演示、Docs 作品库及无站点样式的普通网页嵌入；指针连续反向、短拖恢复、归档阈值、状态恢复、实际触屏、键盘、主题和减少动态。未测试其他浏览器或物理设备，归档仍为示例状态，不提供持久化。
 
 回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。
+
+
+### 新版 design.md 复审 · 独立物件气质
+- **设计取舍**：目标是手指抓住纸质便签并放入档案袋。第一眼看见暖白纸张和红棕档案夹，黄铜色抓手提示抓取位置。横向档案夹保持纸张滑入时的遮挡关系；不再以站点钴蓝为统一视觉语言。
+- **实际差距与修正**：上一版蓝色档案夹与 Sweep 的蓝色键阵过于相似，材质像数码面板；改用纸色、红棕皮纸感、接触阴影和折边，保留归档阈值亮边、读数与操作逻辑。独立容器 560、440、439、320、260px 中分别检查实际轮廓，不拉伸纸张或遮住手柄。React/HTML、触屏与键盘回归通过。
+
+复测：[`tests/design-container-smoke.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-container-smoke.py)。实际使用 Chromium；其他浏览器和物理设备未验证。
