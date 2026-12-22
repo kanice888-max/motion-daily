@@ -52,7 +52,7 @@ def perform(page,w,name,touch):
   assert w.get_attribute('data-order')!='ABCDEF' and w.get_attribute('data-order')[2]=='A',w.get_attribute('data-order')
   w.locator('[data-node="A"]').focus();page.keyboard.press('ArrowRight');assert w.get_attribute('data-order')[3]=='A'
  elif name=='depth':
-  click(w.get_by_role('button',name='04'),touch)
+  click(w.get_by_role('button',name='04 · Abyss'),touch)
   page.wait_for_function("document.querySelector('.depth').dataset.chapter==='3'",timeout=4000)
   w.locator('.depth-rail').focus();page.keyboard.press('ArrowLeft')
   page.wait_for_function("document.querySelector('.depth').dataset.chapter==='2'",timeout=4000)

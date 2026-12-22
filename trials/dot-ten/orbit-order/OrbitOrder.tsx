@@ -19,12 +19,11 @@ export function OrbitOrder(){
  }
  const finish=()=>{start.current=null;setDrag(null)},cancel=()=>{if(start.current)setOrder(start.current.before);finish()}
  return <section className="ten orbit" data-testid="orbit" data-order={order.join("")}>
- <header className="ten-head"><span className="ten-code">QUEUE / ORBITAL</span><span className="ten-code">{drag?"REORDERING":"IN SEQUENCE"}</span></header>
  <div className="orbit-field ten-gesture" onPointerDown={down} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancel}>
- <div className="orbit-ring"/><div className="orbit-center"><b>06</b><span>ITEMS</span></div>
- {nodeNames.map((_,i)=>{const p=position(i);return <span key={i} className="orbit-slot" style={{left:p.x+"%",top:p.y+"%"}}>{i+1}</span>})}
+ <div className="orbit-ring"/><div className="orbit-center" aria-label={`Queue order ${order.join(", ")}`}><span>↻</span><b>{order.join("·")}</b></div>
+ {nodeNames.map((_,i)=>{const p={x:50+25*Math.sin(i*Math.PI/3),y:50-25*Math.cos(i*Math.PI/3)};return <span key={i} className="orbit-slot" aria-hidden="true" style={{left:p.x+"%",top:p.y+"%"}}>{i+1}</span>})}
  {nodeNames.map(id=>{const slot=order.indexOf(id),p=drag?.id===id?drag:position(slot);return <button key={id} className="orbit-node" data-node={id} data-drag={drag?.id===id} style={{left:p.x+"%",top:p.y+"%"}} aria-label={`Item ${id}, slot ${slot+1}`} onKeyDown={e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();const next=(slot+(e.key==="ArrowRight"?1:5))%6;setOrder(o=>reorder(o,id,next))}}>{id}</button>})}
- </div><div className="orbit-tape">{order.map((x,i)=><span key={x}>{i+1}<b>{x}</b></span>)}</div>
- <footer className="ten-footer"><p className="ten-help">Drag a node around the ring to reorder.</p><TapButton className="ten-quiet" onActivate={()=>{finish();setOrder(nodeNames)}}>Reset</TapButton></footer>
+ </div>
+ <footer className="ten-footer"><TapButton className="ten-quiet" onActivate={()=>{finish();setOrder(nodeNames)}}>Reset</TapButton></footer>
  </section>
 }

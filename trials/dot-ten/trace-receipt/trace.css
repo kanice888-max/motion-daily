@@ -1,4 +1,4 @@
-.trace{background:#f1f4eb;color:#263928;border:1px solid #d0d9c7;border-radius:12px}
+.ten.trace{background:#f1f4eb;color:#263928;border:1px solid #d0d9c7;border-radius:12px}
 .trace-line{display:grid;gap:8px;position:relative}.trace-line:before{content:"";position:absolute;left:19px;top:22px;bottom:22px;border-left:1px dashed #a8baa3}
 .trace-row{position:relative;display:grid;grid-template-columns:39px minmax(0,1fr) 46px;align-items:center;gap:10px;padding:9px 7px 9px 0}
 .trace-node{border-radius:9px;background:#e0e8d9;border:1px solid #aebda5;color:#657861;height:38px;display:grid;place-items:center;font:11px monospace;z-index:1}
@@ -10,3 +10,18 @@
 .trace-row[data-state=error]>small{color:#b34b39}
 .trace-status{padding:13px 11px;background:#e4e9dd;border-radius:6px;min-height:60px;font-size:12px;margin-top:12px}
 .trace-action{border:0;border-radius:99px;padding:10px 18px;background:#244f35;color:#fff;font-weight:600!important;font-size:12px!important}
+
+
+.ten.trace{width:min(100%,420px);border-radius:2px;background:#faf9f1;padding:20px;color:#222c28;border:1px solid #d6d8ce;box-shadow:0 9px 23px #28332c26}
+.trace-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px;border-bottom:1px dashed #aab0a3;padding-bottom:14px}
+.trace-title b{font:500 33px/1 Georgia,serif;letter-spacing:-.04em}.trace-title span{font:10px/1.2 monospace;color:#4d625b}
+.trace-line{gap:4px}.trace-line:before{left:17px;border-left:1px dashed #94a69b}
+.trace-row{grid-template-columns:35px minmax(0,1fr) 36px;gap:9px;padding:9px 0}
+.trace-node{height:34px;border-radius:50%;background:#f4f3e9;border-color:#9eaaa1;font-weight:bold}
+.trace-row>div{gap:6px}.trace-row>div>span{color:#4d655c}.trace-row>div>b{font-weight:650}
+.trace-status{background:transparent;border-radius:0;border-top:1px dashed #aab0a3;padding:12px 0 0;min-height:36px;color:#4d625b}
+.trace[data-phase=error] .trace-status{color:#9b3c2c}.trace[data-phase=done] .trace-status{color:#286742}
+.trace .ten-footer{margin-top:10px}.trace-action,.trace .ten-quiet{min-height:44px}
+@media(max-width:320px){.ten.trace{padding:14px}}
+.ten.trace{container-type:inline-size}
+@container(max-width:250px){.trace-title b{font-size:28px}.trace-row{grid-template-columns:30px minmax(0,1fr) 29px;gap:7px}.trace-row>div{grid-template-columns:minmax(0,1fr)}.trace-row>div>span{grid-column:1;line-height:1}.trace-line:before{left:14px}}

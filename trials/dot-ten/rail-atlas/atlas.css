@@ -1,4 +1,4 @@
-.atlas{background:#e9e5da;color:#23272d;border:1px solid #d3cfc4}
+.ten.atlas{background:#e9e5da;color:#23272d;border:1px solid #d3cfc4}
 .atlas-fold{display:grid;height:240px;gap:4px;transition:grid-template-columns .38s cubic-bezier(.22,.8,.25,1);overflow:hidden;border-radius:9px}
 .atlas-panel{border:0;min-width:0;overflow:hidden;position:relative;text-align:left;color:#272a2a;padding:10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;background:#eee}
 .atlas-id{position:absolute;top:10px;left:10px;font:11px monospace}.atlas-panel>b{font-size:clamp(17px,4vw,30px);line-height:1.1;letter-spacing:-.06em;white-space:nowrap;position:relative;z-index:1}
@@ -10,3 +10,20 @@
 .atlas-track{margin-top:13px;position:relative;border-radius:5px;background:#d3d0c5;padding:8px 0;color:#41423d;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;cursor:ew-resize;font:11px monospace}
 .atlas-track>i{position:absolute;top:0;bottom:0;width:25%;background:#23272d;border-radius:5px;transition:left .3s}
 .atlas-track>span{position:relative;mix-blend-mode:difference;color:#d3d0c5}
+
+
+.ten.atlas{padding:0;border:0;background:transparent;border-radius:0;overflow:visible;max-width:540px;width:100%;color:#272a2a;container-type:inline-size}
+.atlas-fold{height:clamp(230px,58cqw,310px);border-radius:3px;gap:3px;overflow:visible}
+.atlas-panel{border-radius:2px;padding:12px;box-shadow:inset 1px 0 #ffffff75,inset -1px 0 #272a2a22}
+.atlas-panel>b{font:500 clamp(21px,7.4cqw,42px)/1.05 Georgia,serif;letter-spacing:-.055em}
+.atlas-panel:not([aria-pressed=true])>b{font:600 13px/1 system-ui;letter-spacing:.02em}
+.atlas-panel[aria-pressed=true]>.atlas-art{opacity:.78}
+.atlas-id{font-size:11px;left:12px}
+.atlas-art{top:34px;bottom:58px}
+.atlas-track{height:44px;padding:0;align-items:center;background:#e3e1d7;color:#353533;font-weight:600;border-radius:3px}
+.atlas-track>i{border-radius:3px;background:#282d36}
+.atlas-track>span{mix-blend-mode:normal;color:#333}
+.atlas-track>i{z-index:0}
+.atlas-track>span{z-index:1}
+.atlas[data-active="0"] .atlas-track>span:nth-of-type(1),.atlas[data-active="1"] .atlas-track>span:nth-of-type(2),.atlas[data-active="2"] .atlas-track>span:nth-of-type(3),.atlas[data-active="3"] .atlas-track>span:nth-of-type(4){color:white}
+@container (max-width:320px){.atlas-panel{padding:9px}.atlas-id{left:9px}.atlas-panel>b{font-size:clamp(18px,7cqw,24px)}}
