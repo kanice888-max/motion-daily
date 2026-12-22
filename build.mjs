@@ -1,5 +1,6 @@
 import {build} from "esbuild"
 import {readFile,writeFile,mkdir,copyFile} from "node:fs/promises"
+import {createHash} from "node:crypto"
 
 const categories = {type:"文字与排版",inputs:"按钮与输入",layout:"导航与布局",cards:"卡片与内容展示",media:"图片与媒体",fx:"背景与视觉特效",physics:"指针、手势与物理交互",scroll:"滚动与叙事",feedback:"状态与反馈",data:"数据与可视化"}
 const catalog = JSON.parse(await readFile("catalog.json","utf8")).sort((a,b)=>b.date.localeCompare(a.date))
@@ -19,6 +20,13 @@ await copyFile("site.js","dist/site.js")
 // The HTML embed example is portable with only its local embed.js and embed.css.
 const standaloneCss=await readFile("site.css","utf8")
 const standaloneScript=await readFile("site.js","utf8")
+// Use immutable filenames for the public shell. Old HTML may still use the
+// stable aliases copied above, but new HTML can never load an older shell.
+const fingerprint=content=>createHash("sha256").update(content).digest("hex").slice(0,16)
+const siteCssName="site."+fingerprint(standaloneCss)+".css"
+const siteJsName="site."+fingerprint(standaloneScript)+".js"
+await writeFile("dist/"+siteCssName,standaloneCss)
+await writeFile("dist/"+siteJsName,standaloneScript)
 for(const c of entries){
   if(!/^[a-z0-9-]+$/.test(c.slug)||!Object.hasOwn(categories,c.category))throw Error("Invalid entry")
   const src=sourcePath(c)
@@ -54,8 +62,8 @@ ${c.element}`
  <pre data-code-panel="react"${html?" hidden":""}>${esc(c.react)}</pre><pre data-code-panel="html"${html?"":" hidden"}>${esc(embed)}</pre>
  <div class="site-links"><a href="${source}#readme">接入说明 ↗</a><a href="${url}embed.js" download>下载 JS ↓</a><a href="${url}embed.css" download>下载 CSS ↓</a><a href="${url}demo.html" download>下载演示页 ↓</a></div></section>`
  const earlyTheme=`<script>try{document.documentElement.dataset.theme=localStorage.getItem("motion-daily-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>`
- const siteStyle=html?`<style>${standaloneCss}</style>`:`<link rel="stylesheet" href="${prefix}site.css">`
- const siteScript=html?`<script>${standaloneScript}</script>`:`<script src="${prefix}site.js"></script>`
+ const siteStyle=html?`<style>${standaloneCss}</style>`:`<link rel="stylesheet" href="${prefix}${siteCssName}">`
+ const siteScript=html?`<script>${standaloneScript}</script>`:`<script src="${prefix}${siteJsName}"></script>`
  // Keep local relative assets in the portable HTML demo.
  const assets=html?"./embed":url+"demo"
  const mount=html?c.element:""
