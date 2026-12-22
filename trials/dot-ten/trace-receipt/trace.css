@@ -1,0 +1,12 @@
+.trace{background:#f1f4eb;color:#263928;border:1px solid #d0d9c7;border-radius:12px}
+.trace-line{display:grid;gap:8px;position:relative}.trace-line:before{content:"";position:absolute;left:19px;top:22px;bottom:22px;border-left:1px dashed #a8baa3}
+.trace-row{position:relative;display:grid;grid-template-columns:39px minmax(0,1fr) 46px;align-items:center;gap:10px;padding:9px 7px 9px 0}
+.trace-node{border-radius:9px;background:#e0e8d9;border:1px solid #aebda5;color:#657861;height:38px;display:grid;place-items:center;font:11px monospace;z-index:1}
+.trace-row>div{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center}.trace-row>div>b{font-size:14px}.trace-row>div>span,.trace-row>small{font:10px monospace;color:#697966}
+.trace-progress{grid-column:1/-1;height:5px;background:#dce3d5;border-radius:4px;overflow:hidden}.trace-progress i{display:block;height:100%;background:#4a8e64;transition:width .11s linear}
+.trace-row[data-state=done] .trace-node{background:#397d52;color:#fff;border-color:#397d52}
+.trace-row[data-state=running] .trace-node{background:#c6ec97;border-color:#5b9639;color:#28482b}
+.trace-row[data-state=error] .trace-node,.trace-row[data-state=error] .trace-progress i{background:#b34b39;color:#fff;border-color:#b34b39}
+.trace-row[data-state=error]>small{color:#b34b39}
+.trace-status{padding:13px 11px;background:#e4e9dd;border-radius:6px;min-height:60px;font-size:12px;margin-top:12px}
+.trace-action{border:0;border-radius:99px;padding:10px 18px;background:#244f35;color:#fff;font-weight:600!important;font-size:12px!important}

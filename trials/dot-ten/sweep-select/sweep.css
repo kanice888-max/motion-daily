@@ -1,0 +1,7 @@
+.sweep{background:#292826;color:#f0eadc;border:1px solid #47443d}
+.sweep .ten-head>b{font:500 28px/1 system-ui}.sweep small{font:11px monospace;color:#a5a095}
+.sweep-field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sweep-field button{min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;border:1px solid #5d594f;background:#34322f;color:#ddd7c9;padding:12px 9px;height:72px;border-radius:8px;transition:background .18s,color .18s,border-color .18s,transform .18s;text-align:left;overflow:hidden}
+.sweep-field button[aria-pressed=true]{background:#e0ff76;color:#262a1c;border-color:#e0ff76}
+.sweep-cell-mark{font:500 17px/1 monospace;opacity:.9}.sweep-field button span:last-child{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.sweep-field[data-active=true] button[aria-pressed=true]{transform:scale(.975)}

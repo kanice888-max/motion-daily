@@ -1,0 +1,10 @@
+.peel{background:#d96950;color:#311b16;border-radius:16px}
+.peel-ticket{background:#fff9ed;border-radius:4px;position:relative;padding:18px 16px 12px;box-shadow:0 13px 20px #963e303a}
+.peel-top{padding-bottom:16px;border-bottom:1px dashed #b9a992}.peel-top>span{font:10px monospace;letter-spacing:.12em;color:#8a5443}
+.peel-top>div{font:400 31px/1.15 Georgia,serif;color:#231a18;margin:8px 0}.peel-top b{font:500 52px/1 system-ui;letter-spacing:-.08em}.peel-top small{color:#70635c}
+.peel-sheet{height:146px;position:relative;cursor:ns-resize;overflow:hidden;background:#f6ecda;color:#311b16;border-radius:2px;margin-top:7px}
+.peel-breakdown{font:13px/1.3 monospace;margin:0;padding:12px 11px;display:grid;gap:13px}.peel-breakdown>div{display:flex;justify-content:space-between;gap:8px}.peel-breakdown dd{margin:0;font-weight:700}
+.peel-cover{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#f9dcab 0,#f9dcab 5px,#f6d6a0 5px,#f6d6a0 6px);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:clip-path .12s ease-out;pointer-events:none}
+.peel-cover span{font:10px monospace;letter-spacing:.12em}.peel-cover i{font:38px Georgia;margin-top:4px}
+.peel-lip{position:absolute;left:0;width:100%;height:18px;transform:translateY(-8px);background:linear-gradient(180deg,#9f8a6d00,#a47d4b7a,#fff0c7);clip-path:polygon(0 55%,40% 0,100% 55%,100% 100%,0 100%);transition:top .12s ease-out;pointer-events:none}
+.peel-lip span{position:absolute;right:8px;bottom:0;font-size:11px}
