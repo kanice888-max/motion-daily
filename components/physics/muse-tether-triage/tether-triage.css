@@ -26,7 +26,7 @@
 }
 .md-tether__edge {
   position: absolute; z-index: 3; padding: 6px 10px; border-radius: 999px;
-  color: rgba(247, 241, 227, .52); background: rgba(16, 25, 35, .42);
+  color: rgba(247, 241, 227, .52); background: rgba(16, 25, 35, .88);
   font-size: 12px; font-weight: 700; letter-spacing: .06em;
   transition: color .16s ease, background-color .16s ease, transform .16s ease;
 }
@@ -64,7 +64,7 @@
   padding: 4px 9px; border-radius: 999px; background: #ffe3d6; color: #9a3412;
   font-size: 12px; font-weight: 800; letter-spacing: .08em;
 }
-.md-tether__card strong { font-size: clamp(23px, 5.8vw, 31px); line-height: 1.25; letter-spacing: -.01em; }
+.md-tether__card strong { font-size: clamp(23px, 5.8vw, 31px); line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
 .md-tether__card small { color: #64748b; font-size: 14px; line-height: 1.5; }
 .md-tether__grip { margin-top: auto; display: flex; gap: 5px; }
 .md-tether__grip i { width: 22px; height: 4px; border-radius: 999px; background: rgba(23, 32, 43, .16); }
@@ -94,9 +94,11 @@
 @media (max-width: 480px) {
   .md-tether { padding: 13px; border-radius: 24px; }
   .md-tether__stage { height: 330px; }
-  .md-tether__card { width: 72%; min-height: 160px; padding: 19px; }
-  .md-tether__card strong { font-size: 21px; }
-  .md-tether__edge { font-size: 11px; padding: 5px 8px; }
+  .md-tether__card { width: 60%; min-height: 160px; padding: 19px; }
+  .md-tether__card strong { font-size: 20px; }
+  .md-tether__edge { font-size: 11px; padding: 5px 7px; }
+  .md-tether__edge--archive { left: 2px; }
+  .md-tether__edge--snooze { right: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .md-tether__edge, .md-tether__line path, .md-tether__meter i,

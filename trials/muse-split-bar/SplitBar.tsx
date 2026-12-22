@@ -8,6 +8,7 @@ type Props = {
   title?: string
   total?: number
   people?: SplitPerson[]
+  defaultAmounts?: number[]
   onChange?: (change: SplitChange) => void
 }
 
@@ -36,12 +37,18 @@ function equalSplit(total: number, count: number): number[] {
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}: Props) {
-  const [amounts, setAmounts] = useState<number[]>(() => equalSplit(total, people.length))
+export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, defaultAmounts, onChange}: Props) {
+  const initial = () =>
+    defaultAmounts && defaultAmounts.length === people.length &&
+    defaultAmounts.reduce((a, b) => a + b, 0) === total &&
+    defaultAmounts.every(v => v >= MIN)
+      ? [...defaultAmounts]
+      : equalSplit(total, people.length)
+  const [amounts, setAmounts] = useState<number[]>(initial)
   // Visual amounts chase the logical amounts through an under-damped spring:
   // segments squeeze, bulge and settle like jelly, numbers roll, and the
   // total stays conserved because every transfer is pairwise.
-  const [visual, setVisual] = useState<number[]>(() => equalSplit(total, people.length))
+  const [visual, setVisual] = useState<number[]>(initial)
   const [dragging, setDragging] = useState<number | null>(null)
   const [stretch, setStretch] = useState(0)
   const [detent, setDetent] = useState<{handle: number; tick: number} | null>(null)
@@ -51,7 +58,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
   amountsRef.current = amounts
   const visualRef = useRef(visual)
   const velocityRef = useRef<number[]>(people.map(() => 0))
-  const targetRef = useRef<number[]>(equalSplit(total, people.length))
+  const targetRef = useRef<number[]>(initial())
   const rafRef = useRef<number | null>(null)
   const detentTimer = useRef<number | undefined>(undefined)
 
@@ -199,7 +206,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
   }
 
   useEffect(() => {
-    const next = equalSplit(total, people.length)
+    const next = initial()
     setAmounts(next)
     amountsRef.current = next
     visualRef.current = [...next]
