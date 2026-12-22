@@ -30,3 +30,11 @@
 .md-balance-rail .br-legend b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .md-balance-rail[data-active]:not([data-active=""]) .br-legend li[data-neighbor=true]{background:color-mix(in srgb,var(--br-accent) 9%,var(--br-surface))}
 @media(prefers-reduced-motion:reduce){.md-balance-rail *{transition:none!important;animation:none!important}}
+
+.md-balance-rail .br-seam{height:44px}
+.md-balance-rail .br-seam>span{height:42px}
+.md-balance-rail[data-lanes]:not([data-lanes="1"]) .br-seam>span{width:30px;height:40px}
+.md-balance-rail .br-seam>span>b{font:650 12px/1 inherit}
+.md-balance-rail .br-seam-key{display:flex;flex-wrap:wrap;gap:6px 12px;margin:9px 0 0;color:var(--br-muted);font-size:11px;overflow-wrap:anywhere}
+.md-balance-rail .br-seam-key span{display:flex;align-items:baseline;gap:4px;min-width:0}
+.md-balance-rail .br-seam-key b{font-variant-numeric:tabular-nums;color:var(--br-fg);font-weight:700}

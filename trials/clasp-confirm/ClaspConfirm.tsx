@@ -11,7 +11,8 @@ import "./clasp-confirm.css"
 
 export type ClaspConfirmTone = "danger" | "primary" | "neutral"
 export type ClaspConfirmSize = "sm" | "md"
-export type ClaspConfirmPhase = "idle" | "holding" | "detent" | "done"
+export type ClaspConfirmPhase = "idle" | "holding" | "detent" | "pending" | "done" | "error"
+export type ClaspStatus = "idle" | "pending" | "success" | "error"
 
 export interface ClaspConfirmProps {
   /** Resting button label. */
@@ -20,12 +21,18 @@ export interface ClaspConfirmProps {
   holdingLabel?: string
   /** Consequence preview revealed once the hold crosses the detent notch. */
   thresholdLabel?: string
-  /** Label shown immediately after confirmation commits. */
+  /** Host-owned business state; never infer a successful result from a hold. */
+  status?: ClaspStatus
+  pendingLabel?: string
+  errorLabel?: string
+  /** Label shown only after the host reports success. */
   doneLabel?: string
   /** Label shown briefly when released early. */
   cancelHint?: string
   /** Total hold duration in milliseconds. Defaults to 1100. */
   holdDuration?: number
+  /** Minimum time to read the consequence after detent (ms). */
+  reviewDuration?: number
   /** Progress fraction (0.45–0.85) where the mechanical detent notch sits. Defaults to 0.72. */
   detentAt?: number
   /** Optional duration (ms) to keep an inline Undo action visible after commit. */
@@ -69,8 +76,12 @@ export function ClaspConfirm({
   holdingLabel = "继续按住锁定",
   thresholdLabel = "即将执行，松手取消",
   doneLabel = "已执行",
+  status = "idle",
+  pendingLabel = "正在处理…",
+  errorLabel = "操作失败，按住重试",
   cancelHint = "已取消",
   holdDuration = 1100,
+  reviewDuration = 500,
   detentAt = 0.72,
   undoDuration = 0,
   undoLabel = "撤销",
@@ -84,9 +95,12 @@ export function ClaspConfirm({
   className,
 }: ClaspConfirmProps) {
   const safeDetent = clamp(detentAt, 0.45, 0.85)
-  const safeDuration = Math.max(350, holdDuration)
+  const safeDuration = Number.isFinite(holdDuration)?Math.max(350,holdDuration):1100
+  const reviewMs=Number.isFinite(reviewDuration)?Math.max(450,reviewDuration):500
+  const notchAt=safeDuration*safeDetent
+  const tailMs=Math.max(safeDuration-notchAt,reviewMs)
 
-  const [phase, setPhase] = useState<ClaspConfirmPhase>("idle")
+  const [phase, setPhaseState] = useState<ClaspConfirmPhase>("idle")
   const [progress, setProgress] = useState(0)
   const [detentPulse, setDetentPulse] = useState(false)
   const [flash, setFlash] = useState(false)
@@ -106,9 +120,7 @@ export function ClaspConfirm({
   const activePointerRef = useRef<number | null>(null)
   const reducedMotionRef = useRef(false)
 
-  useEffect(() => {
-    phaseRef.current = phase
-  }, [phase])
+  const setPhase = useCallback((next:ClaspConfirmPhase)=>{phaseRef.current=next;setPhaseState(next)},[])
 
   useEffect(() => {
     if (typeof window === "undefined") return
@@ -141,28 +153,40 @@ export function ClaspConfirm({
       if (left > 0) {
         undoRafRef.current = requestAnimationFrame(step)
       } else {
-        setPhase("idle")
-        setProgress(0)
-        rawRef.current = 0
-        visualRef.current = 0
+        // Host owns success; expiration removes only the undo affordance.
       }
     }
     undoRafRef.current = requestAnimationFrame(step)
   }, [onUndo, undoDuration])
 
   const commit = useCallback(() => {
+    if(phaseRef.current!=="holding"&&phaseRef.current!=="detent")return
     cancelAnimationFrame(rafRef.current)
     activePointerRef.current = null
     rawRef.current = 1
     visualRef.current = 1
     setProgress(1)
-    setPhase("done")
-    setFlash(true)
-    window.clearTimeout(flashTimerRef.current)
-    flashTimerRef.current = window.setTimeout(() => setFlash(false), 360)
+    setPhase("pending")
     onConfirm?.()
-    startUndoCountdown()
-  }, [onConfirm, startUndoCountdown])
+  }, [onConfirm,setPhase])
+
+  // Only explicit host state may acknowledge business success or failure.
+  useEffect(()=>{
+    cancelAnimationFrame(undoRafRef.current)
+    setUndoLeft(0)
+    if(status==="pending"){cancelAnimationFrame(rafRef.current);activePointerRef.current=null;rawRef.current=visualRef.current=1;setProgress(1);setPhase("pending")}
+    else if(status==="success"){
+      cancelAnimationFrame(rafRef.current);activePointerRef.current=null;rawRef.current=visualRef.current=1;setProgress(1);setPhase("done");setFlash(true)
+      window.clearTimeout(flashTimerRef.current);flashTimerRef.current=window.setTimeout(()=>setFlash(false),250)
+      startUndoCountdown()
+    }else if(status==="error"){
+      cancelAnimationFrame(rafRef.current);activePointerRef.current=null;rawRef.current=visualRef.current=0;setProgress(0);setPhase("error")
+    }else{
+      cancelAnimationFrame(rafRef.current);activePointerRef.current=null;rawRef.current=visualRef.current=0;setProgress(0);setPhase("idle")
+    }
+    // Status is deliberate; render changes to callback identity must not restart undo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[status])
 
   const recoilToIdle = useCallback(() => {
     cancelAnimationFrame(rafRef.current)
@@ -207,22 +231,25 @@ export function ClaspConfirm({
       rafRef.current = requestAnimationFrame(tick)
     }
     rafRef.current = requestAnimationFrame(tick)
-  }, [onCancel])
+  }, [onCancel,setPhase])
 
   const beginHold = useCallback(() => {
-    if (disabled || phaseRef.current === "done") return
+    if (disabled || ["done","pending","holding","detent"].includes(phaseRef.current)) return
     window.clearTimeout(cancelTimerRef.current)
     setCanceledFlash(false)
     cancelAnimationFrame(rafRef.current)
 
-    // Resume smoothly from current position if interrupted mid-recoil.
-    startTimeRef.current = performance.now() - rawRef.current * safeDuration
-    hitDetentRef.current = rawRef.current >= safeDetent
-    setPhase(hitDetentRef.current ? "detent" : "holding")
+    // A fresh press always needs a complete uninterrupted hold. The visual
+    // recoil can blend into the next gesture, but elapsed confirmation time cannot.
+    const fromVisual=visualRef.current
+    startTimeRef.current = performance.now()
+    rawRef.current=0
+    hitDetentRef.current=false
+    setPhase("holding")
 
     const tick = (now: number) => {
-      const elapsed = (now - startTimeRef.current) / safeDuration
-      const raw = clamp(elapsed, 0, 1)
+      const elapsed = now-startTimeRef.current
+      const raw = elapsed<=notchAt?clamp(elapsed/notchAt,0,1)*safeDetent:safeDetent+clamp((elapsed-notchAt)/tailMs,0,1)*(1-safeDetent)
       rawRef.current = raw
 
       // Brief tactile hesitation right at the detent notch.
@@ -234,8 +261,10 @@ export function ClaspConfirm({
           ? raw
           : claspCurve(raw, safeDetent)
 
-      visualRef.current = mapped
-      setProgress(mapped)
+      const blend=reducedMotionRef.current?0:Math.max(0,1-(now-startTimeRef.current)/160)
+      const visual=mapped+(fromVisual-mapped)*blend
+      visualRef.current=visual
+      setProgress(visual)
 
       if (!hitDetentRef.current && raw >= safeDetent) {
         hitDetentRef.current = true
@@ -252,11 +281,12 @@ export function ClaspConfirm({
       rafRef.current = requestAnimationFrame(tick)
     }
     rafRef.current = requestAnimationFrame(tick)
-  }, [disabled, safeDuration, safeDetent, commit])
+  }, [disabled, notchAt,tailMs,safeDetent, commit,setPhase])
 
   const handlePointerDown = (e: PointerEvent<HTMLButtonElement>) => {
-    if (disabled || phase === "done") return
+    if (disabled || phase === "done" || phase === "pending") return
     if (e.pointerType === "mouse" && e.button !== 0) return
+    if(activePointerRef.current!==null || phaseRef.current==="holding" || phaseRef.current==="detent")return
     e.currentTarget.setPointerCapture?.(e.pointerId)
     activePointerRef.current = e.pointerId
     beginHold()
@@ -270,7 +300,7 @@ export function ClaspConfirm({
   }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (disabled || phase === "done") return
+    if (disabled || phase === "done" || phase === "pending") return
     if ((e.key === " " || e.key === "Enter") && !e.repeat) {
       e.preventDefault()
       beginHold()
@@ -289,27 +319,18 @@ export function ClaspConfirm({
   }
 
   const handleUndo = () => {
-    cancelAnimationFrame(undoRafRef.current)
-    setUndoLeft(0)
-    setPhase("idle")
-    setProgress(0)
-    rawRef.current = 0
-    visualRef.current = 0
-    onUndo?.()
+    if(disabled||phaseRef.current!=="done"||undoLeft<=0)return
+    cancelAnimationFrame(undoRafRef.current);setUndoLeft(0);setPhase("pending");onUndo?.()
   }
 
-  const handleResetAfterDone = () => {
-    if (onUndo && undoDuration > 0) return
-    setPhase("idle")
-    setProgress(0)
-    rawRef.current = 0
-    visualRef.current = 0
-  }
+  useEffect(()=>{if(disabled&&(phaseRef.current==="holding"||phaseRef.current==="detent"))recoilToIdle()},[disabled,recoilToIdle])
 
   const pct = Math.round(progress * 100)
   const displayLabel =
     phase === "done"
       ? doneLabel
+      : phase === "pending" ? pendingLabel
+      : phase === "error" ? errorLabel
       : phase === "detent"
         ? thresholdLabel
         : phase === "holding"
@@ -335,17 +356,19 @@ export function ClaspConfirm({
         type="button"
         className="md-cc__btn"
         disabled={disabled}
-        aria-label={label}
+        aria-label={displayLabel}
+        aria-busy={phase==="pending"}
+        aria-disabled={disabled||phase==="pending"||phase==="done"}
         aria-pressed={phase === "holding" || phase === "detent"}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
+        onLostPointerCapture={handlePointerEnd}
         onBlur={() => {
           if (phaseRef.current === "holding" || phaseRef.current === "detent") recoilToIdle()
         }}
         onKeyDown={handleKeyDown}
         onKeyUp={handleKeyUp}
-        onClick={phase === "done" ? handleResetAfterDone : undefined}
         onContextMenu={e => e.preventDefault()}
       >
         {/* Bilateral pincer jaws closing symmetrically toward center seam */}
@@ -371,6 +394,8 @@ export function ClaspConfirm({
         {/* Center seam flash upon snap lock */}
         <span className="md-cc__seam" aria-hidden="true" />
 
+        {/* Invisible size reservation keeps consequence/long labels readable without a layout jump. */}
+        <span className="md-cc__sizer" aria-hidden="true">{[label,holdingLabel,thresholdLabel,doneLabel,pendingLabel,errorLabel,cancelHint].map((text,i)=><span key={i}>{text}</span>)}</span>
         {/* Label stack */}
         <span className="md-cc__content">
           {phase === "done" ? (
@@ -388,7 +413,7 @@ export function ClaspConfirm({
       </button>
 
       {phase === "done" && onUndo && undoDuration > 0 && undoLeft > 0 && (
-        <button type="button" className="md-cc__undo" onClick={handleUndo}>
+        <button type="button" className="md-cc__undo" disabled={disabled} onClick={handleUndo}>
           <span className="md-cc__undo-bar" aria-hidden="true" style={{ transform: `scaleX(${undoLeft})` }} />
           <span>{undoLabel}</span>
         </button>
@@ -399,6 +424,8 @@ export function ClaspConfirm({
           ? thresholdLabel
           : phase === "done"
             ? doneLabel
+            : phase==="pending" ? pendingLabel
+            : phase==="error" ? errorLabel
             : canceledFlash
               ? cancelHint
               : ""}
