@@ -8,9 +8,9 @@
   padding: 18px;
   border-radius: 28px;
   background:
-    radial-gradient(circle at 18% 12%, rgba(255, 201, 107, .34), transparent 34%),
-    radial-gradient(circle at 86% 88%, rgba(45, 212, 191, .28), transparent 38%),
-    #101923;
+    radial-gradient(circle at 18% 12%, rgba(255, 201, 107, .4), transparent 36%),
+    radial-gradient(circle at 86% 88%, rgba(45, 212, 191, .34), transparent 40%),
+    linear-gradient(155deg, #16222f, #0b121c 70%);
   color: #f7f1e3;
   font-family: ui-rounded, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   box-shadow: 0 24px 60px rgba(16, 25, 35, .28);
@@ -22,18 +22,24 @@
 }
 .md-tether__head span:last-child { color: rgba(247, 241, 227, .58); letter-spacing: .08em; }
 .md-tether__stage {
-  position: relative; height: 356px; overflow: hidden;
+  position: relative; height: 380px; overflow: hidden; border-radius: 20px;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 46px, rgba(247, 241, 227, .055) 46px 47px),
+    radial-gradient(circle at 50% 50%, rgba(255, 107, 74, .13), transparent 62%);
+  box-shadow: inset 0 0 0 1px rgba(247, 241, 227, .09), inset 0 18px 40px rgba(0, 0, 0, .35);
 }
 .md-tether__edge {
-  position: absolute; z-index: 3; padding: 6px 10px; border-radius: 999px;
-  color: rgba(247, 241, 227, .52); background: rgba(16, 25, 35, .88);
-  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  position: absolute; z-index: 3; padding: 8px 13px; border-radius: 999px;
+  color: #f7f1e3; background: rgba(11, 18, 28, .92);
+  border: 1.5px solid rgba(247, 241, 227, .35);
+  font-size: 13px; font-weight: 800; letter-spacing: .06em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .4);
   transition: color .16s ease, background-color .16s ease, transform .16s ease;
 }
-.md-tether__edge--archive { left: 12px; top: 50%; transform: translateY(-50%); }
-.md-tether__edge--snooze { right: 12px; top: 50%; transform: translateY(-50%); }
-.md-tether__edge--pin { left: 50%; top: 12px; transform: translateX(-50%); }
-.md-tether__edge--later { left: 50%; bottom: 12px; transform: translateX(-50%); }
+.md-tether__edge--archive { left: 10px; border-color: #38bdf8; color: #bae6fd; top: 50%; transform: translateY(-50%); }
+.md-tether__edge--snooze { right: 10px; border-color: #fbbf24; color: #fde68a; top: 50%; transform: translateY(-50%); }
+.md-tether__edge--pin { left: 50%; top: 12px; border-color: #fb7185; color: #fecdd3; transform: translateX(-50%); }
+.md-tether__edge--later { left: 50%; bottom: 12px; border-color: #a78bfa; color: #ddd6fe; transform: translateX(-50%); }
 .md-tether[data-preview="archive"] { --mdt-accent: #38bdf8; }
 .md-tether[data-preview="snooze"] { --mdt-accent: #fbbf24; }
 .md-tether[data-preview="pin"] { --mdt-accent: #fb7185; }
@@ -53,18 +59,20 @@
   position: absolute; z-index: 1; left: 50%; top: 50%;
   width: min(356px, 80%); min-height: 176px; padding: 26px 28px 22px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
-  border-radius: 24px; background: var(--mdt-paper); color: var(--mdt-ink);
-  box-shadow: 0 18px 38px rgba(0, 0, 0, .34), inset 0 0 0 1px rgba(23, 32, 43, .07);
+  border-radius: 24px; color: var(--mdt-ink);
+  background: linear-gradient(180deg, #fffdf6, var(--mdt-paper) 55%, #f3e8d2);
+  box-shadow: 13px 15px 0 -3px #c9b48c, -12px 13px 0 -4px #6f6455, 0 26px 50px rgba(0, 0, 0, .5), inset 0 6px 0 var(--mdt-accent), inset 0 0 0 1px rgba(23, 32, 43, .08);
+  transition: box-shadow .16s ease;
   cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
   outline: none; will-change: transform;
 }
 .md-tether__card:focus-visible { box-shadow: 0 0 0 4px var(--mdt-accent), 0 18px 38px rgba(0,0,0,.34); }
 .md-tether__card.is-dragging { cursor: grabbing; }
 .md-tether__tag {
-  padding: 4px 9px; border-radius: 999px; background: #ffe3d6; color: #9a3412;
+  padding: 5px 11px; border-radius: 999px; background: var(--mdt-accent); color: #fff; transition: background-color .16s ease;
   font-size: 12px; font-weight: 800; letter-spacing: .08em;
 }
-.md-tether__card strong { font-size: clamp(23px, 5.8vw, 31px); line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+.md-tether__card strong { font-size: clamp(25px, 6vw, 32px); font-weight: 850; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
 .md-tether__card small { color: #64748b; font-size: 14px; line-height: 1.5; }
 .md-tether__grip { margin-top: auto; display: flex; gap: 5px; }
 .md-tether__grip i { width: 22px; height: 4px; border-radius: 999px; background: rgba(23, 32, 43, .16); }

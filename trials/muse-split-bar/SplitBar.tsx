@@ -13,9 +13,9 @@ type Props = {
 }
 
 const DEFAULT_PEOPLE: SplitPerson[] = [
-  {id: "me", name: "A", color: "#2f9e6e"},
-  {id: "lin", name: "B", color: "#f0a832"},
-  {id: "zhe", name: "C", color: "#5b83d6"},
+  {id: "me", name: "A", color: "#00a86b"},
+  {id: "lin", name: "B", color: "#ff9f1c"},
+  {id: "zhe", name: "C", color: "#3b6fe0"},
 ]
 const MIN = 20
 const STEP = 5
