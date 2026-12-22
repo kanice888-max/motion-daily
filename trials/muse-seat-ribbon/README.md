@@ -48,8 +48,8 @@ import {SeatRibbon} from "./SeatRibbon"
 普通 HTML：
 
 ```html
-<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/trials/muse-seat-ribbon/embed.css">
-<script defer src="https://kanice888-max.github.io/motion-daily/trials/muse-seat-ribbon/embed.js"></script>
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/muse-seat-ribbon/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/muse-seat-ribbon/embed.js"></script>
 <md-muse-seat-ribbon party="2"></md-muse-seat-ribbon>
 <script>
   document.addEventListener("seat-ribbon-change", e => console.log(e.detail))
