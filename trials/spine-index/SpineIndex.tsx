@@ -80,6 +80,7 @@ export function SpineIndex({
   const [pointerIdx, setPointerIdx] = useState<number | null>(null)
   const [scrubbing, setScrubbing] = useState(false)
   const pointerIdRef = useRef<number | null>(null)
+  const gestureCenters = useRef<number[] | null>(null)
 
   const safeProgress = clamp(Number.isFinite(progress) ? progress : 0, 0, 1)
 
@@ -96,14 +97,14 @@ export function SpineIndex({
     [items, disabled, isControlled, onValueChange],
   )
 
+  const rowCenters = () => Array.from(railRef.current?.querySelectorAll<HTMLElement>(".md-si__item")??[]).map(row=>{const box=row.getBoundingClientRect();return box.top+box.height/2})
   const indexFromClientY = useCallback(
     (clientY: number): number | null => {
       const rail = railRef.current
       if (!rail || !items.length) return null
       const rect = rail.getBoundingClientRect()
       if (rect.height <= 0) return null
-      const rows = Array.from(rail.querySelectorAll<HTMLElement>(".md-si__item"))
-      const centers = rows.map(row=>{const box=row.getBoundingClientRect();return box.top+box.height/2})
+      const centers = gestureCenters.current??rowCenters()
       if (!centers.length) return null
       if (clientY<=centers[0]) return 0
       for(let i=1;i<centers.length;i++) if(clientY<=centers[i]) return i-1+(clientY-centers[i-1])/(centers[i]-centers[i-1])
@@ -124,8 +125,13 @@ export function SpineIndex({
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (disabled || pointerIdRef.current !== null || (e.pointerType === "mouse" && e.button !== 0)) return
-    const idxFloat = indexFromClientY(e.clientY)
-    if (idxFloat === null) return
+    // Fish-eye rows can expand visually. Freeze their hit centres for this
+    // gesture so the navigation never chases the animated positions.
+    gestureCenters.current=rowCenters()
+    const target=(e.target as HTMLElement).closest<HTMLElement>(".md-si__item")
+    const direct=target?Number(target.dataset.index):NaN
+    const idxFloat = Number.isFinite(direct)?direct:indexFromClientY(e.clientY)
+    if (idxFloat === null) {gestureCenters.current=null;return}
     lastEmitted.current=actualActiveId
     e.currentTarget.setPointerCapture?.(e.pointerId)
     pointerIdRef.current = e.pointerId
@@ -137,6 +143,7 @@ export function SpineIndex({
   const handlePointerEnd = (e: PointerEvent<HTMLDivElement>) => {
     if (pointerIdRef.current === e.pointerId) {
       pointerIdRef.current = null
+      gestureCenters.current=null
       lastEmitted.current=actualActiveId
       setScrubbing(false)
       setPointerIdx(null)
@@ -156,7 +163,7 @@ export function SpineIndex({
     selectIndex(next)
   }
 
-  useEffect(()=>{if(disabled){pointerIdRef.current=null;setScrubbing(false);setPointerIdx(null)}},[disabled])
+  useEffect(()=>{if(disabled){pointerIdRef.current=null;gestureCenters.current=null;setScrubbing(false);setPointerIdx(null)}},[disabled])
   const activeItem = items[activeIndex]
   const previewNode =
     !hidePreview && activeItem
@@ -188,7 +195,7 @@ export function SpineIndex({
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
         onLostPointerCapture={handlePointerEnd}
-        onBlur={()=>{pointerIdRef.current=null;setScrubbing(false);setPointerIdx(null)}}
+        onBlur={()=>{pointerIdRef.current=null;gestureCenters.current=null;setScrubbing(false);setPointerIdx(null)}}
         onPointerLeave={() => {
           if (!scrubbing) setPointerIdx(null)
         }}
@@ -207,7 +214,7 @@ export function SpineIndex({
           const basePx = 18 + normalizedWeight * 40
           const liftPx = pointerIdx !== null ? wave * 28 : selected ? 14 : 0
           const ribWidth = Math.round(basePx + liftPx)
-          const rowGap = 4
+          const rowGap = pointerIdx !== null ? 3 + wave * 6 : 3
 
           return (
             <div
@@ -217,6 +224,7 @@ export function SpineIndex({
               role="option"
               aria-selected={selected}
               className="md-si__item"
+              data-index={idx}
               data-selected={selected || undefined}
               data-focus={hoverActive || undefined}
               style={{
@@ -228,13 +236,13 @@ export function SpineIndex({
                   className="md-si__rib"
                   style={{
                     width: `${ribWidth}px`,
-                    opacity: selected || hoverActive ? 1 : 0.65 + wave * 0.3,
+                    opacity: selected || hoverActive ? 1 : 0.56 + wave * 0.38,
                   }}
                 />
                 {selected && (
                   <span
                     className="md-si__caliper"
-                    style={{ left: `min(${Math.round(safeProgress * ribWidth)}px, ${safeProgress*100}%)` }}
+                    style={{ left: `${safeProgress*100}%` }}
                   />
                 )}
               </span>
@@ -242,7 +250,7 @@ export function SpineIndex({
               <span
                 className="md-si__label-wrap"
                 style={{
-                  opacity: selected || hoverActive ? 1 : pointerIdx !== null ? 0.86 + wave * 0.14 : 0.86,
+                  opacity: selected || hoverActive ? 1 : pointerIdx !== null ? 0.76 + wave * 0.24 : 0.78,
                   transform: `translate3d(${Math.round(wave * (pointerIdx !== null ? 6 : 0))}px, 0, 0)`,
                 }}
               >
