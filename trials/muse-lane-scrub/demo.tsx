@@ -10,23 +10,21 @@ const FRAMES: LaneScrubFrame[] = [
   { id: "close", time: 112, label: "结尾", hue: 340 },
 ]
 
-const DARK = {
-  "--md-ls-surface": "#1d1f26",
-  "--md-ls-fg": "#f2f3f7",
-  "--md-ls-muted": "#a3a9b8",
-  "--md-ls-border": "rgba(255,255,255,0.14)",
-  "--md-ls-accent": "#ffb020",
+const BRAND = {
+  "--md-ls-accent": "#4cc38a",
+  "--md-ls-lane-active": "rgba(76,195,138,0.2)",
+  "--md-ls-radius": "6px",
 } as CSSProperties
 
 function Demo() {
   const [time, setTime] = useState(47)
-  const [dark, setDark] = useState(false)
+  const [brand, setBrand] = useState(false)
   const [log, setLog] = useState("在画面上左右拖动定位；手指移到上半区变精细，下半区变快速。")
 
   return (
     <div style={{ width: "100%", maxWidth: 540, display: "grid", gap: 14, justifyItems: "center" }}>
       <LaneScrub
-        style={dark ? DARK : undefined}
+        style={brand ? BRAND : undefined}
         frames={FRAMES}
         duration={128}
         value={time}
@@ -40,19 +38,19 @@ function Demo() {
       <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
         <button
           type="button"
-          onClick={() => setDark(v => !v)}
+          onClick={() => setBrand(v => !v)}
           style={{
             appearance: "none",
             border: "1px solid rgba(127,127,127,0.35)",
-            background: dark ? "#1c1e24" : "transparent",
-            color: dark ? "#fff" : "inherit",
+            background: brand ? "#1c1e24" : "transparent",
+            color: brand ? "#fff" : "inherit",
             borderRadius: 999,
             padding: "7px 14px",
             fontSize: 13,
             cursor: "pointer",
           }}
         >
-          {dark ? "暗色变量" : "浅色变量"}
+          {brand ? "品牌变量" : "默认变量"}
         </button>
         <p style={{ margin: 0, fontSize: 13, opacity: 0.65 }} aria-live="polite">{log}</p>
       </div>

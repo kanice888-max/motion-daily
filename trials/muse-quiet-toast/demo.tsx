@@ -2,12 +2,14 @@ import { useRef, useState, type CSSProperties } from "react"
 import { createRoot } from "react-dom/client"
 import { QuietToast, type QuietToastItem } from "./QuietToast"
 
-const DARK = {
-  "--md-qt-surface": "#1d1f26",
-  "--md-qt-fg": "#f2f3f7",
-  "--md-qt-muted": "#a3a9b8",
-  "--md-qt-border": "rgba(255,255,255,0.12)",
-  "--md-qt-accent": "#7ea2ff",
+const LIGHT = {
+  "--md-qt-surface": "#ffffff",
+  "--md-qt-fg": "#1c1e24",
+  "--md-qt-muted": "#6b7280",
+  "--md-qt-border": "rgba(20,24,40,0.12)",
+  "--md-qt-accent": "#2456d6",
+  "--md-qt-success": "#178a50",
+  "--md-qt-error": "#c93a3a",
 } as CSSProperties
 
 const btn = (active = false): CSSProperties => ({
@@ -27,7 +29,7 @@ function Demo() {
     { id: "deploy", title: "v2.4.1 已发布到生产", description: "构建 38 秒 · 全部检查通过", tone: "success", actionLabel: "查看" },
     { id: "delete", title: "已删除「Q3 预算草稿」", tone: "info", actionLabel: "撤销", duration: 8000 },
   ])
-  const [dark, setDark] = useState(false)
+  const [light, setLight] = useState(false)
   const [log, setLog] = useState("悬停或聚焦会暂停倒计时；向右滑可关闭。")
 
   const push = (item: Omit<QuietToastItem, "id">) => {
@@ -44,12 +46,12 @@ function Demo() {
         <button type="button" style={btn()} onClick={() => push({ title: "同步失败", description: "网络中断，修改保留在本地", tone: "error", actionLabel: "重试", duration: 0 })}>
           同步失败
         </button>
-        <button type="button" style={btn(dark)} onClick={() => setDark(v => !v)}>
-          {dark ? "暗色变量" : "浅色变量"}
+        <button type="button" style={btn(light)} onClick={() => setLight(v => !v)}>
+          {light ? "浅色变量" : "深色默认"}
         </button>
       </div>
       <QuietToast
-        style={dark ? DARK : undefined}
+        style={light ? LIGHT : undefined}
         items={items}
         onDismiss={(id, reason) => {
           setItems(prev => prev.filter(item => item.id !== id))

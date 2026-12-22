@@ -141,7 +141,7 @@ export function LaneScrub({
         style={{
           background: current?.src
             ? undefined
-            : `linear-gradient(180deg, hsl(${hue} 55% 82%) 0%, hsl(${hue} 48% 68%) 58%, hsl(${hue} 42% 52%) 100%)`,
+            : `radial-gradient(120% 130% at 50% 0%, hsl(${hue} 38% 30%) 0%, hsl(${hue} 34% 17%) 55%, hsl(${hue} 30% 10%) 100%)`,
         }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -159,18 +159,19 @@ export function LaneScrub({
             <span className="md-ls__ridge" aria-hidden="true" />
           </>
         ) : null}
-        {lane !== null ? (
-          <div className="md-ls__lanes" aria-hidden="true">
-            {LANES.map((item, index) => (
-              <div key={item.name} className={`md-ls__lane${index === lane ? " is-active" : ""}`}>
-                <span>{item.name} ×{item.rate}</span>
-              </div>
-            ))}
-          </div>
-        ) : null}
+        <span className="md-ls__chapter" aria-hidden="true">{current?.label}</span>
+        <div className="md-ls__lanes" aria-hidden="true">
+          {LANES.map((item, index) => (
+            <div key={item.name} className={`md-ls__lane${index === lane ? " is-active" : ""}`}>
+              <i className="md-ls__ticks" style={{ backgroundSize: `${[10, 18, 32, 56][index]}px 100%` }} />
+              <span>{item.name} ×{item.rate}</span>
+            </div>
+          ))}
+        </div>
         <div className="md-ls__hud">
           <strong>{formatLaneTime(time)}</strong>
-          <span>{current?.label}</span>
+          <span>/ {formatLaneTime(duration)}</span>
+          {lane !== null ? <em>×{LANES[lane].rate}</em> : null}
         </div>
       </div>
 
@@ -200,9 +201,10 @@ export function LaneScrub({
               style={{
                 left: `${(start / duration) * 100}%`,
                 width: `${Math.max(0, ((end - start) / duration) * 100)}%`,
-                background: `hsl(${frame.hue ?? 210} 45% ${frame.id === current?.id ? 62 : 76}%)`,
+                background: `linear-gradient(180deg, hsl(${frame.hue ?? 210} 42% ${frame.id === current?.id ? 46 : 34}%), hsl(${frame.hue ?? 210} 40% ${frame.id === current?.id ? 34 : 24}%))`,
               }}
               aria-label={`跳到 ${formatLaneTime(frame.time)} ${frame.label}`}
+              data-label={frame.label}
               onClick={() => {
                 const final = commit(frame.time, 1, false)
                 callbacks.current.onScrubEnd?.(final)
@@ -211,10 +213,6 @@ export function LaneScrub({
           )
         })}
         <span className="md-ls__playhead" style={{ left: `${progress * 100}%` }} aria-hidden="true" />
-      </div>
-      <div className="md-ls__times" aria-hidden="true">
-        <span>{formatLaneTime(time)}</span>
-        <span>{formatLaneTime(duration)}</span>
       </div>
     </div>
   )
