@@ -6,5 +6,13 @@
     "react":"<Crest label=\"Intensity\" defaultValue={64} />",
     "element":"<md-crest label=\"Intensity\" value=\"64\"></md-crest>",
     "tags":["滑杆","速度反馈","触控"]
+  },
+  {
+    "slug":"muse-tether-triage", "collection":"muse", "category":"physics", "title":"Tether Triage", "date":"2026-12-22",
+    "description":"任务卡被两条弹性牵引带拴住：拉动方向决定动作，距离与松手速度决定力度，松手前实时预览结果。",
+    "hint":"向四边拖动或甩出卡片；也可以聚焦后用方向键，Shift 加方向键为强力度。",
+    "react":"<TetherTriage label=\"任务分诊\" onDecision={d => console.log(d)} />",
+    "element":"<md-muse-tether-triage label=\"任务分诊\"></md-muse-tether-triage>",
+    "tags":["手势分诊","速度反馈","弹簧物理","触控"]
   }
 ]
