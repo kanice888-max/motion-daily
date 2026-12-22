@@ -4,7 +4,7 @@
   margin: 0 auto;
   padding: 22px 22px 18px;
   border-radius: 20px;
-  background: linear-gradient(180deg, #171b2e 0%, #101322 55%, #0c0f1d 100%);
+  background: radial-gradient(ellipse 90% 46% at 50% 30%, rgba(125, 216, 255, .16), transparent 70%), linear-gradient(180deg, #1a2038 0%, #101322 55%, #090c18 100%);
   color: #eef0ff;
   font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   box-shadow: 0 24px 60px rgba(8, 10, 26, 0.45);
@@ -19,7 +19,7 @@
   align-items: flex-start;
   justify-content: space-between;
 }
-.sr-title { margin: 0; font-size: 22px; letter-spacing: 0.04em; }
+.sr-title { margin: 0; font-size: 31px; font-weight: 850; letter-spacing: 0.04em; }
 .sr-meta { margin: 5px 0 0; font-size: 13px; color: #9aa3c7; }
 
 .sr-party { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -50,9 +50,9 @@
 .sr-screen {
   margin: 26px 34px 8px;
   height: 34px;
-  border-top: 4px solid #8fd8ff;
+  border-top: 5px solid #aee6ff; filter: drop-shadow(0 4px 14px rgba(125, 216, 255, .75));
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  background: linear-gradient(180deg, rgba(125, 216, 255, 0.28), rgba(125, 216, 255, 0));
+  background: linear-gradient(180deg, rgba(125, 216, 255, 0.45), rgba(125, 216, 255, 0));
   display: flex;
   justify-content: center;
   padding-top: 7px;
@@ -76,9 +76,9 @@
   flex: 1;
   aspect-ratio: 1 / 1;
   min-width: 0;
-  border: 1px solid #454e80;
-  border-radius: 6px 6px 9px 9px;
-  background: #232946;
+  border: 1px solid #5d6aa8;
+  border-radius: 7px 7px 11px 11px;
+  background: linear-gradient(180deg, #39426e, #232946 62%);
   color: #101322;
   font-size: 11px;
   font-weight: 700;
@@ -110,8 +110,9 @@
 
 /* The ribbon: preview seats merge into one connected strip. */
 .sr-seat.is-preview {
-  background: linear-gradient(180deg, #57e6c9, #2bc4a6);
-  border-color: #57e6c9;
+  background: linear-gradient(180deg, #7df2d8, #17b795);
+  border-color: #7df2d8;
+  box-shadow: 0 8px 22px rgba(43, 196, 166, .55);
   transform: translateY(-3px) scale(1.1);
   border-radius: 4px;
   z-index: 1;
@@ -189,13 +190,13 @@
 .sr-summary-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .sr-summary-text strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sr-summary-text span { font-size: 12.5px; color: #9aa3c7; line-height: 1.45; }
-.sr-total { font-size: 30px; font-variant-numeric: tabular-nums; font-weight: 800; color: #ffb340; white-space: nowrap; }
+.sr-total { font-size: 40px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; font-weight: 800; color: #ffb340; white-space: nowrap; }
 .sr-cta {
   flex: none;
   border: none;
   border-radius: 999px;
-  padding: 12px 26px;
-  font-size: 15px;
+  padding: 15px 32px;
+  font-size: 17px;
   font-weight: 700;
   background: linear-gradient(180deg, #ffc65c, #ff9f2e);
   color: #23160a;
