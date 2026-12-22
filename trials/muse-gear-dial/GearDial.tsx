@@ -237,12 +237,6 @@ export function GearDial({
           <small>{unit}</small>
         </div>
       </div>
-      <div className="md-gear__legend" aria-hidden="true">
-        <span className={gear === "fine" ? "is-on" : ""}>外圈 · 微调 ×0.25</span>
-        <span className={gear === "standard" ? "is-on" : ""}>中圈 · 标准 ×1</span>
-        <span className={gear === "coarse" ? "is-on" : ""}>中心 · 快速 ×4</span>
-      </div>
-      <p className="md-gear__hint">在外圈转是微调，越靠近中心档位越快；一次手势里滑到不同圈即可换挡，甩动带惯性。</p>
     </div>
   )
 }
