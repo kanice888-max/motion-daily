@@ -16,3 +16,5 @@
 .md-crest input[type=range]::-webkit-slider-thumb{appearance:none;width:6.015cqw;height:100%}
 .md-crest input[type=range]::-moz-range-thumb{width:6.015cqw;height:44px;border:none}
 @media(forced-colors:active){.md-crest .md-crest__track input[type=range]{appearance:auto;opacity:1}.md-crest .md-crest__track svg{visibility:hidden}}
+.md-crest{background:var(--md-surface,#193ecd);color:var(--md-fg,#fff);border-radius:var(--md-radius,22px);outline:1px solid var(--md-border,transparent);font-family:inherit}
+.md-crest:has(input:disabled){opacity:.6}

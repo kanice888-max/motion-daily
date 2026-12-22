@@ -1,3 +1,4 @@
-import {createRoot} from "react-dom/client"
 import {PeelTicket} from "./PeelTicket"
-createRoot(document.getElementById("demo")!).render(<PeelTicket/>)
+import {mountExamples} from "../../../components/shared/reuse"
+const examples=[{"title": "SAMPLE RECEIPT · 0784", "amount": "84.00", "unit": "£", "description": "Studio materials · Example", "items": [{"label": "Paper stock", "amount": "£38.00"}, {"label": "Ink & finishing", "amount": "£32.00"}, {"label": "Delivery", "amount": "£14.00"}]}, {"title": "订单明细 · 示例", "amount": "299", "unit": "¥", "description": "订单 #1088", "items": [{"label": "商品", "amount": "¥279"}, {"label": "运费", "amount": "¥20"}]}] as Parameters<typeof PeelTicket>[0][]
+mountExamples(PeelTicket,examples)

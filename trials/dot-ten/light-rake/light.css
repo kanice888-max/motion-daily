@@ -17,3 +17,7 @@
 .rake-segment{border-color:#778472}.rake-segment button{color:#dce5d3;min-height:44px;padding:7px;font-size:11px}.rake-segment button[aria-pressed=true]{background:#c4d1aa;color:#283426}
 .rake-angle{font:500 18px/1 system-ui;letter-spacing:-.04em}
 .rake .ten-quiet{min-height:44px;border-color:#899987;padding-inline:8px}
+.ten.rake{font-family:inherit}
+.rake-controls{background:var(--md-surface,#303b30);color:var(--md-fg,#edf2df);border:1px solid var(--md-border,#778472);border-radius:var(--md-radius,4px)}
+.rake-segment button{color:var(--md-fg,#dce5d3)}.rake-segment button[aria-pressed=true]{background:var(--md-accent,#c4d1aa);color:var(--md-on-accent,#283426)}
+.rake-sample{border-color:var(--md-border,#656e5e);border-radius:var(--md-radius,3px)}

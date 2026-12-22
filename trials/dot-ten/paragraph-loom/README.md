@@ -1,47 +1,46 @@
-# Paragraph Loom · 2026-12-22 Dot 创意探索
-文字像活字一样重新排版：拖动蓝色边线改变文字列宽，词组在行间连续移动，可观察排版密度和行长。
+# ParagraphLoom · original
 
-## 操作
-拖动右边蓝线改变列宽；方向键微调，点击 Reset 恢复。
+2026-12-22 新规范复审改版：将业务数据与视觉机制分离，保留已有正式编号、slug 与公开入口。旧版历史可从 Git 查看。
 
-## 灵感与来源
-- [https://developer.apple.com/design/human-interface-guidelines/motion](https://developer.apple.com/design/human-interface-guidelines/motion)：参考直接操作和信息反馈原则，未复用参考作品的代码、图像或品牌元素。
-- [Apple Design Principles](https://developer.apple.com/design/human-interface-guidelines/design-principles)：设计以可预览、可撤回的真实操作为核心。
+## 三个实际接入插槽
+海报编辑器、CMS 标题编辑、排版教学工具。
 
-## React / HTML
+## React（第二套业务数据）
 ```tsx
-import { ParagraphLoom } from "./ParagraphLoom"
-<ParagraphLoom />
+import {ParagraphLoom} from "./ParagraphLoom"
+const props = {"tokens":[{"text":"Type","kind":"bold"},{"text":"needs","kind":"bold"},{"text":"room","kind":"italic"},{"text":"to","kind":"italic"},{"text":"breathe.","kind":"italic"}],"defaultValue":20} as Parameters<typeof ParagraphLoom>[0]
+<ParagraphLoom {...props} onChange={value => console.log(value)} />
 ```
-普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-paragraph-loom></md-dot-paragraph-loom>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
+Props 类型由组件导出。业务数据由宿主传入；组件交互发出回调，不发起外部请求。React 详情可切换两套示例数据。
+## 普通 HTML
+```html
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/dot-paragraph-loom/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/dot-paragraph-loom/embed.js"></script>
+<md-dot-paragraph-loom data-props="{&quot;tokens&quot;:[{&quot;text&quot;:&quot;Type&quot;,&quot;kind&quot;:&quot;bold&quot;},{&quot;text&quot;:&quot;needs&quot;,&quot;kind&quot;:&quot;bold&quot;},{&quot;text&quot;:&quot;room&quot;,&quot;kind&quot;:&quot;italic&quot;},{&quot;text&quot;:&quot;to&quot;,&quot;kind&quot;:&quot;italic&quot;},{&quot;text&quot;:&quot;breathe.&quot;,&quot;kind&quot;:&quot;italic&quot;}],&quot;defaultValue&quot;:20}"></md-dot-paragraph-loom>
+<script>
+  document.querySelector('md-dot-paragraph-loom').addEventListener('loom-change', e => console.log(e.detail.value))
+</script>
+```
+事件：`loom-change`, `loom-align`。元素升级后可设置 `element.props = props` 以更换数据并重置，或 `element.setProps(props, false)` 更新已受控的值而不重置。载入 JSON 使用 `data-props`。
+## 主题
+在组件外层覆盖 `--md-surface`、`--md-fg`、`--md-accent`、`--md-border`、`--md-radius`（保留组件自己的默认值）；材质和图片本身随输入数据，不要求与站点主题强制一致。
 
-## Design Review
-调整蓝色边线的坐标，使其与实际字符列严格对应；用容器相对字体尺寸和基线网格避免字符间不自然的空档。实测词组移动后不越过右侧边界，保留键盘微调及 reset。
+## 参考与复审
+- https://animate-ui.com/docs/primitives
+- https://motion-primitives.com/docs/disclosure
+- https://magicui.design/docs/components/animated-list
+- https://www.cult-ui.com/docs/components/halo-notification
+- https://reactbits.dev/
+- https://www.fancycomponents.dev/components
+- https://linear.app/docs/inbox
+- https://vercel.com/docs/spend-management
 
-测试脚本：[`tests/dot-ten-smoke.py`](../../../tests/dot-ten-smoke.py)。实际检查 React 与 HTML 两种入口、1440px 桌面、390px 移动、直接操作、完成状态与恢复/替代输入。
+参考高频产品槽位、可控状态、原生键盘交互与各库公开目录；独立实现，不搬运源码。历史控件改为数据驱动，详情页和 HTML 使用同一实现。具体视觉、数据与复测见本次测试脚本。
 
-## 二次精修（用户选中）
-拖动蓝色页边线，活字在行间连续重排；切换齐左与两端对齐，橙色标记实时揭示行尾剩余空间。
-拖动右边蓝线；切换 Rag / Justify，方向键微调列宽，Home / End 到两端。
+## Props / Design Review
 
-二次 Review 曾发现多个词在转行时沿相交路径滑动，造成短暂重叠；改为稳定新位置、小幅入场反馈，同一行两端对齐时才平移；行高与基线网格统一。通过实际拖到 16ch 时任意词边界不重叠的几何断言。
-
-复验脚本：[`tests/dot-polish-smoke.py`](../../../tests/dot-polish-smoke.py)，桌面与触屏、React 和 HTML 两个入口均通过。
-
-
-## 2026-12-22 · design.md 视觉改版
-- **设计取舍**：对照首页 Paragraph Loom 的黑底粗体与斜体衬线、单根参考线。比较等比压缩的两字海报与真实词组排版；选择后者。“Make room for what matters.” 的文字本身成为可重新排列的主角，不制作独立假海报。参考 [Apple HIG Design Principles](https://developer.apple.com/design/human-interface-guidelines/design-principles) 的操作反馈与简化原则。
-- **实际差距**：旧版约 265px 缩略图首先看到参数栏、细网格和大片空位，真正操作的文字难以辨认。新版本第一轮 390px HTML 隐藏的测字容器内在宽度引发横向溢出。
-- **修改与复测**：使用真实字体的 DOM 字宽与基线逐词重排，改深色排版画面，以大号粗体和衬线斜体形成层级；拖动参考线，读数反馈实际列宽。齐左、两端对齐继续可用；网格、行尾余量与统计移动到按需展开 Measure。隐藏测量层限制为零宽可测子元素，移动和窄屏无溢出。短距离词入场替代重叠滑行，极窄和最宽状态均检查词框无碰撞。
-- **验收范围**：约 265px 等比并排，1440/390/320 实际 React、独立 HTML、Docs 及普通嵌入；触摸、指针反向、键盘、对齐、极值、复原、主题、减少动态。未验证其他浏览器或物理设备，采用固定示例短句，不是完整文字编辑器。
-
-回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。
-
-
-## 新版 design.md 复审 · 保留视觉排版本身
-- **设计取舍**：真实粗体与斜体字形、负空间和参考线组成主要操作对象；深色排版画面有题材自身理由，不依赖品牌首页。对照无网格的默认态和开启测量态，默认大字先吸引注意，测量按需出现。
-- **复测结论**：独立宿主在 560、440、439、320、260px 的真实宽度中重新排版，最窄容器无意外横向溢出；实际验证边线操作、齐左/两端对齐、键盘、触屏、减少动态与双入口。当前形态已符合新版原则，组件实现不做无意义的换皮。
-
-复测：[`tests/design-container-smoke.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-container-smoke.py)。实际使用 Chromium；其他浏览器和物理设备未验证。
+- **设计取舍与实际差距**：从固定英文短句改为外部 token 数组，保留测量和动态排版；最长 token 基于实测宽度缩放全组，避免超出宿主。
+- **API 与默认值**：tokens（text、可选 kind）、value/defaultValue（12–32，默认23）、justify/defaultJustify（默认false）、onChange、onJustifyChange、disabled。token 由宿主分词，长词不可拆分；并非完整专业 CJK 排版引擎。
+- **轨道判断**：边线驱动真实词宽测量和换行，而不是交换虚构字块。
+- **复测**：双业务数据在真实 React 及普通 HTML 页面操作；独立宿主 540/390/320/260px、减少动态效果、主题变量覆盖、键盘及触屏。见 [reusable-catalog-smoke.py](../../../tests/reusable-catalog-smoke.py) 与 [reusable-gestures.py](../../../tests/reusable-gestures.py) 手势回调脚本。未验证原生 Safari / Firefox。

@@ -1,66 +1,48 @@
-# Frame Shift · Dot instance
+# FrameShift · original
 
-2026-12-22：经用户确认，原隔离试验已收录到 Dot 正式实例，旧地址与源码路径保留。 [正式演示](https://kanice888-max.github.io/motion-daily/frame-shift/)。
+2026-12-22 新规范复审改版：将业务数据与视觉机制分离，保留已有正式编号、slug 与公开入口。旧版历史可从 Git 查看。
 
-用于焦点锁定的构图预览。直接在图像上拖动焦点，切换比例时围绕同一个焦点重新计算裁切范围；边界限制时用虚线牵引表示焦点与裁切中心的偏移。桌面悬停比例可先显示虚线候选框，不提交变更。原图保持稳定。此为交互预览，不含图像导出功能。场景为手写原创 SVG。
+## 三个实际接入插槽
+电商主图裁剪、社交媒体封面、CMS 缩略图。
 
-灵感与可核实来源（非复制）：
-
-- [Adobe Lightroom: Crop and Geometry](https://helpx.adobe.com/lightroom/desktop/edit-photos/crop-rotate-geometry.html) — 照片预览与比例、构图线的关联。
-- [Apple HIG: Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) — 将互斥选项放在等宽组内。
-- [Material 3: Button groups](https://m3.material.io/components/button-groups/overview) — 明确单选状态及关联的控制组。
-- [Apple HIG: Motion](https://developer.apple.com/design/human-interface-guidelines/motion) — 运动传递状态，支持减少动态效果。
-
-## Design Review · revised trial
-
-- 原版问题：只是常规比例切换加平滑过渡，不解决构图变化时主体消失的问题。
-- 改进：将焦点作为固定的交互意图，改变比例时保持焦点坐标，并将裁切框限制在图像边界内。先预览候选轮廓，再确认切换；通过牵引虚线说明为何焦点无法完全居中。焦点可点击/拖拽、键盘方向键微调、Shift 加方向键快速调节、Home 或 Reset focus 恢复默认。
-- 实际 Review：查看初始、悬停、拖拽至边界、确认竖幅的实测截图。第一轮发现状态标签遮挡右上角构图线，已移到画面外的工具区，再次检查角标、构图线和焦点无遮挡；加强了原画面的渐变层次。桌面与移动尺寸检查通过，比例精确、画面不变形，重复操作和减少动态模式正常。真实触屏测试发现拖动后触摸比例标签可能不触发浏览器的原生 click，已加入短距离 touch release 确认并去重事件，重新实测触屏拖动和比例选择通过。移动端 Review 后将 hover 提示替换为 tap 操作提示。
-- 焦点是构图预览锚点，不是自动识别主体；具体输出尺寸为比例预设，并非图像已导出。
-
-## React + TypeScript
-
+## React（第二套业务数据）
 ```tsx
 import {FrameShift} from "./FrameShift"
-<FrameShift initialRatio="16:9" onChange={ratio=>console.log(ratio)}/>
+const props = {"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI5NTM0YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2QwYzhhMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwIj48c3RvcCBzdG9wLWNvbG9yPSIjZjZkMDk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGY5ZDY2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIxMTIiIHI9IjQyIiBmaWxsPSIjZjZkMDk4Ii8+PHBhdGggZD0iTTAgMTgyUTk1IDEzNiAxOTAgMTc4VDQwMCAxNjNWMzAwSDBaIiBmaWxsPSIjOGY5ZDY2Ii8+PHBhdGggZD0iTTAgMjI4UTEyNSAxODIgMjU4IDIyMlQ0MDAgMjA3VjMwMEgwWiIgZmlsbD0iI2QwYzhhMiIvPjxwYXRoIGQ9Ik02NCAzMDBWMTcwYTExOCAxMTggMCAwIDEgMjM2IDB2MTMwaC01MFYxNzBhNjggNjggMCAwIDAtMTM2IDB2MTMwWiIgZmlsbD0idXJsKCNwKSIvPjxwYXRoIGQ9Ik0xMTQgMzAwVjE3MGE2OCA2OCAwIDAgMSAxMzYgMHYxMzAiIHN0cm9rZT0iI2Y2ZDA5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+","alt":"Green campaign image","initialRatio":"1:1","initialFocus":{"x":65,"y":50}} as Parameters<typeof FrameShift>[0]
+<FrameShift {...props} onChange={value => console.log(value)} />
 ```
 
-## 普通 HTML：同源嵌入
-
+Props 类型由组件导出。业务数据由宿主传入；组件交互发出回调，不发起外部请求。React 详情可切换两套示例数据。
+## 普通 HTML
 ```html
-<link rel="stylesheet" href="./embed.css">
-<script defer src="./embed.js"></script>
-<md-frame-shift ratio="4:5"></md-frame-shift>
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/frame-shift/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/frame-shift/embed.js"></script>
+<md-frame-shift data-props="{&quot;src&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI5NTM0YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2QwYzhhMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwIj48c3RvcCBzdG9wLWNvbG9yPSIjZjZkMDk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGY5ZDY2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIxMTIiIHI9IjQyIiBmaWxsPSIjZjZkMDk4Ii8+PHBhdGggZD0iTTAgMTgyUTk1IDEzNiAxOTAgMTc4VDQwMCAxNjNWMzAwSDBaIiBmaWxsPSIjOGY5ZDY2Ii8+PHBhdGggZD0iTTAgMjI4UTEyNSAxODIgMjU4IDIyMlQ0MDAgMjA3VjMwMEgwWiIgZmlsbD0iI2QwYzhhMiIvPjxwYXRoIGQ9Ik02NCAzMDBWMTcwYTExOCAxMTggMCAwIDEgMjM2IDB2MTMwaC01MFYxNzBhNjggNjggMCAwIDAtMTM2IDB2MTMwWiIgZmlsbD0idXJsKCNwKSIvPjxwYXRoIGQ9Ik0xMTQgMzAwVjE3MGE2OCA2OCAwIDAgMSAxMzYgMHYxMzAiIHN0cm9rZT0iI2Y2ZDA5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+&quot;,&quot;alt&quot;:&quot;Green campaign image&quot;,&quot;initialRatio&quot;:&quot;1:1&quot;,&quot;initialFocus&quot;:{&quot;x&quot;:65,&quot;y&quot;:50}}"></md-frame-shift>
 <script>
-document.querySelector('md-frame-shift').addEventListener('frame-change',event=>{
-  console.log(event.detail.ratio)
-})
+  document.querySelector('md-frame-shift').addEventListener('frame-change', e => console.log(e.detail.ratio))
 </script>
 ```
+事件：`frame-change`, `frame-focus`。元素升级后可设置 `element.props = props` 以更换数据并重置，或 `element.setProps(props, false)` 更新已受控的值而不重置。载入 JSON 使用 `data-props`。
+## 主题
+在组件外层覆盖 `--md-surface`、`--md-fg`、`--md-accent`、`--md-border`、`--md-radius`（保留组件自己的默认值）；材质和图片本身随输入数据，不要求与站点主题强制一致。
 
-将构建输出的 JS/CSS 复制到相同网站目录即可；无需 React 依赖或额外网络资源。ratio 是初始值，可选 16:9、1:1、4:5。原生单选组支持 Tab 和方向键，焦点画布也支持键盘方向键。系统减少动态时取消过渡。
+## 参考与复审
+- https://animate-ui.com/docs/primitives
+- https://motion-primitives.com/docs/disclosure
+- https://magicui.design/docs/components/animated-list
+- https://www.cult-ui.com/docs/components/halo-notification
+- https://reactbits.dev/
+- https://www.fancycomponents.dev/components
+- https://linear.app/docs/inbox
+- https://vercel.com/docs/spend-management
 
-```sh
-npm ci
-npm run build
-python -m http.server 4173 -d dist
-CHROMIUM_BIN=/path/to/chromium python trials/dot-check-2/smoke.py http://127.0.0.1:4173
-```
+参考高频产品槽位、可控状态、原生键盘交互与各库公开目录；独立实现，不搬运源码。历史控件改为数据驱动，详情页和 HTML 使用同一实现。具体视觉、数据与复测见本次测试脚本。
 
-运行共享测试 `tests/trial-review.py` 可验证悬停不提交、拖动焦点、比例切换保持焦点、边界约束及键盘恢复。
+历史事件负载保持兼容。
 
+## Props / Design Review
 
-### 2026-12-22 · design.md 视觉改版
-- **设计取舍**：对照 Crest Slider 的位置、读数与强调色同步，参考 [Adobe Lightroom Crop and Geometry](https://helpx.adobe.com/lightroom/desktop/edit-photos/crop-rotate-geometry.html) 的可视构图框。比较原图与裁切并排的双预览、单幅大画面叠加裁切框；选择后者，焦点、候选构图及边缘约束可在一个空间内直接比较，不重复画面。
-- **实际差距**：旧版缩略后大面积通用深色卡片、两行说明与状态占据可见区域，主图较小；焦点点位、裁切角和说明过多使用同一强调色。
-- **修改与复测**：取消套卡，主画面扩展为独立取景器；全新手写冷蓝与橘色建筑景观提供可辨的视觉主体，橙色十字锚点和白色裁切角分层，边界提示只在约束出现时显示。将比例和像素读数收为单条控制板，仍保留 Reset focus 和可预览比例。拖动位置跟手，中断、反向、比例切换维持锚点；切换到竖幅后实际裁切比例、边界坐标正确，触摸后重置可靠。
-- **验收范围**：默认态 265px 等比例对照首页样例；实际桌面 1440、移动390/320；React 详情、HTML、Docs 与普通嵌入；真实触屏、键盘、快速反向、悬停候选、松手、主题及减少动态。未验证其他浏览器或物理设备；仅是构图预览，不执行裁切导出。
-
-回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。
-
-
-### 新版 design.md 复审 · 保留单幅取景器
-- **设计取舍**：第一视觉是温暖天体与深蓝建筑取景，橙色焦点、白色裁切框决定操作；图像题材自有的蓝橙关系并非站点统一配色。单幅相较双预览更适合保持构图焦点连续。
-- **复测结论**：独立宿主 560、440、439、320、260px 中实际验证取景器比例、控制可读性与边界，React/HTML、触屏、键盘和减少动态反馈均保持；没有需要为差异化而修改的视觉问题，因此组件实现原样保留。
-
-复测：[`tests/design-container-smoke.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-container-smoke.py)。实际使用 Chromium；其他浏览器和物理设备未验证。
+- **设计取舍与实际差距**：原场景是硬编码插图；改为输入任意图片、实际源宽高比与焦点，保持三种目标框、边界约束和候选预览。
+- **API 与默认值**：src、alt、sourceAspectRatio（默认 4/3，应传入实际源比例）、ratio/initialRatio、focus/initialFocus（0–100），onChange、onFocusChange、disabled。目标画幅是 16:9/1:1/4:5，不自动导出图像。
+- **轨道判断**：候选框变化时焦点与边界约束可见，区别于独立的比例切换按钮。
+- **复测**：双业务数据在真实 React 及普通 HTML 页面操作；独立宿主 540/390/320/260px、减少动态效果、主题变量覆盖、键盘及触屏。见 [reusable-catalog-smoke.py](../../tests/reusable-catalog-smoke.py) 与 [reusable-gestures.py](../../tests/reusable-gestures.py) 手势回调脚本。未验证原生 Safari / Firefox。

@@ -1,4 +1,4 @@
-import {createRoot} from "react-dom/client"
 import {TuckCard} from "./TuckCard"
-const element = document.getElementById("demo")
-if(element) createRoot(element).render(<TuckCard/>)
+import {mountExamples} from "../../components/shared/reuse"
+const examples=[{"title": "Field notes", "description": "A little space for ideas."}, {"title": "Order #1088", "description": "Refund request resolved."}] as Parameters<typeof TuckCard>[0][]
+mountExamples(TuckCard,examples)

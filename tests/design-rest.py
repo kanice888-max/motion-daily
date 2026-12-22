@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 # Reuse the established pointer/touch and component-state assertions.
 source=Path('tests/dot-ten-smoke.py').read_text().split('with sync_playwright() as p:')[0]
 exec(source)
-items=[('crest','md-crest','.md-crest','crest')]+[(x['slug'],x['element'].split('>')[0][1:],'[data-testid="'+name+'"]',name) for x,name in zip(manifest,names) if name not in ('loom','sweep')]
+items=[('crest','md-crest','.md-crest','crest')]+[(x['slug'],x['element'].split()[0][1:],'[data-testid="'+name+'"]',name) for x,name in zip(manifest,names) if name not in ('loom','sweep')]
 shots=Path('/tmp/rest-review');shots.mkdir(exist_ok=True)
 def crest(page,w,touch):
  slider=w.get_by_role('slider')
@@ -23,10 +23,6 @@ def exercise(page,w,name,touch):
   click(w.get_by_role('button',name='Reset light'),touch);assert w.get_attribute('data-depth')=='raised'
  if name=='peel':
   click(w.get_by_role('button',name='Fold'),touch);assert w.get_attribute('data-open')=='0'
- if name=='trace':
-  click(w.get_by_role('button',name='Run again'),touch);assert w.get_attribute('data-phase')=='running'
-  click(w.get_by_role('button',name='Pause'),touch);assert w.get_attribute('data-phase')=='paused'
-  click(w.get_by_role('button',name='Reset'),touch);assert w.get_attribute('data-phase')=='idle'
 def safe(page,w,width):
  assert page.evaluate('document.documentElement.scrollWidth')<=width+1
  r=w.bounding_box();assert r['width']<=width+1
@@ -50,7 +46,7 @@ with sync_playwright() as p:
   page.close()
  # A real unstyled external page importing each embed independently.
  dest=Path('dist/review-rest-host.html')
- dest.write_text('<!doctype html><meta name="viewport" content="width=device-width"><style>body{background:#e8e8e5;font:16px Arial;margin:12px}.host{max-width:100%;margin:20px auto}h1{color:purple}</style><h1>Host text</h1>'+''.join(f'<link rel="stylesheet" href="{slug}/embed.css"><script defer src="{slug}/embed.js"></script><div class="host"><{tag}></{tag}></div>' for slug,tag,_,_ in items))
+ dest.write_text('<!doctype html><meta name="viewport" content="width=device-width"><style>body{background:#e8e8e5;font:16px Arial;margin:12px}.host{max-width:100%;margin:20px auto}h1{color:purple}</style><h1>Host text</h1>'+''.join(f'<link rel="stylesheet" href="{slug}/embed.css"><script defer src="{slug}/embed.js"></script><div class="host">{next(x["element"] for x in formal if x["slug"]==slug)}</div>' for slug,tag,_,_ in items))
  try:
   page=browser.new_page(viewport={'width':1280,'height':900},reduced_motion='reduce')
   page.goto(base+'review-rest-host.html',wait_until='networkidle')

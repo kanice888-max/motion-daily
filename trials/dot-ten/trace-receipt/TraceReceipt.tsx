@@ -1,18 +1,25 @@
 import {useEffect,useState} from "react"
 import "../base.css"
 import "./trace.css"
-const stages=[["01","Prepare","12 assets"],["02","Transfer","64 MB"],["03","Verify","Checksum"],["04","Publish","Preview"]]
-type Phase="idle"|"running"|"paused"|"error"|"done"
-export function TraceReceipt(){
- const [phase,setPhase]=useState<Phase>("idle"),[step,setStep]=useState(0),[progress,setProgress]=useState(0),[retried,setRetried]=useState(false)
- useEffect(()=>{if(phase!=="running")return;const id=window.setInterval(()=>setProgress(p=>Math.min(step===1&&!retried?64:100,p+8)),85);return()=>clearInterval(id)},[phase,step,retried])
- useEffect(()=>{if(phase!=="running")return;if(step===1&&!retried&&progress>=64){setPhase("error");return}if(progress<100)return;if(step===3){setPhase("done");return}setStep(x=>x+1);setProgress(0)},[phase,progress,step,retried])
- const reset=()=>{setPhase("idle");setStep(0);setProgress(0);setRetried(false)}
- const act=()=>{if(phase==="error"){setRetried(true);setProgress(64);setPhase("running")}else if(phase==="idle"||phase==="paused"){setPhase("running")}else if(phase==="done"){reset();setPhase("running")}else setPhase("paused")}
- return <section className="ten trace" data-testid="trace" data-phase={phase} data-step={step}>
- <header className="trace-title"><b>Delivery</b><span>Simulation</span></header>
- <div className="trace-line">{stages.map(([num,name,detail],i)=>{const done=i<step||phase==="done",current=i===step&&!done;return <div className="trace-row" data-state={done?"done":current?phase:"waiting"} key={num}><span className="trace-node">{done?"✓":current&&phase==="error"?"!":num}</span><div><b>{name}</b><span>{detail}</span><div className="trace-progress"><i style={{width:(done?100:current?progress:0)+"%"}}/></div></div><small>{current&&phase==="error"?"64%":current&&(phase==="running"||phase==="paused")?progress+"%":""}</small></div>})}</div>
- <div className="trace-status" role="status">{phase==="error"?"Transfer interrupted · retry from 64%":phase==="done"?"All 4 stages complete.":phase==="paused"?"Paused":phase==="running"?"Running":"No files will be uploaded."}</div>
- <footer className="ten-footer"><button className="trace-action" onClick={act}>{phase==="error"?"↻ Retry transfer":phase==="done"?"Run again":phase==="running"?"Pause":phase==="paused"?"Resume":"Run"}</button><button className="ten-quiet" onClick={reset}>Reset</button></footer>
+export type TraceState="waiting"|"running"|"paused"|"error"|"done"
+export type TraceStep={id:string;title:string;detail?:string;state:TraceState;progress?:number;message?:string}
+export type TraceReceiptProps={title:string;steps:readonly TraceStep[];disabled?:boolean;onSelect?:(id:string)=>void;onRetry?:(id:string)=>void;onPause?:(id:string)=>void;onResume?:(id:string)=>void}
+export function TraceReceipt({title="Task progress",steps=[],disabled=false,onSelect,onRetry,onPause,onResume}:TraceReceiptProps){
+ const [expanded,setExpanded]=useState<string|null>(null),[requested,setRequested]=useState("")
+ useEffect(()=>setRequested(""),[steps])
+ const current=steps.find(s=>["error","paused","running"].includes(s.state))
+ const phase=current?.state??(steps.length&&steps.every(s=>s.state==="done")?"done":"idle")
+ const progress=(step:TraceStep)=>step.state==="done"?100:Math.max(0,Math.min(100,Number.isFinite(step.progress)?step.progress!:0))
+ return <section className="ten trace" data-testid="trace" data-phase={phase} data-step={current?steps.indexOf(current):0}>
+ <header className="trace-title"><b>{title}</b><span>{steps.filter(s=>s.state==="done").length}/{steps.length}</span></header>
+ <div className="trace-line">{steps.map((step,i)=><div className="trace-row" data-state={step.state} key={step.id}>
+ <span className="trace-node" aria-label={step.state}>{step.state==="done"?"✓":step.state==="error"?"!":String(i+1).padStart(2,"0")}</span>
+ <div><button type="button" className="trace-name" disabled={disabled} aria-expanded={expanded===step.id} onClick={()=>{setExpanded(v=>v===step.id?null:step.id);onSelect?.(step.id)}}>{step.title}</button><span>{step.detail}</span><div className="trace-progress" role="progressbar" aria-label={step.title} aria-valuenow={progress(step)} aria-valuemin={0} aria-valuemax={100}><i style={{width:progress(step)+"%"}}/></div>{expanded===step.id&&<p className="trace-detail">{step.message??step.state}</p>}</div>
+ <small>{step.state==="waiting"?"":progress(step)+"%"}</small>
+ </div>)}</div>
+ {!steps.length&&<div className="trace-status">No task steps</div>}
+ {current?.message&&<div className="trace-status" role="status">{current.message}</div>}
+ {requested&&<div className="trace-status" role="status">{requested}</div>}
+ {current&&<footer className="ten-footer">{current.state==="error"&&onRetry&&<button className="trace-action" disabled={disabled} onClick={()=>{setRequested("Retry requested · awaiting status update");onRetry(current.id)}}>Retry {current.title}</button>}{current.state==="running"&&onPause&&<button className="trace-action" disabled={disabled} onClick={()=>{setRequested("Pause requested · awaiting status update");onPause(current.id)}}>Pause</button>}{current.state==="paused"&&onResume&&<button className="trace-action" disabled={disabled} onClick={()=>{setRequested("Resume requested · awaiting status update");onResume(current.id)}}>Resume</button>}</footer>}
  </section>
 }

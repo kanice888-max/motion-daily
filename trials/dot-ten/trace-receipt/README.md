@@ -1,30 +1,46 @@
-# Trace Receipt · 2026-12-22 Dot 创意探索
-用分段执行轨迹表达任务失败与恢复：错误停在具体阶段，重试只续跑未完成部分，已完成阶段保持不动。
+# TraceReceipt · core
 
-## 操作
-点击 Run 开始模拟，遇到暂停后点 Retry；Reset 恢复初始状态。
+2026-12-22 新规范复审改版：将业务数据与视觉机制分离，保留已有正式编号、slug 与公开入口。旧版历史可从 Git 查看。
 
-## 灵感与来源
-- [https://developer.apple.com/design/human-interface-guidelines/feedback](https://developer.apple.com/design/human-interface-guidelines/feedback)：参考直接操作和信息反馈原则，未复用参考作品的代码、图像或品牌元素。
-- [Apple Design Principles](https://developer.apple.com/design/human-interface-guidelines/design-principles)：设计以可预览、可撤回的真实操作为核心。
+## 三个实际接入插槽
+部署任务状态、订单履约、文件同步与恢复。
 
-## React / HTML
+## React（第二套业务数据）
 ```tsx
-import { TraceReceipt } from "./TraceReceipt"
-<TraceReceipt />
+import {TraceReceipt} from "./TraceReceipt"
+const props = {"title":"订单履约","steps":[{"id":"paid","title":"付款确认","state":"done"},{"id":"pack","title":"拣货","state":"running","progress":42,"detail":"3 of 7 items"},{"id":"ship","title":"发货","state":"waiting"}]} as Parameters<typeof TraceReceipt>[0]
+<TraceReceipt {...props} onSelect={value => console.log(value)} />
 ```
-普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-trace-receipt></md-dot-trace-receipt>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
+Props 类型由组件导出。业务数据由宿主传入；组件交互发出回调，不发起外部请求。React 详情可切换两套示例数据。
+## 普通 HTML
+```html
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/dot-trace-receipt/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/dot-trace-receipt/embed.js"></script>
+<md-dot-trace-receipt data-props="{&quot;title&quot;:&quot;订单履约&quot;,&quot;steps&quot;:[{&quot;id&quot;:&quot;paid&quot;,&quot;title&quot;:&quot;付款确认&quot;,&quot;state&quot;:&quot;done&quot;},{&quot;id&quot;:&quot;pack&quot;,&quot;title&quot;:&quot;拣货&quot;,&quot;state&quot;:&quot;running&quot;,&quot;progress&quot;:42,&quot;detail&quot;:&quot;3 of 7 items&quot;},{&quot;id&quot;:&quot;ship&quot;,&quot;title&quot;:&quot;发货&quot;,&quot;state&quot;:&quot;waiting&quot;}]}"></md-dot-trace-receipt>
+<script>
+  document.querySelector('md-dot-trace-receipt').addEventListener('trace-select', e => console.log(e.detail.value))
+</script>
+```
+事件：`trace-select`, `trace-retry`, `trace-pause`, `trace-resume`。元素升级后可设置 `element.props = props` 以更换数据并重置，或 `element.setProps(props, false)` 更新已受控的值而不重置。载入 JSON 使用 `data-props`。
+## 主题
+在组件外层覆盖 `--md-surface`、`--md-fg`、`--md-accent`、`--md-border`、`--md-radius`（保留组件自己的默认值）；材质和图片本身随输入数据，不要求与站点主题强制一致。
 
-## Design Review
-初版失败点在进度达到 100 后才回退至 64，改为准确停在 64% 并从该点开始重试；已完成标志不重置，暂停可继续。明确标注模拟且不会真的上传。
+## 参考与复审
+- https://animate-ui.com/docs/primitives
+- https://motion-primitives.com/docs/disclosure
+- https://magicui.design/docs/components/animated-list
+- https://www.cult-ui.com/docs/components/halo-notification
+- https://reactbits.dev/
+- https://www.fancycomponents.dev/components
+- https://linear.app/docs/inbox
+- https://vercel.com/docs/spend-management
 
-测试脚本：[`tests/dot-ten-smoke.py`](../../../tests/dot-ten-smoke.py)。实际检查 React 与 HTML 两种入口、1440px 桌面、390px 移动、直接操作、完成状态与恢复/替代输入。
+参考高频产品槽位、可控状态、原生键盘交互与各库公开目录；独立实现，不搬运源码。历史控件改为数据驱动，详情页和 HTML 使用同一实现。具体视觉、数据与复测见本次测试脚本。
 
-## Design Review · 最新规范复审（2026-12-22）
+## Props / Design Review
 
-- **设计取舍**　将任务管线表现为一张真实状态清单；唯一主动作是运行、暂停、重试。
-- **实际差距**　原版多处状态提示重复，卡片空白和 OK 文案与完成图标重复；Run again 实际只重置。
-- **修改与复测**　纸质小票式清单保留步骤、真实进度百分比及必要状态说明，明确 Simulation，不上传真实文件；Run again 直接重新运行。
-- **验收范围**　查看旧版与新版组件截图，实际运行 React / 普通 HTML，1440、390、320px；鼠标、触屏、键盘及移动端减少动态效果。独立宿主页 560、390、320、260px 检查容器适配与同页多组件样式冲突。未实测原生 Safari / Firefox。复测脚本：[`tests/design-rest.py`](../../../tests/design-rest.py)。
+- **设计取舍与实际差距**：重做任务状态执行轨迹：组件内部假计时器、假失败与假成功全部删除；宿主传入阶段、状态、进度及错误详情。重试是事件，请宿主更新状态。
+- **API 与默认值**：title、steps（id/title/detail/state/progress/message）、onSelect、onRetry、onPause、onResume、disabled。progress 0–100，done 显示100；空态与异常状态可展示。React 示例宿主明确演示状态更新，HTML 只发事件。
+- **轨道判断**：核心 Core 任务状态槽位；保留已完成流程，错误与后续动作绑定具体步骤。
+- **复测**：双业务数据在真实 React 及普通 HTML 页面操作；独立宿主 540/390/320/260px、减少动态效果、主题变量覆盖、键盘及触屏。见 [reusable-catalog-smoke.py](../../../tests/reusable-catalog-smoke.py) 与 [reusable-gestures.py](../../../tests/reusable-gestures.py) 手势回调脚本。未验证原生 Safari / Firefox。

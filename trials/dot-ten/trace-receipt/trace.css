@@ -25,3 +25,11 @@
 @media(max-width:320px){.ten.trace{padding:14px}}
 .ten.trace{container-type:inline-size}
 @container(max-width:250px){.trace-title b{font-size:28px}.trace-row{grid-template-columns:30px minmax(0,1fr) 29px;gap:7px}.trace-row>div{grid-template-columns:minmax(0,1fr)}.trace-row>div>span{grid-column:1;line-height:1}.trace-line:before{left:14px}}
+.trace-name{border:0;background:none;color:inherit;padding:0;text-align:left;font-weight:650!important;overflow-wrap:anywhere;cursor:pointer}
+.trace-detail{grid-column:1/-1;margin:4px 0 0;font-size:12px;color:inherit;overflow-wrap:anywhere}
+.trace-name:focus-visible{outline:2px solid var(--md-accent,#397d52)}
+.ten.trace{font-family:inherit;background:var(--md-surface,#faf9f1);color:var(--md-fg,#222c28);border-color:var(--md-border,#d6d8ce);border-radius:var(--md-radius,2px)}
+.trace-title span,.trace-row>div>span,.trace-row>small,.trace-status{color:var(--md-fg,#4d625b)}
+.trace-progress i,.trace-row[data-state=done] .trace-node,.trace-action{background:var(--md-accent,#397d52);color:var(--md-on-accent,#fff)}
+.trace-title b{font:650 24px/1.1 inherit;font-family:inherit;font-size:24px;font-weight:650}
+.trace[data-phase=error] .trace-status,.trace-row[data-state=error]>small{color:var(--md-error-fg,var(--md-fg,#9b3c2c))}

@@ -30,3 +30,8 @@
 .loom-tools button:focus-visible{outline:2px solid #ff602f;outline-offset:2px}
 @container(max-width:300px){.loom-tools{gap:4px;padding:4px}.loom-tools button{padding:7px 6px;font-size:11px}.loom-type,.loom-ghost-measure{font-size:clamp(22px,11.5cqw,57px)}}
 @media(prefers-reduced-motion:reduce){.loom *{transition:none!important;animation:none!important}}
+.loom{font-family:inherit;color:var(--md-fg,#f7f7f1)}
+.loom-poster,.loom-tools{background:var(--md-surface,#18191d);border-color:var(--md-border,#353740);border-radius:var(--md-radius,8px);color:var(--md-fg,#f7f7f1)}
+.loom-top,.loom-top>strong,.loom-type.italic,.loom-tools button{color:var(--md-fg,#f7f7f1)}
+.loom-ruler{border-color:var(--md-accent,#a9b7ff)}.loom-ruler span,.loom-segment button[aria-pressed=true]{background:var(--md-accent,#aebaff);color:var(--md-on-accent,#1b2350)}
+.loom-word{max-width:100%;overflow:hidden;text-overflow:ellipsis}
