@@ -3,5 +3,5 @@
     "target": "ES2022", "jsx": "react-jsx", "module": "ESNext",
     "moduleResolution": "Bundler", "strict": true, "skipLibCheck": true
   },
-  "include": ["components"]
+  "include": ["components", "trials/dot-check"]
 }

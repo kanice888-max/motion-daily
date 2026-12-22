@@ -23,6 +23,8 @@ for(const c of catalog){
   await writeFile(dest+"/index.html",page(c,false))
 }
 await writeFile("dist/index.html",page(catalog[0],true))
+// Isolated Dot trial; intentionally outside the daily catalog.
+await import("./trials/dot-check/build.mjs")
 
 function page(c, home){
  const prefix=home?"./":"../"
