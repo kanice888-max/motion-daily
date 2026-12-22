@@ -8,7 +8,7 @@ const catalog = JSON.parse(await readFile("catalog.json","utf8")).map(c=>({...c,
 const library=group=>catalog.filter(c=>c.collection===group)
 const homePath=group=>group==="dot"?"":"muse/"
 const batch=JSON.parse(await readFile("trials/dot-ten/manifest.json","utf8"))
-const trials = [...JSON.parse(await readFile("trials.json","utf8")),...batch].map(c=>({...c,collection:c.collection??"dot",trial:true}))
+const trials = JSON.parse(await readFile("trials.json","utf8")).map(c=>({...c,collection:c.collection??"dot",trial:true}))
 const entries = [...catalog,...trials]
 const github="https://github.com/kanice888-max/motion-daily"
 const host="https://kanice888-max.github.io/motion-daily/"
@@ -16,7 +16,17 @@ const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll
 const no=c=>{const items=c.trial?trials.filter(t=>t.collection===c.collection&&t.batch===c.batch):library(c.collection);return String(c.trial?items.indexOf(c)+1:items.length-items.indexOf(c)).padStart(3,"0")}
 const location=c=>c.trial?"trials/"+c.slug:c.slug
 // One-time owner-approved promotion of the December 22 experiments.
-const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-check-2"],"muse-gear-dial":["muse","muse-gear-dial"]}
+const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-check-2"],"muse-gear-dial":["muse","muse-gear-dial"],
+ "dot-paragraph-loom":["dot","dot-paragraph-loom"],
+ "dot-sweep-select":["dot","dot-sweep-select"],
+ "dot-rail-atlas":["dot","dot-rail-atlas"],
+ "dot-peel-ticket":["dot","dot-peel-ticket"],
+ "dot-proof-lens":["dot","dot-proof-lens"],
+ "dot-light-rake":["dot","dot-light-rake"],
+ "dot-orbit-order":["dot","dot-orbit-order"],
+ "dot-depth-chronicle":["dot","dot-depth-chronicle"],
+ "dot-trace-receipt":["dot","dot-trace-receipt"],
+ "dot-range-echo":["dot","dot-range-echo"]}
 const sourcePath=c=>c.batch==="dot-ten"?"trials/dot-ten/"+c.slug.slice(4):c.trial?"trials/"+c.slug:c.promotedFrom?"trials/"+c.promotedFrom:"components/"+c.category+"/"+c.slug
 const daily=catalog.filter(c=>!c.promotedFrom)
 if(catalog.some(c=>c.promotedFrom&&(c.date!=="2026-12-22"||promotions[c.slug]?.[0]!==c.collection||promotions[c.slug]?.[1]!==c.promotedFrom)))throw Error("Unapproved trial promotion")
@@ -71,7 +81,7 @@ for(const group of Object.keys(collections)){
 function page(c,mode,group=c?.collection??"dot",legacy=false){
  const exploration=mode==="explorations",home=mode==="home"||exploration,html=mode==="html"
  const prefix=exploration?"../../":home?(group==="dot"?"./":"../"):(c.trial||legacy)?"../../":"../"
- const current=(exploration||c?.batch==="dot-ten")?trials.filter(t=>t.batch==="dot-ten"):library(group)
+ const current=exploration?batch.map(x=>catalog.find(c=>c.slug===x.slug)).filter(Boolean):library(group)
  const groupTrials=trials.filter(t=>t.collection===group&&!t.batch)
  const url=c?prefix+location(c)+"/":""
  const source=c?github+"/tree/main/"+sourcePath(c):github
@@ -83,17 +93,16 @@ ${c.element}`:""
  const buttons=[["","全部分类"],...Object.entries(categories)].map(([id,name])=>{
    const count=id?current.filter(x=>x.category===id).length:current.length
    const content=`<span>${name}</span><small>${count}</small>`
-   const categoryHome=c?.batch==="dot-ten"?"trials/dot-ten/":homePath(group)
+   const categoryHome=homePath(group)
    return home?`<button type="button" class="category-tab" data-category="${id}" aria-pressed="${!id}" aria-controls="archive">${content}</button>`:`<a class="category-tab" href="${prefix}${categoryHome}${id?"?category="+id:""}#archive"${id===c?.category?' aria-current="true"':""}>${content}</a>`
  }).join("")
- const batchLink=group==="dot"?`<div class="trial-nav"><div class="side-title">EXPLORATIONS <span>创意探索</span></div><a class="exploration-link" href="${prefix}trials/dot-ten/"${exploration?' aria-current="page"':""}>十类原创探索 <span>10 ↗</span></a></div>`:""
- const sidebar=`<aside class="sidebar"><div class="side-title">CATEGORIES <span>分类</span></div><nav class="category-tabs" aria-label="作品分类">${buttons}</nav>${groupTrials.length?`<div class="trial-nav"><div class="side-title">TRIALS <span>隔离试验</span></div>${groupTrials.map(t=>`<a class="trial-link" href="${prefix}${location(t)}/"${t===c?' aria-current="page"':""}>${esc(t.title)} <span>↗</span></a>`).join("")}</div>`:""}${batchLink}</aside>`
- const gallery=home?`<section id="archive" class="gallery" aria-label="${exploration?"十类原创探索":collections[group]+" 作品演示"}">
- <h1 class="visually-hidden">${exploration?"十类原创探索":collections[group]+" 作品库"}</h1>
+ const sidebar=`<aside class="sidebar"><div class="side-title">CATEGORIES <span>分类</span></div><nav class="category-tabs" aria-label="作品分类">${buttons}</nav>${groupTrials.length?`<div class="trial-nav"><div class="side-title">TRIALS <span>隔离试验</span></div>${groupTrials.map(t=>`<a class="trial-link" href="${prefix}${location(t)}/"${t===c?' aria-current="page"':""}>${esc(t.title)} <span>↗</span></a>`).join("")}</div>`:""}</aside>`
+ const gallery=home?`<section id="archive" class="gallery" aria-label="${exploration?"十类原创作品":collections[group]+" 作品演示"}">
+ <h1 class="visually-hidden">${exploration?"十类原创作品":collections[group]+" 作品库"}</h1>
  ${current.map(x=>{
    const parts=x.title.split(" "),last=parts.pop(),link=prefix+location(x)+"/",query="?v="+x.assetVersion
    return `<article id="work-${x.slug}" class="site-hero gallery-item" data-group="${x.category}">
-   <div class="hero-copy"><div class="site-tag">${exploration?"EXPLORATION":"COMPONENT"} / ${no(x)}　·　${categories[x.category]}</div><h2><a href="${link}">${esc(parts.join(" "))} <em>${esc(last)}</em></a></h2><p class="hero-description">${esc(x.description)}</p><div class="site-links"><a class="site-btn" href="${link}">查看组件 ↗</a></div></div>
+   <div class="hero-copy"><div class="site-tag">COMPONENT / ${no(x)}　·　${categories[x.category]}</div><h2><a href="${link}">${esc(parts.join(" "))} <em>${esc(last)}</em></a></h2><p class="hero-description">${esc(x.description)}</p><div class="site-links"><a class="site-btn" href="${link}">查看组件 ↗</a></div></div>
    <div class="site-stage"><div class="gallery-demo" data-css="${link}embed.css${query}" data-js="${link}embed.js${query}" aria-busy="true"><span class="demo-loading" role="status">加载演示…</span>${x.element}</div><p class="site-hint">${esc(x.hint)}</p></div></article>`
  }).join("")}
  <p id="archive-empty" class="site-muted gallery-empty"${current.length?" hidden":""}>此分类暂时没有作品。</p></section>`:""
@@ -110,9 +119,9 @@ ${c.element}`:""
  const mount=html&&c?c.element:""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(exploration?"Dot · 十类原创探索":home?collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(exploration?"Dot · 十类原创作品":home?collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
 ${siteStyle}${!home&&c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
-<body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}"><i aria-hidden="true"></i>Motion Daily</a><nav class="header-nav" aria-label="站点导航">${home?"":`<a class="back-library" href="${prefix}${c?.batch==="dot-ten"?"trials/dot-ten/":homePath(group)}#archive">返回作品库</a>`}<a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
+<body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}"><i aria-hidden="true"></i>Motion Daily</a><nav class="header-nav" aria-label="站点导航">${home?"":`<a class="back-library" href="${prefix}${homePath(group)}#archive">返回作品库</a>`}<a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
 ${collectionNav}<div class="site-layout">${sidebar}<main class="site-main">
 ${home?gallery:c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":home?"LATEST":"COMPONENT"} / ${no(c)}　·　${categories[c.category]}${html?" · HTML":""}</div>
 <h1>${esc(parts.join(" "))} <em>${esc(last)}</em></h1><p class="hero-description">${esc(c.description)}</p>

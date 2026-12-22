@@ -15,7 +15,7 @@ import { DepthChronicle } from "./DepthChronicle"
 ```
 普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-depth-chronicle></md-dot-depth-chronicle>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件属于十类试验批次，非正式每日发行。
+本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
 
 ## Design Review
 基于实际章节偏移计算连续深度，避免章节宽度变化导致进度不同步；移动 HTML 版发现自定义元素内在宽度导致整页溢出，已将包装器最小宽度归零并限制滚动容器宽度。章节用原生水平滚动，避免与页面垂直滚动争夺手势。

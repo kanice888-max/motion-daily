@@ -11,12 +11,13 @@ with sync_playwright() as p:
   page.goto(base,wait_until='networkidle')
   tabs=page.locator('.collection-tab')
   assert tabs.count()==2 and tabs.nth(0).get_attribute('aria-current')=='page'
-  assert page.locator('.gallery-item').count()==3
-  assert page.locator('.gallery-item:visible').count()==3
+  assert page.locator('.gallery-item').count()==13
+  assert page.locator('.gallery-item:visible').count()==13
   assert page.locator('.archive-item,#usage').count()==0
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert page.locator('.gallery-item').evaluate_all('els=>els.every((e,i)=>!i||e.getBoundingClientRect().top>=els[i-1].getBoundingClientRect().bottom-1)')
   frame=page.locator('#work-frame-shift')
+  frame.scroll_into_view_if_needed()
   frame.locator('.md-frame').wait_for()
   frame.locator('.md-frame-opt').nth(2).click()
   assert frame.locator('.md-frame').get_attribute('data-ratio')=='4:5'
@@ -40,18 +41,18 @@ with sync_playwright() as p:
   if width==1440 and '--screenshots' in argv:page.screenshot(path='/tmp/gallery-scrolled.png')
   if width==390 and '--screenshots' in argv:page.screenshot(path='/tmp/gallery-phone.png',full_page=True)
   page.locator('[data-category=cards]').click()
-  assert page.locator('.gallery-item:visible').count()==1 and tuck.is_visible()
+  assert page.locator('.gallery-item:visible').count()==2 and tuck.is_visible()
   page.locator('[data-category=type]').click()
-  assert page.locator('.gallery-item:visible').count()==0 and page.locator('#archive-empty').is_visible()
+  assert page.locator('.gallery-item:visible').count()==1 and not page.locator('#archive-empty').is_visible()
   page.locator('[data-category=""]').click()
-  assert page.locator('.gallery-item:visible').count()==3
+  assert page.locator('.gallery-item:visible').count()==13
   tuck.get_by_role('link',name='查看组件 ↗').click()
   page.wait_for_url('**/tuck-card/')
   assert page.locator('#usage').count()==1
   assert page.locator('.gallery-item,.archive-item').count()==0
   page.locator('.category-tab[href*="category=media"]').click()
   page.wait_for_url('**/?category=media#archive')
-  assert page.locator('.gallery-item:visible').count()==1 and frame.is_visible()
+  assert page.locator('.gallery-item:visible').count()==2 and frame.is_visible()
   tabs.nth(1).click()
   page.wait_for_url('**/muse/')
   assert tabs.nth(1).get_attribute('aria-current')=='page'

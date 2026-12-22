@@ -15,7 +15,7 @@ import { TraceReceipt } from "./TraceReceipt"
 ```
 普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-trace-receipt></md-dot-trace-receipt>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件属于十类试验批次，非正式每日发行。
+本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
 
 ## Design Review
 初版失败点在进度达到 100 后才回退至 64，改为准确停在 64% 并从该点开始重试；已完成标志不重置，暂停可继续。明确标注模拟且不会真的上传。

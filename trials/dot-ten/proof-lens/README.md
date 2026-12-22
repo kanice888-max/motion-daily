@@ -15,7 +15,7 @@ import { ProofLens } from "./ProofLens"
 ```
 普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-proof-lens></md-dot-proof-lens>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件属于十类试验批次，非正式每日发行。
+本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
 
 ## Design Review
 初稿山形图与旧作 Frame Shift 视觉过近，改为全新手写几何建筑静物与花器，两个颜色版本共享相同图形坐标；触屏拖动后立即扩大半径也能可靠触发。

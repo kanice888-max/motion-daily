@@ -73,7 +73,7 @@ with sync_playwright() as p:
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   for item,name in zip(manifest,names):
    for suffix in ('','demo.html'):
-    url=base+'trials/'+item['slug']+'/'+suffix
+    url=base+item['slug']+'/'+suffix
     assert page.goto(url,wait_until='networkidle').status==200,url
     w=page.get_by_test_id(name);w.wait_for()
     assert page.evaluate('document.documentElement.scrollWidth')<=width+1,(name,width,page.evaluate('document.documentElement.scrollWidth'))
@@ -83,6 +83,11 @@ with sync_playwright() as p:
     if not suffix:w.screenshot(path=str(shots/(name+('-mobile' if mobile else '-desktop')+'-final.png')))
     assert page.evaluate('document.documentElement.scrollWidth')<=width+1,(name,width,page.evaluate('document.documentElement.scrollWidth'))
     print('PASS',width,item['slug'],suffix or 'React')
+  # Compatibility aliases remain playable after graduation; no duplicate entries.
+  for item,name in zip(manifest,names):
+   assert page.goto(base+'trials/'+item['slug']+'/',wait_until='networkidle').status==200
+   page.get_by_test_id(name).wait_for()
+   assert page.locator('#usage').count()==1
   # Continuous gallery: all categories are independent; detail is in a separate page.
   assert page.goto(base+'trials/dot-ten/',wait_until='networkidle').status==200
   assert page.locator('.gallery-item').count()==10

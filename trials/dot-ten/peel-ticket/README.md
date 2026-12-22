@@ -15,7 +15,7 @@ import { PeelTicket } from "./PeelTicket"
 ```
 普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-peel-ticket></md-dot-peel-ticket>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件属于十类试验批次，非正式每日发行。
+本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
 
 ## Design Review
 初始部分露出金额导致数字截断，改为完全闭合的票面；交互中受真实遮挡逐层露出，完全打开后所有费用行清晰；增加 Home/End 到完整闭合和完全展开。

@@ -15,7 +15,7 @@ import { RailAtlas } from "./RailAtlas"
 ```
 普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-rail-atlas></md-dot-rail-atlas>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件属于十类试验批次，非正式每日发行。
+本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
 
 ## Design Review
 窄分区在横向展开过程中保留竖排名称、序号和邻接顺序；轨道指示与选中分区同步，避免让邻区消失。移动端检查窄轨尺寸。
