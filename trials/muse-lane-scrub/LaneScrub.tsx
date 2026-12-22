@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react"
 import "./lane-scrub.css"
 
 export interface LaneScrubFrame {
@@ -60,6 +60,15 @@ export function LaneScrub({
   const [inner, setInner] = useState(() => clamp(defaultValue, 0, duration))
   const time = clamp(value ?? inner, 0, duration)
   const [lane, setLane] = useState<number | null>(null)
+  // One-time first-use hint: shown briefly, dismissed by the first touch/key.
+  // It never changes the value and never fires a callback.
+  const [showHint, setShowHint] = useState(true)
+  useEffect(() => {
+    if (!showHint) return
+    const timer = window.setTimeout(() => setShowHint(false), 4000)
+    return () => window.clearTimeout(timer)
+  }, [showHint])
+  const dismissHint = useCallback(() => setShowHint(false), [])
   const drag = useRef<{ pointerId: number; lastX: number; time: number } | null>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const callbacks = useRef({ onChange, onScrubEnd })
@@ -91,6 +100,7 @@ export function LaneScrub({
   }
 
   const onPointerDown = (event: ReactPointerEvent) => {
+    dismissHint()
     if ((event.target as HTMLElement).closest("button")) return
     drag.current = { pointerId: event.pointerId, lastX: event.clientX, time }
     setLane(laneAt(event.clientY))
@@ -117,6 +127,7 @@ export function LaneScrub({
   }
 
   const onKeyDown = (event: React.KeyboardEvent) => {
+    dismissHint()
     const step = event.shiftKey ? 0.1 : 1
     let next: number | null = null
     if (event.key === "ArrowRight") next = time + step
@@ -164,7 +175,7 @@ export function LaneScrub({
           {LANES.map((item, index) => (
             <div key={item.name} className={`md-ls__lane${index === lane ? " is-active" : ""}`}>
               <i className="md-ls__ticks" style={{ backgroundSize: `${[10, 18, 32, 56][index]}px 100%` }} />
-              <span>{item.name} ×{item.rate}</span>
+              <span className="md-ls__lane-label">{item.name} ×{item.rate}</span>
             </div>
           ))}
         </div>
@@ -173,6 +184,9 @@ export function LaneScrub({
           <span>/ {formatLaneTime(duration)}</span>
           {lane !== null ? <em>×{LANES[lane].rate}</em> : null}
         </div>
+        {showHint ? (
+          <span className="md-ls__hint" aria-hidden="true">左右拖动定位 · 上细下快</span>
+        ) : null}
       </div>
 
       <div
@@ -206,6 +220,7 @@ export function LaneScrub({
               aria-label={`跳到 ${formatLaneTime(frame.time)} ${frame.label}`}
               data-label={frame.label}
               onClick={() => {
+                dismissHint()
                 const final = commit(frame.time, 1, false)
                 callbacks.current.onScrubEnd?.(final)
               }}

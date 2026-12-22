@@ -24,14 +24,15 @@
     "date": "2026-12-22",
     "description": "任务卡被两条弹性牵引带拴住：拉动方向决定动作，距离与松手速度决定力度，松手前实时预览结果。",
     "hint": "向四边拖动或甩出卡片；也可以聚焦后用方向键，Shift 加方向键为强力度。",
-    "react": "<TetherTriage label=\"任务分诊\" onDecision={d => console.log(d)} />",
+    "react": "<TetherTriage items={items} label=\"任务分诊\" onDecision={d => console.log(d)} />",
     "element": "<md-muse-tether-triage label=\"任务分诊\"></md-muse-tether-triage>",
     "tags": [
       "手势分诊",
       "速度反馈",
       "弹簧物理",
       "触控"
-    ]
+    ],
+    "track": "original"
   },
   {
     "slug": "tuck-card",
@@ -84,7 +85,8 @@
       "变速",
       "惯性"
     ],
-    "promotedFrom": "muse-gear-dial"
+    "promotedFrom": "muse-gear-dial",
+    "track": "original"
   },
   {
     "slug": "dot-paragraph-loom",
@@ -280,14 +282,15 @@
     "date": "2026-12-22",
     "description": "一条总量条，拖把手在相邻色块间转移份额：色块如果冻般挤压回弹、数字滚动、过刻度有顿挫，总额永远守恒。",
     "hint": "拖动把手重新分配；双击把手让相邻两段平分，聚焦把手后用方向键微调。",
-    "react": "<SplitBar total={360} onChange={c => console.log(c)} />",
+    "react": "<SplitBar total={360} people={people} onChange={c => console.log(c)} />",
     "element": "<md-muse-split-bar total=\"360\"></md-muse-split-bar>",
     "tags": [
       "份额分配",
       "果冻挤压",
       "总额守恒"
     ],
-    "promotedFrom": "muse-split-bar"
+    "promotedFrom": "muse-split-bar",
+    "track": "original"
   },
   {
     "slug": "muse-bead-count",
@@ -297,14 +300,15 @@
     "date": "2026-12-22",
     "description": "算盘式计数器：把珠子拨到左边计数，拖动时邻珠被肩膀挤开，甩出去的珠子带着速度撞进珠串、整排跟着抖。",
     "hint": "拖动或甩动珠子到左边计数；点一下翻过去，聚焦后用左右方向键。",
-    "react": "<BeadCount onChange={c => console.log(c)} />",
+    "react": "<BeadCount rows={rows} onChange={c => console.log(c)} />",
     "element": "<md-muse-bead-count></md-muse-bead-count>",
     "tags": [
       "计数器",
       "碰撞",
       "甩动"
     ],
-    "promotedFrom": "muse-bead-count"
+    "promotedFrom": "muse-bead-count",
+    "track": "core"
   },
   {
     "slug": "muse-seat-ribbon",
@@ -314,13 +318,14 @@
     "date": "2026-12-22",
     "description": "影院选座先选人数，点任意座位即预览一整条连座丝带：自动避开孤座、连座合并成一条，确认后锁定并倒计时。",
     "hint": "先选人数，再点任意座位预览连座（再点一次或按确认选座锁定）；方向键移动焦点。",
-    "react": "<SeatRibbon defaultParty={2} onChange={c => console.log(c)} />",
-    "element": "<md-muse-seat-ribbon party=\"2\"></md-muse-seat-ribbon>",
+    "react": "<SeatRibbon rows={rows} title=\"星际漫游\" venue=\"万达影城（海岸城店）· 3号厅 IMAX\" defaultParty={2} onChange={c => console.log(c)} />",
+    "element": "<md-muse-seat-ribbon title=\"星际漫游\" venue=\"万达影城（海岸城店）· 3号厅 IMAX\" party=\"2\" rows='[{\"label\":\"A\",\"seats\":14,\"price\":39,\"taken\":[5,6,9]},{\"label\":\"B\",\"seats\":14,\"price\":39,\"taken\":[7,8]},{\"label\":\"C\",\"seats\":14,\"price\":45,\"taken\":[6,7,8,9]},{\"label\":\"D\",\"seats\":14,\"price\":45,\"taken\":[3,10]},{\"label\":\"E\",\"seats\":14,\"price\":49,\"taken\":[7]},{\"label\":\"F\",\"seats\":14,\"price\":49,\"taken\":[1,2,12,13]}]'></md-muse-seat-ribbon>",
     "tags": [
       "选座",
       "连座",
       "孤座预警"
     ],
-    "promotedFrom": "muse-seat-ribbon"
+    "promotedFrom": "muse-seat-ribbon",
+    "track": "original"
   }
 ]

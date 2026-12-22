@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import "./tether-triage.css"
 
 export type TetherAction = "archive" | "snooze" | "pin" | "later"
@@ -21,17 +21,19 @@ export interface TetherDecision {
 }
 
 export interface TetherTriageProps {
-  items?: TetherItem[]
+  /** Queue to triage. Pass an empty array for the explicit empty state. */
+  items: TetherItem[]
   label?: string
+  /** Scoped CSS-variable overrides, e.g. `{ "--mdt-bg": "#fff" }`. */
+  style?: CSSProperties
   onDecision?: (decision: TetherDecision) => void
+  /** Fired when the last item is decided, with the full decision list. */
+  onComplete?: (decisions: TetherDecision[]) => void
+  /** Fired when the user undoes a decision, so host state can roll back. */
+  onUndo?: (decision: TetherDecision) => void
+  /** Fired on reset / reload request; host may refill `items` in response. */
+  onReset?: () => void
 }
-
-const DEFAULT_ITEMS: TetherItem[] = [
-  { id: "brief", title: "确认首页主视觉终稿", meta: "设计评审 · 今天 16:00 前", tag: "待确认" },
-  { id: "invoice", title: "整理本月报销单据", meta: "财务 · 3 张发票待归类", tag: "行政" },
-  { id: "call", title: "回电确认周四的访谈", meta: "访谈对象已回复两个时间", tag: "沟通" },
-  { id: "notes", title: "把灵感碎片归到案例库", meta: "12 条截图与链接未整理", tag: "收集箱" },
-]
 
 const ACTIONS: Record<TetherAction, { name: string; verb: string; hint: string }> = {
   archive: { name: "归档", verb: "已归档", hint: "←" },
@@ -65,11 +67,11 @@ function decisionLabel(action: TetherAction, magnitude: 1 | 2 | 3): string {
 
 interface Sample { x: number; y: number; t: number }
 
-export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", onDecision }: TetherTriageProps) {
+export function TetherTriage({ items, label = "任务分诊", style, onDecision, onComplete, onUndo, onReset }: TetherTriageProps) {
   const [index, setIndex] = useState(0)
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [phase, setPhase] = useState<"idle" | "drag" | "return" | "exit">("idle")
-  const [status, setStatus] = useState("拉动卡片，松手前先看牵引线给出的结果。")
+  const [status, setStatus] = useState("")
   const [history, setHistory] = useState<TetherDecision[]>([])
   const [stage, setStage] = useState({ w: 480, h: 340 })
   const stageRef = useRef<HTMLDivElement>(null)
@@ -88,6 +90,15 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     [],
   )
+
+  useEffect(() => {
+    if (items.length === 0 && (index !== 0 || history.length !== 0)) {
+      setIndex(0)
+      setHistory([])
+      setPos({ x: 0, y: 0 })
+      setPhase("idle")
+    }
+  }, [items.length, index, history.length])
 
   const item = items[index]
   const preview = phase === "drag" || phase === "return" ? actionFor(pos.x, pos.y) : null
@@ -132,12 +143,14 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
       label: decisionLabel(action, magnitude),
     }
     const finish = () => {
-      setHistory(h => [...h, decision])
+      const nextHistory = [...history, decision]
+      setHistory(nextHistory)
       setIndex(i => i + 1)
       setPos({ x: 0, y: 0 })
       setPhase("idle")
       setStatus(`${item.title}：${decision.label}。`)
       onDecision?.(decision)
+      if (index >= items.length - 1) onComplete?.(nextHistory)
     }
     if (reduced) { finish(); return }
     setPhase("exit")
@@ -158,7 +171,7 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
       frame.current = requestAnimationFrame(tick)
     }
     frame.current = requestAnimationFrame(tick)
-  }, [item, onDecision, phase, reduced])
+  }, [item, index, items.length, history, onDecision, onComplete, phase, reduced])
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!item || phase === "exit") return
@@ -224,11 +237,13 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
   const undo = () => {
     if (!history.length || phase === "exit") return
     stopFrame()
+    const undone = history[history.length - 1]
     setHistory(h => h.slice(0, -1))
     setIndex(i => Math.max(0, i - 1))
     setPos({ x: 0, y: 0 })
     setPhase("idle")
     setStatus("已撤销上一项决定。")
+    onUndo?.(undone)
   }
 
   const reset = () => {
@@ -237,13 +252,14 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
     setIndex(0)
     setPos({ x: 0, y: 0 })
     setPhase("idle")
-    setStatus("队列已重置。")
+    setStatus(items.length ? "队列已重置。" : "")
+    onReset?.()
   }
 
   const rotate = Math.max(-9, Math.min(9, pos.x * 0.045))
   // Dual elastic bands from the stage's side anchors to the card's edges:
   // the trailing band stretches taut, the leading band sags slack.
-  const cardHalf = Math.min(318, stage.w * 0.76) / 2
+  const cardHalf = Math.min(300, stage.w * 0.68) / 2
   const cy = stage.h / 2 + pos.y
   const leftEdge = stage.w / 2 + pos.x - cardHalf
   const rightEdge = stage.w / 2 + pos.x + cardHalf
@@ -260,15 +276,15 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
   const rightBand = band(stage.w - 14, rightEdge)
 
   return (
-    <section className="md-tether" aria-label={label} data-preview={preview ?? "none"}>
+    <section className="md-tether" aria-label={label} data-preview={preview ?? "none"} style={style}>
       <div className="md-tether__head">
-        <span aria-hidden="true">{Math.min(index + 1, items.length)} / {items.length}</span>
+        <span aria-label={items.length ? `第 ${Math.min(index + 1, items.length)} 项，共 ${items.length} 项` : "队列为空"}>{items.length ? `${Math.min(index + 1, items.length)} / ${items.length}` : "0 / 0"}</span>
       </div>
 
       <div className="md-tether__stage" ref={stageRef}>
         {(Object.keys(ACTIONS) as TetherAction[]).map(action => (
-          <span key={action} className={`md-tether__edge md-tether__edge--${action}${preview === action ? " is-on" : ""}`}>
-            {ACTIONS[action].hint} {ACTIONS[action].name}
+          <span key={action} aria-hidden="true" className={`md-tether__edge md-tether__edge--${action}${preview === action ? " is-on" : ""}`}>
+            {ACTIONS[action].hint}
           </span>
         ))}
         <svg className="md-tether__line" viewBox={`0 0 ${stage.w} ${stage.h}`} aria-hidden="true">
@@ -302,8 +318,14 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
             <small>{item.meta}</small>
             <span className="md-tether__grip" aria-hidden="true"><i /><i /><i /></span>
           </div>
+        ) : items.length === 0 ? (
+          <div className="md-tether__done" role="status">
+            <strong>队列为空</strong>
+            <small>暂无待分诊项</small>
+            {onReset ? <button type="button" onClick={reset}>重新加载队列</button> : null}
+          </div>
         ) : (
-          <div className="md-tether__done">
+          <div className="md-tether__done" role="status">
             <strong>队列清空</strong>
             <small>{history.length} 项决定已记录</small>
             <button type="button" onClick={reset}>再来一轮</button>
@@ -312,16 +334,20 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
       </div>
 
       <div className="md-tether__readout" aria-live="polite">
-        <span className="md-tether__meter" aria-hidden="true">
-          <i style={{ transform: `scaleX(${preview ? Math.max(0.12, tension) : 0})` }} />
-        </span>
-        <p>
-          {preview
-            ? distance >= COMMIT_AT
-              ? `松手：${decisionLabel(preview, previewMagnitude)}`
-              : `继续拉：${decisionLabel(preview, previewMagnitude)}（或快速甩出）`
-            : status}
-        </p>
+        {preview || status ? (
+          <>
+            <span className="md-tether__meter" aria-hidden="true">
+              <i style={{ transform: `scaleX(${preview ? Math.max(0.12, tension) : 0})` }} />
+            </span>
+            <p>
+              {preview
+                ? distance >= COMMIT_AT
+                  ? `松手：${decisionLabel(preview, previewMagnitude)}`
+                  : `继续拉：${decisionLabel(preview, previewMagnitude)}（或快速甩出）`
+                : status}
+            </p>
+          </>
+        ) : null}
       </div>
 
       <div className="md-tether__controls">
