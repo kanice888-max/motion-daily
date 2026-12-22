@@ -39,6 +39,10 @@ for(const c of entries){
   for(const file of ["demo","embed"]){
     await build({entryPoints:[src+"/"+file+".tsx"],outfile:dest+"/"+file+".js",bundle:true,format:"iife",target:"es2020",minify:true,jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},legalComments:"eof",loader:{".svg":"dataurl",".woff2":"dataurl",".webp":"dataurl",".png":"dataurl"}})
   }
+  if(c.trial){
+    const bundle=await Promise.all(["demo.css","demo.js","embed.css","embed.js"].map(file=>readFile(dest+"/"+file)))
+    c.assetVersion=fingerprint(Buffer.concat(bundle))
+  }
   await writeFile(dest+"/index.html",page(c,"detail"))
   await writeFile(dest+"/demo.html",page(c,"html"))
 }
@@ -55,9 +59,10 @@ function page(c,mode,group=c?.collection??"dot"){
  const groupTrials=trials.filter(t=>t.collection===group)
  const url=c?prefix+location(c)+"/":""
  const source=c?github+"/tree/main/"+sourcePath(c):github
+ const assetQuery=c?.assetVersion?"?v="+c.assetVersion:""
  const collectionNav=`<nav class="collection-nav" aria-label="作品库">${Object.entries(collections).map(([id,name])=>`<a class="collection-tab" href="${prefix}${homePath(id)}"${id===group?' aria-current="page"':""}><span>${name}</span><small>${String(library(id).length).padStart(2,"0")} 作品</small></a>`).join("")}</nav>`
- const embed=c?`<link rel="stylesheet" href="${host}${location(c)}/embed.css">
-<script defer src="${host}${location(c)}/embed.js"></script>
+ const embed=c?`<link rel="stylesheet" href="${host}${location(c)}/embed.css${assetQuery}">
+<script defer src="${host}${location(c)}/embed.js${assetQuery}"></script>
 ${c.element}`:""
  const buttons=[["","全部分类"],...Object.entries(categories)].map(([id,name])=>{
    const count=id?current.filter(x=>x.category===id).length:current.length
@@ -81,7 +86,7 @@ ${c.element}`:""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
-${siteStyle}${c?`<link rel="stylesheet" href="${assets}.css"><script defer src="${assets}.js"></script>`:""}</head>
+${siteStyle}${c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
 <body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}"><i aria-hidden="true"></i>Motion Daily</a><nav class="header-nav" aria-label="站点导航"><a href="#archive">组件目录</a><a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
 ${collectionNav}<div class="site-layout">${sidebar}<main class="site-main">
 ${c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":home?"LATEST":"COMPONENT"} / ${no(c)}　·　${categories[c.category]}${html?" · HTML":""}</div>

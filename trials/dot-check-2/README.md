@@ -1,6 +1,6 @@
 # Frame Shift · Dot isolated trial 002
 
-用于预览固定图像裁切比例的组件。中心取景框平滑变形，框外暗化保持连续，构图三分线随边界变化；原图不动。此为交互预览，不含图像导出或拖动裁切功能。场景是本次手写原创 SVG。
+用于焦点锁定的构图预览。直接在图像上拖动焦点，切换比例时围绕同一个焦点重新计算裁切范围；边界限制时用虚线牵引表示焦点与裁切中心的偏移。桌面悬停比例可先显示虚线候选框，不提交变更。原图保持稳定。此为交互预览，不含图像导出功能。场景为手写原创 SVG。
 
 灵感与可核实来源（非复制）：
 
@@ -8,6 +8,13 @@
 - [Apple HIG: Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) — 将互斥选项放在等宽组内。
 - [Material 3: Button groups](https://m3.material.io/components/button-groups/overview) — 明确单选状态及关联的控制组。
 - [Apple HIG: Motion](https://developer.apple.com/design/human-interface-guidelines/motion) — 运动传递状态，支持减少动态效果。
+
+## Design Review · revised trial
+
+- 原版问题：只是常规比例切换加平滑过渡，不解决构图变化时主体消失的问题。
+- 改进：将焦点作为固定的交互意图，改变比例时保持焦点坐标，并将裁切框限制在图像边界内。先预览候选轮廓，再确认切换；通过牵引虚线说明为何焦点无法完全居中。焦点可点击/拖拽、键盘方向键微调、Shift 加方向键快速调节、Home 或 Reset focus 恢复默认。
+- 实际 Review：查看初始、悬停、拖拽至边界、确认竖幅的实测截图。第一轮发现状态标签遮挡右上角构图线，已移到画面外的工具区，再次检查角标、构图线和焦点无遮挡；加强了原画面的渐变层次。桌面与移动尺寸检查通过，比例精确、画面不变形，重复操作和减少动态模式正常。真实触屏测试发现拖动后触摸比例标签可能不触发浏览器的原生 click，已加入短距离 touch release 确认并去重事件，重新实测触屏拖动和比例选择通过。移动端 Review 后将 hover 提示替换为 tap 操作提示。
+- 焦点是构图预览锚点，不是自动识别主体；具体输出尺寸为比例预设，并非图像已导出。
 
 ## React + TypeScript
 
@@ -29,7 +36,7 @@ document.querySelector('md-frame-shift').addEventListener('frame-change',event=>
 </script>
 ```
 
-将构建输出的 JS/CSS 复制到相同网站目录即可；无需 React 依赖或额外网络资源。ratio 是初始值，可选 16:9、1:1、4:5。原生单选组支持 Tab 和方向键，系统减少动态时取消过渡。
+将构建输出的 JS/CSS 复制到相同网站目录即可；无需 React 依赖或额外网络资源。ratio 是初始值，可选 16:9、1:1、4:5。原生单选组支持 Tab 和方向键，焦点画布也支持键盘方向键。系统减少动态时取消过渡。
 
 ```sh
 npm ci
@@ -37,3 +44,5 @@ npm run build
 python -m http.server 4173 -d dist
 CHROMIUM_BIN=/path/to/chromium python trials/dot-check-2/smoke.py http://127.0.0.1:4173
 ```
+
+运行共享测试 `tests/trial-review.py` 可验证悬停不提交、拖动焦点、比例切换保持焦点、边界约束及键盘恢复。

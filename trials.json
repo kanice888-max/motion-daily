@@ -1,15 +1,15 @@
 [
   {
     "slug":"dot-check","category":"cards","title":"Tuck Card","date":"2026-12-22",
-    "description":"把归档变成一个有方向的动作。卡片收进槽内时依然可见，撤销时沿原路返回。",
-    "hint":"点击 Archive，再点 Restore。也支持 Tab、Enter、Space。",
+    "description":"拖动便签进入收纳槽，尺寸保持不变，到达阈值才归档；拉住露出的标题即可连续恢复。",
+    "hint":"向下拖动便签归档，向上拉出恢复；也可以点击 Archive / Restore。",
     "react":"<TuckCard />",
     "element":"<md-tuck-card title=\"Field notes\" description=\"A little space for ideas.\"></md-tuck-card>"
   },
   {
     "slug":"dot-check-2","category":"media","title":"Frame Shift","date":"2026-12-22",
-    "description":"在宽幅、方形与竖幅之间切换，取景框沿构图线平滑变形。原画面保持稳定。",
-    "hint":"选择 16:9、1:1 或 4:5；也可使用方向键切换。",
+    "description":"锁定画面中的构图焦点，比例变换围绕焦点展开；临近边界时有牵引提示，悬停可比较其他比例。",
+    "hint":"拖动画面中的焦点，悬停预览比例，点击确认；聚焦画面后使用方向键移动焦点。",
     "react":"<FrameShift initialRatio=\"16:9\" />",
     "element":"<md-frame-shift ratio=\"16:9\"></md-frame-shift>"
   }
