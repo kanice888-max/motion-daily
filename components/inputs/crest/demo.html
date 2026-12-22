@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crest Slider · HTML</title>
+<link rel="stylesheet" href="./embed.css">
+<script defer src="./embed.js"></script>
+<style>
+  body{margin:0;background:#f5f4ee;color:#17191d;font:16px/1.6 Arial,sans-serif}
+  main{width:min(620px,90%);margin:9vh auto}
+  h1{letter-spacing:-.06em;font-size:clamp(34px,7vw,56px);line-height:1;margin:16px 0}
+  md-crest{display:block;margin:28px 0}
+  label,input{font:inherit}input{width:8em;padding:6px 10px;border:1px solid #aaa;border-radius:5px}
+</style>
+<main>
+  <small>MOTION DAILY &nbsp; / &nbsp; HTML</small>
+  <h1>Crest Slider</h1>
+  <p>拖动刻度，或按 Tab 聚焦后使用方向键。快速扫过时，波峰会留下一小段尾迹。</p>
+  <md-crest label="Intensity" value="64"></md-crest>
+  <label>调整标题　<input value="Intensity" maxlength="18"></label>
+</main>
+<script>
+  document.querySelector("input").oninput = e => document.querySelector("md-crest").setAttribute("label",e.target.value)
+</script>
+</html>
