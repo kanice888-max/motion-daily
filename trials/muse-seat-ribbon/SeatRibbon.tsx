@@ -228,6 +228,7 @@ export function SeatRibbon({
           <p className="sr-meta">{showtime} · {cinema}</p>
         </div>
         <div className="sr-party" role="group" aria-label="选择人数">
+          <span className="sr-party-label">人数</span>
           {[1, 2, 3, 4, 5, 6].map(n => (
             <button
               key={n}
@@ -293,7 +294,10 @@ export function SeatRibbon({
       </div>
 
       <div className="sr-legend" aria-hidden="true">
+        <span><i className="sr-dot is-free" />可选</span>
         <span><i className="sr-dot is-taken" />已售</span>
+        <span><i className="sr-dot is-preview" />连座预览</span>
+        <span><i className="sr-dot is-locked" />已锁定</span>
         <span><i className="sr-dot is-orphan" />孤座提醒</span>
       </div>
 

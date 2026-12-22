@@ -8,14 +8,13 @@ type Props = {
   title?: string
   total?: number
   people?: SplitPerson[]
-  defaultAmounts?: number[]
   onChange?: (change: SplitChange) => void
 }
 
 const DEFAULT_PEOPLE: SplitPerson[] = [
-  {id: "me", name: "A", color: "#00a86b"},
-  {id: "lin", name: "B", color: "#ff9f1c"},
-  {id: "zhe", name: "C", color: "#3b6fe0"},
+  {id: "me", name: "A", color: "#2f9e6e"},
+  {id: "lin", name: "B", color: "#f0a832"},
+  {id: "zhe", name: "C", color: "#5b83d6"},
 ]
 const MIN = 20
 const STEP = 5
@@ -37,18 +36,12 @@ function equalSplit(total: number, count: number): number[] {
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, defaultAmounts, onChange}: Props) {
-  const initial = () =>
-    defaultAmounts && defaultAmounts.length === people.length &&
-    defaultAmounts.reduce((a, b) => a + b, 0) === total &&
-    defaultAmounts.every(v => v >= MIN)
-      ? [...defaultAmounts]
-      : equalSplit(total, people.length)
-  const [amounts, setAmounts] = useState<number[]>(initial)
+export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}: Props) {
+  const [amounts, setAmounts] = useState<number[]>(() => equalSplit(total, people.length))
   // Visual amounts chase the logical amounts through an under-damped spring:
   // segments squeeze, bulge and settle like jelly, numbers roll, and the
   // total stays conserved because every transfer is pairwise.
-  const [visual, setVisual] = useState<number[]>(initial)
+  const [visual, setVisual] = useState<number[]>(() => equalSplit(total, people.length))
   const [dragging, setDragging] = useState<number | null>(null)
   const [stretch, setStretch] = useState(0)
   const [detent, setDetent] = useState<{handle: number; tick: number} | null>(null)
@@ -58,7 +51,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, defaultAm
   amountsRef.current = amounts
   const visualRef = useRef(visual)
   const velocityRef = useRef<number[]>(people.map(() => 0))
-  const targetRef = useRef<number[]>(initial())
+  const targetRef = useRef<number[]>(equalSplit(total, people.length))
   const rafRef = useRef<number | null>(null)
   const detentTimer = useRef<number | undefined>(undefined)
 
@@ -206,7 +199,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, defaultAm
   }
 
   useEffect(() => {
-    const next = initial()
+    const next = equalSplit(total, people.length)
     setAmounts(next)
     amountsRef.current = next
     visualRef.current = [...next]
@@ -226,9 +219,9 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, defaultAm
   return (
     <div className="msb-root">
       <div className="msb-head">
-        {title ? <div className="msb-title">{title}</div> : <span />}
+        <div className="msb-title">{title ?? "Split Bar"}</div>
         <div className="msb-total" aria-label={`总量 ${total} 元`}>
-          ¥{total}
+          <span className="msb-total-label">总量</span>¥{total}
         </div>
       </div>
 
@@ -253,7 +246,6 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, defaultAm
             >
               <span className="msb-seg-name">{person.name}</span>
               <span className="msb-seg-amount">¥{Math.round(visual[i])}</span>
-              <span className="msb-seg-pct">{Math.round(pct)}%</span>
             </div>
           )
         })}
@@ -298,8 +290,19 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, defaultAm
         })}
       </div>
 
+      <div className="msb-readouts" aria-hidden="true">
+        {people.map((person, i) => (
+          <div key={person.id} className="msb-readout">
+            <span className="msb-dot" style={{background: person.color}} />
+            <span className="msb-readout-name">{person.name}</span>
+            <span className="msb-readout-amount">¥{amounts[i]}</span>
+            <span className="msb-readout-pct">{Math.round((amounts[i] / total) * 100)}%</span>
+          </div>
+        ))}
+      </div>
 
       <div className="msb-foot">
+        <span className="msb-hint">拖动把手重新分配 · 双击平分 · 总额不变</span>
         <button type="button" className="msb-btn" onClick={() => apply(equalSplit(total, people.length))}>
           平均分配
         </button>
