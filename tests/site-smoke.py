@@ -1,0 +1,66 @@
+"""End-to-end verification of the shared shell with real Chromium."""
+from playwright.sync_api import sync_playwright
+from os import environ
+from sys import argv
+base=argv[1].rstrip('/')+'/'
+paths=['','crest/','crest/demo.html','trials/dot-check/','trials/dot-check/demo.html','trials/dot-check-2/','trials/dot-check-2/demo.html']
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=environ.get('CHROMIUM_BIN'),args=['--no-sandbox'])
+ for width,height in [(1440,900),(1024,768),(390,844),(320,820)]:
+  page=b.new_page(viewport={'width':width,'height':height})
+  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+  for path in paths:
+   assert page.goto(base+path,wait_until='networkidle').status==200,path
+   assert page.locator('.site-hero').count()==1
+   assert page.locator('.category-tab').count()==11
+   assert page.locator('.archive-item').count()==1
+   assert page.locator('.trial-link').count()==2
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path,page.evaluate('document.documentElement.scrollWidth'))
+   component=page.locator('#demo').locator('.md-crest,.md-tuck,.md-frame')
+   component.wait_for()
+   bg=component.evaluate('e=>getComputedStyle(e).backgroundColor')
+   assert bg in ['rgb(25, 62, 205)','rgb(244, 243, 237)','rgb(23, 26, 28)'],(path,bg)
+   initial=page.locator('html').get_attribute('data-theme')
+   page.locator('#theme-toggle').click()
+   changed=page.locator('html').get_attribute('data-theme')
+   assert initial!=changed
+   assert component.evaluate('e=>getComputedStyle(e).backgroundColor')==bg
+   if width==1440 and path=='' and '--screenshots' in argv:
+    page.screenshot(path='/tmp/md-layout-'+changed+'.png',full_page=True)
+   page.reload(wait_until='networkidle')
+   assert page.locator('html').get_attribute('data-theme')==changed
+   page.locator('#theme-toggle').click()
+   assert page.locator('html').get_attribute('data-theme')==initial
+   if width==1440 and path=='' and '--screenshots' in argv:
+    page.screenshot(path='/tmp/md-layout-'+initial+'.png',full_page=True)
+   if width==390 and path=='' and '--screenshots' in argv:
+    page.screenshot(path='/tmp/md-layout-phone.png',full_page=True)
+   if path.startswith('crest') or path=='':
+    slider=page.get_by_role('slider')
+    slider.focus();page.keyboard.press('ArrowRight')
+    assert slider.input_value()=='65'
+    if path.endswith('demo.html'):
+     page.locator('[data-component-title]').fill('Contrast')
+     assert page.get_by_role('slider',name='Contrast').count()==1
+   elif path.startswith('trials/dot-check-2'):
+    page.locator('.md-frame-opt').nth(2).click()
+    assert component.get_attribute('data-ratio')=='4:5'
+   else:
+    page.get_by_role('button',name='Archive').click()
+    assert component.get_attribute('data-archived')=='true'
+    page.get_by_role('button',name='Restore').click()
+    assert component.get_attribute('data-archived')=='false'
+   if path:
+    page.locator('[data-code=html]').click()
+    assert page.locator('[data-code-panel=html]').is_visible()
+    assert page.locator('[data-code-panel=react]').is_hidden()
+   page.locator('[data-category=media]').click()
+   assert page.locator('#archive-empty').is_visible()
+   assert page.locator('#archive-count').inner_text()=='0'
+   page.locator('[data-category=inputs]').click()
+   assert page.locator('.archive-item').is_visible()
+   assert page.locator('#archive-count').inner_text()=='1'
+   print('PASS',width,path or '/', 'theme, category, component, layout')
+  assert not errors,errors
+  page.close()
+ b.close()
