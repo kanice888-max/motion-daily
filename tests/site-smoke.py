@@ -24,7 +24,7 @@ with sync_playwright() as p:
    component=page.locator('#demo').locator('.md-crest,.md-tuck,.md-frame')
    component.wait_for()
    bg=component.evaluate('e=>getComputedStyle(e).backgroundColor')
-   assert bg in ['rgb(25, 62, 205)','rgb(244, 243, 237)','rgb(23, 26, 28)'],(path,bg)
+   assert bg in ['rgb(25, 62, 205)','rgb(238, 238, 230)','rgb(23, 26, 28)'],(path,bg)
    initial=page.locator('html').get_attribute('data-theme')
    page.locator('#theme-toggle').click()
    changed=page.locator('html').get_attribute('data-theme')
