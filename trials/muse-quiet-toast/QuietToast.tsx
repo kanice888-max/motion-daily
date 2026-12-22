@@ -25,11 +25,11 @@ export interface QuietToastProps {
   onAction?: (id: string) => void
 }
 
-const TONE_MARK: Record<QuietToastTone, string> = {
-  success: "✓",
-  info: "i",
-  warning: "!",
-  error: "×",
+const TONE_WORD: Record<QuietToastTone, string> = {
+  success: "完成",
+  info: "提示",
+  warning: "注意",
+  error: "失败",
 }
 
 interface TimerState {
@@ -153,7 +153,7 @@ export function QuietToast({
             className={`md-qt__item${leaving.has(item.id) ? " is-leaving" : ""}`}
             role={tone === "error" || tone === "warning" ? "alert" : "status"}
             style={{
-              transform: `translateX(${Math.max(-24, dx)}px)`,
+              transform: `translateX(${Math.max(-32, dx)}px)`,
               opacity: dx > 0 ? Math.max(0.35, 1 - dx / 180) : undefined,
               transition: drag?.id === item.id ? "none" : undefined,
             }}
@@ -165,10 +165,12 @@ export function QuietToast({
               setDrag(null)
             }}
           >
-            <span className={`md-qt__mark md-qt__mark--${tone}`} aria-hidden="true">
-              {TONE_MARK[tone]}
-            </span>
+            <span className={`md-qt__rail md-qt__rail--${tone}`} aria-hidden="true" />
             <span className="md-qt__body">
+              <span className="md-qt__meta">
+                <em className={`md-qt__word md-qt__word--${tone}`}>{TONE_WORD[tone]}</em>
+                {paused && duration > 0 ? <em className="md-qt__held">已暂停</em> : null}
+              </span>
               <strong>{item.title}</strong>
               {item.description ? <small>{item.description}</small> : null}
             </span>
