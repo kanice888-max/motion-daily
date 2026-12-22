@@ -1,0 +1,76 @@
+# Gear Dial · 三档变速旋钮（隔离试验）
+
+> 这是 Muse 的隔离试验，不计入每日正式作品名额。
+
+一个旋钮、三种速度：按住画圈拖动时，指针所在的那一圈决定档位——外圈微调（×0.25）、中圈标准（×1）、中心快速（×4）。同一次手势里把手指滑到不同圈就能换挡：先在中心大步扫到目标附近，再滑到外圈慢慢对准，不需要按住 Shift 或切换模式。快速甩动松手后旋钮带惯性继续转，逐格经过刻度时读数有轻微的顿挫脉冲；到两端自动停住。
+
+[React 预览](https://kanice888-max.github.io/motion-daily/trials/muse-gear-dial/) · [独立 HTML 页面](https://kanice888-max.github.io/motion-daily/trials/muse-gear-dial/demo.html)
+
+## 操作
+
+- 鼠标/触屏：按住旋钮画圈。标准档转一整圈走半个量程；外圈一圈只走 1/8 量程，中心一圈走两倍量程（会被两端钳住）。
+- 键盘：Tab 聚焦后方向键 ±1，Shift + 方向键 ±10，PageUp/PageDown ±10，Home/End 到两端。
+- 系统启用减少动态效果（prefers-reduced-motion）时，甩动不再带惯性。
+
+## React + TypeScript
+
+将同目录的 `GearDial.tsx` 和 `gear-dial.css` 复制到项目。需要 React、React DOM 和支持 CSS 导入的 TSX 构建工具。
+
+```tsx
+import {GearDial, type GearDialChange} from "./GearDial"
+
+export function Brightness() {
+  return <GearDial label="亮度" unit="%" defaultValue={42} onChange={(c: GearDialChange) => console.log(c.value, c.gear)} />
+}
+```
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `label` | `string` | 名称与无障碍标签，默认「亮度」 |
+| `unit` | `string` | 单位，默认「%」 |
+| `min` / `max` | `number` | 量程，默认 0 / 100 |
+| `defaultValue` | `number` | 初始值，默认 42 |
+| `onChange` | `(change) => void` | 每次变化回调，含取整后的 `value` 与当前档位 `gear`（fine/standard/coarse） |
+
+## 普通网页
+
+```html
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/trials/muse-gear-dial/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/trials/muse-gear-dial/embed.js"></script>
+<md-muse-gear-dial label="亮度" unit="%" value="42"></md-muse-gear-dial>
+<script>
+  document.querySelector("md-muse-gear-dial")
+    .addEventListener("gear-dial-change", e => console.log(e.detail))
+</script>
+```
+
+JS 已包含 React 运行时，整个页面引入一次即可。用普通块级容器控制最大宽度。
+
+## 设计笔记与来源
+
+2026-12-22 · 只取原则、不复制成品：
+
+- CHI 2018《KnobSlider》研究指出旋钮适合精细调节、滑杆适合快速定位，专业用户会在粗调与细调之间切换形态。Gear Dial 把这种切换压缩进同一个手势：半径即档位。http://www.anneroudaut.fr/papers/kim_CHI18a.pdf
+- 数字调音台的旋钮交互案例中，接触点离旋转中心越远、精度越高，并用外圈指示环扩大触控面积、把数值读数放回中心。本组件的外圈微调与中心读数沿用了这一物理直觉。https://www.redmoux.com/case-studies/rotary-design
+
+与普通旋钮的区别：多数数字旋钮只有一种传动比，细调要靠修饰键或长按；这里档位由手指所在的圈决定，换挡不需要松手，档位变化同时点亮对应圈层、图例与右上角读数。
+
+## 设计复盘
+
+发布前按 Design Review 用桌面、移动（390×844）、暗黑外框与拖动后状态截图检查，发现并改进：
+
+- 初版把「微调/标准/快速」标签叠在表盘顶部，与刻度和指针相撞；改为表盘下方的图例胶囊，当前档位反白，表盘内部只留刻度、指针与读数。
+- 初版当前档位圈层常亮成大片鲑鱼粉，静止时喧宾夺主；改为只在拖动/惯性转动时点亮，静止时是安静的绿色同心圈。
+- 指针初版从中心贯穿到边缘，横切所有圈层；缩短为外段指针，中心读数不再被压住。
+- 实测发现合成/已释放指针调用 `setPointerCapture` 会抛错并中断手势，改为容错捕获；惯性速度加上限，避免事件突发时一甩到顶。
+- 最终验收：桌面与移动尺寸下初始、快速档到顶、暗黑外框状态均清晰，无截断与横向溢出；明暗切换只影响外层模板。
+
+## 测试结果
+
+2026-12-22 本地实测（Node 24，`npm run build` + `npm run preview`，Chromium 自动化 18/18 通过）：
+
+- 外圈四分之一圈约 +3（微调档），中心四分之一圈冲到上限（快速档），档位读数同步切换。
+- 标准档快速甩动松手后惯性继续前进；prefers-reduced-motion 下松手即停。
+- 键盘方向键、Shift 大步、Home/End 均正常；HTML 嵌入触发 `gear-dial-change` 事件且 detail 正确。
+- 触屏弧线拖动可调值；390×844 移动视口无横向溢出。
+- Muse 专区显示本试验且正式作品数仍为 01，Dot 专区与 Crest 不受影响；全程无控制台错误。
