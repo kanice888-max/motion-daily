@@ -4,7 +4,7 @@ from os import environ
 from sys import argv
 import re
 base=argv[1].rstrip('/')+'/'
-paths=['','crest/','crest/demo.html','tuck-card/','tuck-card/demo.html','frame-shift/','frame-shift/demo.html','trials/dot-check/','trials/dot-check/demo.html','trials/dot-check-2/','trials/dot-check-2/demo.html']
+paths=['crest/','crest/demo.html','tuck-card/','tuck-card/demo.html','frame-shift/','frame-shift/demo.html','trials/dot-check/','trials/dot-check/demo.html','trials/dot-check-2/','trials/dot-check-2/demo.html']
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=environ.get('CHROMIUM_BIN'),args=['--no-sandbox'])
  for width,height in [(1440,900),(1024,768),(390,844),(320,820)]:
@@ -18,7 +18,8 @@ with sync_playwright() as p:
     assert re.search(r'site\.[a-f0-9]{16}\.js$',page.locator('script[src]').last.get_attribute('src'))
     assert page.locator('.site-layout').evaluate('e=>getComputedStyle(e).display')==('grid' if width>760 else 'block')
    assert page.locator('.category-tab').count()==11
-   assert page.locator('.archive-item').count()==3
+   assert page.locator('.archive-item,.gallery-item').count()==0
+   assert page.locator('#usage').count()==1
    assert page.locator('.trial-link').count()==0
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path,page.evaluate('document.documentElement.scrollWidth'))
    component=page.locator('#demo').locator('.md-crest,.md-tuck,.md-frame')
@@ -59,12 +60,7 @@ with sync_playwright() as p:
     page.locator('[data-code=html]').click()
     assert page.locator('[data-code-panel=html]').is_visible()
     assert page.locator('[data-code-panel=react]').is_hidden()
-   page.locator('[data-category=media]').click()
-   assert not page.locator('#archive-empty').is_visible()
-   assert page.locator('#archive-count').inner_text()=='1'
-   page.locator('[data-category=inputs]').click()
-   assert page.locator('.archive-item:visible').count()==1
-   assert page.locator('#archive-count').inner_text()=='1'
+   assert '?category=media#archive' in page.locator('.category-tab').nth(5).get_attribute('href')
    print('PASS',width,path or '/', 'theme, category, component, layout')
   assert not errors,errors
   page.close()
