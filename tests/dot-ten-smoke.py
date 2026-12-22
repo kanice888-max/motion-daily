@@ -52,17 +52,19 @@ def perform(page,w,name,touch):
   assert w.get_attribute('data-order')!='ABCDEF' and w.get_attribute('data-order')[2]=='A',w.get_attribute('data-order')
   w.locator('[data-node="A"]').focus();page.keyboard.press('ArrowRight');assert w.get_attribute('data-order')[3]=='A'
  elif name=='depth':
-  click(w.get_by_role('button',name='04 · Abyss'),touch)
+  click(w.get_by_role('button',name='04 · Release'),touch)
   page.wait_for_function("document.querySelector('.depth').dataset.chapter==='3'",timeout=4000)
   w.locator('.depth-rail').focus();page.keyboard.press('ArrowLeft')
   page.wait_for_function("document.querySelector('.depth').dataset.chapter==='2'",timeout=4000)
  elif name=='trace':
-  click(w.get_by_role('button',name='Run',exact=True),touch);page.wait_for_function("document.querySelector('.trace').dataset.phase==='error'",timeout=5000)
+  assert w.get_attribute('data-phase')=='error'
   assert w.locator('.trace-row[data-state=done]').count()==1
-  if not touch:w.screenshot(path=str(shots/'trace-error.png'))
-  click(w.get_by_role('button',name='Retry transfer'),touch)
-  page.wait_for_function("document.querySelector('.trace').dataset.phase==='done'",timeout=6000)
-  assert w.locator('.trace-row[data-state=done]').count()==4
+  click(w.get_by_role('button',name='Transfer',exact=True),touch)
+  assert w.locator('.trace-detail').is_visible()
+  click(w.get_by_role('button',name='Retry Transfer'),touch)
+  # Host owns task state; the React demo accepts the request, standalone HTML emits it without forging progress.
+  assert w.get_attribute('data-phase') in ('error','running')
+  assert w.locator('.trace-row[data-state=done]').count()==1
  elif name=='range':
   plot=w.locator('.range-plot');drag(page,plot,(.75,.55),(.87,.55),touch);assert w.get_attribute('data-range')=='12-16',w.get_attribute('data-range')
   w.get_by_role('button',name='Range end').focus();page.keyboard.press('ArrowLeft');assert w.get_attribute('data-range')=='12-15'

@@ -1,30 +1,46 @@
-# Orbit Order · 2026-12-22 Dot 创意探索
-轨道上的队列可直接环形重排。拖动一个节点，其他节点保持顺序并为候选位置让位，松手完成重排。
+# OrbitOrder · original
 
-## 操作
-拖动轨道上的任意点跨越槽位；键盘选择节点后用左右键移动。
+2026-12-22 新规范复审改版：将业务数据与视觉机制分离，保留已有正式编号、slug 与公开入口。旧版历史可从 Git 查看。
 
-## 灵感与来源
-- [https://m3.material.io/styles/motion/overview/how-it-works](https://m3.material.io/styles/motion/overview/how-it-works)：参考直接操作和信息反馈原则，未复用参考作品的代码、图像或品牌元素。
-- [Apple Design Principles](https://developer.apple.com/design/human-interface-guidelines/design-principles)：设计以可预览、可撤回的真实操作为核心。
+## 三个实际接入插槽
+周期任务顺序、快捷操作轮盘、播放队列循环排序。
 
-## React / HTML
+## React（第二套业务数据）
 ```tsx
-import { OrbitOrder } from "./OrbitOrder"
-<OrbitOrder />
+import {OrbitOrder} from "./OrbitOrder"
+const props = {"items":[{"id":"0","label":"开"},{"id":"1","label":"关"},{"id":"2","label":"调"},{"id":"3","label":"存"}]} as Parameters<typeof OrbitOrder>[0]
+<OrbitOrder {...props} onChange={value => console.log(value)} />
 ```
-普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-orbit-order></md-dot-orbit-order>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
+Props 类型由组件导出。业务数据由宿主传入；组件交互发出回调，不发起外部请求。React 详情可切换两套示例数据。
+## 普通 HTML
+```html
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/dot-orbit-order/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/dot-orbit-order/embed.js"></script>
+<md-dot-orbit-order data-props="{&quot;items&quot;:[{&quot;id&quot;:&quot;0&quot;,&quot;label&quot;:&quot;开&quot;},{&quot;id&quot;:&quot;1&quot;,&quot;label&quot;:&quot;关&quot;},{&quot;id&quot;:&quot;2&quot;,&quot;label&quot;:&quot;调&quot;},{&quot;id&quot;:&quot;3&quot;,&quot;label&quot;:&quot;存&quot;}]}"></md-dot-orbit-order>
+<script>
+  document.querySelector('md-dot-orbit-order').addEventListener('orbit-change', e => console.log(e.detail.value))
+</script>
+```
+事件：`orbit-change`。元素升级后可设置 `element.props = props` 以更换数据并重置，或 `element.setProps(props, false)` 更新已受控的值而不重置。载入 JSON 使用 `data-props`。
+## 主题
+在组件外层覆盖 `--md-surface`、`--md-fg`、`--md-accent`、`--md-border`、`--md-radius`（保留组件自己的默认值）；材质和图片本身随输入数据，不要求与站点主题强制一致。
 
-## Design Review
-将受拖节点与固定候选槽位分离，其他节点只移动到相邻候选位置；松手后恢复轨道位置，指针取消可还原原有顺序。检查实际触摸重排和键盘换位。
+## 参考与复审
+- https://animate-ui.com/docs/primitives
+- https://motion-primitives.com/docs/disclosure
+- https://magicui.design/docs/components/animated-list
+- https://www.cult-ui.com/docs/components/halo-notification
+- https://reactbits.dev/
+- https://www.fancycomponents.dev/components
+- https://linear.app/docs/inbox
+- https://vercel.com/docs/spend-management
 
-测试脚本：[`tests/dot-ten-smoke.py`](../../../tests/dot-ten-smoke.py)。实际检查 React 与 HTML 两种入口、1440px 桌面、390px 移动、直接操作、完成状态与恢复/替代输入。
+参考高频产品槽位、可控状态、原生键盘交互与各库公开目录；独立实现，不搬运源码。历史控件改为数据驱动，详情页和 HTML 使用同一实现。具体视觉、数据与复测见本次测试脚本。
 
-## Design Review · 最新规范复审（2026-12-22）
+## Props / Design Review
 
-- **设计取舍**　圆形队列如实体分度盘。顺时针的槽位、金属节点和中心顺序直接表达重排。
-- **实际差距**　方形背景、大量状态标签与底部编号列表重复，原来的槽位编号被节点覆盖。
-- **修改与复测**　改为独立圆盘，槽位编号移到内圈，移动节点保持清晰层叠对比；顺序仅在中心显示，保留重置与键盘。
-- **验收范围**　查看旧版与新版组件截图，实际运行 React / 普通 HTML，1440、390、320px；鼠标、触屏、键盘及移动端减少动态效果。独立宿主页 560、390、320、260px 检查容器适配与同页多组件样式冲突。未实测原生 Safari / Firefox。复测脚本：[`tests/design-rest.py`](../../../tests/design-rest.py)。
+- **设计取舍与实际差距**：节点从固定 A–F 改为 id/label 列表，环形布局随节点数变化；中心显示真实标签，长标签截断但可读完整可访问名称。
+- **API 与默认值**：items（id/label）、value/defaultValue（唯一 id 的排列）、onChange、disabled。推荐 3–6 节点，短标签；错误排列显示提示。
+- **轨道判断**：环形队列候选让位与重排，区别于线性 sortable；取消恢复旧顺序。
+- **复测**：双业务数据在真实 React 及普通 HTML 页面操作；独立宿主 540/390/320/260px、减少动态效果、主题变量覆盖、键盘及触屏。见 [reusable-catalog-smoke.py](../../../tests/reusable-catalog-smoke.py) 与 [reusable-gestures.py](../../../tests/reusable-gestures.py) 手势回调脚本。未验证原生 Safari / Firefox。

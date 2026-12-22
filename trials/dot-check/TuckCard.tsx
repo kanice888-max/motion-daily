@@ -1,10 +1,13 @@
 import {useState,useId,useRef,type CSSProperties,type PointerEvent,type KeyboardEvent} from "react"
 import "./tuck.css"
+import {useValue} from "../../components/shared/reuse"
 
 export interface TuckCardProps {
   title?:string
   description?:string
   initialArchived?:boolean
+  archived?:boolean
+  disabled?:boolean
   onChange?:(archived:boolean)=>void
 }
 
@@ -13,8 +16,8 @@ const clamp=(x:number)=>Math.max(0,Math.min(travel,x))
 type Drag={id:number;start:number;origin:number;position:number;moved:boolean}
 
 /** The note retains its size and identity throughout a reversible filing gesture. */
-export function TuckCard({title="Field notes",description="A little space for ideas.",initialArchived=false,onChange}:TuckCardProps){
-  const [archived,setArchived]=useState(initialArchived)
+export function TuckCard({title="",description="",initialArchived=false,archived:controlled,disabled=false,onChange}:TuckCardProps){
+  const [archived,setArchived]=useValue(controlled,initialArchived,onChange)
   const [offset,setOffset]=useState<number|null>(null)
   const drag=useRef<Drag|null>(null)
   const statusId=useId(),noteId=useId()
@@ -25,11 +28,11 @@ export function TuckCard({title="Field notes",description="A little space for id
   const ready=position>=travel*.55
   const dragging=offset!==null
   const change=(next:boolean)=>{
-    if(next!==archived){setArchived(next);onChange?.(next)}
+    if(disabled)return;if(next!==archived)setArchived(next)
     setOffset(null)
   }
   function begin(e:PointerEvent<HTMLDivElement>){
-    if(e.button!==0||drag.current)return
+    if(disabled||e.button!==0||drag.current)return
     e.preventDefault();e.currentTarget.focus({preventScroll:true})
     const css=getComputedStyle(e.currentTarget).transform
     const origin=css==="none"?position:new DOMMatrixReadOnly(css).m42
@@ -62,13 +65,13 @@ export function TuckCard({title="Field notes",description="A little space for id
     <div className="md-tuck-stage">
       <div className="md-tuck-placeholder" aria-hidden="true"><strong>Filed.</strong><span>Pull the tab up to restore.</span></div>
       <div className="md-tuck-pocket" aria-hidden="true"><div className="md-tuck-slot"/></div>
-      <div className="md-tuck-card" role="button" tabIndex={0} aria-label={(archived?"Pull note out: ":"Tuck note in: ")+noteTitle} aria-describedby={statusId+" "+noteId}
+      <div className="md-tuck-card" role="button" tabIndex={disabled?-1:0} aria-disabled={disabled} aria-label={(archived?"Pull note out: ":"Tuck note in: ")+noteTitle} aria-describedby={statusId+" "+noteId}
         onDragStart={e=>e.preventDefault()} onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={cancel}
         onLostPointerCapture={()=>{if(drag.current)cancel()}} onBlur={()=>{if(drag.current)cancel()}} onKeyDown={key}>
         <div className="md-tuck-paperhead"><strong title={noteTitle}>{noteTitle}</strong><span className="md-tuck-grip" aria-hidden="true"><i/><i/><i/><i/></span></div>
         <div className="md-tuck-note"><p id={noteId} title={description}>{description.trim()||"Empty note"}</p></div>
       </div>
-      <button type="button" className="md-tuck-pocket-front" aria-label={archived?"Restore":"Archive"} aria-describedby={statusId}
+      <button type="button" className="md-tuck-pocket-front" disabled={disabled} aria-label={archived?"Restore":"Archive"} aria-describedby={statusId}
         onPointerDown={e=>{if(e.pointerType==="touch")buttonTouch.current={id:e.pointerId,x:e.clientX,y:e.clientY}}}
         onPointerUp={e=>{const p=buttonTouch.current;buttonTouch.current=null;if(e.pointerType==="touch"&&p?.id===e.pointerId&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<10){touchStamp.current=performance.now();change(!archived)}}}
         onPointerCancel={()=>{buttonTouch.current=null}} onClick={e=>{if(e.detail&&performance.now()-touchStamp.current<450)return;change(!archived)}}>

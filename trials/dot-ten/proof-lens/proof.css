@@ -10,3 +10,7 @@
 .proof-bar{margin:0;padding:8px 12px;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:12px}
 .proof-bar>span{white-space:nowrap}
 .proof .ten-quiet{min-height:44px;margin-inline-start:auto}
+.ten.proof{font-family:inherit;background:var(--md-surface,#1c3036);color:var(--md-fg,#f2f4e9);border:1px solid var(--md-border,#374e52);border-radius:var(--md-radius,4px)}
+.proof-bar i{background:var(--md-accent,#7aabab)}.proof-bar span:last-child i{background:var(--md-secondary,#d1ac72)}
+
+.proof-bar>span:nth-child(2)>i{background:var(--md-secondary,#d1ac72)}

@@ -1,3 +1,4 @@
-import {createRoot} from "react-dom/client"
 import {SweepSelect} from "./SweepSelect"
-createRoot(document.getElementById("demo")!).render(<SweepSelect/>)
+import {mountExamples} from "../../../components/shared/reuse"
+const examples=[{"items": ["Design", "Motion", "Brand", "Research", "Code", "Copy", "Photo", "Audio", "Video", "Type", "3D", "Data"], "defaultValue": [0, 2, 7]}, {"items": ["XS", "S", "M", "L", "XL", "XXL", "Red", "Blue", "Green"], "defaultValue": [1, 4]}] as Parameters<typeof SweepSelect>[0][]
+mountExamples(SweepSelect,examples)

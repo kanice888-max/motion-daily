@@ -1,30 +1,46 @@
-# Proof Lens · 2026-12-22 Dot 创意探索
-图像调色局部校对：把可移动的透镜滑过同一张图像，透镜内显示原始色彩，外部保持校色结果。
+# ProofLens · core
 
-## 操作
-拖动圆形透镜比较图像；方向键移动，切换镜头尺寸。
+2026-12-22 新规范复审改版：将业务数据与视觉机制分离，保留已有正式编号、slug 与公开入口。旧版历史可从 Git 查看。
 
-## 灵感与来源
-- [https://developer.apple.com/design/human-interface-guidelines/focus-and-selection](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection)：参考直接操作和信息反馈原则，未复用参考作品的代码、图像或品牌元素。
-- [Apple Design Principles](https://developer.apple.com/design/human-interface-guidelines/design-principles)：设计以可预览、可撤回的真实操作为核心。
+## 三个实际接入插槽
+照片调色、品牌稿版本比较、设计交付 QA。
 
-## React / HTML
+## React（第二套业务数据）
 ```tsx
-import { ProofLens } from "./ProofLens"
-<ProofLens />
+import {ProofLens} from "./ProofLens"
+const props = {"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE4MjY2YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2QyOTM4MyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZkNDg3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWY2NTVkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIxMTIiIHI9IjQyIiBmaWxsPSIjZmZkNDg3Ii8+PHBhdGggZD0iTTAgMTgyUTk1IDEzNiAxOTAgMTc4VDQwMCAxNjNWMzAwSDBaIiBmaWxsPSIjYWY2NTVkIi8+PHBhdGggZD0iTTAgMjI4UTEyNSAxODIgMjU4IDIyMlQ0MDAgMjA3VjMwMEgwWiIgZmlsbD0iI2QyOTM4MyIvPjxwYXRoIGQ9Ik02NCAzMDBWMTcwYTExOCAxMTggMCAwIDEgMjM2IDB2MTMwaC01MFYxNzBhNjggNjggMCAwIDAtMTM2IDB2MTMwWiIgZmlsbD0idXJsKCNwKSIvPjxwYXRoIGQ9Ik0xMTQgMzAwVjE3MGE2OCA2OCAwIDAgMSAxMzYgMHYxMzAiIHN0cm9rZT0iI2ZmZDQ4NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+","comparisonSrc":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI5NTM0YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2QwYzhhMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwIj48c3RvcCBzdG9wLWNvbG9yPSIjZjZkMDk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGY5ZDY2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIxMTIiIHI9IjQyIiBmaWxsPSIjZjZkMDk4Ii8+PHBhdGggZD0iTTAgMTgyUTk1IDEzNiAxOTAgMTc4VDQwMCAxNjNWMzAwSDBaIiBmaWxsPSIjOGY5ZDY2Ii8+PHBhdGggZD0iTTAgMjI4UTEyNSAxODIgMjU4IDIyMlQ0MDAgMjA3VjMwMEgwWiIgZmlsbD0iI2QwYzhhMiIvPjxwYXRoIGQ9Ik02NCAzMDBWMTcwYTExOCAxMTggMCAwIDEgMjM2IDB2MTMwaC01MFYxNzBhNjggNjggMCAwIDAtMTM2IDB2MTMwWiIgZmlsbD0idXJsKCNwKSIvPjxwYXRoIGQ9Ik0xMTQgMzAwVjE3MGE2OCA2OCAwIDAgMSAxMzYgMHYxMzAiIHN0cm9rZT0iI2Y2ZDA5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+","alt":"Campaign color variants","labels":["Version A","Version B"],"defaultValue":{"x":0.45,"y":0.5}} as Parameters<typeof ProofLens>[0]
+<ProofLens {...props} onChange={value => console.log(value)} />
 ```
-普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-proof-lens></md-dot-proof-lens>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
+Props 类型由组件导出。业务数据由宿主传入；组件交互发出回调，不发起外部请求。React 详情可切换两套示例数据。
+## 普通 HTML
+```html
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/dot-proof-lens/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/dot-proof-lens/embed.js"></script>
+<md-dot-proof-lens data-props="{&quot;src&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE4MjY2YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2QyOTM4MyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZkNDg3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWY2NTVkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIxMTIiIHI9IjQyIiBmaWxsPSIjZmZkNDg3Ii8+PHBhdGggZD0iTTAgMTgyUTk1IDEzNiAxOTAgMTc4VDQwMCAxNjNWMzAwSDBaIiBmaWxsPSIjYWY2NTVkIi8+PHBhdGggZD0iTTAgMjI4UTEyNSAxODIgMjU4IDIyMlQ0MDAgMjA3VjMwMEgwWiIgZmlsbD0iI2QyOTM4MyIvPjxwYXRoIGQ9Ik02NCAzMDBWMTcwYTExOCAxMTggMCAwIDEgMjM2IDB2MTMwaC01MFYxNzBhNjggNjggMCAwIDAtMTM2IDB2MTMwWiIgZmlsbD0idXJsKCNwKSIvPjxwYXRoIGQ9Ik0xMTQgMzAwVjE3MGE2OCA2OCAwIDAgMSAxMzYgMHYxMzAiIHN0cm9rZT0iI2ZmZDQ4NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+&quot;,&quot;comparisonSrc&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI5NTM0YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2QwYzhhMiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwIj48c3RvcCBzdG9wLWNvbG9yPSIjZjZkMDk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGY5ZDY2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSIyMDgiIGN5PSIxMTIiIHI9IjQyIiBmaWxsPSIjZjZkMDk4Ii8+PHBhdGggZD0iTTAgMTgyUTk1IDEzNiAxOTAgMTc4VDQwMCAxNjNWMzAwSDBaIiBmaWxsPSIjOGY5ZDY2Ii8+PHBhdGggZD0iTTAgMjI4UTEyNSAxODIgMjU4IDIyMlQ0MDAgMjA3VjMwMEgwWiIgZmlsbD0iI2QwYzhhMiIvPjxwYXRoIGQ9Ik02NCAzMDBWMTcwYTExOCAxMTggMCAwIDEgMjM2IDB2MTMwaC01MFYxNzBhNjggNjggMCAwIDAtMTM2IDB2MTMwWiIgZmlsbD0idXJsKCNwKSIvPjxwYXRoIGQ9Ik0xMTQgMzAwVjE3MGE2OCA2OCAwIDAgMSAxMzYgMHYxMzAiIHN0cm9rZT0iI2Y2ZDA5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+&quot;,&quot;alt&quot;:&quot;Campaign color variants&quot;,&quot;labels&quot;:[&quot;Version A&quot;,&quot;Version B&quot;],&quot;defaultValue&quot;:{&quot;x&quot;:0.45,&quot;y&quot;:0.5}}"></md-dot-proof-lens>
+<script>
+  document.querySelector('md-dot-proof-lens').addEventListener('proof-change', e => console.log(e.detail.value))
+</script>
+```
+事件：`proof-change`, `proof-size`。元素升级后可设置 `element.props = props` 以更换数据并重置，或 `element.setProps(props, false)` 更新已受控的值而不重置。载入 JSON 使用 `data-props`。
+## 主题
+在组件外层覆盖 `--md-surface`、`--md-fg`、`--md-accent`、`--md-border`、`--md-radius`（保留组件自己的默认值）；材质和图片本身随输入数据，不要求与站点主题强制一致。
 
-## Design Review
-初稿山形图与旧作 Frame Shift 视觉过近，改为全新手写几何建筑静物与花器，两个颜色版本共享相同图形坐标；触屏拖动后立即扩大半径也能可靠触发。
+## 参考与复审
+- https://animate-ui.com/docs/primitives
+- https://motion-primitives.com/docs/disclosure
+- https://magicui.design/docs/components/animated-list
+- https://www.cult-ui.com/docs/components/halo-notification
+- https://reactbits.dev/
+- https://www.fancycomponents.dev/components
+- https://linear.app/docs/inbox
+- https://vercel.com/docs/spend-management
 
-测试脚本：[`tests/dot-ten-smoke.py`](../../../tests/dot-ten-smoke.py)。实际检查 React 与 HTML 两种入口、1440px 桌面、390px 移动、直接操作、完成状态与恢复/替代输入。
+参考高频产品槽位、可控状态、原生键盘交互与各库公开目录；独立实现，不搬运源码。历史控件改为数据驱动，详情页和 HTML 使用同一实现。具体视觉、数据与复测见本次测试脚本。
 
-## Design Review · 最新规范复审（2026-12-22）
+## Props / Design Review
 
-- **设计取舍**　保留同一原画冷暖局部比较；让画面边缘直接承担操作区域，镜圈承担反馈。
-- **实际差距**　原来的 COLOUR PROOF、GRADE 02 和移动说明重复，额外板框缩小图像。
-- **修改与复测**　移除头部、叠层标签、帮助文字和外框；底部只留下两个色相标记和镜圈尺寸操作。缩小屏幕时尺寸按钮自然换行。
-- **验收范围**　查看旧版与新版组件截图，实际运行 React / 普通 HTML，1440、390、320px；鼠标、触屏、键盘及移动端减少动态效果。独立宿主页 560、390、320、260px 检查容器适配与同页多组件样式冲突。未实测原生 Safari / Firefox。复测脚本：[`tests/design-rest.py`](../../../tests/design-rest.py)。
+- **设计取舍与实际差距**：删除内置固定场景，改为实图对比。图片内容不被主题变量重绘；镜圈和状态标签保持易读。
+- **API 与默认值**：src、comparisonSrc（建议同尺寸同裁切）、alt、labels、value/defaultValue（0–1 x/y）、large/defaultLarge、onChange、onSizeChange、disabled。预览固定 8:5，不输出图片。
+- **轨道判断**：成熟局部图像对比 Core；可通过 --md-lens 设置镜圈。
+- **复测**：双业务数据在真实 React 及普通 HTML 页面操作；独立宿主 540/390/320/260px、减少动态效果、主题变量覆盖、键盘及触屏。见 [reusable-catalog-smoke.py](../../../tests/reusable-catalog-smoke.py) 与 [reusable-gestures.py](../../../tests/reusable-gestures.py) 手势回调脚本。未验证原生 Safari / Firefox。

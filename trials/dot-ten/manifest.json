@@ -7,14 +7,15 @@
     "date": "2026-12-22",
     "description": "以大字排版作为操作对象：拖动蓝色页边线让真实字形重排，切换齐左与两端对齐，按需展开行尾测量。",
     "hint": "拖动蓝色页边线，切换 Rag / Justify；点击 Measure 查看网格及剩余行宽，方向键微调。",
-    "react": "<ParagraphLoom />",
-    "element": "<md-dot-paragraph-loom></md-dot-paragraph-loom>",
+    "react": "<ParagraphLoom tokens={[{\"text\": \"Make\", \"kind\": \"bold\"}, {\"text\": \"room\", \"kind\": \"bold\"}, {\"text\": \"for\", \"kind\": \"italic\"}, {\"text\": \"what\", \"kind\": \"italic\"}, {\"text\": \"matters.\", \"kind\": \"italic\"}]} defaultValue={23} onChange={handleChange} />",
+    "element": "<md-dot-paragraph-loom data-props=\"{&quot;tokens&quot;:[{&quot;text&quot;:&quot;Make&quot;,&quot;kind&quot;:&quot;bold&quot;},{&quot;text&quot;:&quot;room&quot;,&quot;kind&quot;:&quot;bold&quot;},{&quot;text&quot;:&quot;for&quot;,&quot;kind&quot;:&quot;italic&quot;},{&quot;text&quot;:&quot;what&quot;,&quot;kind&quot;:&quot;italic&quot;},{&quot;text&quot;:&quot;matters.&quot;,&quot;kind&quot;:&quot;italic&quot;}],&quot;defaultValue&quot;:23}\"></md-dot-paragraph-loom>",
     "batch": "dot-ten",
     "tags": [
       "文字重排",
       "网格",
       "两端对齐"
-    ]
+    ],
+    "track": "original"
   },
   {
     "slug": "dot-sweep-select",
@@ -24,14 +25,15 @@
     "date": "2026-12-22",
     "description": "连续扫选一组独立实体键；宽容器展开为四列，窄容器恢复三列，实时显示添加／移除数量，松手提交、整笔撤销。",
     "hint": "从未选键或已选键开始扫过其他键，观察触点和选中数量；Undo 撤销上一笔。",
-    "react": "<SweepSelect />",
-    "element": "<md-dot-sweep-select></md-dot-sweep-select>",
+    "react": "<SweepSelect items={[\"Design\", \"Motion\", \"Brand\", \"Research\", \"Code\", \"Copy\", \"Photo\", \"Audio\", \"Video\", \"Type\", \"3D\", \"Data\"]} defaultValue={[0, 2, 7]} onChange={handleChange} />",
+    "element": "<md-dot-sweep-select data-props=\"{&quot;items&quot;:[&quot;Design&quot;,&quot;Motion&quot;,&quot;Brand&quot;,&quot;Research&quot;,&quot;Code&quot;,&quot;Copy&quot;,&quot;Photo&quot;,&quot;Audio&quot;,&quot;Video&quot;,&quot;Type&quot;,&quot;3D&quot;,&quot;Data&quot;],&quot;defaultValue&quot;:[0,2,7]}\"></md-dot-sweep-select>",
     "batch": "dot-ten",
     "tags": [
       "扫选",
       "批量输入",
       "可撤销"
-    ]
+    ],
+    "track": "original"
   },
   {
     "slug": "dot-rail-atlas",
@@ -41,9 +43,10 @@
     "date": "2026-12-22",
     "description": "空间导航用可伸缩的连续分区保存邻接关系：沿下方轨道滑动，把焦点移向目标空间，邻区仍以窄条留在原位。",
     "hint": "点选或拖动底部轨道；方向键切换相邻空间。",
-    "react": "<RailAtlas />",
-    "element": "<md-dot-rail-atlas></md-dot-rail-atlas>",
-    "batch": "dot-ten"
+    "react": "<RailAtlas items={[{\"name\": \"Library\", \"id\": \"01\", \"tone\": \"#f7d38b\"}, {\"name\": \"Studio\", \"id\": \"02\", \"tone\": \"#f3a795\"}, {\"name\": \"Lab\", \"id\": \"03\", \"tone\": \"#bbc6ea\"}, {\"name\": \"Archive\", \"id\": \"04\", \"tone\": \"#c9d6a3\"}]} defaultValue={1} onChange={handleChange} />",
+    "element": "<md-dot-rail-atlas data-props=\"{&quot;items&quot;:[{&quot;name&quot;:&quot;Library&quot;,&quot;id&quot;:&quot;01&quot;,&quot;tone&quot;:&quot;#f7d38b&quot;},{&quot;name&quot;:&quot;Studio&quot;,&quot;id&quot;:&quot;02&quot;,&quot;tone&quot;:&quot;#f3a795&quot;},{&quot;name&quot;:&quot;Lab&quot;,&quot;id&quot;:&quot;03&quot;,&quot;tone&quot;:&quot;#bbc6ea&quot;},{&quot;name&quot;:&quot;Archive&quot;,&quot;id&quot;:&quot;04&quot;,&quot;tone&quot;:&quot;#c9d6a3&quot;}],&quot;defaultValue&quot;:1}\"></md-dot-rail-atlas>",
+    "batch": "dot-ten",
+    "track": "core"
   },
   {
     "slug": "dot-peel-ticket",
@@ -53,9 +56,10 @@
     "date": "2026-12-22",
     "description": "账单的明细藏在票面折页下。拖动折页逐层露出费用来源，折痕随着手势前进，主金额保留不动。",
     "hint": "按住票面下方折页上下拖动，或按方向键打开与收起。",
-    "react": "<PeelTicket />",
-    "element": "<md-dot-peel-ticket></md-dot-peel-ticket>",
-    "batch": "dot-ten"
+    "react": "<PeelTicket title={\"SAMPLE RECEIPT · 0784\"} amount={\"84.00\"} unit={\"£\"} description={\"Studio materials · Example\"} items={[{\"label\": \"Paper stock\", \"amount\": \"£38.00\"}, {\"label\": \"Ink & finishing\", \"amount\": \"£32.00\"}, {\"label\": \"Delivery\", \"amount\": \"£14.00\"}]} onChange={handleChange} />",
+    "element": "<md-dot-peel-ticket data-props=\"{&quot;title&quot;:&quot;SAMPLE RECEIPT · 0784&quot;,&quot;amount&quot;:&quot;84.00&quot;,&quot;unit&quot;:&quot;£&quot;,&quot;description&quot;:&quot;Studio materials · Example&quot;,&quot;items&quot;:[{&quot;label&quot;:&quot;Paper stock&quot;,&quot;amount&quot;:&quot;£38.00&quot;},{&quot;label&quot;:&quot;Ink &amp; finishing&quot;,&quot;amount&quot;:&quot;£32.00&quot;},{&quot;label&quot;:&quot;Delivery&quot;,&quot;amount&quot;:&quot;£14.00&quot;}]}\"></md-dot-peel-ticket>",
+    "batch": "dot-ten",
+    "track": "core"
   },
   {
     "slug": "dot-proof-lens",
@@ -65,9 +69,10 @@
     "date": "2026-12-22",
     "description": "图像调色局部校对：把可移动的透镜滑过同一张图像，透镜内显示原始色彩，外部保持校色结果。",
     "hint": "拖动圆形透镜比较图像；方向键移动，切换镜头尺寸。",
-    "react": "<ProofLens />",
-    "element": "<md-dot-proof-lens></md-dot-proof-lens>",
-    "batch": "dot-ten"
+    "react": "<ProofLens src={imageUrl} comparisonSrc={comparisonUrl} alt={\"Cool and warm comparison\"} labels={[\"Graded\", \"Original\"]} defaultValue={{\"x\": 0.64, \"y\": 0.46}} onChange={handleChange} />",
+    "element": "<md-dot-proof-lens data-props=\"{&quot;src&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Il9SXzBfd2FsbCIgeDE9IjAiIHgyPSIxIiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3MDlkYTAiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNDRlNTkiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iX1JfMF92YXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMzQ0ZTU5Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiNiMWMzYjYiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii43MiIgc3RvcC1jb2xvcj0iI2RiZTRjOCI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhkYTdhMCI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJfUl8wX2xpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjZGJlNGM4IiBzdG9wLW9wYWNpdHk9Ii41NSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2RiZTRjOCIgc3RvcC1vcGFjaXR5PSIwIj48L3N0b3A+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjX1JfMF93YWxsKSI+PC9yZWN0PjxwYXRoIGQ9Ik0wIDBIMTQ1TDQwMCAxODFWMjUwSDI3NloiIGZpbGw9IiNkYmU0YzgiIG9wYWNpdHk9Ii4yMSI+PC9wYXRoPjxyZWN0IHk9IjE5MCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzhkYTdhMCI+PC9yZWN0PjxwYXRoIGQ9Ik0wIDI1MEwxMzkgMTkwSDQwMFYyNTBaIiBmaWxsPSIjMzQ0ZTU5IiBvcGFjaXR5PSIuMjMiPjwvcGF0aD48cGF0aCBkPSJNNDIgMTkyVjg3YTUzIDUzIDAgMCAxIDEwNiAwdjEwNXoiIGZpbGw9IiMzNDRlNTkiIG9wYWNpdHk9Ii44NSI+PC9wYXRoPjxwYXRoIGQ9Ik01NSAxOTJWODlhNDAgNDAgMCAwIDEgODAgMHYxMDN6IiBmaWxsPSIjNzA5ZGEwIj48L3BhdGg+PHBhdGggZD0iTTY4IDE5MlY5NmEyNyAyNyAwIDAgMSA1NCAwdjk2eiIgZmlsbD0iI2IxYzNiNiI+PC9wYXRoPjxwYXRoIGQ9Ik04MSAxOTJWMTA0YTE0IDE0IDAgMCAxIDI4IDB2ODh6IiBmaWxsPSIjMzQ0ZTU5IiBvcGFjaXR5PSIuNzUiPjwvcGF0aD48Y2lyY2xlIGN4PSIyOTAiIGN5PSI2OSIgcj0iNDMiIGZpbGw9IiNkYmU0YzgiIG9wYWNpdHk9Ii44OCI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjkwIiBjeT0iNjkiIHI9Ijg4IiBmaWxsPSJ1cmwoI19SXzBfbGlnaHQpIj48L2NpcmNsZT48ZWxsaXBzZSBjeD0iMjc2IiBjeT0iMjIwIiByeD0iODMiIHJ5PSIxMCIgZmlsbD0iIzM1NTg2MiIgb3BhY2l0eT0iLjM1Ij48L2VsbGlwc2U+PHBhdGggZD0iTTIzNCAxMTJoMzZ2MjRjMCA4IDcgMTggMTggMjUgMTcgMTEgMjIgMzkgMTAgNTdxLTExIDExLTQ2IDExdC00Ny0xMWMtMTItMTgtNy00NiAxMC01NyAxMS03IDE4LTE3IDE5LTI1eiIgZmlsbD0idXJsKCNfUl8wX3Zhc2UpIj48L3BhdGg+PGVsbGlwc2UgY3g9IjI1MiIgY3k9IjExMiIgcng9IjE4IiByeT0iNSIgZmlsbD0iIzM0NGU1OSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIyNTIiIGN5PSIxMTIiIHJ4PSIxMSIgcnk9IjIuNSIgZmlsbD0iIzM1NTg2MiI+PC9lbGxpcHNlPjxwYXRoIGQ9Ik0yNTIgMTExcTItMzQgMzItNTdNMjUxIDExMFEyMjYgODMgMjIyIDY0TTI1MiAxMDZxNC0yOSA5LTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzNDRlNTkiIHN0cm9rZS13aWR0aD0iMS42Ij48L3BhdGg+PHBhdGggZD0iTTI3MiA3NXExMy00IDE4LTE2LTEyLTEtMTggMTZNMjM2IDg3cS0xNC0xLTIwLTEzIDEyIDEgMjAgMTNNMjU3IDgwcS02LTEyIDUtMTcgNCA5LTUgMTciIGZpbGw9IiMzNDRlNTkiPjwvcGF0aD48cGF0aCBkPSJNMzE0IDIxMmw0NS0zMCA0MSAydjMybC01NSAxOHoiIGZpbGw9IiNiMWMzYjYiPjwvcGF0aD48cGF0aCBkPSJNMzE0IDIxMmwzMSAyMiA1NS0xOHYtMjFsLTU1IDE5eiIgZmlsbD0iIzM1NTg2MiIgb3BhY2l0eT0iLjUzIj48L3BhdGg+PHBhdGggZD0iTTMzMiAxOThsMjgtMTIgMzIgMy0yOCAxMnoiIGZpbGw9IiNkYmU0YzgiIG9wYWNpdHk9Ii41Ij48L3BhdGg+PC9zdmc+&quot;,&quot;comparisonSrc&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Il9SXzBfd2FsbCIgeDE9IjAiIHgyPSIxIiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiNjliODYiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3MjUzNDgiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iX1JfMF92YXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNzI1MzQ4Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiNkMmIzOGQiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii43MiIgc3RvcC1jb2xvcj0iI2Y2ZDZhYyI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JiNzg1OCI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJfUl8wX2xpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjZjZkNmFjIiBzdG9wLW9wYWNpdHk9Ii41NSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2ZDZhYyIgc3RvcC1vcGFjaXR5PSIwIj48L3N0b3A+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjX1JfMF93YWxsKSI+PC9yZWN0PjxwYXRoIGQ9Ik0wIDBIMTQ1TDQwMCAxODFWMjUwSDI3NloiIGZpbGw9IiNmNmQ2YWMiIG9wYWNpdHk9Ii4yMSI+PC9wYXRoPjxyZWN0IHk9IjE5MCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2JiNzg1OCI+PC9yZWN0PjxwYXRoIGQ9Ik0wIDI1MEwxMzkgMTkwSDQwMFYyNTBaIiBmaWxsPSIjNzI1MzQ4IiBvcGFjaXR5PSIuMjMiPjwvcGF0aD48cGF0aCBkPSJNNDIgMTkyVjg3YTUzIDUzIDAgMCAxIDEwNiAwdjEwNXoiIGZpbGw9IiM3MjUzNDgiIG9wYWNpdHk9Ii44NSI+PC9wYXRoPjxwYXRoIGQ9Ik01NSAxOTJWODlhNDAgNDAgMCAwIDEgODAgMHYxMDN6IiBmaWxsPSIjYjY5Yjg2Ij48L3BhdGg+PHBhdGggZD0iTTY4IDE5MlY5NmEyNyAyNyAwIDAgMSA1NCAwdjk2eiIgZmlsbD0iI2QyYjM4ZCI+PC9wYXRoPjxwYXRoIGQ9Ik04MSAxOTJWMTA0YTE0IDE0IDAgMCAxIDI4IDB2ODh6IiBmaWxsPSIjNzI1MzQ4IiBvcGFjaXR5PSIuNzUiPjwvcGF0aD48Y2lyY2xlIGN4PSIyOTAiIGN5PSI2OSIgcj0iNDMiIGZpbGw9IiNmNmQ2YWMiIG9wYWNpdHk9Ii44OCI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjkwIiBjeT0iNjkiIHI9Ijg4IiBmaWxsPSJ1cmwoI19SXzBfbGlnaHQpIj48L2NpcmNsZT48ZWxsaXBzZSBjeD0iMjc2IiBjeT0iMjIwIiByeD0iODMiIHJ5PSIxMCIgZmlsbD0iIzYyNDUzOCIgb3BhY2l0eT0iLjM1Ij48L2VsbGlwc2U+PHBhdGggZD0iTTIzNCAxMTJoMzZ2MjRjMCA4IDcgMTggMTggMjUgMTcgMTEgMjIgMzkgMTAgNTdxLTExIDExLTQ2IDExdC00Ny0xMWMtMTItMTgtNy00NiAxMC01NyAxMS03IDE4LTE3IDE5LTI1eiIgZmlsbD0idXJsKCNfUl8wX3Zhc2UpIj48L3BhdGg+PGVsbGlwc2UgY3g9IjI1MiIgY3k9IjExMiIgcng9IjE4IiByeT0iNSIgZmlsbD0iIzcyNTM0OCI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIyNTIiIGN5PSIxMTIiIHJ4PSIxMSIgcnk9IjIuNSIgZmlsbD0iIzYyNDUzOCI+PC9lbGxpcHNlPjxwYXRoIGQ9Ik0yNTIgMTExcTItMzQgMzItNTdNMjUxIDExMFEyMjYgODMgMjIyIDY0TTI1MiAxMDZxNC0yOSA5LTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3MjUzNDgiIHN0cm9rZS13aWR0aD0iMS42Ij48L3BhdGg+PHBhdGggZD0iTTI3MiA3NXExMy00IDE4LTE2LTEyLTEtMTggMTZNMjM2IDg3cS0xNC0xLTIwLTEzIDEyIDEgMjAgMTNNMjU3IDgwcS02LTEyIDUtMTcgNCA5LTUgMTciIGZpbGw9IiM3MjUzNDgiPjwvcGF0aD48cGF0aCBkPSJNMzE0IDIxMmw0NS0zMCA0MSAydjMybC01NSAxOHoiIGZpbGw9IiNkMmIzOGQiPjwvcGF0aD48cGF0aCBkPSJNMzE0IDIxMmwzMSAyMiA1NS0xOHYtMjFsLTU1IDE5eiIgZmlsbD0iIzYyNDUzOCIgb3BhY2l0eT0iLjUzIj48L3BhdGg+PHBhdGggZD0iTTMzMiAxOThsMjgtMTIgMzIgMy0yOCAxMnoiIGZpbGw9IiNmNmQ2YWMiIG9wYWNpdHk9Ii41Ij48L3BhdGg+PC9zdmc+&quot;,&quot;alt&quot;:&quot;Cool and warm comparison&quot;,&quot;labels&quot;:[&quot;Graded&quot;,&quot;Original&quot;],&quot;defaultValue&quot;:{&quot;x&quot;:0.64,&quot;y&quot;:0.46}}\"></md-dot-proof-lens>",
+    "batch": "dot-ten",
+    "track": "core"
   },
   {
     "slug": "dot-light-rake",
@@ -77,14 +82,15 @@
     "date": "2026-12-22",
     "description": "移动虚拟斜射光，每枚纹样按自身与光源的距离和方向计算高光／阴影；切换凸起与凹陷时，明暗关系真实反转。",
     "hint": "拖动光源，或用方向键移动；在 Raised / Recessed 间切换对比浮雕和压纹。",
-    "react": "<LightRake />",
-    "element": "<md-dot-light-rake></md-dot-light-rake>",
+    "react": "<LightRake cells={[{\"x\": 0, \"y\": 0, \"kind\": 0}, {\"x\": 1, \"y\": 0, \"kind\": 1}, {\"x\": 2, \"y\": 0, \"kind\": 2}, {\"x\": 3, \"y\": 0, \"kind\": 0}, {\"x\": 4, \"y\": 0, \"kind\": 1}, {\"x\": 5, \"y\": 0, \"kind\": 2}, {\"x\": 6, \"y\": 0, \"kind\": 0}, {\"x\": 0, \"y\": 1, \"kind\": 2}, {\"x\": 1, \"y\": 1, \"kind\": 0}, {\"x\": 2, \"y\": 1, \"kind\": 1}, {\"x\": 3, \"y\": 1, \"kind\": 2}, {\"x\": 4, \"y\": 1, \"kind\": 0}, {\"x\": 5, \"y\": 1, \"kind\": 1}, {\"x\": 6, \"y\": 1, \"kind\": 2}, {\"x\": 0, \"y\": 2, \"kind\": 1}, {\"x\": 1, \"y\": 2, \"kind\": 2}, {\"x\": 2, \"y\": 2, \"kind\": 0}, {\"x\": 3, \"y\": 2, \"kind\": 1}, {\"x\": 4, \"y\": 2, \"kind\": 2}, {\"x\": 5, \"y\": 2, \"kind\": 0}, {\"x\": 6, \"y\": 2, \"kind\": 1}, {\"x\": 0, \"y\": 3, \"kind\": 0}, {\"x\": 1, \"y\": 3, \"kind\": 1}, {\"x\": 2, \"y\": 3, \"kind\": 2}, {\"x\": 3, \"y\": 3, \"kind\": 0}, {\"x\": 4, \"y\": 3, \"kind\": 1}, {\"x\": 5, \"y\": 3, \"kind\": 2}, {\"x\": 6, \"y\": 3, \"kind\": 0}, {\"x\": 0, \"y\": 4, \"kind\": 2}, {\"x\": 1, \"y\": 4, \"kind\": 0}, {\"x\": 2, \"y\": 4, \"kind\": 1}, {\"x\": 3, \"y\": 4, \"kind\": 2}, {\"x\": 4, \"y\": 4, \"kind\": 0}, {\"x\": 5, \"y\": 4, \"kind\": 1}, {\"x\": 6, \"y\": 4, \"kind\": 2}, {\"x\": 0, \"y\": 5, \"kind\": 1}, {\"x\": 1, \"y\": 5, \"kind\": 2}, {\"x\": 2, \"y\": 5, \"kind\": 0}, {\"x\": 3, \"y\": 5, \"kind\": 1}, {\"x\": 4, \"y\": 5, \"kind\": 2}, {\"x\": 5, \"y\": 5, \"kind\": 0}, {\"x\": 6, \"y\": 5, \"kind\": 1}]} onChange={handleChange} />",
+    "element": "<md-dot-light-rake data-props=\"{&quot;cells&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;kind&quot;:0},{&quot;x&quot;:1,&quot;y&quot;:0,&quot;kind&quot;:1},{&quot;x&quot;:2,&quot;y&quot;:0,&quot;kind&quot;:2},{&quot;x&quot;:3,&quot;y&quot;:0,&quot;kind&quot;:0},{&quot;x&quot;:4,&quot;y&quot;:0,&quot;kind&quot;:1},{&quot;x&quot;:5,&quot;y&quot;:0,&quot;kind&quot;:2},{&quot;x&quot;:6,&quot;y&quot;:0,&quot;kind&quot;:0},{&quot;x&quot;:0,&quot;y&quot;:1,&quot;kind&quot;:2},{&quot;x&quot;:1,&quot;y&quot;:1,&quot;kind&quot;:0},{&quot;x&quot;:2,&quot;y&quot;:1,&quot;kind&quot;:1},{&quot;x&quot;:3,&quot;y&quot;:1,&quot;kind&quot;:2},{&quot;x&quot;:4,&quot;y&quot;:1,&quot;kind&quot;:0},{&quot;x&quot;:5,&quot;y&quot;:1,&quot;kind&quot;:1},{&quot;x&quot;:6,&quot;y&quot;:1,&quot;kind&quot;:2},{&quot;x&quot;:0,&quot;y&quot;:2,&quot;kind&quot;:1},{&quot;x&quot;:1,&quot;y&quot;:2,&quot;kind&quot;:2},{&quot;x&quot;:2,&quot;y&quot;:2,&quot;kind&quot;:0},{&quot;x&quot;:3,&quot;y&quot;:2,&quot;kind&quot;:1},{&quot;x&quot;:4,&quot;y&quot;:2,&quot;kind&quot;:2},{&quot;x&quot;:5,&quot;y&quot;:2,&quot;kind&quot;:0},{&quot;x&quot;:6,&quot;y&quot;:2,&quot;kind&quot;:1},{&quot;x&quot;:0,&quot;y&quot;:3,&quot;kind&quot;:0},{&quot;x&quot;:1,&quot;y&quot;:3,&quot;kind&quot;:1},{&quot;x&quot;:2,&quot;y&quot;:3,&quot;kind&quot;:2},{&quot;x&quot;:3,&quot;y&quot;:3,&quot;kind&quot;:0},{&quot;x&quot;:4,&quot;y&quot;:3,&quot;kind&quot;:1},{&quot;x&quot;:5,&quot;y&quot;:3,&quot;kind&quot;:2},{&quot;x&quot;:6,&quot;y&quot;:3,&quot;kind&quot;:0},{&quot;x&quot;:0,&quot;y&quot;:4,&quot;kind&quot;:2},{&quot;x&quot;:1,&quot;y&quot;:4,&quot;kind&quot;:0},{&quot;x&quot;:2,&quot;y&quot;:4,&quot;kind&quot;:1},{&quot;x&quot;:3,&quot;y&quot;:4,&quot;kind&quot;:2},{&quot;x&quot;:4,&quot;y&quot;:4,&quot;kind&quot;:0},{&quot;x&quot;:5,&quot;y&quot;:4,&quot;kind&quot;:1},{&quot;x&quot;:6,&quot;y&quot;:4,&quot;kind&quot;:2},{&quot;x&quot;:0,&quot;y&quot;:5,&quot;kind&quot;:1},{&quot;x&quot;:1,&quot;y&quot;:5,&quot;kind&quot;:2},{&quot;x&quot;:2,&quot;y&quot;:5,&quot;kind&quot;:0},{&quot;x&quot;:3,&quot;y&quot;:5,&quot;kind&quot;:1},{&quot;x&quot;:4,&quot;y&quot;:5,&quot;kind&quot;:2},{&quot;x&quot;:5,&quot;y&quot;:5,&quot;kind&quot;:0},{&quot;x&quot;:6,&quot;y&quot;:5,&quot;kind&quot;:1}]}\"></md-dot-light-rake>",
     "batch": "dot-ten",
     "tags": [
       "材质",
       "局部光照",
       "虚拟浮雕"
-    ]
+    ],
+    "track": "original"
   },
   {
     "slug": "dot-orbit-order",
@@ -94,21 +100,23 @@
     "date": "2026-12-22",
     "description": "轨道上的队列可直接环形重排。拖动一个节点，其他节点保持顺序并为候选位置让位，松手完成重排。",
     "hint": "拖动轨道上的任意点跨越槽位；键盘选择节点后用左右键移动。",
-    "react": "<OrbitOrder />",
-    "element": "<md-dot-orbit-order></md-dot-orbit-order>",
-    "batch": "dot-ten"
+    "react": "<OrbitOrder items={[{\"id\": \"A\", \"label\": \"A\"}, {\"id\": \"B\", \"label\": \"B\"}, {\"id\": \"C\", \"label\": \"C\"}, {\"id\": \"D\", \"label\": \"D\"}, {\"id\": \"E\", \"label\": \"E\"}, {\"id\": \"F\", \"label\": \"F\"}]} onChange={handleChange} />",
+    "element": "<md-dot-orbit-order data-props=\"{&quot;items&quot;:[{&quot;id&quot;:&quot;A&quot;,&quot;label&quot;:&quot;A&quot;},{&quot;id&quot;:&quot;B&quot;,&quot;label&quot;:&quot;B&quot;},{&quot;id&quot;:&quot;C&quot;,&quot;label&quot;:&quot;C&quot;},{&quot;id&quot;:&quot;D&quot;,&quot;label&quot;:&quot;D&quot;},{&quot;id&quot;:&quot;E&quot;,&quot;label&quot;:&quot;E&quot;},{&quot;id&quot;:&quot;F&quot;,&quot;label&quot;:&quot;F&quot;}]}\"></md-dot-orbit-order>",
+    "batch": "dot-ten",
+    "track": "original"
   },
   {
     "slug": "dot-depth-chronicle",
     "collection": "dot",
     "category": "scroll",
-    "title": "Depth Chronicle",
+    "title": "Milestone Rail",
     "date": "2026-12-22",
-    "description": "横向滚动的分层叙事：深度指针与剖面色阶跟随水平滚动，连续展示海洋光照层级并保留相邻章节预览。",
-    "hint": "横向滚动或滑动卡片，或点击章节按钮；深度标记跟随滚动。",
-    "react": "<DepthChronicle />",
-    "element": "<md-dot-depth-chronicle></md-dot-depth-chronicle>",
-    "batch": "dot-ten"
+    "description": "滚动与跳转业务里程碑；时间和步骤来自宿主真实数据。",
+    "hint": "横向滚动，或点击章节编号，用方向键切换业务步骤。",
+    "react": "<DepthChronicle label={\"Project timeline\"} unit={\"days\"} items={[{\"id\": \"0\", \"title\": \"Define\", \"description\": \"Align scope and acceptance criteria.\", \"metric\": 0, \"symbol\": \"01\"}, {\"id\": \"1\", \"title\": \"Design\", \"description\": \"Review the first interactive prototype.\", \"metric\": 3, \"symbol\": \"02\"}, {\"id\": \"2\", \"title\": \"Build\", \"description\": \"Implement and verify the chosen flow.\", \"metric\": 10, \"symbol\": \"03\"}, {\"id\": \"3\", \"title\": \"Release\", \"description\": \"Ship the approved version.\", \"metric\": 14, \"symbol\": \"04\"}]} onChange={handleChange} />",
+    "element": "<md-dot-depth-chronicle data-props=\"{&quot;label&quot;:&quot;Project timeline&quot;,&quot;unit&quot;:&quot;days&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;0&quot;,&quot;title&quot;:&quot;Define&quot;,&quot;description&quot;:&quot;Align scope and acceptance criteria.&quot;,&quot;metric&quot;:0,&quot;symbol&quot;:&quot;01&quot;},{&quot;id&quot;:&quot;1&quot;,&quot;title&quot;:&quot;Design&quot;,&quot;description&quot;:&quot;Review the first interactive prototype.&quot;,&quot;metric&quot;:3,&quot;symbol&quot;:&quot;02&quot;},{&quot;id&quot;:&quot;2&quot;,&quot;title&quot;:&quot;Build&quot;,&quot;description&quot;:&quot;Implement and verify the chosen flow.&quot;,&quot;metric&quot;:10,&quot;symbol&quot;:&quot;03&quot;},{&quot;id&quot;:&quot;3&quot;,&quot;title&quot;:&quot;Release&quot;,&quot;description&quot;:&quot;Ship the approved version.&quot;,&quot;metric&quot;:14,&quot;symbol&quot;:&quot;04&quot;}]}\"></md-dot-depth-chronicle>",
+    "batch": "dot-ten",
+    "track": "core"
   },
   {
     "slug": "dot-trace-receipt",
@@ -116,11 +124,12 @@
     "category": "feedback",
     "title": "Trace Receipt",
     "date": "2026-12-22",
-    "description": "用分段执行轨迹表达任务失败与恢复：错误停在具体阶段，重试只续跑未完成部分，已完成阶段保持不动。",
-    "hint": "点击 Run 开始模拟，遇到暂停后点 Retry；Reset 恢复初始状态。",
-    "react": "<TraceReceipt />",
-    "element": "<md-dot-trace-receipt></md-dot-trace-receipt>",
-    "batch": "dot-ten"
+    "description": "真实任务步骤、错误和进度由宿主传入；点击步骤查看详情，操作回调交由业务处理。",
+    "hint": "点击步骤查看状态详情；重试、暂停等按钮派发事件，不伪造任务完成。",
+    "react": "<TraceReceipt title={\"Delivery\"} steps={[{\"id\": \"prepare\", \"title\": \"Prepare\", \"detail\": \"12 assets\", \"state\": \"done\"}, {\"id\": \"transfer\", \"title\": \"Transfer\", \"detail\": \"64 MB\", \"state\": \"error\", \"progress\": 64, \"message\": \"Connection interrupted. Prepared assets retained.\"}, {\"id\": \"verify\", \"title\": \"Verify\", \"detail\": \"Checksum\", \"state\": \"waiting\"}, {\"id\": \"publish\", \"title\": \"Publish\", \"detail\": \"Preview\", \"state\": \"waiting\"}]} onSelect={handleChange} />",
+    "element": "<md-dot-trace-receipt data-props=\"{&quot;title&quot;:&quot;Delivery&quot;,&quot;steps&quot;:[{&quot;id&quot;:&quot;prepare&quot;,&quot;title&quot;:&quot;Prepare&quot;,&quot;detail&quot;:&quot;12 assets&quot;,&quot;state&quot;:&quot;done&quot;},{&quot;id&quot;:&quot;transfer&quot;,&quot;title&quot;:&quot;Transfer&quot;,&quot;detail&quot;:&quot;64 MB&quot;,&quot;state&quot;:&quot;error&quot;,&quot;progress&quot;:64,&quot;message&quot;:&quot;Connection interrupted. Prepared assets retained.&quot;},{&quot;id&quot;:&quot;verify&quot;,&quot;title&quot;:&quot;Verify&quot;,&quot;detail&quot;:&quot;Checksum&quot;,&quot;state&quot;:&quot;waiting&quot;},{&quot;id&quot;:&quot;publish&quot;,&quot;title&quot;:&quot;Publish&quot;,&quot;detail&quot;:&quot;Preview&quot;,&quot;state&quot;:&quot;waiting&quot;}]}\"></md-dot-trace-receipt>",
+    "batch": "dot-ten",
+    "track": "core"
   },
   {
     "slug": "dot-range-echo",
@@ -130,8 +139,9 @@
     "date": "2026-12-22",
     "description": "拖动当前数据窗口时，上一等长时间段以镜像式对照标记跟随移动，平均值及变化百分比实时重算。",
     "hint": "拖动图表选区左／右边缘改变窗口，抓住中央平移；键盘方向键调节。",
-    "react": "<RangeEcho />",
-    "element": "<md-dot-range-echo></md-dot-range-echo>",
-    "batch": "dot-ten"
+    "react": "<RangeEcho values={[24, 37, 29, 56, 44, 66, 48, 60, 65, 54, 73, 68, 83, 69, 91, 76]} defaultValue={[10, 14]} onChange={handleChange} />",
+    "element": "<md-dot-range-echo data-props=\"{&quot;values&quot;:[24,37,29,56,44,66,48,60,65,54,73,68,83,69,91,76],&quot;defaultValue&quot;:[10,14]}\"></md-dot-range-echo>",
+    "batch": "dot-ten",
+    "track": "original"
   }
 ]

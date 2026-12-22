@@ -1,18 +1,22 @@
-import {useRef,useState} from "react"
+import {useEffect,useRef,useState} from "react"
 import {clamp} from "../shared"
+import {useValue} from "../../../components/shared/reuse"
 import "../base.css"
 import "./depth.css"
-const layers=[{title:"Sunlit",m:0,copy:"Light reaches the surface.",color:"#72c4ca",symbol:"☀︎"},{title:"Twilight",m:200,copy:"The last daylight fades.",color:"#387b9b",symbol:"◐"},{title:"Midnight",m:1000,copy:"Sunlight is gone.",color:"#234568",symbol:"✳︎"},{title:"Abyss",m:4000,copy:"A cold, silent plain.",color:"#172a49",symbol:"✦"}]
-export function DepthChronicle(){
- const rail=useRef<HTMLDivElement>(null),[pos,setPos]=useState(0),idx=Math.round(pos*3)
+export type Milestone={id:string;title:string;description:string;metric:number;symbol?:string}
+export type DepthChronicleProps={items:readonly Milestone[];label:string;unit?:string;value?:number;defaultValue?:number;disabled?:boolean;onChange?:(index:number)=>void}
+export function DepthChronicle({items=[],label="Milestones",unit="",value,defaultValue=0,disabled=false,onChange}:DepthChronicleProps){
+ const rail=useRef<HTMLDivElement>(null),[idx,setIdx]=useValue(value,defaultValue,onChange),[pos,setPos]=useState(defaultValue),[ready,setReady]=useState(false),n=items.length,target=useRef<number|null>(null)
  const offsets=(e:HTMLDivElement)=>Array.from(e.children).map(c=>(c as HTMLElement).offsetLeft-(e.children[0] as HTMLElement).offsetLeft)
- const go=(i:number)=>{const e=rail.current;if(e)e.scrollTo({left:offsets(e)[clamp(i,0,3)],behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}
- const depth=Math.round(layers[Math.floor(pos*3)].m+(layers[Math.ceil(pos*3)].m-layers[Math.floor(pos*3)].m)*(pos*3%1))
- return <section className="ten depth" data-testid="depth" data-chapter={idx}>
- <div className="depth-index"><b className="ten-num">{depth.toLocaleString()} <small>m</small></b><div className="depth-gauge"><i style={{width:pos*100+"%"}}/></div></div>
- <div ref={rail} className="depth-rail" tabIndex={0} aria-label="Scroll horizontally through four ocean layers" onScroll={e=>{const t=e.currentTarget;const a=offsets(t),x=t.scrollLeft,snap=a.findIndex(v=>Math.abs(x-v)<2);if(snap>=0){setPos(snap/3);return}const seg=Math.max(0,Math.min(2,a.findIndex((v,i)=>i<3&&x>=v&&x<a[i+1])));setPos(x>=a[3]-1?1:clamp((seg+(x-a[seg])/(a[seg+1]-a[seg]||1))/3))}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(idx+(e.key==="ArrowRight"?1:-1))}}}>
- {layers.map((l,i)=><article key={l.title} className="depth-chapter" style={{background:l.color}}><div className="depth-water" aria-hidden="true">{[0,1,2,3,4,5].map(n=><i key={n} style={{top:(n*17)+"%",opacity:(6-n)/13}}/>)}</div><svg className="depth-symbol" viewBox="0 0 52 52" aria-hidden="true">{i===0?<><circle cx="26" cy="26" r="12" fill="currentColor"/>{Array.from({length:8},(_,n)=><path key={n} d="M26 4v6" stroke="currentColor" strokeWidth="2" transform={`rotate(${n*45} 26 26)`}/>)}</>:i===1?<path d="M32 6a21 21 0 1 0 14 34A21 21 0 0 1 32 6z" fill="currentColor"/>:i===2?<><path d="M26 3v46M3 26h46M10 10l32 32M42 10L10 42" stroke="currentColor" strokeWidth="1.5"/><circle cx="26" cy="26" r="5" fill="currentColor"/></>:<path d="M26 3 32 20 49 26 32 32 26 49 20 32 3 26 20 20Z" fill="currentColor"/>}</svg><h3>{l.title}</h3><p>{l.copy}</p></article>)}
- </div><div className="depth-tabs">{layers.map((l,i)=><button key={l.title} aria-label={`0${i+1} · ${l.title}`} aria-pressed={idx===i} onClick={()=>go(i)}>{String(i+1).padStart(2,"0")}</button>)}</div>
-
+ const go=(i:number)=>{const e=rail.current;if(e&&n){const at=clamp(i,0,n-1);target.current=at;e.scrollTo({left:offsets(e)[at],behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});setIdx(at)}}
+ useEffect(()=>{if(n&&rail.current){rail.current.scrollLeft=offsets(rail.current)[clamp(idx,0,n-1)];setReady(true)}},[n])
+ useEffect(()=>{if(value===undefined||!ready||!rail.current||!n)return;const at=clamp(value,0,n-1);if(Math.abs(rail.current.scrollLeft-offsets(rail.current)[at])>2){target.current=at;rail.current.scrollTo({left:offsets(rail.current)[at],behavior:"instant"})}},[value,ready,n])
+ if(!n)return <section className="ten depth" data-testid="depth">No milestones</section>
+ const index=clamp(idx,0,n-1),metric=items[index].metric
+ return <section className="ten depth" data-testid="depth" data-chapter={index} aria-label={label} data-disabled={disabled}>
+ <div className="depth-index"><b className="ten-num">{metric.toLocaleString()} <small>{unit}</small></b><div className="depth-gauge" aria-hidden="true"><i style={{width:(n>1?pos/(n-1)*100:100)+"%"}}/></div></div>
+ <div ref={rail} className="depth-rail" tabIndex={disabled?-1:0} aria-label={label} onScroll={e=>{const t=e.currentTarget,a=offsets(t),x=t.scrollLeft;let nearest=0;a.forEach((v,i)=>{if(Math.abs(v-x)<Math.abs(a[nearest]-x))nearest=i});setPos(nearest);if(target.current!==null){if(Math.abs(x-a[target.current])<2)target.current=null;return}if(!disabled&&nearest!==index)setIdx(nearest)}} onPointerDown={()=>target.current=null} onWheel={()=>target.current=null} onKeyDown={e=>{if(!disabled&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();go(index+(e.key==="ArrowRight"?1:-1))}}}>
+ {items.map(l=><article key={l.id} className="depth-chapter">{l.symbol&&!/^\d+$/.test(l.symbol)&&<span className="depth-symbol" aria-hidden="true">{l.symbol}</span>}<h3>{l.title}</h3><p>{l.description}</p></article>)}
+ </div><div className="depth-tabs">{items.map((l,i)=><button key={l.id} disabled={disabled} aria-label={`${String(i+1).padStart(2,"0")} · ${l.title}`} aria-pressed={index===i} onClick={()=>go(i)}>{String(i+1).padStart(2,"0")}</button>)}</div>
  </section>
 }
