@@ -1,3 +1,4 @@
+import {landing} from "./landing.mjs"
 import {build} from "esbuild"
 import {readFile,writeFile,mkdir,copyFile} from "node:fs/promises"
 import {createHash} from "node:crypto"
@@ -6,7 +7,7 @@ const categories = {type:"文字与排版",inputs:"按钮与输入",layout:"导�
 const collections = {dot:"Dot",muse:"Muse"}
 const catalog = JSON.parse(await readFile("catalog.json","utf8")).map(c=>({...c,collection:c.collection??"dot"})).reverse().sort((a,b)=>b.date.localeCompare(a.date))
 const library=group=>catalog.filter(c=>c.collection===group)
-const homePath=group=>group==="dot"?"":"muse/"
+const homePath=group=>group==="dot"?"docs/":"muse/"
 const trials = JSON.parse(await readFile("trials.json","utf8")).map(c=>({...c,collection:c.collection??"dot",trial:true}))
 const entries = [...catalog,...trials]
 const github="https://github.com/kanice888-max/motion-daily"
@@ -31,7 +32,7 @@ const daily=catalog.filter(c=>!c.promotedFrom)
 if(catalog.some(c=>c.promotedFrom&&(c.date!=="2026-12-22"||promotions[c.slug]?.[0]!==c.collection||promotions[c.slug]?.[1]!==c.promotedFrom)))throw Error("Unapproved trial promotion")
 if(new Set(catalog.filter(c=>c.promotedFrom).map(c=>c.promotedFrom)).size!==catalog.filter(c=>c.promotedFrom).length||trials.some(t=>catalog.some(c=>c.promotedFrom===t.slug)))throw Error("Duplicate promoted trial")
 if (!catalog.length || new Set(catalog.map(c=>c.slug)).size!==catalog.length || new Set(daily.map(c=>c.collection+"/"+c.date)).size!==daily.length) throw Error("Check globally unique slugs and one work per collection/date")
-if(catalog.some(c=>["dot","muse","trials"].includes(c.slug)))throw Error("Reserved slug")
+if(catalog.some(c=>["dot","muse","trials","docs"].includes(c.slug)))throw Error("Reserved slug")
 if(new Set(trials.map(c=>c.slug)).size!==trials.length)throw Error("Duplicate trial slugs")
 await mkdir("dist",{recursive:true})
 await copyFile("site.css","dist/site.css")
@@ -44,6 +45,17 @@ const standaloneScript=await readFile("site.js","utf8")
 const fingerprint=content=>createHash("sha256").update(content).digest("hex").slice(0,16)
 // The header and the tab icon share a single mark. Downloaded demos stay portable.
 const brand=await readFile("brand/favicon.svg","utf8")
+const animatedBrand=(await readFile("brand/loop.svg","utf8")).replace('role="img" aria-label="Motion Daily"','aria-hidden="true"')
+for(const name of ["intro","film","intro-portrait","film-portrait"]){
+  for(const ext of ["mp4","webm"])await copyFile(`brand/${name}.${ext}`,`dist/${name}.${ext}`)
+}
+const landingAssets={}
+for(const ext of ["css","js"]){
+  const content=await readFile("landing."+ext,"utf8")
+  const dest="landing."+fingerprint(content)+"."+ext
+  await writeFile("dist/"+dest,content)
+  landingAssets[ext]=dest
+}
 const iconVersion=fingerprint(brand)
 const inlineIcon="data:image/svg+xml;base64,"+Buffer.from(brand).toString("base64")
 for(const file of ["favicon.svg","favicon.ico","apple-touch-icon.png"]){
@@ -78,6 +90,7 @@ for(const c of entries){
 }
 await mkdir("dist/trials/dot-ten",{recursive:true})
 await writeFile("dist/trials/dot-ten/index.html",page(null,"home-alias","dot"))
+await writeFile("dist/index.html",page(null,"landing","dot"))
 for(const group of Object.keys(collections)){
   const dir="dist/"+homePath(group)
   await mkdir(dir,{recursive:true})
@@ -86,7 +99,8 @@ for(const group of Object.keys(collections)){
 
 function page(c,mode,group=c?.collection??"dot",legacy=false){
  const alias=mode==="home-alias",home=mode==="home"||alias,html=mode==="html"
- const prefix=alias?"../../":home?(group==="dot"?"./":"../"):(c.trial||legacy)?"../../":"../"
+ const front=mode==="landing"
+ const prefix=front?"./":(alias||legacy||c?.trial)?"../../":"../"
  const current=library(group)
  const groupTrials=trials.filter(t=>t.collection===group&&!t.batch)
  const url=c?prefix+location(c)+"/":""
@@ -129,16 +143,18 @@ ${c.element}`:""
  const mount=html&&c?c.element:""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(home?collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${front?"每日原创交互动效组件":esc(home?"Docs · "+collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
 ${icons}
-${siteStyle}${!home&&c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
-<body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}">${brand}<span>Motion <em>Daily</em></span></a><nav class="header-nav" aria-label="站点导航">${home?"":`<a class="back-library" href="${prefix}${homePath(group)}#archive">返回作品库</a>`}<a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
+${siteStyle}${front?`<link rel="stylesheet" href="./${landingAssets.css}">`:""}${!home&&c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
+<body${front?' class="front"':""}>${front?landing.dialog:""}
+<header class="site-header"><a class="site-brand" href="${prefix}">${animatedBrand}<span>Motion <em>Daily</em></span></a><nav class="header-nav" aria-label="站点导航"><a class="docs-link" href="${prefix}${homePath(group)}"${home?' aria-current="page"':""}>Docs</a><a class="git-link" href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
+${front?landing.hero+`<script src="./${landingAssets.js}"></script>`:`
 ${collectionNav}<div class="site-layout">${sidebar}<main class="site-main">
 ${home?gallery:c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":home?"LATEST":"COMPONENT"} / ${no(c)}　·　${categories[c.category]}${html?" · HTML":""}</div>
 <h1>${esc(parts.join(" "))} <em>${esc(last)}</em></h1><p class="hero-description">${esc(c.description)}</p>
 <div class="site-links"><a class="site-btn" href="${home?url:"#usage"}">${home?"查看组件 ↗":"使用方法 ↓"}</a><a href="${html?url:url+"demo.html"}">${html?"React 演示 ↗":"HTML 演示 ↗"}</a><a href="${source}">源码 ↗</a></div></div>
 <div class="site-stage"><div id="demo">${mount}</div>${crestControls}<p class="site-hint">${esc(c.hint)}</p></div></div>`:`<div class="site-hero site-empty"><div class="hero-copy"><div class="site-tag">COLLECTION / ${collections[group].toUpperCase()}</div><h1>Made by <em>${collections[group]}.</em></h1><p class="hero-description">这里将收录 ${collections[group]} 每天创作的原创交互动效组件。</p><div class="site-links"><a class="site-btn" href="${github}/blob/main/MUSE.md">项目任务书 ↗</a></div></div><div class="empty-stage"><span>00</span><p>等待第一件作品</p></div></div>`}
 ${home?"":usage}
-</main></div><footer class="site-footer">Motion Daily © ${(c?.date??catalog[0].date).slice(0,4)}<a href="${github}">kanice888-max ↗</a></footer>
+</main></div><footer class="site-footer">Motion Daily © ${(c?.date??catalog[0].date).slice(0,4)}<a href="${github}">kanice888-max ↗</a></footer>`}
 ${siteScript}</body></html>`
 }

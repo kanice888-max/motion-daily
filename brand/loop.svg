@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="#193ecd" role="img" aria-label="Motion Daily">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .md-arch, .md-dot { transform-box: fill-box; transform-origin: 50% 100% }
+      .md-arch { animation: md-arch 4s ease-in-out infinite }
+      .md-hop  { animation: md-hop 4s cubic-bezier(.36,0,.55,1) infinite }
+      .md-lift { animation: md-lift 4s linear infinite }
+      .md-dot  { animation: md-dot 4s ease-in-out infinite }
+    }
+    @keyframes md-arch {
+      0%, 4%, 34%, 100% { transform: none }
+      9%  { transform: skewX(2deg) scale(1.015,.96) }
+      13% { transform: skewX(-1.8deg) scale(.987,1.03) }
+      19.7% { transform: skewX(.8deg) scale(1.01,.98) }
+      23% { transform: skewX(-.45deg) scale(.995,1.01) }
+      27% { transform: scale(1.003,.994) }
+    }
+    @keyframes md-hop {
+      0%, 4%, 33%, 100% { transform: none }
+      9% { transform: translateX(-.95px) }
+      14.1% { transform: translateX(9.4px) }
+      19.5% { transform: translateX(-.7px) }
+      23.5% { transform: translateX(3.15px) }
+      27% { transform: translateX(-.3px) }
+      29.7% { transform: translateX(.75px) }
+    }
+    @keyframes md-lift {
+      0%, 9.375%, 20%, 27.5% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(.333,.667,.667,1)
+      }
+      14.0625% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.333,0,.667,.333) }
+      23.125% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.333,0,.667,.333) }
+      29.6875% { transform: translateY(-.85px); animation-timing-function: cubic-bezier(.333,0,.667,.333) }
+      18.75%, 26.25%, 31.875%, 100% { transform: translateY(0) }
+    }
+    @keyframes md-dot {
+      0%, 4%, 14.0625%, 23.125%, 35%, 100% { transform: none }
+      8.7% { transform: scale(1.16,.86) }
+      10.6% { transform: scale(.94,1.06) }
+      17.8% { transform: scale(.96,1.04) }
+      19.4% { transform: scale(1.14,.88) }
+      21.2% { transform: scale(.965,1.035) }
+      26.9% { transform: scale(1.07,.935) }
+      29.5% { transform: scale(.987,1.013) }
+      32.4% { transform: scale(1.023,.978) }
+    }
+  </style>
+  <g transform="translate(7 12)">
+    <path class="md-arch" d="M0 44 11.4 14C15.3 3.8 27.3.3 33.7 9.3 45-1.4 63.7 4 56.4 22l-.8 2H44l2-5.3c1.9-5-4.7-5.7-6.9 0L29.4 44H18l9.7-25.3c1.9-5-4.7-5.7-6.9 0L11.1 44Z"/>
+    <g class="md-hop">
+      <g class="md-lift">
+        <circle class="md-dot" cx="45.2" cy="37" r="7"/>
+      </g>
+    </g>
+  </g>
+</svg>
