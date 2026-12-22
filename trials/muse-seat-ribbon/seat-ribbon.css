@@ -214,6 +214,9 @@
 
 @media (max-width: 520px) {
   .sr { padding: 16px 12px 14px; --sr-gap: 3px; }
+  .sr-party { flex-wrap: nowrap; gap: 4px; }
+  .sr-party-label { margin-right: 0; font-size: 12px; white-space: nowrap; }
+  .sr-chip { padding: 4px 8px; font-size: 12px; white-space: nowrap; }
   .sr-title { font-size: 19px; }
   .sr-screen { margin: 20px 18px 6px; }
   .sr-row-label { width: 12px; font-size: 10px; }
