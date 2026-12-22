@@ -13,23 +13,59 @@
   }
   applyTheme(root.dataset.theme==="dark"?"dark":"light")
   toggle.addEventListener("click",()=>applyTheme(root.dataset.theme==="dark"?"light":"dark",true))
-  const tabs=[...document.querySelectorAll(".category-tab")]
-  const rows=[...document.querySelectorAll(".archive-item")]
-  const empty=document.getElementById("archive-empty")
-  const count=document.getElementById("archive-count")
-  const label=document.getElementById("archive-label")
-  const archive=document.getElementById("archive")
-  function choose(tab,scroll=false){
-    tabs.forEach(t=>t.setAttribute("aria-pressed",String(t===tab)))
-    const group=tab.dataset.category
-    rows.forEach(a=>a.hidden=!!group&&a.dataset.group!==group)
-    const visible=rows.filter(a=>!a.hidden).length
-    empty.hidden=visible>0
-    count.textContent=visible
-    label.textContent=tab.querySelector("span").textContent
-    if(scroll)archive.scrollIntoView({block:"start",behavior:"auto"})
+  const gallery=document.querySelector(".gallery")
+  if(gallery){
+    const tabs=[...document.querySelectorAll("button.category-tab")]
+    const rows=[...gallery.querySelectorAll(".gallery-item")]
+    const empty=document.getElementById("archive-empty")
+    const loaded=new Map()
+    function asset(url,type){
+      if(loaded.has(url))return loaded.get(url)
+      const promise=new Promise((resolve,reject)=>{
+        const e=document.createElement(type==="css"?"link":"script")
+        if(type==="css"){e.rel="stylesheet";e.href=url}else{e.src=url;e.async=true}
+        e.onload=resolve;e.onerror=reject;document.head.append(e)
+      })
+      loaded.set(url,promise);return promise
+    }
+    async function mount(stage){
+      if(stage.dataset.loaded)return
+      stage.dataset.loaded="pending"
+      try{
+        await asset(stage.dataset.css,"css")
+        await asset(stage.dataset.js,"js")
+        stage.dataset.loaded="true"
+        stage.querySelector(".demo-loading")?.remove()
+      }catch{
+        stage.dataset.loaded="error"
+        stage.querySelector(".demo-loading").textContent="演示加载失败，请打开组件详情。"
+      }finally{stage.setAttribute("aria-busy","false")}
+    }
+    const stages=[...gallery.querySelectorAll(".gallery-demo")]
+    const observer="IntersectionObserver" in window?new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);mount(entry.target)}})
+    },{rootMargin:"600px 0px"}):null
+    function choose(tab,scroll=false){
+      const group=tab.dataset.category
+      tabs.forEach(t=>t.setAttribute("aria-pressed",String(t===tab)))
+      rows.forEach(row=>row.hidden=!!group&&row.dataset.group!==group)
+      empty.hidden=rows.some(row=>!row.hidden)
+      if(scroll){
+        const u=new URL(location.href)
+        if(group)u.searchParams.set("category",group);else u.searchParams.delete("category")
+        try{history.replaceState(null,"",u)}catch{}
+        gallery.scrollIntoView({block:"start",behavior:"auto"})
+      }
+      // Register only visible cards; filtered-out components remain untouched.
+      stages.forEach(stage=>{
+        if(stage.closest(".gallery-item").hidden){observer?.unobserve(stage);return}
+        if(!stage.dataset.loaded){if(observer)observer.observe(stage);else mount(stage)}
+      })
+    }
+    const requested=new URLSearchParams(location.search).get("category")||""
+    choose(tabs.find(tab=>tab.dataset.category===requested)||tabs[0])
+    tabs.forEach(tab=>tab.addEventListener("click",()=>choose(tab,true)))
   }
-  tabs.forEach(tab=>tab.addEventListener("click",()=>choose(tab,true)))
   const codeButtons=[...document.querySelectorAll("[data-code]")]
   const panels=[...document.querySelectorAll("[data-code-panel]")]
   codeButtons.forEach(b=>b.addEventListener("click",()=>{

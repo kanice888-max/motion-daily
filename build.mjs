@@ -44,7 +44,7 @@ for(const c of entries){
   for(const file of ["demo","embed"]){
     await build({entryPoints:[src+"/"+file+".tsx"],outfile:dest+"/"+file+".js",bundle:true,format:"iife",target:"es2020",minify:true,jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},legalComments:"eof",loader:{".svg":"dataurl",".woff2":"dataurl",".webp":"dataurl",".png":"dataurl"}})
   }
-  if(c.trial||c.promotedFrom){
+  {
     const bundle=await Promise.all(["demo.css","demo.js","embed.css","embed.js"].map(file=>readFile(dest+"/"+file)))
     c.assetVersion=fingerprint(Buffer.concat(bundle))
   }
@@ -79,12 +79,19 @@ function page(c,mode,group=c?.collection??"dot",legacy=false){
 ${c.element}`:""
  const buttons=[["","全部分类"],...Object.entries(categories)].map(([id,name])=>{
    const count=id?current.filter(x=>x.category===id).length:current.length
-   return `<button type="button" class="category-tab" data-category="${id}" aria-pressed="${!id}" aria-controls="archive"><span>${name}</span><small>${count}</small></button>`
+   const content=`<span>${name}</span><small>${count}</small>`
+   return home?`<button type="button" class="category-tab" data-category="${id}" aria-pressed="${!id}" aria-controls="archive">${content}</button>`:`<a class="category-tab" href="${prefix}${homePath(group)}${id?"?category="+id:""}#archive"${id===c?.category?' aria-current="true"':""}>${content}</a>`
  }).join("")
  const sidebar=`<aside class="sidebar"><div class="side-title">CATEGORIES <span>分类</span></div><nav class="category-tabs" aria-label="作品分类">${buttons}</nav>${groupTrials.length?`<div class="trial-nav"><div class="side-title">TRIALS <span>隔离试验</span></div>${groupTrials.map(t=>`<a class="trial-link" href="${prefix}${location(t)}/"${t===c?' aria-current="page"':""}>${esc(t.title)} <span>↗</span></a>`).join("")}</div>`:""}</aside>`
- const list=`<section id="archive" class="site-section"><div class="section-row"><h2>组件目录 <sup id="archive-count">${current.length}</sup></h2><span id="archive-label" class="site-tag">全部分类</span></div>
- ${current.map(x=>`<a class="archive-item" data-group="${x.category}" href="${prefix}${x.slug}/"><span class="archive-no">${no(x)}</span><strong>${esc(x.title)}</strong><span class="site-tag">${categories[x.category]}</span><time>${x.date}</time><span>↗</span></a>`).join("")}
- <p id="archive-empty" class="site-muted"${current.length?" hidden":""}>此分类暂时没有作品。</p></section>`
+ const gallery=home?`<section id="archive" class="gallery" aria-label="${collections[group]} 作品演示">
+ <h1 class="visually-hidden">${collections[group]} 作品库</h1>
+ ${current.map(x=>{
+   const parts=x.title.split(" "),last=parts.pop(),link=prefix+location(x)+"/",query="?v="+x.assetVersion
+   return `<article id="work-${x.slug}" class="site-hero gallery-item" data-group="${x.category}">
+   <div class="hero-copy"><div class="site-tag">COMPONENT / ${no(x)}　·　${categories[x.category]}</div><h2><a href="${link}">${esc(parts.join(" "))} <em>${esc(last)}</em></a></h2><p class="hero-description">${esc(x.description)}</p><div class="site-links"><a class="site-btn" href="${link}">查看组件 ↗</a></div></div>
+   <div class="site-stage"><div class="gallery-demo" data-css="${link}embed.css${query}" data-js="${link}embed.js${query}" aria-busy="true"><span class="demo-loading" role="status">加载演示…</span>${x.element}</div><p class="site-hint">${esc(x.hint)}</p></div></article>`
+ }).join("")}
+ <p id="archive-empty" class="site-muted gallery-empty"${current.length?" hidden":""}>此分类暂时没有作品。</p></section>`:""
  const parts=c?c.title.split(" "):[],last=parts.pop()
  const usage=c?`<section id="usage" class="site-section"><div class="section-row"><h2>使用方法</h2><time>${c.date}</time></div>
  <div class="site-tools"><button type="button" data-code="react" aria-pressed="${!html}">React + TS</button><button type="button" data-code="html" aria-pressed="${html}">HTML</button><button type="button" id="copy">复制代码</button></div>
@@ -98,15 +105,15 @@ ${c.element}`:""
  const mount=html&&c?c.element:""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
-${siteStyle}${c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
-<body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}"><i aria-hidden="true"></i>Motion Daily</a><nav class="header-nav" aria-label="站点导航"><a href="#archive">组件目录</a><a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(home?collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
+${siteStyle}${!home&&c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
+<body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}"><i aria-hidden="true"></i>Motion Daily</a><nav class="header-nav" aria-label="站点导航">${home?"":`<a class="back-library" href="${prefix}${homePath(group)}#archive">返回作品库</a>`}<a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
 ${collectionNav}<div class="site-layout">${sidebar}<main class="site-main">
-${c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":home?"LATEST":"COMPONENT"} / ${no(c)}　·　${categories[c.category]}${html?" · HTML":""}</div>
+${home?gallery:c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":home?"LATEST":"COMPONENT"} / ${no(c)}　·　${categories[c.category]}${html?" · HTML":""}</div>
 <h1>${esc(parts.join(" "))} <em>${esc(last)}</em></h1><p class="hero-description">${esc(c.description)}</p>
 <div class="site-links"><a class="site-btn" href="${home?url:"#usage"}">${home?"查看组件 ↗":"使用方法 ↓"}</a><a href="${html?url:url+"demo.html"}">${html?"React 演示 ↗":"HTML 演示 ↗"}</a><a href="${source}">源码 ↗</a></div></div>
 <div class="site-stage"><div id="demo">${mount}</div>${crestControls}<p class="site-hint">${esc(c.hint)}</p></div></div>`:`<div class="site-hero site-empty"><div class="hero-copy"><div class="site-tag">COLLECTION / ${collections[group].toUpperCase()}</div><h1>Made by <em>${collections[group]}.</em></h1><p class="hero-description">这里将收录 ${collections[group]} 每天创作的原创交互动效组件。</p><div class="site-links"><a class="site-btn" href="${github}/blob/main/MUSE.md">项目任务书 ↗</a></div></div><div class="empty-stage"><span>00</span><p>等待第一件作品</p></div></div>`}
-${home?"":usage}${list}
+${home?"":usage}
 </main></div><footer class="site-footer">Motion Daily © ${(c?.date??catalog[0].date).slice(0,4)}<a href="${github}">kanice888-max ↗</a></footer>
 ${siteScript}</body></html>`
 }
