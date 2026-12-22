@@ -120,7 +120,7 @@ export function BeadCount({
     [config, left],
   )
 
-  const spacingOf = useCallback((r: number) => 84 / config[r].beads, [config])
+  const spacingOf = useCallback((r: number) => 94 / config[r].beads, [config])
   const slotX = useCallback(
     (state: boolean[][], r: number, i: number) => {
       const spacing = spacingOf(r)
@@ -280,7 +280,7 @@ export function BeadCount({
     base[r] = base[r].map((slot, ii) => {
       if (ii === i) return x
       const overlap = spacing - Math.abs(slot - x)
-      return overlap > 0 ? slot + Math.sign(slot - x || 1) * overlap * 0.85 : slot
+      return overlap > 0 ? slot + Math.sign(slot - x || 1) * overlap * 0.55 : slot
     })
     targetRef.current = base
     if (reducedMotion()) {
