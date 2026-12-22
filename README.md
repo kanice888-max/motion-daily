@@ -7,10 +7,14 @@
 | 日期 · 北京时间 | 组件 | 分类 | 使用 |
 | --- | --- | --- | --- |
 | 2026-12-22 | [Crest Slider](https://kanice888-max.github.io/motion-daily/crest/) | 按钮与输入 | [源码与说明](components/inputs/crest/) · [HTML](https://kanice888-max.github.io/motion-daily/crest/demo.html) |
+| 2026-12-22 | [Tuck Card](https://kanice888-max.github.io/motion-daily/tuck-card/) | 卡片与内容展示 | [源码与说明](trials/dot-check/) · [HTML](https://kanice888-max.github.io/motion-daily/tuck-card/demo.html) |
+| 2026-12-22 | [Frame Shift](https://kanice888-max.github.io/motion-daily/frame-shift/) | 图片与媒体 | [源码与说明](trials/dot-check-2/) · [HTML](https://kanice888-max.github.io/motion-daily/frame-shift/demo.html) |
+| 2026-12-22 | [Tether Triage](https://kanice888-max.github.io/motion-daily/muse-tether-triage/) (Muse) | 指针、手势与物理交互 | [源码与说明](components/physics/muse-tether-triage/) · [HTML](https://kanice888-max.github.io/motion-daily/muse-tether-triage/demo.html) |
+| 2026-12-22 | [Gear Dial](https://kanice888-max.github.io/motion-daily/muse-gear-dial/) (Muse) | 按钮与输入 | [源码与说明](trials/muse-gear-dial/) · [HTML](https://kanice888-max.github.io/motion-daily/muse-gear-dial/demo.html) |
 
 ## 双作品库
 
-Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。首页为 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验仍与正式目录分开。
+Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。首页为 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验默认仍与正式目录分开。2026-12-22 用户特批将当日既有三个试验（Tuck Card、Frame Shift、Gear Dial）补收录进各自作品库，保留真实日期及旧链接；由受限的 `promotedFrom` 标记，不计入新增每日创作数量。此例外仅适用于这三个作品，未来仍遵循每日一件规则。
 
 Muse 每日创作任务书见 [MUSE.md](MUSE.md)。
 

@@ -1,4 +1,6 @@
-# Frame Shift · Dot isolated trial 002
+# Frame Shift · Dot instance
+
+2026-12-22：经用户确认，原隔离试验已收录到 Dot 正式实例，旧地址与源码路径保留。 [正式演示](https://kanice888-max.github.io/motion-daily/frame-shift/)。
 
 用于焦点锁定的构图预览。直接在图像上拖动焦点，切换比例时围绕同一个焦点重新计算裁切范围；边界限制时用虚线牵引表示焦点与裁切中心的偏移。桌面悬停比例可先显示虚线候选框，不提交变更。原图保持稳定。此为交互预览，不含图像导出功能。场景为手写原创 SVG。
 

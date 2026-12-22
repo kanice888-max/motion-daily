@@ -1,10 +1,10 @@
-# Gear Dial · 三档变速旋钮（隔离试验）
+# Gear Dial · 三档变速旋钮（已收录实例）
 
-> 这是 Muse 的隔离试验，不计入每日正式作品名额。
+> 这是 Muse 于 2026-12-22 创作、经用户特批补收录的实例，不额外占用当日新增创作名额。
 
 一个旋钮、三种速度：按住画圈拖动时，指针所在的那一圈决定档位——外圈微调（×0.25）、中圈标准（×1）、中心快速（×4）。同一次手势里把手指滑到不同圈就能换挡：先在中心大步扫到目标附近，再滑到外圈慢慢对准，不需要按住 Shift 或切换模式。快速甩动松手后旋钮带惯性继续转，逐格经过刻度时读数有轻微的顿挫脉冲；到两端自动停住。
 
-[React 预览](https://kanice888-max.github.io/motion-daily/trials/muse-gear-dial/) · [独立 HTML 页面](https://kanice888-max.github.io/motion-daily/trials/muse-gear-dial/demo.html)
+[React 预览](https://kanice888-max.github.io/motion-daily/muse-gear-dial/) · [独立 HTML 页面](https://kanice888-max.github.io/motion-daily/muse-gear-dial/demo.html)
 
 ## 操作
 
@@ -35,8 +35,8 @@ export function Brightness() {
 ## 普通网页
 
 ```html
-<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/trials/muse-gear-dial/embed.css">
-<script defer src="https://kanice888-max.github.io/motion-daily/trials/muse-gear-dial/embed.js"></script>
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/muse-gear-dial/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/muse-gear-dial/embed.js"></script>
 <md-muse-gear-dial label="亮度" unit="%" value="42"></md-muse-gear-dial>
 <script>
   document.querySelector("md-muse-gear-dial")

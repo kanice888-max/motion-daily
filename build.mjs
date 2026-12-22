@@ -4,7 +4,7 @@ import {createHash} from "node:crypto"
 
 const categories = {type:"文字与排版",inputs:"按钮与输入",layout:"导航与布局",cards:"卡片与内容展示",media:"图片与媒体",fx:"背景与视觉特效",physics:"指针、手势与物理交互",scroll:"滚动与叙事",feedback:"状态与反馈",data:"数据与可视化"}
 const collections = {dot:"Dot",muse:"Muse"}
-const catalog = JSON.parse(await readFile("catalog.json","utf8")).map(c=>({...c,collection:c.collection??"dot"})).sort((a,b)=>b.date.localeCompare(a.date))
+const catalog = JSON.parse(await readFile("catalog.json","utf8")).map(c=>({...c,collection:c.collection??"dot"})).reverse().sort((a,b)=>b.date.localeCompare(a.date))
 const library=group=>catalog.filter(c=>c.collection===group)
 const homePath=group=>group==="dot"?"":"muse/"
 const trials = JSON.parse(await readFile("trials.json","utf8")).map(c=>({...c,collection:c.collection??"dot",trial:true}))
@@ -14,8 +14,13 @@ const host="https://kanice888-max.github.io/motion-daily/"
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
 const no=c=>{const items=c.trial?trials.filter(t=>t.collection===c.collection):library(c.collection);return String(c.trial?items.indexOf(c)+1:items.length-items.indexOf(c)).padStart(3,"0")}
 const location=c=>c.trial?"trials/"+c.slug:c.slug
-const sourcePath=c=>c.trial?"trials/"+c.slug:"components/"+c.category+"/"+c.slug
-if (!catalog.length || new Set(catalog.map(c=>c.slug)).size!==catalog.length || new Set(catalog.map(c=>c.collection+"/"+c.date)).size!==catalog.length) throw Error("Check globally unique slugs and one work per collection/date")
+// One-time owner-approved promotion of the December 22 experiments.
+const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-check-2"],"muse-gear-dial":["muse","muse-gear-dial"]}
+const sourcePath=c=>c.trial?"trials/"+c.slug:c.promotedFrom?"trials/"+c.promotedFrom:"components/"+c.category+"/"+c.slug
+const daily=catalog.filter(c=>!c.promotedFrom)
+if(catalog.some(c=>c.promotedFrom&&(c.date!=="2026-12-22"||promotions[c.slug]?.[0]!==c.collection||promotions[c.slug]?.[1]!==c.promotedFrom)))throw Error("Unapproved trial promotion")
+if(new Set(catalog.filter(c=>c.promotedFrom).map(c=>c.promotedFrom)).size!==catalog.filter(c=>c.promotedFrom).length||trials.some(t=>catalog.some(c=>c.promotedFrom===t.slug)))throw Error("Duplicate promoted trial")
+if (!catalog.length || new Set(catalog.map(c=>c.slug)).size!==catalog.length || new Set(daily.map(c=>c.collection+"/"+c.date)).size!==daily.length) throw Error("Check globally unique slugs and one work per collection/date")
 if(catalog.some(c=>["dot","muse","trials"].includes(c.slug)))throw Error("Reserved slug")
 if(new Set(trials.map(c=>c.slug)).size!==trials.length)throw Error("Duplicate trial slugs")
 await mkdir("dist",{recursive:true})
@@ -39,12 +44,20 @@ for(const c of entries){
   for(const file of ["demo","embed"]){
     await build({entryPoints:[src+"/"+file+".tsx"],outfile:dest+"/"+file+".js",bundle:true,format:"iife",target:"es2020",minify:true,jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},legalComments:"eof",loader:{".svg":"dataurl",".woff2":"dataurl",".webp":"dataurl",".png":"dataurl"}})
   }
-  if(c.trial){
+  if(c.trial||c.promotedFrom){
     const bundle=await Promise.all(["demo.css","demo.js","embed.css","embed.js"].map(file=>readFile(dest+"/"+file)))
     c.assetVersion=fingerprint(Buffer.concat(bundle))
   }
   await writeFile(dest+"/index.html",page(c,"detail"))
   await writeFile(dest+"/demo.html",page(c,"html"))
+  // Keep older shared trial links and embeds functional without a second catalog entry.
+  if(c.promotedFrom){
+    const old="dist/trials/"+c.promotedFrom
+    await mkdir(old,{recursive:true})
+    for(const file of ["demo.css","demo.js","embed.css","embed.js"])await copyFile(dest+"/"+file,old+"/"+file)
+    await writeFile(old+"/index.html",page(c,"detail",c.collection,true))
+    await writeFile(old+"/demo.html",page(c,"html",c.collection,true))
+  }
 }
 for(const group of Object.keys(collections)){
   const dir="dist/"+homePath(group)
@@ -52,9 +65,9 @@ for(const group of Object.keys(collections)){
   await writeFile(dir+"index.html",page(library(group)[0]??null,"home",group))
 }
 
-function page(c,mode,group=c?.collection??"dot"){
+function page(c,mode,group=c?.collection??"dot",legacy=false){
  const home=mode==="home",html=mode==="html"
- const prefix=home?(group==="dot"?"./":"../"):c.trial?"../../":"../"
+ const prefix=home?(group==="dot"?"./":"../"):(c.trial||legacy)?"../../":"../"
  const current=library(group)
  const groupTrials=trials.filter(t=>t.collection===group)
  const url=c?prefix+location(c)+"/":""
