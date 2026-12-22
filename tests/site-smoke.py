@@ -2,6 +2,7 @@
 from playwright.sync_api import sync_playwright
 from os import environ
 from sys import argv
+import re
 base=argv[1].rstrip('/')+'/'
 paths=['','crest/','crest/demo.html','trials/dot-check/','trials/dot-check/demo.html','trials/dot-check-2/','trials/dot-check-2/demo.html']
 with sync_playwright() as p:
@@ -12,6 +13,10 @@ with sync_playwright() as p:
   for path in paths:
    assert page.goto(base+path,wait_until='networkidle').status==200,path
    assert page.locator('.site-hero').count()==1
+   if not path.endswith('demo.html'):
+    assert re.search(r'site\.[a-f0-9]{16}\.css$',page.locator('link[rel=stylesheet]').first.get_attribute('href'))
+    assert re.search(r'site\.[a-f0-9]{16}\.js$',page.locator('script[src]').last.get_attribute('src'))
+    assert page.locator('.site-layout').evaluate('e=>getComputedStyle(e).display')==('grid' if width>760 else 'block')
    assert page.locator('.category-tab').count()==11
    assert page.locator('.archive-item').count()==1
    assert page.locator('.trial-link').count()==2
