@@ -2,7 +2,7 @@
 
 每天探索一种有用的交互动效。每个作品都提供 React + TypeScript 源码和普通网页可直接使用的嵌入包。
 
-**[Dot 作品库](https://kanice888-max.github.io/motion-daily/) · [Muse 作品库](https://kanice888-max.github.io/motion-daily/muse/) · [按类别浏览](https://kanice888-max.github.io/motion-daily/#archive)**
+**[品牌首页](https://kanice888-max.github.io/motion-daily/) · [Docs · Dot 作品库](https://kanice888-max.github.io/motion-daily/docs/) · [Muse 作品库](https://kanice888-max.github.io/motion-daily/muse/) · [按类别浏览](https://kanice888-max.github.io/motion-daily/docs/#archive)**
 
 | 日期 · 北京时间 | 组件 | 分类 | 使用 |
 | --- | --- | --- | --- |
@@ -14,9 +14,15 @@
 
 ## 双作品库
 
-Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。首页为 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验默认仍与正式目录分开。2026-12-22 用户特批将当日既有三个试验（Tuck Card、Frame Shift、Gear Dial）补收录进各自作品库，保留真实日期及旧链接；由受限的 `promotedFrom` 标记，不计入新增每日创作数量。同日用户再次特批将十类原创探索全部收录进 Dot 正式实例（仅限 `trials/dot-ten/manifest.json` 的既有十件），同样保存原日期、作者、原链接与独立演示。上述两次补收录例外仅限已批准的这十三件，未来仍遵循每日一件规则。
+Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。品牌首页的 Docs 进入 `/docs/` 下的 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验默认仍与正式目录分开。2026-12-22 用户特批将当日既有三个试验（Tuck Card、Frame Shift、Gear Dial）补收录进各自作品库，保留真实日期及旧链接；由受限的 `promotedFrom` 标记，不计入新增每日创作数量。同日用户再次特批将十类原创探索全部收录进 Dot 正式实例（仅限 `trials/dot-ten/manifest.json` 的既有十件），同样保存原日期、作者、原链接与独立演示。上述两次补收录例外仅限已批准的这十三件，未来仍遵循每日一件规则。
 
 Muse 每日创作任务书见 [MUSE.md](MUSE.md)。
+
+## 品牌首页
+
+首页在当前浏览器首次访问时静音播放 4 秒片头。访客可以开启声音、跳过或重播。启用减少动态效果后直接进入静态首页。16 秒品牌短片只在点击时加载，两段视频都会按当前方向选择横版或竖版。直接访问 Docs 或已分享的组件地址不会触发片头。原来的分类链接和作品锚点自动转往 Docs。
+
+首页由 `landing.mjs`、`landing.css`、`landing.js` 生成。全站左上角使用 `brand/loop.svg`，点击可返回品牌首页。
 
 ## 本地运行
 
@@ -48,7 +54,7 @@ npm run preview
 
 ## 统一展示版式
 
-- 全部正式作品及隔离试验统一沿用 Crest Slider 的站点模板（`build.mjs`、`site.css`、`site.js`）。保留左文右演示的版式、字体、按钮和留白；Dot／Muse 首页按最新顺序连续展示可互动的控件，左侧分类 Tab 直接筛选演示（不另列重复目录），使用方法仅在控件详情页展示。组件按需加载，提供全站统一的明暗模式切换（记住选择）。移动端分类横向滚动。
+- 全部正式作品及隔离试验统一沿用 Crest Slider 的站点模板（`build.mjs`、`site.css`、`site.js`）。保留左文右演示的版式、字体、按钮和留白；Dot／Muse 作品库按最新顺序连续展示可互动的控件，左侧分类 Tab 直接筛选演示（不另列重复目录），使用方法仅在控件详情页展示。组件按需加载，提供全站统一的明暗模式切换（记住选择）。移动端分类横向滚动。
 - 每日创作只设计和实现控件本身，不重新设计页面或外层版式。控件视觉保持独立，不能为了配合站点模板或暗黑模式而改色、改风格。页面样式只作用于公共框架。
 - 主展示页与普通 HTML 演示由统一模板生成，组件仅提供 React 与自定义元素入口。旧有独立页面源码保留作参考，不再作为公共展示模板。隔离试验使用 `trials.json`，不计入正式目录。
 

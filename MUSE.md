@@ -7,7 +7,7 @@
 - GitHub 仓库（唯一目标）：https://github.com/kanice888-max/motion-daily
 - 分支：main。网站：https://kanice888-max.github.io/motion-daily/
 - Muse 专区：https://kanice888-max.github.io/motion-daily/muse/
-- Dot 专区为网站首页。两个专区共用同一个项目、分类、展示模板以及明暗模式，但作品目录和每日名额独立。
+- 品牌首页的 Docs 进入 Dot 专区（`/docs/`）。两个专区共用同一个项目、分类、展示模板以及明暗模式，但作品目录和每日名额独立。
 - Muse 新作品的 catalog.json 记录必须写入 `"collection":"muse"`，不得写入 dot、不得修改既有作品的归属。每天按北京时间（Asia/Shanghai）最多创作一件 Muse 正式作品，catalog 日期以创作日为准；Dot 当天是否创作不影响 Muse 的名额。因推送授权延迟积压的作品可按第 7 节一次性补发，不受「单次推送只发一件」限制。
 - 同一仓库由多个执行者使用。每次先取得最新 main；只添加本次作品（及第 7 节队列补发作品）所需文件及对应 catalog.json 记录。保护已有作品、其他执行者的改动与凭据。不要新建仓库，不强推，不覆写他人提交，不修改 GitHub Actions、权限或站点配置，不索取密钥。如果没有合法写入权限，保留可用成果并向用户报告阻碍。
 

@@ -8,7 +8,7 @@ with sync_playwright() as p:
  for width,height in [(1440,900),(1024,768),(390,844),(320,820)]:
   page=b.new_page(viewport={'width':width,'height':height})
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto(base,wait_until='networkidle')
+  page.goto(base+'docs/',wait_until='networkidle')
   tabs=page.locator('.collection-tab')
   assert tabs.count()==2 and tabs.nth(0).get_attribute('aria-current')=='page'
   assert page.locator('.gallery-item').count()==13
@@ -51,7 +51,7 @@ with sync_playwright() as p:
   assert page.locator('#usage').count()==1
   assert page.locator('.gallery-item,.archive-item').count()==0
   page.locator('.category-tab[href*="category=media"]').click()
-  page.wait_for_url('**/?category=media#archive')
+  page.wait_for_url('**/docs/?category=media#archive')
   assert page.locator('.gallery-item:visible').count()==2 and frame.is_visible()
   tabs.nth(1).click()
   page.wait_for_url('**/muse/')
@@ -70,7 +70,7 @@ with sync_playwright() as p:
   assert page.locator('.gallery-item:visible').count()==1 and triage.is_visible()
   page.locator('[data-category=""]').click()
   tabs.nth(0).click()
-  page.wait_for_url(base)
+  page.wait_for_url(base+'docs/')
   assert not errors,errors
   print('PASS',width,'both galleries, scrolling, interactive examples, filters, theme, detail and return')
   page.close()
