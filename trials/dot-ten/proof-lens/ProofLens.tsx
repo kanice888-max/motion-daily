@@ -18,11 +18,8 @@ export function ProofLens(){
  const id=useId().replace(/:/g,""),[p,setP]=useState({x:.64,y:.46}),[large,setLarge]=useState(false),r=large?77:50
  const drag=usePlane((x,y)=>setP({x,y}))
  return <section className="ten proof" data-testid="proof" data-x={Math.round(p.x*100)} data-size={large?"large":"small"}>
- <header className="ten-head"><span className="ten-code">COLOUR PROOF</span><span className="ten-code">A / B · LOCAL</span></header>
  <div className="proof-stage ten-gesture" role="group" tabIndex={0} aria-label="Move comparison lens with arrow keys" {...drag} onKeyDown={e=>keyMove(e,(dx,dy)=>setP(v=>({x:clamp(v.x+dx*.04),y:clamp(v.y+dy*.04)})))}>
- <svg viewBox="0 0 400 250" role="img" aria-label="Architectural still life showing cool grade and warmer original inside a lens"><defs><clipPath id={id}><circle cx={p.x*400} cy={p.y*250} r={r}/></clipPath></defs><Art/><g clipPath={`url(#${id})`}><Art warm/></g><circle cx={p.x*400} cy={p.y*250} r={r} fill="none" stroke="#fff" strokeWidth="2"/><circle cx={p.x*400} cy={p.y*250} r="3" fill="#fff"/><path d={`M${p.x*400+r} ${p.y*250}h18`} stroke="#fff" strokeWidth="1.5"/></svg>
- <span className="proof-label">GRADE 02</span>
- </div><div className="proof-bar"><span><i/> Graded</span><span><i/> Original in lens</span></div>
- <footer className="ten-footer"><p className="ten-help">Move the lens over a detail.</p><TapButton className="ten-quiet" onActivate={()=>setLarge(v=>!v)}>{large?"Small lens":"Large lens"}</TapButton></footer>
+ <svg viewBox="0 0 400 250" role="img" aria-label="Architectural still life showing cool grade and warmer original inside a lens"><defs><clipPath id={id}><circle cx={p.x*400} cy={p.y*250} r={r}/></clipPath></defs><Art/><g clipPath={`url(#${id})`}><Art warm/></g><circle cx={p.x*400} cy={p.y*250} r={r} fill="none" stroke="#fff" strokeWidth="2.5"/><circle cx={p.x*400} cy={p.y*250} r="3" fill="#fff"/><path d={`M${p.x*400+r} ${p.y*250}h18`} stroke="#fff" strokeWidth="1.5"/></svg>
+ </div><footer className="proof-bar"><span><i/> Graded</span><span><i/> Original</span><TapButton className="ten-quiet" onActivate={()=>setLarge(v=>!v)}>{large?"Small lens":"Large lens"}</TapButton></footer>
  </section>
 }
