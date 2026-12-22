@@ -20,5 +20,16 @@
     "hint": "拖动把手重新分配；双击把手让相邻两段平分，聚焦把手后用方向键微调。",
     "react": "<SplitBar total={360} onChange={c => console.log(c)} />",
     "element": "<md-muse-split-bar total=\"360\"></md-muse-split-bar>"
+  },
+  {
+    "slug": "muse-bead-count",
+    "collection": "muse",
+    "category": "inputs",
+    "title": "Bead Count",
+    "date": "2026-12-22",
+    "description": "算盘式计数器：把珠子拨到左边计数，拖动时邻珠被肩膀挤开，甩出去的珠子带着速度撞进珠串、整排跟着抖。",
+    "hint": "拖动或甩动珠子到左边计数；点一下翻过去，聚焦后用左右方向键。",
+    "react": "<BeadCount onChange={c => console.log(c)} />",
+    "element": "<md-muse-bead-count></md-muse-bead-count>"
   }
 ]
