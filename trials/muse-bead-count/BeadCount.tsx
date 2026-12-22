@@ -179,7 +179,6 @@ export function BeadCount({
   return (
     <div className="bc-stage" role="group" aria-label={title}>
       <div className="bc-head">
-        <div className="bc-label" aria-hidden="true">计数</div>
         <div className="bc-readout" aria-live="polite">
           <span className="bc-value">{value}</span>
           <span className="bc-unit">/ {rows * beadsPerRow}</span>

@@ -262,7 +262,6 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
   return (
     <section className="md-tether" aria-label={label} data-preview={preview ?? "none"}>
       <div className="md-tether__head">
-        <span>{label}</span>
         <span aria-hidden="true">{Math.min(index + 1, items.length)} / {items.length}</span>
       </div>
 
