@@ -16,9 +16,9 @@
     "category": "data",
     "title": "Split Bar",
     "date": "2026-12-22",
-    "description": "朋友聚餐分账不用算：拖动色块之间的把手，谁多吃谁多付，金额实时变、总额永远不变。",
-    "hint": "拖动把手调整每个人付多少；双击把手让相邻两人平分，聚焦把手后用方向键微调。",
-    "react": "<SplitBar title=\"周五晚餐\" total={360} onChange={c => console.log(c)} />",
-    "element": "<md-muse-split-bar title=\"周五晚餐\" total=\"360\"></md-muse-split-bar>"
+    "description": "一条总量条，拖把手在相邻色块间转移份额：色块如果冻般挤压回弹、数字滚动、过刻度有顿挫，总额永远守恒。",
+    "hint": "拖动把手重新分配；双击把手让相邻两段平分，聚焦把手后用方向键微调。",
+    "react": "<SplitBar total={360} onChange={c => console.log(c)} />",
+    "element": "<md-muse-split-bar total=\"360\"></md-muse-split-bar>"
   }
 ]
