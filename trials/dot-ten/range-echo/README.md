@@ -15,7 +15,7 @@ import { RangeEcho } from "./RangeEcho"
 ```
 普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-range-echo></md-dot-range-echo>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件属于十类试验批次，非正式每日发行。
+本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
 
 ## Design Review
 选区与 prior 必须同样长度，边缘约束防止历史区间落出图表；统计值用演示数组实算而非硬编码变化百分比。独立左右手柄和窗口平移支持键盘与触摸。

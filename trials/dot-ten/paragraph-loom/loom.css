@@ -1,13 +1,23 @@
-.loom{background:#f4efdf;color:#2c2b26;border:1px solid #d6ceba;border-radius:8px}
-.loom-title{font:500 clamp(26px,7vw,45px)/1.1 Georgia,serif;letter-spacing:-.055em;border-bottom:2px solid #2c2b26;padding-bottom:14px}
-.loom-title span{color:#2449e8}.loom-title i{font-weight:400}
-.loom-stats{display:flex;align-items:center;justify-content:space-between;margin:14px 0 20px}.loom-stats>b{font:500 34px/1 system-ui}.loom-stats small{font:11px monospace}.loom-stats>span{font:11px/1.5 monospace;text-align:right}
-.loom-plane{position:relative;height:240px;border-left:1px solid #aba28c;border-bottom:1px solid #aba28c;font:clamp(11px,3.2vw,16px)/1.4 monospace;cursor:ew-resize;color:#262921}
+.loom{background:#f4efdf;color:#252b37;border:1px solid #d6ceba;border-radius:8px;container-type:inline-size}
+.loom .ten-head{color:#555c66}
+.loom-title{font:500 clamp(28px,8vw,47px)/1.1 Georgia,serif;letter-spacing:-.055em;border-bottom:2px solid #252b37;padding-bottom:13px;display:flex;align-items:baseline;gap:7px}
+.loom-title>span{color:#2449e8}.loom-title i{font-weight:400}.loom-title .loom-edition{font:10px/1.1 monospace;letter-spacing:.08em;color:#575e67;align-self:center;margin-left:auto;text-align:right}
+.loom-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 20px}
+.loom-stats{display:flex;align-items:center;gap:10px;min-width:0}.loom-stats>b{font:500 clamp(27px,8cqw,38px)/1 system-ui;letter-spacing:-.06em;white-space:nowrap}.loom-stats small{font:10px monospace;letter-spacing:0}.loom-stats>span{font:11px/1.5 monospace;white-space:nowrap;color:#595d68}.loom-stats>span>b{color:#252b37}
+.loom-segment{display:flex;flex-shrink:0;border:1px solid #b9b6aa;border-radius:4px;overflow:hidden;align-self:center}
+.loom-segment button{padding:7px 10px;border:0;color:#4d5560;background:transparent;font-size:11px}
+.loom-segment button[aria-pressed=true]{background:#2449e8;color:#fff}
+.loom-measure{display:flex;justify-content:space-between;padding:0 0 8px;font:9px/1 monospace;color:#5a616b}
+.loom-plane{position:relative;height:226px;border-left:1px solid #a6a195;border-bottom:1px solid #a6a195;font:calc(100cqw / 19.2)/25px monospace;cursor:ew-resize;color:#252b37;background:repeating-linear-gradient(to bottom,transparent 0,transparent 28px,#c8bfa94f 28px,#c8bfa94f 29px)}
+.loom-column{position:absolute;inset-block:0;left:0;background:#2449e808;transition:width .16s ease-out;pointer-events:none}
 .loom-guides{position:absolute;inset:0;pointer-events:none}.loom-guides i{position:absolute;border-left:1px solid #dcd4c2;height:100%}
 .loom-ruler{position:absolute;top:0;bottom:0;z-index:2;border-left:2px solid #2449e8;transition:left .16s ease-out;pointer-events:none}
-.loom-ruler span{position:absolute;top:-9px;left:-10px;color:white;background:#2449e8;padding:2px 5px;border-radius:3px;font-size:10px}
-.loom-word{position:absolute;left:0;top:0;transform:translate(var(--x),var(--y));margin-top:4px;white-space:nowrap;transition:left .3s,top .3s;pointer-events:none}
-.loom-word{transform:none;left:var(--x);top:var(--y)}
-.loom{container-type:inline-size}.loom-plane{font-size:calc(100cqw / 19.2)}
+.loom-ruler span{position:absolute;top:-6px;left:-11px;color:white;background:#2449e8;padding:2px 6px;border-radius:3px;font:12px/1.1 monospace;box-shadow:0 2px 6px #2543b02b}
+.loom-rag{position:absolute;border-top:1px dashed #c45f32;opacity:.8;transition:left .26s,width .26s;pointer-events:none}
+.loom-word{position:absolute;left:var(--x);top:var(--y);margin-top:4px;white-space:nowrap;animation:loom-word-enter .2s ease-out both;pointer-events:none}
+.loom-legend{display:inline-block;vertical-align:middle;width:13px;border-top:1px dashed #c45f32;margin-right:4px}
+@container(max-width:272px){.loom-controls{flex-wrap:wrap;gap:9px}.loom-title{gap:4px}.loom-segment button{padding:6px 9px}}
 
-.loom-plane{background:repeating-linear-gradient(to bottom,transparent 0,transparent 30px,#d4cbb655 30px,#d4cbb655 31px)}
+@keyframes loom-word-enter{from{opacity:.2;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
+.loom[data-aligning=true] .loom-word{transition:left .24s ease-out}
+.loom[data-dragging=true] .loom-ruler,.loom[data-dragging=true] .loom-column,.loom[data-dragging=true] .loom-rag{transition:none}

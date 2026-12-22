@@ -15,7 +15,7 @@ import { OrbitOrder } from "./OrbitOrder"
 ```
 普通 HTML：加载本作品的 embed.css、embed.js，再放入 `<md-dot-orbit-order></md-dot-orbit-order>`。独立演示使用相对路径加载；共享站点生成 React 展示页与 HTML 演示。
 
-本组件属于十类试验批次，非正式每日发行。
+本组件来自 2026-12-22 十类创意探索，现已由用户特批补收录正式实例，原试验链接仍有效。
 
 ## Design Review
 将受拖节点与固定候选槽位分离，其他节点只移动到相邻候选位置；松手后恢复轨道位置，指针取消可还原原有顺序。检查实际触摸重排和键盘换位。

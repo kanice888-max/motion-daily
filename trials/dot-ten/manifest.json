@@ -5,11 +5,16 @@
     "category": "type",
     "title": "Paragraph Loom",
     "date": "2026-12-22",
-    "description": "文字像活字一样重新排版：拖动蓝色边线改变文字列宽，词组在行间连续移动，可观察排版密度和行长。",
-    "hint": "拖动右边蓝线改变列宽；方向键微调，点击 Reset 恢复。",
+    "description": "拖动蓝色页边线，活字在行间连续重排；切换齐左与两端对齐，橙色标记实时揭示行尾剩余空间。",
+    "hint": "拖动右边蓝线；切换 Rag / Justify，方向键微调列宽，Home / End 到两端。",
     "react": "<ParagraphLoom />",
     "element": "<md-dot-paragraph-loom></md-dot-paragraph-loom>",
-    "batch": "dot-ten"
+    "batch": "dot-ten",
+    "tags": [
+      "文字重排",
+      "网格",
+      "两端对齐"
+    ]
   },
   {
     "slug": "dot-sweep-select",
@@ -17,11 +22,16 @@
     "category": "inputs",
     "title": "Sweep Select",
     "date": "2026-12-22",
-    "description": "把多项选择变成一笔可撤回的画刷：从任意格开始决定选择／取消，扫过多格实时生效，不必逐个点击。",
-    "hint": "按住格子扫过其他格子，松手形成一次操作；Undo 撤销整笔。",
+    "description": "以一次扫选手势完成一组输入；起点决定添加或移除，轨迹、增减数量与临时描边实时提示，松手提交、整笔撤销。",
+    "hint": "从空格或已选格开始连续扫过；观察添加或移除轨迹，点 Undo 一次撤销上次整笔。",
     "react": "<SweepSelect />",
     "element": "<md-dot-sweep-select></md-dot-sweep-select>",
-    "batch": "dot-ten"
+    "batch": "dot-ten",
+    "tags": [
+      "扫选",
+      "批量输入",
+      "可撤销"
+    ]
   },
   {
     "slug": "dot-rail-atlas",
@@ -65,11 +75,16 @@
     "category": "fx",
     "title": "Light Rake",
     "date": "2026-12-22",
-    "description": "以斜射光检查虚拟压纹样本；调光位置让凹凸轮廓、凹陷和高光随之改变，便于辨认低对比几何结构。",
-    "hint": "拖动光源，或用方向键移动；可还原中央光位。",
+    "description": "移动虚拟斜射光，每枚纹样按自身与光源的距离和方向计算高光／阴影；切换凸起与凹陷时，明暗关系真实反转。",
+    "hint": "拖动光源，或用方向键移动；在 Raised / Recessed 间切换对比浮雕和压纹。",
     "react": "<LightRake />",
     "element": "<md-dot-light-rake></md-dot-light-rake>",
-    "batch": "dot-ten"
+    "batch": "dot-ten",
+    "tags": [
+      "材质",
+      "局部光照",
+      "虚拟浮雕"
+    ]
   },
   {
     "slug": "dot-orbit-order",
