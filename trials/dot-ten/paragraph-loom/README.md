@@ -29,3 +29,12 @@ import { ParagraphLoom } from "./ParagraphLoom"
 二次 Review 曾发现多个词在转行时沿相交路径滑动，造成短暂重叠；改为稳定新位置、小幅入场反馈，同一行两端对齐时才平移；行高与基线网格统一。通过实际拖到 16ch 时任意词边界不重叠的几何断言。
 
 复验脚本：[`tests/dot-polish-smoke.py`](../../../tests/dot-polish-smoke.py)，桌面与触屏、React 和 HTML 两个入口均通过。
+
+
+## 2026-12-22 · design.md 视觉改版
+- **设计取舍**：对照首页 Paragraph Loom 的黑底粗体与斜体衬线、单根参考线。比较等比压缩的两字海报与真实词组排版；选择后者。“Make room for what matters.” 的文字本身成为可重新排列的主角，不制作独立假海报。参考 [Apple HIG Design Principles](https://developer.apple.com/design/human-interface-guidelines/design-principles) 的操作反馈与简化原则。
+- **实际差距**：旧版约 265px 缩略图首先看到参数栏、细网格和大片空位，真正操作的文字难以辨认。新版本第一轮 390px HTML 隐藏的测字容器内在宽度引发横向溢出。
+- **修改与复测**：使用真实字体的 DOM 字宽与基线逐词重排，改深色排版画面，以大号粗体和衬线斜体形成层级；拖动参考线，读数反馈实际列宽。齐左、两端对齐继续可用；网格、行尾余量与统计移动到按需展开 Measure。隐藏测量层限制为零宽可测子元素，移动和窄屏无溢出。短距离词入场替代重叠滑行，极窄和最宽状态均检查词框无碰撞。
+- **验收范围**：约 265px 等比并排，1440/390/320 实际 React、独立 HTML、Docs 及普通嵌入；触摸、指针反向、键盘、对齐、极值、复原、主题、减少动态。未验证其他浏览器或物理设备，采用固定示例短句，不是完整文字编辑器。
+
+回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。

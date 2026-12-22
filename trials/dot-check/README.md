@@ -36,3 +36,12 @@ Run `npm ci`, `npm run build`, then serve `dist`. Isolated output: `dist/trials/
 
 ## Browser smoke test
 With Python Playwright and its Chromium installed, serve the site (e.g. `python -m http.server 8766 --directory dist`), then run `python trials/dot-check/smoke.py http://127.0.0.1:8766`. Optionally set CHROMIUM_BIN to a local compatible Chromium executable. Checks both entry points at 1280, 390 and 320 px: keyboard, rapid reversal, custom-element events, archived geometry, reduced motion, layout, console errors and original Crest routes. The shared `tests/trial-review.py` also measures pointer-driven travel, threshold and fixed geometry in both states.
+
+
+### 2026-12-22 · design.md 视觉改版
+- **设计取舍**：对照首页 Peel Ticket 的独立纸艺轮廓、Gear Dial 的表面分层。比较横向信封与竖向档案夹；后者保留完整标题和实际下拉行程，更适合复原。一眼看到白纸便签、橙色抓手和钴蓝档案夹，而不是通用外框。参考 [Apple HIG Motion](https://developer.apple.com/design/human-interface-guidelines/motion) 的直接反馈原则。
+- **实际差距**：旧版约 265px 缩略图中外框、假占位线、顶部状态与底部按钮抢走了纸张的主次；改版第一轮桌面中连续反向拖动仍可能触发文本原生选择，且便签留白偏多。
+- **修改与复测**：移除外框与重复参数，将档案夹本身作为明确的 Archive/Restore 替代操作入口。放大真实描述，橙色抓手位于完整露出的标题栏。拖动距离控制纸张接触阴影，档案夹在正确阈值出现细亮边；纸张不缩放。禁止原生选字与拖文本，重复/反向拖仍从当前位置动作。长标题允许两行，长描述保留完整辅助名称且按便签预览行数截断；空标题和空内容有真实空状态。
+- **验收范围**：真实默认态按比例缩小与首页四样例并排看；实际桌面 1440、移动390及320，React、HTML 独立演示、Docs 作品库及无站点样式的普通网页嵌入；指针连续反向、短拖恢复、归档阈值、状态恢复、实际触屏、键盘、主题和减少动态。未测试其他浏览器或物理设备，归档仍为示例状态，不提供持久化。
+
+回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。

@@ -16,23 +16,24 @@ function Landscape(){
   const uid=useId()
   return <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id={uid+"sky"} x2="0" y2="1"><stop stopColor="#819cad"/><stop offset=".52" stopColor="#d5b6a8"/><stop offset="1" stopColor="#edca97"/></linearGradient>
-      <radialGradient id={uid+"sun"}><stop stopColor="#fff3c3"/><stop offset="1" stopColor="#f7d698"/></radialGradient>
-      <linearGradient id={uid+"far"} x2="0" y2="1"><stop stopColor="#a5909d"/><stop offset="1" stopColor="#766c82"/></linearGradient>
-      <linearGradient id={uid+"near"} x2="0" y2="1"><stop stopColor="#607c82"/><stop offset="1" stopColor="#344c5b"/></linearGradient>
-      <linearGradient id={uid+"water"} x2="0" y2="1"><stop stopColor="#557e81"/><stop offset="1" stopColor="#172e43"/></linearGradient>
-      <pattern id={uid+"grain"} width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 1h.6M4 5h.5" stroke="#fff" opacity=".12" strokeWidth=".8"/></pattern>
+      <linearGradient id={uid+"sky"} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#112067"/><stop offset=".72" stopColor="#406ab1"/><stop offset="1" stopColor="#d6988e"/></linearGradient>
+      <radialGradient id={uid+"sun"} cx=".32" cy=".27" r=".8"><stop stopColor="#fff1b5"/><stop offset=".36" stopColor="#ffb76c"/><stop offset="1" stopColor="#ff602f"/></radialGradient>
+      <linearGradient id={uid+"arch"} x1="0" y1="0" x2="1" y2=".65"><stop stopColor="#f7c4a9"/><stop offset=".6" stopColor="#de846b"/><stop offset="1" stopColor="#a14c49"/></linearGradient>
+      <linearGradient id={uid+"floor"} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#e6a790"/><stop offset="1" stopColor="#935965"/></linearGradient>
+      <linearGradient id={uid+"hill"} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c77975"/><stop offset="1" stopColor="#594f8d"/></linearGradient>
+      <pattern id={uid+"grain"} width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 1h.5M4 5h.4" stroke="#fff" opacity=".12" strokeWidth=".65"/></pattern>
     </defs>
     <path fill={`url(#${uid}sky)`} d="M0 0h400v300H0z"/>
-    <circle cx="226" cy="105" r="35" fill={`url(#${uid}sun)`}/>
-    <path fill={`url(#${uid}far)`} d="M0 161 67 105 111 126 164 77 240 155 297 116 400 169V300H0Z"/>
-    <path fill="#f0c9b0" d="m164 77 30 31-12-3-16 10-13-12-18 2zM67 105l17 18-12-4-9 4-10-7z"/>
-    <path fill={`url(#${uid}near)`} d="M0 154 41 137 109 184 159 150 202 183 281 121 356 170 400 153V300H0Z"/>
-    <g stroke="#f7d8c9" strokeWidth=".55" opacity=".18" fill="none"><path d="M75 127 111 141 165 92 223 160"/><path d="M75 132 111 146 167 101 218 163"/><path d="M82 141 111 153 169 112 212 165"/></g>
-    <path fill="#3e5b65" d="M0 199 75 170 125 205 192 164 242 203 327 163 400 191V300H0Z"/>
-    <path fill={`url(#${uid}water)`} d="M0 208 Q90 202 200 210T400 207V300H0Z"/>
-    <g stroke="#f4d7ad" strokeLinecap="round" opacity=".55"><path d="M193 219h66m-85 8h102m-77 9h45m-61 11h89m-73 14h47m-62 13h78"/><path d="M20 222h47m260 7h43m-350 26h76m224 20h49" opacity=".48"/></g>
-    <path fill="#253743" d="M0 267 39 252 71 264 96 300H0ZM400 255 354 247 317 275 307 300H400Z"/>
+    <g stroke="#d9d9f3" fill="none" opacity=".18" strokeWidth=".7"><path d="M0 68Q157 30 400 76M0 80Q158 44 400 89M0 94Q160 59 400 102"/></g>
+    <circle cx="208" cy="120" r="39" fill={`url(#${uid}sun)`}/>
+    <path fill="#857299" d="M0 164Q74 135 146 174T295 164Q348 138 400 151V300H0Z"/>
+    <path fill={`url(#${uid}hill)`} d="M0 184Q72 163 134 187T250 185Q323 158 400 183V300H0Z"/>
+    <path fill={`url(#${uid}floor)`} d="M0 209Q96 192 196 213Q288 229 400 203V300H0Z"/>
+    <path d="M74 300V171a118 118 0 0 1 236 0v129h-53V171a65 65 0 0 0-130 0v129Z" fill="#5e455b" transform="translate(10 2)"/>
+    <path d="M65 300V171a118 118 0 0 1 236 0v129h-53V171a65 65 0 0 0-130 0v129Z" fill={`url(#${uid}arch)`}/>
+    <path d="M65 300V171a118 118 0 0 1 236 0" stroke="#ffe1c7" strokeWidth="2" opacity=".8" fill="none"/>
+    <path d="M118 300l130-46h89l-89 46z" fill="#603e5b" opacity=".26"/>
+    <path d="M0 248q64-16 117-5M263 254q65-11 137 6M0 270q57-13 112-9M293 279q55-8 107 5" stroke="#fff0d9" opacity=".35" strokeWidth=".8" fill="none"/>
     <path fill={`url(#${uid}grain)`} d="M0 0h400v300H0z"/>
   </svg>
 }
@@ -50,6 +51,7 @@ export function FrameShift({initialRatio="16:9",onChange}:FrameShiftProps){
   const [dragging,setDragging]=useState(false)
   const pointer=useRef<number|null>(null)
   const choiceTouch=useRef<{id:number;x:number;y:number}|null>(null)
+  const resetTouch=useRef<{id:number;x:number;y:number}|null>(null),resetStamp=useRef(-1000)
   const selectedRef=useRef<FrameRatio>(initialRatio)
   function choose(next:FrameRatio){
     setPeek(null)
@@ -87,21 +89,20 @@ export function FrameShift({initialRatio="16:9",onChange}:FrameShiftProps){
     e.preventDefault();setFocus(p=>({x:clamp(p.x+d.x,2,98),y:clamp(p.y+d.y,2,98)}))
   }
   return <section className="md-frame" data-ratio={ratio} data-dragging={dragging} data-peek={candidate?.ratio??""} style={style} aria-label="Frame Shift aspect ratio preview">
-    <div className="md-frame-top"><span className="md-frame-marker"><i/> FOCUS LOCK</span><span className="md-frame-mode">{candidate?"PREVIEW / "+candidate.ratio:constrained?"EDGE LIMIT":"FRAME LOCKED"}</span></div>
     <div className="md-frame-art" tabIndex={0} aria-label="Framing focus. Drag, click, or use arrow keys to move the focus point." aria-describedby={hintId}
       onPointerDown={begin} onPointerMove={e=>{if(pointer.current===e.pointerId)locate(e)}} onPointerUp={end} onPointerCancel={end}
       onLostPointerCapture={()=>{pointer.current=null;setDragging(false)}} onKeyDown={keys}>
       <Landscape/>
+      <div className="md-frame-top"><span className="md-frame-marker"><i/> FOCUS</span><span className="md-frame-mode">{candidate?"PREVIEW "+candidate.ratio:constrained?"EDGE LIMIT":""}</span></div>
       <div className="md-frame-crop" aria-hidden="true">
         <span className="md-frame-grid"/>
         {["tl","tr","bl","br"].map(corner=><i key={corner} className={"md-frame-corner "+corner}/>)}
       </div>
       {ghost&&<div className="md-frame-ghost" aria-hidden="true" style={{left:ghost.x+"%",top:ghost.y+"%",width:ghost.w+"%",height:ghost.h+"%"}}/>}
-      {constrained&&<svg className="md-frame-tether" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1={focus.x} y1={focus.y} x2={frame.x} y2={frame.y} stroke="#effaaf" strokeWidth=".34" strokeDasharray="1.1 1.1"/><circle cx={frame.x} cy={frame.y} r=".65" fill="#effaaf"/></svg>}
+      {constrained&&<svg className="md-frame-tether" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1={focus.x} y1={focus.y} x2={frame.x} y2={frame.y} stroke="#ffbb9f" strokeWidth=".34" strokeDasharray="1.1 1.1"/><circle cx={frame.x} cy={frame.y} r=".65" fill="#ffbb9f"/></svg>}
       <div className="md-frame-pin" aria-hidden="true"><i/><b/><span/></div>
     </div>
-    <div className="md-frame-focusbar"><span><i/> FOCUS <b>{Math.round(focus.x)}% / {Math.round(focus.y)}%</b></span><button type="button" className="md-frame-reset" onClick={()=>setFocus(defaultFocus)}>Reset focus</button></div>
-    <div className="md-frame-heading"><div><p>Output format</p><h2>Aspect ratio</h2></div><div className="md-frame-size" role="status" aria-live="polite"><strong>{option.width} × {option.height}</strong><span>{option.label} / pixels</span></div></div>
+    <div className="md-frame-controls">
     <fieldset className="md-frame-options">
       <legend className="md-frame-sr">Choose aspect ratio</legend>
       <span className="md-frame-selected" aria-hidden="true"/>
@@ -114,6 +115,8 @@ export function FrameShift({initialRatio="16:9",onChange}:FrameShiftProps){
         <span className="md-frame-label"><b>{next}</b><small>{label}</small></span>
       </label>)}
     </fieldset>
+    <div className="md-frame-focusbar"><div className="md-frame-size" role="status"><strong>{option.width} × {option.height}</strong><span>Focus {Math.round(focus.x)}% / {Math.round(focus.y)}%</span></div><button type="button" className="md-frame-reset" aria-label="Reset focus" onPointerDown={e=>{if(e.pointerType==="touch")resetTouch.current={id:e.pointerId,x:e.clientX,y:e.clientY}}} onPointerUp={e=>{const p=resetTouch.current;resetTouch.current=null;if(e.pointerType==="touch"&&p?.id===e.pointerId&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<10){resetStamp.current=performance.now();setFocus(defaultFocus)}}} onPointerCancel={()=>{resetTouch.current=null}} onClick={e=>{if(e.detail&&performance.now()-resetStamp.current<400)return;setFocus(defaultFocus)}}>↺ <span>Reset focus</span></button></div>
+    </div>
     <p id={hintId} className="md-frame-tip"><span className="md-frame-tip-pointer">Drag the focus pin. Hover a format to preview.</span><span className="md-frame-tip-touch">Drag the focus pin, then tap a format.</span></p>
   </section>
 }
