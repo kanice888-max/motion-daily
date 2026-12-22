@@ -43,6 +43,13 @@ const standaloneScript=await readFile("site.js","utf8")
 // Use immutable filenames for the public shell. Old HTML may still use the
 // stable aliases copied above, but new HTML can never load an older shell.
 const fingerprint=content=>createHash("sha256").update(content).digest("hex").slice(0,16)
+// The header and the tab icon share a single mark. Downloaded demos stay portable.
+const brand=await readFile("brand/favicon.svg","utf8")
+const iconVersion=fingerprint(brand)
+const inlineIcon="data:image/svg+xml;base64,"+Buffer.from(brand).toString("base64")
+for(const file of ["favicon.svg","favicon.ico","apple-touch-icon.png"]){
+  await copyFile("brand/"+file,"dist/"+file)
+}
 const siteCssName="site."+fingerprint(standaloneCss)+".css"
 const siteJsName="site."+fingerprint(standaloneScript)+".js"
 await writeFile("dist/"+siteCssName,standaloneCss)
@@ -113,6 +120,10 @@ ${c.element}`:""
  <div class="site-links"><a href="${source}#readme">接入说明 ↗</a><a href="${url}embed.js" download>下载 JS ↓</a><a href="${url}embed.css" download>下载 CSS ↓</a><a href="${url}demo.html" download>下载演示页 ↓</a></div></section>`:""
  const earlyTheme=`<script>try{document.documentElement.dataset.theme=localStorage.getItem("motion-daily-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>`
  const siteStyle=html?`<style>${standaloneCss}</style>`:`<link rel="stylesheet" href="${prefix}${siteCssName}">`
+ const icons=html?`<link rel="icon" type="image/svg+xml" href="${inlineIcon}">`:
+   `<link rel="icon" sizes="16x16 32x32 48x48" href="${prefix}favicon.ico?v=${iconVersion}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="${prefix}favicon.svg?v=${iconVersion}">
+<link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png?v=${iconVersion}">`
  const siteScript=html?`<script>${standaloneScript}</script>`:`<script src="${prefix}${siteJsName}"></script>`
  // Keep local relative assets in the portable HTML demo.
  const assets=html?"./embed":url+"demo"
@@ -120,8 +131,9 @@ ${c.element}`:""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(exploration?"Dot · 十类原创作品":home?collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
+${icons}
 ${siteStyle}${!home&&c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
-<body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}"><i aria-hidden="true"></i>Motion Daily</a><nav class="header-nav" aria-label="站点导航">${home?"":`<a class="back-library" href="${prefix}${homePath(group)}#archive">返回作品库</a>`}<a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
+<body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}">${brand}<span>Motion <em>Daily</em></span></a><nav class="header-nav" aria-label="站点导航">${home?"":`<a class="back-library" href="${prefix}${homePath(group)}#archive">返回作品库</a>`}<a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>
 ${collectionNav}<div class="site-layout">${sidebar}<main class="site-main">
 ${home?gallery:c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":home?"LATEST":"COMPONENT"} / ${no(c)}　·　${categories[c.category]}${html?" · HTML":""}</div>
 <h1>${esc(parts.join(" "))} <em>${esc(last)}</em></h1><p class="hero-description">${esc(c.description)}</p>
