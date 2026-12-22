@@ -55,5 +55,29 @@
     "hint": "在画面上左右拖动定位，手指上移变精细、下移变快速；也可点章节段或用方向键。",
     "react": "<LaneScrub frames={frames} duration={128} value={time} onChange={seek} />",
     "element": "<md-muse-lane-scrub duration=\"128\" value=\"47\"></md-muse-lane-scrub>"
+  },
+  {
+    "slug": "notice-ledger",
+    "collection": "dot",
+    "category": "feedback",
+    "title": "Notice Ledger",
+    "date": "2026-12-22",
+    "track": "core",
+    "description": "可复用内联通知栈。折叠时只显示首条及总数，展开后可按条处理，状态数据由宿主管理。",
+    "hint": "点击通知标题展开；点击每条右侧 × 清除通知。React 示例可切换第二套业务数据。",
+    "react": "<NoticeLedger label=\"Notifications\" items={items} expanded={open} onExpandedChange={setOpen} onDismiss={removeNotice} />",
+    "element": "<md-notice-ledger label=\"Notifications\" items='[{\"id\":\"a\",\"title\":\"Design review requested\",\"description\":\"Homepage · Alice has left 3 comments.\",\"time\":\"2m\",\"tone\":\"info\"},{\"id\":\"b\",\"title\":\"Version 2.8 deployed\",\"description\":\"Production · All checks passed.\",\"time\":\"14m\",\"tone\":\"success\"},{\"id\":\"c\",\"title\":\"Storage nearly full\",\"description\":\"18 GB of 20 GB used.\",\"time\":\"1h\",\"tone\":\"warning\"}]'></md-notice-ledger>"
+  },
+  {
+    "slug": "balance-rail",
+    "collection": "dot",
+    "category": "data",
+    "title": "Balance Rail",
+    "date": "2026-12-22",
+    "track": "original",
+    "description": "拖动预算分界线，在相邻两项间实时转移额度；总量守恒、各项最低值约束。",
+    "hint": "拖动分界手柄；方向键微调，Home/End 到边界，触摸中断恢复原值。",
+    "react": "<BalanceRail items={channels} value={allocation} unit=\"%\" label=\"Campaign budget\" onChange={setAllocation} />",
+    "element": "<md-balance-rail label=\"Campaign budget\" unit=\"%\" value='[42,34,24]' items='[{\"id\":\"search\",\"label\":\"Search\",\"minimum\":10},{\"id\":\"social\",\"label\":\"Social\",\"minimum\":8},{\"id\":\"content\",\"label\":\"Content\",\"minimum\":10}]'></md-balance-rail>"
   }
 ]
