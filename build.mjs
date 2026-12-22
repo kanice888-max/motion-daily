@@ -3,7 +3,7 @@ import {build} from "esbuild"
 import {readFile,writeFile,mkdir,copyFile} from "node:fs/promises"
 import {createHash} from "node:crypto"
 
-const categories = {type:"文字与排版",inputs:"按钮与输入",layout:"导航与布局",cards:"卡片与内容展示",media:"图片与媒体",fx:"背景与视觉特效",physics:"指针、手势与物理交互",scroll:"滚动与叙事",feedback:"状态与反馈",data:"数据与可视化"}
+const categories = {type:"文字与排版",inputs:"按钮与输入",layout:"导航与布局",cards:"卡片与内容展示",media:"图片与媒体",fx:"背景与视觉特效",physics:"手势与交互操作",scroll:"滚动与动效容器",feedback:"状态与反馈",data:"数据与可视化"}
 const collections = {dot:"Dot",muse:"Muse"}
 const catalog = JSON.parse(await readFile("catalog.json","utf8")).map(c=>({...c,collection:c.collection??"dot"})).reverse().sort((a,b)=>b.date.localeCompare(a.date))
 const library=group=>catalog.filter(c=>c.collection===group)

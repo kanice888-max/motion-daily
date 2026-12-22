@@ -9,5 +9,27 @@
     "hint": "点「播放节奏」听四拍，再在敲击区原样敲回来；也可以聚焦敲击区用空格键，或长按底部按钮确认。",
     "react": "<EchoGate actionLabel=\"永久删除相册\" onConfirm={r => console.log(r)} />",
     "element": "<md-muse-echo-gate action-label=\"永久删除相册\"></md-muse-echo-gate>"
+  },
+  {
+    "slug": "clasp-confirm",
+    "collection": "dot",
+    "category": "inputs",
+    "title": "Clasp Confirm",
+    "date": "2026-12-22",
+    "description": "双向钳口合拢的危险操作确认按钮：72% 棘齿处阻力卡顿并揭示真实后果，松手弹簧回弹取消，合拢后原位提供内联撤销。",
+    "hint": "按住按钮（或聚焦后按住空格/回车）感受棘齿过坎与后果揭示；过坎前松手可回弹取消。",
+    "react": "<ClaspConfirm label=\"按住删除工作区\" thresholdLabel=\"将永久删除 18 个项目\" undoDuration={4000} onConfirm={fn} onUndo={undo} />",
+    "element": "<md-clasp-confirm label=\"按住发布至生产\" threshold-label=\"松手取消，合拢立即发版\" done-label=\"已发布 v2.4\" undo-duration=\"4000\" tone=\"primary\"></md-clasp-confirm>"
+  },
+  {
+    "slug": "spine-index",
+    "collection": "dot",
+    "category": "layout",
+    "title": "Spine Index",
+    "date": "2026-12-22",
+    "description": "权重可视化书脊目录：刻度长度编码真实章节体量，手指滑动触发高斯鱼眼波浪扫选，激活刻度上直接显示章内进度游标。",
+    "hint": "在左侧书脊刻度上上下滑动或拖动扫选，也可用键盘上下方向键 / Home / End 切换。",
+    "react": "<SpineIndex items={sections} value={active} progress={0.45} onValueChange={setActive} />",
+    "element": "<md-spine-index progress=\"0.45\"></md-spine-index>"
   }
 ]
