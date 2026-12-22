@@ -1,6 +1,6 @@
 [
   {
-    "slug":"crest", "category":"inputs", "title":"Crest Slider", "date":"2026-12-22",
+    "slug":"crest", "collection":"dot", "category":"inputs", "title":"Crest Slider", "date":"2026-12-22",
     "description":"把滑杆变成一排有弹性的刻度。波峰对准当前值，尾迹跟随拖动速度改变方向与长度。",
     "hint":"拖动刻度，或按 Tab 聚焦后用方向键微调。",
     "react":"<Crest label=\"Intensity\" defaultValue={64} />",
