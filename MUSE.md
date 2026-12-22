@@ -1,6 +1,6 @@
 # Motion Daily · Muse 每日原创任务书
 
-这是给 Muse 的执行说明。目标是每天创作一件**值得展示的原创 UI 交互动效组件**并发布到现有 Motion Daily 网站的 Muse 作品库。请先阅读仓库最新的 AGENTS.md、design.md、README.md、catalog.json 和本文件，按下列规则执行，不重新搭建网站。
+这是给 Muse 的执行说明。目标是每天创作一件**值得展示的原创 UI 交互动效组件**并发布到现有 Motion Daily 网站的 Muse 作品库。请先阅读仓库最新的 [AGENTS.md](AGENTS.md)、README.md、catalog.json 和本文件，按下列规则执行，不重新搭建网站。
 
 ## 1. 项目位置与协作范围
 
@@ -58,6 +58,8 @@ slug 全库唯一，使用小写英文、数字和连字符；建议加 muse- �
 
 ## 4. 发布前 Design Review（必做）
 
+完成本节实测后，按 [AGENTS.md 的综合评分与发布条件](AGENTS.md#综合评分与发布条件)逐项打分，在作品 README 记录得分、扣分依据和复测结果。达到发布条件后才可入库。
+
 发布前必须实际打开构建后的 React 展示页与普通 HTML 演示，以资深 UI/UX 设计师的视角进行一次独立的 Design Review。**程序跑通、构建或自动化测试通过，不代表设计验收通过。**
 
 - **第 0 步：双轨验收否决审查（任一答“否”不得入库）**
@@ -73,7 +75,7 @@ slug 全库唯一，使用小写英文、数字和连字符；建议加 muse- �
 
 ## 5. 每日实际执行流程
 
-1. 读取最新 main、AGENTS.md、design.md、catalog.json、README.md，确认北京时间当天 Muse 尚无正式作品。如已有则停止，不重复发布。第 4 节的 Design Review 须包含 design.md 第 5 节的真实组件验收与复测。
+1. 读取最新 main 的 AGENTS.md、catalog.json、README.md 和本任务书，确认北京时间当天 Muse 尚无正式作品。如已有则停止，不重复发布。按本任务书第 4 节实测与复测，按 AGENTS.md 评分。
 2. 选定槽位与轨道（`core` 或 `original`），定向查看 6 大标杆库与成熟产品做 API 校准、查重避坑与痛点定位，独立实现并记录可核实参考链接。
 3. 在仓库根目录执行：
 
