@@ -40,8 +40,8 @@ import {BeadCount} from "./BeadCount"
 普通 HTML：
 
 ```html
-<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/trials/muse-bead-count/embed.css">
-<script defer src="https://kanice888-max.github.io/motion-daily/trials/muse-bead-count/embed.js"></script>
+<link rel="stylesheet" href="https://kanice888-max.github.io/motion-daily/muse-bead-count/embed.css">
+<script defer src="https://kanice888-max.github.io/motion-daily/muse-bead-count/embed.js"></script>
 <md-muse-bead-count></md-muse-bead-count>
 <script>
   document.addEventListener("bead-count-change", e => console.log(e.detail))

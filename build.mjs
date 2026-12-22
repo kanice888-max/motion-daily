@@ -26,7 +26,7 @@ const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-chec
  "dot-orbit-order":["dot","dot-orbit-order"],
  "dot-depth-chronicle":["dot","dot-depth-chronicle"],
  "dot-trace-receipt":["dot","dot-trace-receipt"],
- "dot-range-echo":["dot","dot-range-echo"]}
+ "dot-range-echo":["dot","dot-range-echo"],"muse-split-bar":["muse","muse-split-bar"],"muse-bead-count":["muse","muse-bead-count"],"muse-seat-ribbon":["muse","muse-seat-ribbon"]}
 const sourcePath=c=>c.batch==="dot-ten"?"trials/dot-ten/"+c.slug.slice(4):c.trial?"trials/"+c.slug:c.promotedFrom?"trials/"+c.promotedFrom:"components/"+c.category+"/"+c.slug
 const daily=catalog.filter(c=>!c.promotedFrom)
 if(catalog.some(c=>c.promotedFrom&&(c.date!=="2026-12-22"||promotions[c.slug]?.[0]!==c.collection||promotions[c.slug]?.[1]!==c.promotedFrom)))throw Error("Unapproved trial promotion")
