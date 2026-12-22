@@ -69,7 +69,7 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
   const [index, setIndex] = useState(0)
   const [pos, setPos] = useState({ x: 0, y: 0 })
   const [phase, setPhase] = useState<"idle" | "drag" | "return" | "exit">("idle")
-  const [status, setStatus] = useState("拉动卡片，松手前先看牵引线给出的结果。")
+  const [status, setStatus] = useState("")
   const [history, setHistory] = useState<TetherDecision[]>([])
   const [stage, setStage] = useState({ w: 480, h: 340 })
   const stageRef = useRef<HTMLDivElement>(null)
@@ -243,7 +243,7 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
   const rotate = Math.max(-9, Math.min(9, pos.x * 0.045))
   // Dual elastic bands from the stage's side anchors to the card's edges:
   // the trailing band stretches taut, the leading band sags slack.
-  const cardHalf = Math.min(318, stage.w * 0.76) / 2
+  const cardHalf = Math.min(356, stage.w * (stage.w < 480 ? 0.72 : 0.8)) / 2
   const cy = stage.h / 2 + pos.y
   const leftEdge = stage.w / 2 + pos.x - cardHalf
   const rightEdge = stage.w / 2 + pos.x + cardHalf
@@ -252,8 +252,8 @@ export function TetherTriage({ items = DEFAULT_ITEMS, label = "任务分诊", on
     const sag = (1 - stretch) * 26
     return {
       d: `M ${anchorX} ${stage.h / 2} Q ${(anchorX + edgeX) / 2} ${(stage.h / 2 + cy) / 2 + sag} ${edgeX} ${cy}`,
-      width: 2 + stretch * 3.5,
-      opacity: 0.35 + stretch * 0.65,
+      width: 3 + stretch * 4,
+      opacity: 0.55 + stretch * 0.45,
     }
   }
   const leftBand = band(14, leftEdge)

@@ -219,7 +219,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
   return (
     <div className="msb-root">
       <div className="msb-head">
-        <div className="msb-title">{title ?? "Split Bar"}</div>
+        <div className="msb-title">{title ?? "分配"}</div>
         <div className="msb-total" aria-label={`总量 ${total} 元`}>
           <span className="msb-total-label">总量</span>¥{total}
         </div>
@@ -246,6 +246,7 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
             >
               <span className="msb-seg-name">{person.name}</span>
               <span className="msb-seg-amount">¥{Math.round(visual[i])}</span>
+              <span className="msb-seg-pct">{Math.round(pct)}%</span>
             </div>
           )
         })}
@@ -290,19 +291,8 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
         })}
       </div>
 
-      <div className="msb-readouts" aria-hidden="true">
-        {people.map((person, i) => (
-          <div key={person.id} className="msb-readout">
-            <span className="msb-dot" style={{background: person.color}} />
-            <span className="msb-readout-name">{person.name}</span>
-            <span className="msb-readout-amount">¥{amounts[i]}</span>
-            <span className="msb-readout-pct">{Math.round((amounts[i] / total) * 100)}%</span>
-          </div>
-        ))}
-      </div>
 
       <div className="msb-foot">
-        <span className="msb-hint">拖动把手重新分配 · 双击平分 · 总额不变</span>
         <button type="button" className="msb-btn" onClick={() => apply(equalSplit(total, people.length))}>
           平均分配
         </button>
