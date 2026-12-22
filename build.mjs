@@ -7,7 +7,6 @@ const collections = {dot:"Dot",muse:"Muse"}
 const catalog = JSON.parse(await readFile("catalog.json","utf8")).map(c=>({...c,collection:c.collection??"dot"})).reverse().sort((a,b)=>b.date.localeCompare(a.date))
 const library=group=>catalog.filter(c=>c.collection===group)
 const homePath=group=>group==="dot"?"":"muse/"
-const batch=JSON.parse(await readFile("trials/dot-ten/manifest.json","utf8"))
 const trials = JSON.parse(await readFile("trials.json","utf8")).map(c=>({...c,collection:c.collection??"dot",trial:true}))
 const entries = [...catalog,...trials]
 const github="https://github.com/kanice888-max/motion-daily"
@@ -78,7 +77,7 @@ for(const c of entries){
   }
 }
 await mkdir("dist/trials/dot-ten",{recursive:true})
-await writeFile("dist/trials/dot-ten/index.html",page(null,"explorations","dot"))
+await writeFile("dist/trials/dot-ten/index.html",page(null,"home-alias","dot"))
 for(const group of Object.keys(collections)){
   const dir="dist/"+homePath(group)
   await mkdir(dir,{recursive:true})
@@ -86,9 +85,9 @@ for(const group of Object.keys(collections)){
 }
 
 function page(c,mode,group=c?.collection??"dot",legacy=false){
- const exploration=mode==="explorations",home=mode==="home"||exploration,html=mode==="html"
- const prefix=exploration?"../../":home?(group==="dot"?"./":"../"):(c.trial||legacy)?"../../":"../"
- const current=exploration?batch.map(x=>catalog.find(c=>c.slug===x.slug)).filter(Boolean):library(group)
+ const alias=mode==="home-alias",home=mode==="home"||alias,html=mode==="html"
+ const prefix=alias?"../../":home?(group==="dot"?"./":"../"):(c.trial||legacy)?"../../":"../"
+ const current=library(group)
  const groupTrials=trials.filter(t=>t.collection===group&&!t.batch)
  const url=c?prefix+location(c)+"/":""
  const source=c?github+"/tree/main/"+sourcePath(c):github
@@ -104,8 +103,8 @@ ${c.element}`:""
    return home?`<button type="button" class="category-tab" data-category="${id}" aria-pressed="${!id}" aria-controls="archive">${content}</button>`:`<a class="category-tab" href="${prefix}${categoryHome}${id?"?category="+id:""}#archive"${id===c?.category?' aria-current="true"':""}>${content}</a>`
  }).join("")
  const sidebar=`<aside class="sidebar"><div class="side-title">CATEGORIES <span>分类</span></div><nav class="category-tabs" aria-label="作品分类">${buttons}</nav>${groupTrials.length?`<div class="trial-nav"><div class="side-title">TRIALS <span>隔离试验</span></div>${groupTrials.map(t=>`<a class="trial-link" href="${prefix}${location(t)}/"${t===c?' aria-current="page"':""}>${esc(t.title)} <span>↗</span></a>`).join("")}</div>`:""}</aside>`
- const gallery=home?`<section id="archive" class="gallery" aria-label="${exploration?"十类原创作品":collections[group]+" 作品演示"}">
- <h1 class="visually-hidden">${exploration?"十类原创作品":collections[group]+" 作品库"}</h1>
+ const gallery=home?`<section id="archive" class="gallery" aria-label="${collections[group]} 作品演示">
+ <h1 class="visually-hidden">${collections[group]} 作品库</h1>
  ${current.map(x=>{
    const parts=x.title.split(" "),last=parts.pop(),link=prefix+location(x)+"/",query="?v="+x.assetVersion
    return `<article id="work-${x.slug}" class="site-hero gallery-item" data-group="${x.category}">
@@ -130,7 +129,7 @@ ${c.element}`:""
  const mount=html&&c?c.element:""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(exploration?"Dot · 十类原创作品":home?collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(home?collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
 ${icons}
 ${siteStyle}${!home&&c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
 <body><header class="site-header"><a class="site-brand" href="${prefix}${homePath(group)}">${brand}<span>Motion <em>Daily</em></span></a><nav class="header-nav" aria-label="站点导航">${home?"":`<a class="back-library" href="${prefix}${homePath(group)}#archive">返回作品库</a>`}<a href="${github}">GitHub ↗</a><button type="button" id="theme-toggle" aria-label="暗黑模式" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span><span id="theme-text">暗黑模式</span></button></nav></header>

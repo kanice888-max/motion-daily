@@ -4,6 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 base=sys.argv[1].rstrip('/')+'/'
 manifest=json.loads(Path('trials/dot-ten/manifest.json').read_text())
+formal=[x for x in json.loads(Path('catalog.json').read_text()) if x['collection']=='dot']
 names=['loom','sweep','atlas','peel','proof','rake','orbit','depth','trace','range']
 shots=Path('/tmp/dot-ten-shots');shots.mkdir(exist_ok=True)
 def center(loc):
@@ -88,17 +89,17 @@ with sync_playwright() as p:
    assert page.goto(base+'trials/'+item['slug']+'/',wait_until='networkidle').status==200
    page.get_by_test_id(name).wait_for()
    assert page.locator('#usage').count()==1
-  # Continuous gallery: all categories are independent; detail is in a separate page.
+  # The former ten-item link is now a full alias of Dot's formal catalog.
   assert page.goto(base+'trials/dot-ten/',wait_until='networkidle').status==200
-  assert page.locator('.gallery-item').count()==10
+  assert page.locator('.gallery-item').count()==len(formal)
   assert page.locator('#usage').count()==0
   for item in manifest:
    page.locator('[data-category="'+item['category']+'"]').click()
-   assert page.locator('.gallery-item:visible').count()==1
-   page.locator('.gallery-item:visible .ten').wait_for()
+   assert page.locator('.gallery-item:visible').count()==sum(x['category']==item['category'] for x in formal)
+   page.locator('#work-'+item['slug']+' .ten').wait_for()
   page.locator('[data-category=""]').click()
-  assert page.locator('.gallery-item:visible').count()==10
+  assert page.locator('.gallery-item:visible').count()==len(formal)
   assert not errors,errors
   page.close()
-  print('PASS',width,'ten-item gallery and categories')
+  print('PASS',width,'formal catalog alias and categories')
  browser.close()
