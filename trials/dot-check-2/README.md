@@ -57,3 +57,10 @@ CHROMIUM_BIN=/path/to/chromium python trials/dot-check-2/smoke.py http://127.0.0
 - **验收范围**：默认态 265px 等比例对照首页样例；实际桌面 1440、移动390/320；React 详情、HTML、Docs 与普通嵌入；真实触屏、键盘、快速反向、悬停候选、松手、主题及减少动态。未验证其他浏览器或物理设备；仅是构图预览，不执行裁切导出。
 
 回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。
+
+
+### 新版 design.md 复审 · 保留单幅取景器
+- **设计取舍**：第一视觉是温暖天体与深蓝建筑取景，橙色焦点、白色裁切框决定操作；图像题材自有的蓝橙关系并非站点统一配色。单幅相较双预览更适合保持构图焦点连续。
+- **复测结论**：独立宿主 560、440、439、320、260px 中实际验证取景器比例、控制可读性与边界，React/HTML、触屏、键盘和减少动态反馈均保持；没有需要为差异化而修改的视觉问题，因此组件实现原样保留。
+
+复测：[`tests/design-container-smoke.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-container-smoke.py)。实际使用 Chromium；其他浏览器和物理设备未验证。

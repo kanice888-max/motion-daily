@@ -38,3 +38,10 @@ import { ParagraphLoom } from "./ParagraphLoom"
 - **验收范围**：约 265px 等比并排，1440/390/320 实际 React、独立 HTML、Docs 及普通嵌入；触摸、指针反向、键盘、对齐、极值、复原、主题、减少动态。未验证其他浏览器或物理设备，采用固定示例短句，不是完整文字编辑器。
 
 回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。
+
+
+## 新版 design.md 复审 · 保留视觉排版本身
+- **设计取舍**：真实粗体与斜体字形、负空间和参考线组成主要操作对象；深色排版画面有题材自身理由，不依赖品牌首页。对照无网格的默认态和开启测量态，默认大字先吸引注意，测量按需出现。
+- **复测结论**：独立宿主在 560、440、439、320、260px 的真实宽度中重新排版，最窄容器无意外横向溢出；实际验证边线操作、齐左/两端对齐、键盘、触屏、减少动态与双入口。当前形态已符合新版原则，组件实现不做无意义的换皮。
+
+复测：[`tests/design-container-smoke.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-container-smoke.py)。实际使用 Chromium；其他浏览器和物理设备未验证。

@@ -38,3 +38,10 @@ import { SweepSelect } from "./SweepSelect"
 - **验收范围**：约265px 缩略、1440/390/320 的 React、HTML、Docs 及普通同步嵌入，鼠标、实际触摸、键盘、主题、减少动态。其他浏览器或物理设备未验证；固定演示十二项，没有真实外部选项数据。
 
 回归：[`tests/design-002-005.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-002-005.py)。
+
+
+## 新版 design.md 复审 · 宽窄键阵
+- **设计取舍**：扫选场景希望一眼辨认被选择的一组键，并用刷头迹线阅读当前笔画。将旧钴蓝改为独立的深青绿与亮黄绿勾选/触点，白色键未选；移除笔画仍用不同暖色及虚线表达。
+- **实际差距与修正**：原三列布局在宽容器浪费横向扫动距离。收纳型三列与操作型四列对照后，宽度达到 440px 时切换四列，较窄容器保留三列和触控面积。同一批选中状态在 560→440→439→320→260px 的重排中保持；实测添加、移除、撤销与取消均有效。React、HTML、独立宿主、触屏与键盘回归通过。
+
+复测：[`tests/design-container-smoke.py`](https://github.com/kanice888-max/motion-daily/blob/main/tests/design-container-smoke.py)。实际使用 Chromium；其他浏览器和物理设备未验证。
