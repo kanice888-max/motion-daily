@@ -15,7 +15,9 @@
   toggle.addEventListener("click",()=>applyTheme(root.dataset.theme==="dark"?"light":"dark",true))
   const gallery=document.querySelector(".gallery")
   if(gallery){
-    const tabs=[...document.querySelectorAll("button.category-tab")]
+    const tracks=[...document.querySelectorAll(".track-tab")]
+    const categories=[...document.querySelectorAll("button.category-tab")]
+    const collections=[...document.querySelectorAll(".collection-tab")]
     const rows=[...gallery.querySelectorAll(".gallery-item")]
     const empty=document.getElementById("archive-empty")
     const loaded=new Map()
@@ -45,16 +47,42 @@
     const observer="IntersectionObserver" in window?new IntersectionObserver(entries=>{
       entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);mount(entry.target)}})
     },{rootMargin:"600px 0px"}):null
-    function choose(tab,scroll=false){
-      const group=tab.dataset.category
-      tabs.forEach(t=>t.setAttribute("aria-pressed",String(t===tab)))
-      rows.forEach(row=>row.hidden=!!group&&row.dataset.group!==group)
+    function choose(track,category,scroll=false){
+      tracks.forEach(t=>t.setAttribute("aria-pressed",String(t===track)))
+      const type=track.dataset.track
+      const group=category.dataset.category
+      const counts=new Map()
+      let total=0
+      for(const row of rows){
+        const matches=!type||row.dataset.track===type
+        const id=row.dataset.group
+        row.hidden=!matches||(group!==""&&id!==group)
+        if(matches){
+          total++
+          counts.set(id,(counts.get(id)||0)+1)
+        }
+      }
+      for(const tab of categories){
+        tab.setAttribute("aria-pressed",String(tab===category))
+        const id=tab.dataset.category
+        const count=id?(counts.get(id)||0):total
+        tab.querySelector("small").textContent=count
+        tab.hidden=id!==""&&!count&&tab!==category
+      }
+      for(const link of collections){
+        const url=new URL(link.href)
+        if(type)url.searchParams.set("track",type);else url.searchParams.delete("track")
+        link.href=url.href
+      }
       empty.hidden=rows.some(row=>!row.hidden)
       if(scroll){
         const u=new URL(location.href)
+        if(type)u.searchParams.set("track",type);else u.searchParams.delete("track")
         if(group)u.searchParams.set("category",group);else u.searchParams.delete("category")
+        if(u.hash.startsWith("#work-"))u.hash=""
         try{history.replaceState(null,"",u)}catch{}
-        gallery.scrollIntoView({block:"start",behavior:"auto"})
+        if(gallery.getBoundingClientRect().top<document.querySelector(".library-bar").offsetHeight)
+          gallery.scrollIntoView({block:"start",behavior:"auto"})
       }
       // Register only visible cards; filtered-out components remain untouched.
       stages.forEach(stage=>{
@@ -62,9 +90,21 @@
         if(!stage.dataset.loaded){if(observer)observer.observe(stage);else mount(stage)}
       })
     }
-    const requested=new URLSearchParams(location.search).get("category")||""
-    choose(tabs.find(tab=>tab.dataset.category===requested)||tabs[0])
-    tabs.forEach(tab=>tab.addEventListener("click",()=>choose(tab,true)))
+    const params=new URLSearchParams(location.search)
+    let activeTrack=tracks.find(t=>t.dataset.track===params.get("track"))||tracks[0]
+    const initialCategory=categories.find(t=>t.dataset.category===params.get("category"))||categories[0]
+    choose(activeTrack,initialCategory)
+    if(initialCategory!==categories[0]){
+      const strip=initialCategory.parentElement
+      strip.scrollLeft=initialCategory.offsetLeft-strip.offsetLeft-(strip.clientWidth-initialCategory.offsetWidth)/2
+    }
+    // A top-level tab always opens its full collection, including after a narrow filter.
+    tracks.forEach(tab=>tab.addEventListener("click",()=>{
+      activeTrack=tab
+      choose(tab,categories[0],true)
+      categories[0].parentElement.scrollLeft=0
+    }))
+    categories.forEach(tab=>tab.addEventListener("click",()=>choose(activeTrack,tab,true)))
   }
   const codeButtons=[...document.querySelectorAll("[data-code]")]
   const panels=[...document.querySelectorAll("[data-code-panel]")]
