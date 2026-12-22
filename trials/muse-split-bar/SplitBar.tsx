@@ -219,9 +219,9 @@ export function SplitBar({title, total = 360, people = DEFAULT_PEOPLE, onChange}
   return (
     <div className="msb-root">
       <div className="msb-head">
-        <div className="msb-title">{title ?? "Split Bar"}</div>
+        {title ? <div className="msb-title">{title}</div> : <span />}
         <div className="msb-total" aria-label={`总量 ${total} 元`}>
-          <span className="msb-total-label">总量</span>¥{total}
+          ¥{total}
         </div>
       </div>
 

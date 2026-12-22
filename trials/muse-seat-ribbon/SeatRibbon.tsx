@@ -228,7 +228,6 @@ export function SeatRibbon({
           <p className="sr-meta">{showtime} · {cinema}</p>
         </div>
         <div className="sr-party" role="group" aria-label="选择人数">
-          <span className="sr-party-label">人数</span>
           {[1, 2, 3, 4, 5, 6].map(n => (
             <button
               key={n}
