@@ -1,0 +1,239 @@
+.md-sb-wrap {
+  display: inline-flex;
+  max-width: 100%;
+  font-family: inherit;
+}
+.md-sb-wrap.is-full {
+  display: flex;
+  width: 100%;
+}
+
+.md-sb {
+  --md-sb-surface: #21252f;
+  --md-sb-fg: #f7f6f1;
+  --md-sb-border: rgba(130, 145, 180, 0.45);
+  --md-sb-accent: #7ea2ff;
+  --md-sb-success: #177a4c;
+  --md-sb-error: #b3372f;
+  --md-sb-radius: 12px;
+
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--md-sb-border);
+  border-radius: var(--md-sb-radius);
+  background: var(--md-sb-surface);
+  color: var(--md-sb-fg);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+.md-sb--sm { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.md-sb--md { min-height: 44px; padding: 0 18px; font-size: 14.5px; }
+.md-sb--lg { min-height: 52px; padding: 0 22px; font-size: 16px; }
+.md-sb.is-full { width: 100%; }
+
+@media (hover: hover) {
+  .md-sb:not(:disabled):not(.is-loading):not(.is-success):hover {
+    filter: brightness(1.12);
+  }
+}
+.md-sb:not(:disabled):not(.is-loading):not(.is-success):active {
+  transform: scale(0.98);
+}
+.md-sb:focus-visible {
+  outline: 2px solid var(--md-sb-accent);
+  outline-offset: 2px;
+}
+.md-sb:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.md-sb.is-loading,
+.md-sb.is-success {
+  cursor: default;
+}
+.md-sb.is-success {
+  background: var(--md-sb-success);
+  border-color: transparent;
+  color: #ffffff;
+}
+.md-sb.is-error {
+  background: var(--md-sb-error);
+  border-color: transparent;
+  color: #ffffff;
+  animation: md-sb-shake 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes md-sb-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  55% { transform: translateX(3px); }
+  80% { transform: translateX(-1.5px); }
+}
+
+/* One glyph carries every state: ready dot -> progress arc -> check / bang. */
+.md-sb__glyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.md-sb--sm .md-sb__glyph svg { width: 17px; height: 17px; }
+.md-sb--md .md-sb__glyph svg { width: 19px; height: 19px; }
+.md-sb--lg .md-sb__glyph svg { width: 21px; height: 21px; }
+.md-sb__glyph svg {
+  display: block;
+  overflow: visible;
+}
+.md-sb__track {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.22;
+}
+.md-sb__arc {
+  fill: none;
+  stroke: var(--md-sb-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    stroke 260ms ease;
+}
+.md-sb.is-loading .md-sb__arc,
+.md-sb.is-success .md-sb__arc,
+.md-sb.is-error .md-sb__arc {
+  opacity: 1;
+}
+.md-sb.is-success .md-sb__arc,
+.md-sb.is-error .md-sb__arc {
+  stroke: currentColor;
+}
+.md-sb__arc.is-spinning {
+  animation: md-sb-spin 820ms linear infinite;
+}
+@keyframes md-sb-spin {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(270deg); }
+}
+.md-sb__dot {
+  fill: var(--md-sb-accent);
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+.md-sb:not(.is-idle) .md-sb__dot {
+  transform: scale(0.2);
+  opacity: 0;
+}
+.md-sb__check,
+.md-sb__bang {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 300ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+}
+.md-sb.is-success .md-sb__check { stroke-dashoffset: 0; }
+.md-sb.is-error .md-sb__bang { stroke-dashoffset: 0; }
+.md-sb__bang-dot {
+  fill: currentColor;
+  opacity: 0;
+  transition: opacity 160ms ease 180ms;
+}
+.md-sb.is-error .md-sb__bang-dot { opacity: 1; }
+
+/* An invisible sizer reserves the widest label, so the button width
+   never jumps; the visible label rolls only between the previous and
+   current state, never through an intermediate wording. */
+.md-sb__labels {
+  position: relative;
+  display: block;
+  height: 1.35em;
+  min-width: 0;
+  overflow: hidden;
+}
+.md-sb__labels-sizer {
+  display: grid;
+  visibility: hidden;
+}
+.md-sb__labels-sizer .md-sb__label {
+  grid-area: 1 / 1;
+}
+.md-sb__label {
+  display: block;
+  height: 1.35em;
+  line-height: 1.35em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.md-sb__label.is-current,
+.md-sb__label.is-leaving {
+  position: absolute;
+  inset: 0;
+}
+.md-sb__label.is-current {
+  animation: md-sb-label-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.md-sb__label.is-leaving {
+  animation: md-sb-label-out 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes md-sb-label-in {
+  from { transform: translateY(0.85em); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes md-sb-label-out {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-0.85em); opacity: 0; }
+}
+
+.md-sb__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-sb,
+  .md-sb__arc,
+  .md-sb__dot,
+  .md-sb__check,
+  .md-sb__bang {
+    transition: none;
+  }
+  .md-sb__label.is-current,
+  .md-sb__label.is-leaving {
+    animation: none;
+  }
+  .md-sb__label.is-leaving {
+    display: none;
+  }
+  .md-sb.is-error { animation: none; }
+  .md-sb__arc.is-spinning { animation: none; }
+  .md-sb:not(:disabled):active { transform: none; }
+}
