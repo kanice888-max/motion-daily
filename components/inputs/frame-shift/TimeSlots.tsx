@@ -27,7 +27,7 @@ export function TimeSlots({label, items=[], value, defaultValue="", onChange, di
   // Browsing a different day must never silently replace an appointment.
   const [view, browse] = useState<{day: string; forValue: string}>()
   const day = (view?.forValue === chosen && items.find(d => d.id === view.day)) || selectedDay || items[0]
-  return <section className="md-control md-slots" data-testid="time-slots" aria-label={label}>
+  return <section className="md-control md-panel md-slots" data-testid="time-slots" aria-label={label}>
     <div className="mc-title"><Glyph name="time"/>{label}</div>
     <div className="ts-days">
       {items.map(d => <button key={d.id} type="button" disabled={disabled} aria-pressed={d === day}

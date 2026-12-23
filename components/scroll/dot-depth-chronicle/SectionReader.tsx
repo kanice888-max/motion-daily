@@ -74,7 +74,7 @@ export function SectionReader({label,items=[],disabled,onChange}: SectionReaderP
     if(p) p.scrollTo({top:p.scrollTop,behavior:"instant"})
     measure()
   }
-  return <section className="md-control md-reader" data-testid="section-reader" aria-label={label}>
+  return <section className="md-control md-panel md-reader" data-testid="section-reader" aria-label={label}>
     <div className="sr-head">
       <span className="mc-title">{label}</span>
       {!!items.length && <button type="button" disabled={disabled || !progress} onClick={()=>jump(0)} aria-label="回到开头">

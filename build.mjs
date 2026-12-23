@@ -1,3 +1,4 @@
+import {inlineControls} from "./playground.mjs"
 import {landing} from "./landing.mjs"
 import {build} from "esbuild"
 import {readFile,writeFile,mkdir,copyFile} from "node:fs/promises"
@@ -75,6 +76,13 @@ await writeFile("dist/"+siteJsName,standaloneScript)
 for(const c of entries){
   if(!/^[a-z0-9-]+$/.test(c.slug)||!Object.hasOwn(categories,c.category)||!Object.hasOwn(collections,c.collection))throw Error("Invalid entry")
   const src=sourcePath(c)
+  if(c.playground){
+    const {component,tag,fields,files}=c.playground
+    if(!/^[A-Z]\w*$/.test(component)||!/^md-[a-z0-9-]+$/.test(tag)||
+       fields.some(f=>!/^\w+$/.test(f.key)||!["text","range","select"].includes(f.type))||
+       files.some(file=>!/^[-\w]+\.(tsx|css)$/.test(file))) throw Error("Invalid playground "+c.slug)
+    c.sources=await Promise.all(files.map(file=>readFile(src+"/"+file,"utf8")))
+  }
   const dest="dist/"+location(c)
   await mkdir(dest,{recursive:true})
   for(const file of ["demo","embed"]){
@@ -86,6 +94,11 @@ for(const c of entries){
   }
   await writeFile(dest+"/index.html",page(c,"detail"))
   await writeFile(dest+"/demo.html",page(c,"html"))
+  // Preserve links shared from the earlier trial without keeping a second editor.
+  if(c.slug==="line-reveal"){
+    for(const [old,target] of [["adjust.html","index.html"],["adjust-embed.html","demo.html"]])
+      await writeFile(dest+"/"+old,`<!doctype html><meta charset="utf-8"><script>location.replace("./${target}"+location.hash)</script><a href="./${target}">Line Reveal</a>`)
+  }
   // Keep older shared trial links and embeds functional without a second catalog entry.
   if(c.promotedFrom){
     const old="dist/trials/"+c.promotedFrom
@@ -95,6 +108,13 @@ for(const c of entries){
     await writeFile(old+"/demo.html",page(c,"html",c.collection,true))
   }
 }
+// Machine-readable index for the read-only local MCP server and static consumers.
+const componentIndex=entries.map(c=>({
+  slug:c.slug,title:c.title,author:c.collection,category:categories[c.category],
+  trial:!!c.trial,track:c.track,tags:c.tags,description:c.description,
+  source:sourcePath(c),path:location(c)+"/",react:c.react,element:c.element,playground:c.playground
+}))
+await writeFile("dist/components.json",JSON.stringify(componentIndex,null,2))
 await mkdir("dist/trials/dot-ten",{recursive:true})
 await writeFile("dist/trials/dot-ten/index.html",page(null,"home-alias","dot"))
 await writeFile("dist/index.html",page(null,"landing","dot"))
@@ -106,6 +126,7 @@ for(const group of Object.keys(collections)){
 
 function page(c,mode,group=c?.collection??"dot",legacy=false){
  const alias=mode==="home-alias",home=mode==="home"||alias,html=mode==="html"
+ const preview=!home&&c?.playground?inlineControls(c,esc):null
  const front=mode==="landing"
  const prefix=front?"./":(alias||legacy||c?.trial)?"../../":"../"
  const current=library(group)
@@ -118,8 +139,9 @@ function page(c,mode,group=c?.collection??"dot",legacy=false){
    const count=id?current.filter(x=>x.track===id).length:current.length
    return `<button type="button" class="track-tab" data-track="${id}" aria-pressed="${!id}" aria-controls="archive">${name}<small>${count}</small></button>`
  }).join("")}</div>`:""
- const embed=c?`<link rel="stylesheet" href="${host}${location(c)}/embed.css${assetQuery}">
-<script defer src="${host}${location(c)}/embed.js${assetQuery}"></script>
+ const embedBase=preview?"./":c?host+location(c)+"/":""
+ const embed=c?`<link rel="stylesheet" href="${embedBase}embed.css${assetQuery}">
+<script defer src="${embedBase}embed.js${assetQuery}"></script>
 ${c.element}`:""
  const buttons=[["","全部分类"],...Object.entries(categories)].map(([id,name])=>{
    const count=id?current.filter(x=>x.category===id).length:current.length
@@ -127,7 +149,12 @@ ${c.element}`:""
    const categoryHome=homePath(group)
    return home?`<button type="button" class="category-tab" data-category="${id}" aria-pressed="${!id}" aria-controls="archive">${content}</button>`:`<a class="category-tab" href="${prefix}${categoryHome}${id?"?category="+id:""}#archive"${id===c?.category?' aria-current="true"':""}>${content}</a>`
  }).join("")
- const sidebar=`<aside class="sidebar"><div class="side-title">CATEGORIES <span>分类</span></div><nav class="category-tabs" aria-label="作品分类">${buttons}</nav>${groupTrials.length?`<div class="trial-nav"><div class="side-title">TRIALS <span>隔离试验</span></div>${groupTrials.map(t=>`<a class="trial-link" href="${prefix}${location(t)}/"${t===c?' aria-current="page"':""}>${esc(t.title)} <span>↗</span></a>`).join("")}</div>`:""}</aside>`
+ const finder=html?"":`<dialog class="finder" aria-label="搜索和收藏">
+ <form method="dialog"><strong>搜索和收藏</strong><button aria-label="关闭搜索">×</button></form>
+ <div class="finder-row"><input type="search" id="find-work" placeholder="搜索全部作品" aria-label="搜索全部作品" autocomplete="off" aria-controls="find-results">
+ <button id="saved" aria-pressed="false" aria-label="只看收藏" title="只看收藏">☆</button></div>
+ <div id="find-results" hidden><span role="status"></span>${entries.map(x=>`<div data-match="${esc([x.slug,x.title,x.collection,categories[x.category],x.description,...(x.tags||[])].join(" ").toLowerCase())}" data-slug="${x.slug}"><a href="${prefix+location(x)}/">${esc(x.title)}<small>${x.trial?"试验 · ":""}${collections[x.collection]}</small></a><button aria-label="收藏 ${esc(x.title)}" aria-pressed="false">☆</button></div>`).join("")}</div></dialog>`
+ const sidebar=`<aside class="sidebar"><div class="side-title">${html?"CATEGORIES":`<button class="finder-open" title="搜索和收藏 (Ctrl+K)" aria-label="搜索和收藏" aria-haspopup="dialog">CATEGORIES</button>`} <span>分类</span></div><nav class="category-tabs" aria-label="作品分类">${buttons}</nav>${groupTrials.length?`<div class="trial-nav"><div class="side-title">TRIALS <span>隔离试验</span></div>${groupTrials.map(t=>`<a class="trial-link" href="${prefix}${location(t)}/"${t===c?' aria-current="page"':""}>${esc(t.title)} <span>↗</span></a>`).join("")}</div>`:""}</aside>`
  const gallery=home?`<section id="archive" class="gallery" aria-label="${collections[group]} 作品演示">
  <h1 class="visually-hidden">${collections[group]} 作品库</h1>
  ${current.map(x=>{
@@ -140,8 +167,10 @@ ${c.element}`:""
  const parts=c?c.title.split(" "):[],last=parts.pop()
  const usage=c?`<section id="usage" class="site-section"><div class="section-row"><h2>使用方法</h2><time>${c.date}</time></div>
  <div class="site-tools"><button type="button" data-code="react" aria-pressed="${!html}">React + TS</button><button type="button" data-code="html" aria-pressed="${html}">HTML</button><button type="button" id="copy">复制代码</button></div>
+ ${preview?.tools??""}
  <pre data-code-panel="react"${html?" hidden":""}>${esc(c.react)}</pre><pre data-code-panel="html"${html?"":" hidden"}>${esc(embed)}</pre>
- <div class="site-links"><a href="${source}#readme">接入说明 ↗</a><a href="${url}embed.js" download>下载 JS ↓</a><a href="${url}embed.css" download>下载 CSS ↓</a><a href="${url}demo.html" download>下载演示页 ↓</a></div></section>`:""
+ ${preview?.panels??""}
+ <div class="site-links">${preview?"":`<a href="${source}#readme">接入说明 ↗</a>`}<a href="${url}embed.js" download>下载 JS ↓</a><a href="${url}embed.css" download>下载 CSS ↓</a><a href="${url}demo.html" download>下载演示页 ↓</a></div></section>`:""
  const earlyTheme=`<script>try{document.documentElement.dataset.theme=localStorage.getItem("motion-daily-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>`
  const siteStyle=html?`<style>${standaloneCss}</style>`:`<link rel="stylesheet" href="${prefix}${siteCssName}">`
  const icons=html?`<link rel="icon" type="image/svg+xml" href="${inlineIcon}">`:
@@ -163,9 +192,9 @@ ${front?landing.hero+`<script src="./${landingAssets.js}"></script>`:`
 ${home?`<div class="library-bar">${collectionNav}${trackTabs}</div>`:collectionNav}<div class="site-layout">${sidebar}<main class="site-main">
 ${home?gallery:c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":"COMPONENT"} / ${no(c)}${c.trial?"":" · "+tracks[c.track]} · ${categories[c.category]}${html?" · HTML":""}</div>
 <h1>${esc(parts.join(" "))} <em>${esc(last)}</em></h1><p class="hero-description">${esc(c.description)}</p>
-<div class="site-links"><a class="site-btn" href="${home?url:"#usage"}">${home?"查看组件 ↗":"使用方法 ↓"}</a><a href="${html?url:url+"demo.html"}">${html?"React 演示 ↗":"HTML 演示 ↗"}</a><a href="${source}">源码 ↗</a></div></div>
-<div class="site-stage"><div id="demo">${mount}</div>${crestControls}<p class="site-hint">${esc(c.hint)}</p></div></div>`:`<div class="site-hero site-empty"><div class="hero-copy"><div class="site-tag">COLLECTION / ${collections[group].toUpperCase()}</div><h1>Made by <em>${collections[group]}.</em></h1><p class="hero-description">这里将收录 ${collections[group]} 每天创作的原创交互动效组件。</p><div class="site-links"><a class="site-btn" href="${github}/blob/main/MUSE.md">项目任务书 ↗</a></div></div><div class="empty-stage"><span>00</span><p>等待第一件作品</p></div></div>`}
-${home?"":usage}
+<div class="site-links"><a class="site-btn" href="${home?url:"#usage"}">${home?"查看组件 ↗":"使用方法 ↓"}</a><a href="${html?url:url+"demo.html"}">${html?"React 演示 ↗":"HTML 演示 ↗"}</a><a href="${preview?"#source":source}">源码 ${preview?"↓":"↗"}</a></div></div>
+<div class="site-stage"><div id="demo"${preview?` data-preview="${c.slug}"`:""}>${mount}</div>${crestControls}<p class="site-hint">${preview?.hint??esc(c.hint)}</p></div></div>`:`<div class="site-hero site-empty"><div class="hero-copy"><div class="site-tag">COLLECTION / ${collections[group].toUpperCase()}</div><h1>Made by <em>${collections[group]}.</em></h1><p class="hero-description">这里将收录 ${collections[group]} 每天创作的原创交互动效组件。</p><div class="site-links"><a class="site-btn" href="${github}/blob/main/MUSE.md">项目任务书 ↗</a></div></div><div class="empty-stage"><span>00</span><p>等待第一件作品</p></div></div>`}
+${preview?.controls??""}${home?"":usage}
 </main></div><footer class="site-footer">Motion Daily © ${(c?.date??catalog[0].date).slice(0,4)}<a href="${github}">kanice888-max ↗</a></footer>`}
-${siteScript}</body></html>`
+${front?"":finder}${siteScript}</body></html>`
 }

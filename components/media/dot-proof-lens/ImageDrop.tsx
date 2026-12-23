@@ -58,7 +58,7 @@ export function ImageDrop({label, maxBytes=5242880, disabled, value, defaultValu
     } finally {URL.revokeObjectURL(url)}
     if(id === request.current) commit(next)
   }
-  return <section className="md-control md-image-drop" data-testid="image-drop" data-over={over}
+  return <section className="md-control md-panel md-image-drop" data-testid="image-drop" data-over={over}
     onDragOver={e=>{e.preventDefault(); if(!disabled) setOver(true)}}
     onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null)) setOver(false)}}
     onDrop={e=>{e.preventDefault();setOver(false);void choose(Array.from(e.dataTransfer.files))}}>

@@ -72,7 +72,7 @@ const chip = (active = false): CSSProperties => ({
   fontFamily: "inherit",
 })
 
-function Demo() {
+function Scenarios() {
   const [scenario, setScenario] = useState<Scenario>("publish")
   const [status, setStatus] = useState<SettleStatus>("idle")
   const [progress, setProgress] = useState<number | null>(null)
@@ -190,6 +190,20 @@ function Demo() {
       </p>
     </div>
   )
+}
+
+function Demo(){
+  const [expanded,setExpanded]=useState(false)
+  const timer=useRef<number | undefined>(undefined)
+  useEffect(()=>()=>window.clearTimeout(timer.current),[])
+  return <div style={{display:"grid",gap:18,justifyItems:"center",color:"var(--site-ink)"}}>
+    {!expanded && <SettleButton size="lg"
+      labels={{idle:"发布更新",loading:"发布中…",success:"已发布",error:"重试"}}
+      onAction={()=>new Promise<void>(resolve=>{timer.current=window.setTimeout(resolve,1400)})}/>}
+    <button type="button" style={chip(expanded)} aria-expanded={expanded}
+      onClick={()=>{window.clearTimeout(timer.current);setExpanded(!expanded)}}>{expanded?"返回按钮":"场景与测试"}</button>
+    {expanded && <Scenarios/>}
+  </div>
 }
 
 createRoot(document.getElementById("demo")!).render(<Demo />)

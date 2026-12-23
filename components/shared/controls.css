@@ -9,18 +9,20 @@
   --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
   --wash: color-mix(in srgb, var(--accent) 8%, var(--paper));
   --radius: var(--md-radius, 16px);
-  width: min(100%, 440px);
   min-width: 0;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.md-control.md-panel {
+  width: min(100%, 440px);
   margin: auto;
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  font: inherit;
   font-size: 14px;
   line-height: 1.5;
   text-align: left;
-  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
   container-type: inline-size;
 }

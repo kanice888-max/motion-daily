@@ -6,11 +6,13 @@ import "./style.css"
 export type PrivacyVeilProps = {
   label: string
   text: string
+  inline?: boolean
+  copyable?: boolean
   disabled?: boolean
   onChange?: (visible: boolean) => void
   onCopy?: (success: boolean) => void
 }
-export function PrivacyVeil({label,text="",disabled=false,onChange,onCopy}: PrivacyVeilProps) {
+export function PrivacyVeil({label,text="",inline=false,copyable=!inline,disabled=false,onChange,onCopy}: PrivacyVeilProps) {
   const [shown, setShown] = useState<string>()
   const [result, setResult] = useState("")
   const request = useRef(0)
@@ -45,19 +47,20 @@ export function PrivacyVeil({label,text="",disabled=false,onChange,onCopy}: Priv
     setResult(ok ? "已复制" : "请手动复制")
     onCopy?.(ok)
   }
-  return <section className="md-control md-veil" data-testid="privacy-veil" data-visible={visible}
+  const Container=inline ? "span" : "section"
+  return <Container className={inline ? "md-control md-veil md-veil-inline" : "md-control md-panel md-veil"} data-testid="privacy-veil" data-visible={visible}
     onKeyDown={e=>{if(e.key==="Escape" && visible) toggle(false)}}>
-    <div className="mc-title">{label}</div>
-    <div className="pv-strip">
+    {!inline && <div className="mc-title">{label}</div>}
+    <span className="pv-strip">
       {visible ? <code>{text}</code> : text ? <span aria-label="内容已隐藏" role="img" className="pv-mask"/> : "暂无内容"}
-    </div>
-    <div className="pv-tools">
-      <button type="button" disabled={disabled || !text} aria-pressed={visible} onClick={()=>toggle(!visible)}>
-        <Glyph name={visible?"hide":"show"}/>{visible?"隐藏":"显示"}
+    </span>
+    <span className="pv-tools">
+      <button type="button" disabled={disabled || !text} aria-label={inline ? (visible?"隐藏":"显示")+label : undefined} aria-pressed={visible} onClick={()=>toggle(!visible)}>
+        <Glyph name={visible?"hide":"show"}/>{!inline && (visible?"隐藏":"显示")}
       </button>
-      <button type="button" disabled={!visible} aria-busy={result==="复制中"} onClick={copy}>
+      {copyable && <button type="button" aria-label={visible && result || "复制"} disabled={!visible} aria-busy={result==="复制中"} onClick={copy}>
         <Glyph name={result==="已复制"?"check":"copy"}/><span role="status">{visible && result || "复制"}</span>
-      </button>
-    </div>
-  </section>
+      </button>}
+    </span>
+  </Container>
 }
