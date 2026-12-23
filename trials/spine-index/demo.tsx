@@ -77,6 +77,7 @@ function Demo() {
 
       <SpineIndex
         key={dataset}
+        hidePreview={false}
         items={dataset === "doc" ? DOC_ITEMS : COURSE_ITEMS}
         value={active}
         onValueChange={setActive}

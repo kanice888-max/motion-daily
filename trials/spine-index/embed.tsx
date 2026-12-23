@@ -13,7 +13,7 @@ function parseItems(raw: string | null): SpineItem[] {
 }
 
 class SpineIndexElement extends HTMLElement {
-  static observedAttributes = ["value", "progress", "hide-preview", "items", "aria-label", "disabled", "empty-text"]
+  static observedAttributes = ["value", "progress", "hide-preview", "show-preview", "items", "aria-label", "disabled", "empty-text"]
   private root?: Root
   private customItems?: SpineItem[]
   private selected?:string
@@ -53,7 +53,7 @@ class SpineIndexElement extends HTMLElement {
         disabled={this.hasAttribute("disabled")}
         emptyText={this.getAttribute("empty-text")??undefined}
         progress={Number.isFinite(rawProgress) ? rawProgress : 0}
-        hidePreview={this.hasAttribute("hide-preview")}
+        hidePreview={this.hasAttribute("hide-preview")||!this.hasAttribute("show-preview")}
         ariaLabel={this.getAttribute("aria-label") || "章节索引"}
         onValueChange={(id, item) => {
           if(this.dispatchEvent(new CustomEvent("spine-change", { detail: { id, item }, bubbles: true, cancelable: true }))) {this.selected=id;this.renderSpine()}

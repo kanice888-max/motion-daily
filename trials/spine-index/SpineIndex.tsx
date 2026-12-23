@@ -52,7 +52,7 @@ export function SpineIndex({
   progress = 0,
   onValueChange,
   renderPreview,
-  hidePreview = false,
+  hidePreview = true,
   ariaLabel = "章节索引",
   className,
   disabled = false,
@@ -133,6 +133,7 @@ export function SpineIndex({
     const idxFloat = Number.isFinite(direct)?direct:indexFromClientY(e.clientY)
     if (idxFloat === null) {gestureCenters.current=null;return}
     lastEmitted.current=actualActiveId
+    e.currentTarget.focus({preventScroll:true})
     e.currentTarget.setPointerCapture?.(e.pointerId)
     pointerIdRef.current = e.pointerId
     setScrubbing(true)
@@ -195,7 +196,7 @@ export function SpineIndex({
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
         onLostPointerCapture={handlePointerEnd}
-        onBlur={()=>{pointerIdRef.current=null;gestureCenters.current=null;setScrubbing(false);setPointerIdx(null)}}
+        onBlur={()=>{const id=pointerIdRef.current;pointerIdRef.current=null;gestureCenters.current=null;if(id!==null&&railRef.current?.hasPointerCapture(id))railRef.current.releasePointerCapture(id);setScrubbing(false);setPointerIdx(null)}}
         onPointerLeave={() => {
           if (!scrubbing) setPointerIdx(null)
         }}

@@ -1,0 +1,6 @@
+.ss-example{width:100%;font:inherit;color:var(--site-ink,#302d25);background:var(--site-paper,#f8f6ef);border:1px solid #bfb8a8;border-radius:8px;overflow:hidden;box-sizing:border-box}
+.ss-example .ss-bar{display:grid;grid-template-columns:1fr auto;gap:9px;padding:14px 18px 12px;border-bottom:1px solid #bfb8a8;font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.ss-example .ss-bar>.md-scroll-shutter{grid-column:1/-1}
+.ss-example .ss-scroll{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}.ss-example .ss-scroll:focus-visible{outline:2px solid #473eeb;outline-offset:-3px}
+.ss-example article{padding:20px 22px;border-bottom:1px solid #bfb8a8;min-height:148px;overflow-wrap:anywhere}
+.ss-example h3{font-size:clamp(20px,4vw,30px);letter-spacing:-.04em;margin:0 0 12px;line-height:1.1}.ss-example p{margin:0;font-size:15px;line-height:1.5;white-space:pre-wrap}

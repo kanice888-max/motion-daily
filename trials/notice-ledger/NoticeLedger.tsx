@@ -9,9 +9,9 @@ const names:Record<NoticeTone,string>={info:"Information",success:"Success",warn
 export function NoticeLedger({items,label,emptyText="No notifications",expanded,defaultExpanded=false,disabled=false,onExpandedChange,onDismiss,className="",style}:NoticeLedgerProps){
  const [internal,setInternal]=useState(defaultExpanded),open=expanded??internal,root=useRef<HTMLElement>(null),toggle=useRef<HTMLButtonElement>(null),list=useId(),pending=useRef<number|null>(null),positions=useRef(new Map<string,number>()),previousOpen=useRef(open)
  const rows=items.filter((x,i)=>items.findIndex(y=>y.id===x.id)===i)
- const change=()=>{if(disabled)return;if(expanded===undefined)setInternal(!open);onExpandedChange?.(!open)}
+ const change=()=>{if(disabled||rows.length<2)return;if(expanded===undefined)setInternal(!open);onExpandedChange?.(!open)}
  // Retain keyboard focus after the host accepts a dismissal; don't steal focus otherwise.
- useLayoutEffect(()=>{if(pending.current===null)return;const buttons=root.current?.querySelectorAll<HTMLButtonElement>(".nl-slot:not([inert]) .nl-dismiss:not(:disabled)");const n=pending.current;pending.current=null;(buttons?.[Math.min(n,buttons.length-1)]??(toggle.current?.disabled?root.current:toggle.current))?.focus()},[items])
+ useLayoutEffect(()=>{if(pending.current===null)return;const active=document.activeElement;if(active&&active!==document.body&&!root.current?.contains(active)){pending.current=null;return}const buttons=root.current?.querySelectorAll<HTMLButtonElement>(".nl-slot:not([inert]) .nl-dismiss:not(:disabled)");const n=pending.current;pending.current=null;(buttons?.[Math.min(n,buttons.length-1)]??(toggle.current?.disabled?root.current:toggle.current))?.focus()},[items])
  useLayoutEffect(()=>{
   const rows=Array.from(root.current?.querySelectorAll<HTMLElement>(".nl-slot:not([inert]) .nl-row")??[])
   const next=new Map<string,number>();const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;const rootTop=root.current?.getBoundingClientRect().top??0
@@ -22,7 +22,7 @@ export function NoticeLedger({items,label,emptyText="No notifications",expanded,
  },[items,open])
  const dismiss=(id:string,e:React.MouseEvent<HTMLButtonElement>)=>{if(!onDismiss||disabled)return;if(document.activeElement===e.currentTarget){const controls=Array.from(root.current?.querySelectorAll<HTMLButtonElement>(".nl-slot:not([inert]) .nl-dismiss:not(:disabled)")??[]);pending.current=controls.indexOf(e.currentTarget)}onDismiss(id)}
  return <section ref={root} tabIndex={-1} aria-label={label} className={`md-notice-ledger ${className}`} style={style} data-testid="notice-ledger" data-count={rows.length} data-expanded={open}>
-  <button ref={toggle} className="nl-heading" type="button" onClick={change} aria-expanded={open} aria-controls={list} disabled={disabled||rows.length<2}><span>{label}</span><span className="nl-counter">{rows.length}</span><ChevronDown aria-hidden="true"/></button>
+  <button ref={toggle} className="nl-heading" type="button" onClick={change} aria-expanded={open} aria-controls={list} disabled={disabled||rows.length<2}><span>{label}</span><span className="nl-counter">{rows.length}</span>{rows.length>1&&<ChevronDown aria-hidden="true"/>}</button>
   <div className="nl-body" id={list}>
    {rows.length===0?<div className="nl-empty">{emptyText}</div>:<ul className="nl-list" aria-label={label}>{rows.map((item,i)=>{
     const tone=item.tone&&Object.hasOwn(icon,item.tone)?item.tone:"info"
@@ -33,7 +33,7 @@ export function NoticeLedger({items,label,emptyText="No notifications",expanded,
      <div className="nl-side">{item.time&&<time>{item.time}</time>}{onDismiss&&item.dismissible!==false&&<button type="button" className="nl-dismiss" aria-label={`Dismiss ${item.title}`} disabled={disabled} onClick={e=>dismiss(item.id,e)}><X aria-hidden="true"/></button>}</div>
     </div></li>
    })}</ul>}
-   {!open&&rows.length>1&&<div className="nl-sheets" aria-hidden="true"><i/><i/></div>}
+   {!open&&rows.length>1&&<div className="nl-sheets" aria-hidden="true">{Array.from({length:Math.min(2,rows.length-1)},(_,i)=><i key={i}/>)}</div>}
   </div>
   <div className="nl-sr" role="status">{rows.length} {label}</div>
  </section>
