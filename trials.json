@@ -337,5 +337,89 @@
         }
       }
     }
+  },
+  {
+    "slug": "muse-bow-seam",
+    "collection": "muse",
+    "category": "media",
+    "title": "Bow Seam",
+    "date": "2026-12-23",
+    "track": "original",
+    "description": "前后对比的分隔线会随拖动速度弯曲、松手弹直；拖动或方向键在一幅画面里对照两种状态。",
+    "hint": "拖动分隔线，快速拖看线弯曲；方向键也可移动。",
+    "tags": [
+      "前后对比",
+      "分隔线",
+      "弯曲",
+      "修图",
+      "昼夜"
+    ],
+    "react": "<BowSeam before={before} after={after} value={pos} onChange={setPos} />",
+    "element": "<md-muse-bow-seam></md-muse-bow-seam>",
+    "playground": {
+      "component": "BowSeam",
+      "tag": "md-muse-bow-seam",
+      "files": [
+        "BowSeam.tsx",
+        "bow-seam.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "无障碍名称",
+          "max": 40,
+          "default": "拖动对比修图前后"
+        },
+        {
+          "key": "bow",
+          "type": "range",
+          "label": "弯曲幅度",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "unit": "px",
+          "default": 28
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "分隔线颜色",
+          "options": {
+            "paper": "陶红",
+            "brand": "墨绿",
+            "ink": "墨黑"
+          },
+          "swatches": {
+            "paper": [
+              "#f6f1e8",
+              "#8d8f88",
+              "#c8502e"
+            ],
+            "brand": [
+              "#eef4f0",
+              "#3d5a74",
+              "#1f6f5c"
+            ],
+            "ink": [
+              "#f2ede4",
+              "#5b7a94",
+              "#2b2620"
+            ]
+          },
+          "default": "paper"
+        }
+      ],
+      "presets": {
+        "刚性线": {
+          "bow": 0
+        },
+        "柔线": {
+          "bow": 48
+        }
+      }
+    }
   }
 ]
