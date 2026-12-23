@@ -37,19 +37,19 @@ const hero=`<main class="showcase">
       <button type="button" id="watch">${icon("Play",16)}品牌短片</button>
     </div>
   </div>
-  <a href="./crest/" class="sample wave" aria-label="查看 Crest Slider"><div>
+  <a href="./crest/" class="sample wave" aria-label="查看 波峰滑杆 · Crest Slider"><div>
     <span>Intensity</span><strong>64<sup>%</sup></strong>
     <div class="ticks">${repeat(47,i=>`<i style="--h:${i%5?8:16}%"></i>`)}<b></b></div>
     <div class="scale"><span>00</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
   </div></a>
-  <a href="./muse-gear-dial/" class="sample gear" aria-label="查看 Gear Dial"><div>${dial}<strong>72<sup>%</sup></strong></div></a>
-  <a href="./dot-peel-ticket/" class="sample stub" aria-label="查看 Peel Ticket"><div>
+  <a href="./muse-gear-dial/" class="sample gear" aria-label="查看 变速旋钮 · Gear Dial"><div>${dial}<strong>72<sup>%</sup></strong></div></a>
+  <a href="./dot-peel-ticket/" class="sample stub" aria-label="查看 折页账单 · Peel Ticket"><div>
     <div class="slip"><div class="stub-top">MOTION DAILY <span>№ 0784</span></div>
     <div class="price"><sup>£</sup>84.00</div><span class="stamp">PAID</span>
     <div class="barcode"></div><div class="serial">0 7840 2212 0026</div></div>
     <div class="fold"><span>RECEIPT</span><b>✳</b></div>
   </div></a>
-  <a href="./dot-paragraph-loom/" class="sample type" aria-label="查看 Paragraph Loom"><div>
+  <a href="./dot-paragraph-loom/" class="sample type" aria-label="查看 段落编织 · Paragraph Loom"><div>
     <div class="poster"><span>Flow</span><em>Follows.</em></div><div class="guide"><i>↔</i></div>
   </div></a>
 </main>

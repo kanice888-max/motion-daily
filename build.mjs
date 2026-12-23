@@ -14,9 +14,13 @@ const library=group=>catalog.filter(c=>c.collection===group)
 const homePath=group=>group==="dot"?"docs/":"muse/"
 const trials = JSON.parse(await readFile("trials.json","utf8")).map(c=>({...c,collection:c.collection??"dot",trial:true}))
 const entries = [...catalog,...trials]
+for(const c of entries){
+  if(typeof c.titleZh!=="string"||!c.titleZh.trim()||!/[\u3400-\u9fff]/.test(c.titleZh)||typeof c.title!=="string"||!/[A-Za-z]/.test(c.title))throw Error(`Missing bilingual title for ${c.slug}: titleZh (Chinese) and title (English) are required`)
+}
 const github="https://github.com/kanice888-max/motion-daily"
 const host="https://kanice888-max.github.io/motion-daily/"
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const workName=c=>`<span class="work-title-zh">${esc(c.titleZh)}</span><span class="work-title-en" lang="en">${esc(c.title)}</span>`
 const no=c=>{const items=c.trial?trials.filter(t=>t.collection===c.collection&&t.batch===c.batch):library(c.collection);return String(c.trial?items.indexOf(c)+1:items.length-items.indexOf(c)).padStart(3,"0")}
 const location=c=>c.trial?"trials/"+c.slug:c.slug
 // Explicit owner-approved trial promotions. December 22 is the legacy default date; later approvals must pin their exact date.
@@ -116,7 +120,7 @@ for(const c of entries){
   // Preserve links shared from the earlier trial without keeping a second editor.
   if(c.slug==="line-reveal"){
     for(const [old,target] of [["adjust.html","index.html"],["adjust-embed.html","demo.html"]])
-      await writeFile(dest+"/"+old,`<!doctype html><meta charset="utf-8"><script>location.replace("./${target}"+location.hash)</script><a href="./${target}">Line Reveal</a>`)
+      await writeFile(dest+"/"+old,`<!doctype html><meta charset="utf-8"><script>location.replace("./${target}"+location.hash)</script><a href="./${target}">${esc(c.titleZh)} · ${esc(c.title)}</a>`)
   }
   // Keep older shared trial links and embeds functional without a second catalog entry.
   if(c.promotedFrom){
@@ -129,7 +133,7 @@ for(const c of entries){
 }
 // Machine-readable index for the read-only local MCP server and static consumers.
 const componentIndex=entries.map(c=>({
-  slug:c.slug,title:c.title,author:c.collection,category:categories[c.category],
+  slug:c.slug,title:c.title,titleZh:c.titleZh,author:c.collection,category:categories[c.category],
   trial:!!c.trial,track:c.track,tags:c.tags,description:c.description,
   source:sourcePath(c),path:location(c)+"/",react:c.react,element:c.element,playground:c.playground
 }))
@@ -173,18 +177,17 @@ ${c.element}`:""
  <form method="dialog"><strong>搜索和收藏</strong><button aria-label="关闭搜索">${icon("X",19)}</button></form>
  <div class="finder-row"><input type="search" id="find-work" placeholder="搜索全部作品" aria-label="搜索全部作品" autocomplete="off" aria-controls="find-results">
  <button id="saved" aria-pressed="false" aria-label="只看收藏" title="只看收藏">${icon("Star",19)}</button></div>
- <div id="find-results" hidden><span role="status"></span>${entries.map(x=>`<div data-match="${esc([x.slug,x.title,x.collection,categories[x.category],x.description,...(x.tags||[])].join(" ").toLowerCase())}" data-slug="${x.slug}"><a href="${prefix+location(x)}/">${esc(x.title)}<small>${x.trial?"试验 · ":""}${collections[x.collection]}</small></a><button aria-label="收藏 ${esc(x.title)}" aria-pressed="false">${icon("Star",19)}</button></div>`).join("")}</div></dialog>`
- const sidebar=`<aside class="sidebar"><div class="side-title">${html?"CATEGORIES":`<button class="finder-open" title="搜索和收藏 (Ctrl+K)" aria-label="搜索和收藏" aria-haspopup="dialog">${icon("Search",15)}CATEGORIES</button>`} <span>分类</span></div><nav class="category-tabs" aria-label="作品分类">${buttons}</nav>${groupTrials.length?`<div class="trial-nav"><div class="side-title">TRIALS <span>隔离试验</span></div>${groupTrials.map(t=>`<a class="trial-link" href="${prefix}${location(t)}/"${t===c?' aria-current="page"':""}>${esc(t.title)} ${icon("ArrowUpRight",15)}</a>`).join("")}</div>`:""}</aside>`
+ <div id="find-results" hidden><span role="status"></span>${entries.map(x=>`<div data-match="${esc([x.slug,x.titleZh,x.title,x.collection,categories[x.category],x.description,...(x.tags||[])].join(" ").toLowerCase())}" data-slug="${x.slug}"><a href="${prefix+location(x)}/"><span class="work-name-short">${workName(x)}</span><small>${x.trial?"试验 · ":""}${collections[x.collection]}</small></a><button aria-label="收藏 ${esc(x.titleZh)} · ${esc(x.title)}" aria-pressed="false">${icon("Star",19)}</button></div>`).join("")}</div></dialog>`
+ const sidebar=`<aside class="sidebar"><div class="side-title">${html?"CATEGORIES":`<button class="finder-open" title="搜索和收藏 (Ctrl+K)" aria-label="搜索和收藏" aria-haspopup="dialog">${icon("Search",15)}CATEGORIES</button>`} <span>分类</span></div><nav class="category-tabs" aria-label="作品分类">${buttons}</nav>${groupTrials.length?`<div class="trial-nav"><div class="side-title">TRIALS <span>隔离试验</span></div>${groupTrials.map(t=>`<a class="trial-link" href="${prefix}${location(t)}/"${t===c?' aria-current="page"':""}><span class="work-name-short">${workName(t)}</span> ${icon("ArrowUpRight",15)}</a>`).join("")}</div>`:""}</aside>`
  const gallery=home?`<section id="archive" class="gallery" aria-label="${collections[group]} 作品演示">
  <h1 class="visually-hidden">${collections[group]} 作品库</h1>
  ${current.map(x=>{
-   const parts=x.title.split(" "),last=parts.pop(),link=prefix+location(x)+"/",query="?v="+x.assetVersion
+   const link=prefix+location(x)+"/",query="?v="+x.assetVersion
    return `<article id="work-${x.slug}" class="site-hero gallery-item" data-group="${x.category}" data-track="${x.track}">
-   <div class="hero-copy"><div class="site-tag">COMPONENT / ${no(x)} · ${tracks[x.track]} · ${categories[x.category]}</div><h2><a href="${link}">${esc(parts.join(" "))} <em>${esc(last)}</em></a></h2><p class="hero-description">${esc(x.description)}</p><div class="site-links"><a class="site-btn" href="${link}">查看组件${icon("ArrowUpRight",16)}</a></div></div>
+   <div class="hero-copy"><div class="site-tag">COMPONENT / ${no(x)} · ${tracks[x.track]} · ${categories[x.category]}</div><h2 class="work-title"><a href="${link}">${workName(x)}</a></h2><p class="hero-description">${esc(x.description)}</p><div class="site-links"><a class="site-btn" href="${link}">查看组件${icon("ArrowUpRight",16)}</a></div></div>
    <div class="site-stage"><div class="gallery-demo" data-css="${link}embed.css${query}" data-js="${link}embed.js${query}" aria-busy="true"><span class="demo-loading" role="status">加载演示…</span>${localPhotos(x.element)}</div><p class="site-hint">${esc(x.hint)}</p></div></article>`
  }).join("")}
  <p id="archive-empty" class="site-muted gallery-empty"${current.length?" hidden":""}>此分类暂时没有作品。</p></section>`:""
- const parts=c?c.title.split(" "):[],last=parts.pop()
  const usage=c?`<section id="usage" class="site-section"><div class="section-row"><h2>使用方法</h2><time>${c.date}</time></div>
  <div class="site-tools"><button type="button" data-code="react" aria-pressed="${!html}">React + TS</button><button type="button" data-code="html" aria-pressed="${html}">HTML</button><button type="button" id="copy">${icon("Copy",15)}<span aria-live="polite">复制代码</span></button></div>
  ${preview?.tools??""}
@@ -203,7 +206,7 @@ ${c.element}`:""
  const mount=html&&c?localPhotos(c.element):""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${front?"每日原创交互动效组件":esc(home?"Docs · "+collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${front?"每日原创交互动效组件":esc(home?"Docs · "+collections[group]:c?`${c.titleZh} · ${c.title}`:collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
 ${icons}
 <!-- ${iconLicense.replaceAll("---","===")} -->
 ${siteStyle}${front?`<link rel="stylesheet" href="./${landingAssets.css}">`:""}${!home&&c?`<link rel="stylesheet" href="${assets}.css${assetQuery}"><script defer src="${assets}.js${assetQuery}"></script>`:""}</head>
@@ -212,7 +215,7 @@ ${siteStyle}${front?`<link rel="stylesheet" href="./${landingAssets.css}">`:""}$
 ${front?landing.hero+`<script src="./${landingAssets.js}"></script>`:`
 ${home?`<div class="library-bar">${collectionNav}${trackTabs}</div>`:collectionNav}<div class="site-layout">${sidebar}<main class="site-main">
 ${home?gallery:c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":"COMPONENT"} / ${no(c)}${c.trial?"":" · "+tracks[c.track]} · ${categories[c.category]}${html?" · HTML":""}</div>
-<h1>${esc(parts.join(" "))} <em>${esc(last)}</em></h1><p class="hero-description">${esc(c.description)}</p>
+<h1 class="work-title">${workName(c)}</h1><p class="hero-description">${esc(c.description)}</p>
 <div class="site-links"><a class="site-btn" href="${home?url:"#usage"}">使用方法${icon("ArrowDown",16)}</a><a href="${html?url:url+"demo.html"}">${html?"React":"HTML"} 演示${icon("ArrowUpRight",16)}</a><a href="${preview?"#source":source}">源码${icon(preview?"ArrowDown":"ArrowUpRight",16)}</a></div></div>
 <div class="site-stage"><div id="demo" data-photo-base="${prefix}${photoDir}/"${preview?` data-preview="${c.slug}"`:""}>${mount}</div>${crestControls}<p class="site-hint">${preview?.hint??esc(c.hint)}</p></div></div>`:`<div class="site-hero site-empty"><div class="hero-copy"><div class="site-tag">COLLECTION / ${collections[group].toUpperCase()}</div><h1>Made by <em>${collections[group]}.</em></h1><p class="hero-description">这里将收录 ${collections[group]} 每天创作的原创交互动效组件。</p><div class="site-links"><a class="site-btn" href="${github}/blob/main/MUSE.md">项目任务书${icon("ArrowUpRight",16)}</a></div></div><div class="empty-stage"><span>00</span><p>等待第一件作品</p></div></div>`}
 ${preview?.controls??""}${home?"":usage}
