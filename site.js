@@ -88,12 +88,55 @@
       })
       loaded.set(url,promise);return promise
     }
+    function mountQuick(stage){
+      const form=stage.closest(".site-stage").querySelector("[data-gallery-controls]")
+      if(!form)return
+      const spec=JSON.parse(form.dataset.galleryControls)
+      const widget=stage.querySelector(spec.tag)
+      if(!widget)throw Error("Gallery preview is missing its widget")
+      let props=JSON.parse(widget.getAttribute("data-props")||"{}")
+      const group=form.querySelector(".quick-group")
+      const fields=spec.fields.map(f=>[f,form.elements.namedItem(f.key),form.querySelector('[data-quick-field="'+f.key+'"]')])
+      function refresh(){
+        for(const [f,input,container] of fields){
+          const enabled=Object.entries(spec.when[f.key]||{}).every(([key,value])=>props[key]===value)
+          container.hidden=!enabled
+          if(f.type==="range"){
+            container.querySelector("output").value=input.value+f.unit
+            input.setAttribute("aria-valuetext",input.value+f.unit)
+            input.disabled=!enabled
+          }else for(const radio of input instanceof RadioNodeList?input:[input])radio.disabled=!enabled
+        }
+      }
+      for(const [f,input] of fields){
+        input.value=props[f.key]??f.default
+        props[f.key]=f.type==="range"?input.valueAsNumber:input.value
+      }
+      form.addEventListener("submit",e=>e.preventDefault())
+      form.addEventListener("input",e=>{
+        const field=fields.find(([f])=>f.key===e.target.name)
+        if(!field||e.target.disabled)return
+        const [f,input]=field
+        props={...props,[f.key]:f.type==="range"?input.valueAsNumber:input.value}
+        widget.setAttribute("data-props",JSON.stringify(props))
+        if(f.remount)widget.replay?.()
+        refresh()
+      })
+      const replay=form.querySelector("[data-quick-replay]")
+      if(replay){
+        if(typeof widget.replay!=="function")throw Error("Gallery replay is unavailable")
+        replay.addEventListener("click",()=>widget.replay())
+      }
+      refresh()
+      group.disabled=false
+    }
     async function mount(stage){
       if(stage.dataset.loaded)return
       stage.dataset.loaded="pending"
       try{
         await asset(stage.dataset.css,"css")
         await asset(stage.dataset.js,"js")
+        mountQuick(stage)
         stage.dataset.loaded="true"
         stage.querySelector(".demo-loading")?.remove()
       }catch{
