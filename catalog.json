@@ -410,7 +410,6 @@
       "type"
     ],
     "playground": {
-      "gallery": {"fields":["offset"]},
       "component": "InkRegister",
       "tag": "md-ink-register",
       "files": [
@@ -497,7 +496,6 @@
       "feedback"
     ],
     "playground": {
-      "gallery": {"fields":["status","progress"],"when":{"progress":{"status":"working"}}},
       "component": "PulseStamp",
       "tag": "md-pulse-stamp",
       "files": [
@@ -572,7 +570,6 @@
     "react": "<LineReveal text={\"Good things\\ntake time.\"} />",
     "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
     "playground": {
-      "gallery": {"replay":true},
       "component": "LineReveal",
       "replayOnResize": true,
       "tag": "md-line-reveal",
@@ -707,5 +704,179 @@
       "cards"
     ],
     "promotedFrom": "margin-note"
+  },
+  {
+    "slug": "muse-quiet-toast",
+    "collection": "muse",
+    "category": "feedback",
+    "title": "Quiet Toast",
+    "titleZh": "静默通知",
+    "date": "2026-12-22",
+    "track": "core",
+    "description": "安静的操作反馈通知：悬停或聚焦暂停倒计时，向右滑关闭，撤销与重试一键处理，超出上限折叠计数。",
+    "hint": "点上方按钮触发通知；悬停暂停倒计时，向右滑或点 × 关闭。",
+    "react": "<QuietToast items={items} onDismiss={dismiss} onAction={act} />",
+    "element": "<md-muse-quiet-toast></md-muse-quiet-toast>",
+    "promotedFrom": "muse-quiet-toast"
+  },
+  {
+    "slug": "muse-step-rail",
+    "collection": "muse",
+    "category": "layout",
+    "title": "Step Rail",
+    "titleZh": "步骤进度轨",
+    "date": "2026-12-23",
+    "track": "core",
+    "description": "结账与开通向导的步骤条：连接线填充到当前步，完成节点画勾，当前步才展开说明，可点已完成步骤返回。",
+    "hint": "点下一步推进，或点已完成的圆点返回；方向键也可回退。",
+    "tags": [
+      "步骤条",
+      "结账",
+      "向导",
+      "进度",
+      "表单"
+    ],
+    "react": "<StepRail steps={steps} value={step} onChange={setStep} />",
+    "element": "<md-muse-step-rail></md-muse-step-rail>",
+    "playground": {
+      "component": "StepRail",
+      "tag": "md-muse-step-rail",
+      "files": [
+        "StepRail.tsx",
+        "step-rail.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "value",
+          "type": "range",
+          "label": "当前步骤",
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "unit": "步",
+          "default": 1
+        },
+        {
+          "key": "orientation",
+          "type": "select",
+          "label": "方向",
+          "options": {
+            "horizontal": "横向",
+            "vertical": "纵向"
+          },
+          "default": "horizontal"
+        }
+      ],
+      "presets": {
+        "第一步": {
+          "value": 0,
+          "orientation": "horizontal"
+        },
+        "最后一步": {
+          "value": 3,
+          "orientation": "horizontal"
+        },
+        "纵向侧栏": {
+          "value": 2,
+          "orientation": "vertical"
+        }
+      }
+    },
+    "promotedFrom": "muse-step-rail"
+  },
+  {
+    "slug": "muse-tag-spring",
+    "collection": "muse",
+    "category": "inputs",
+    "title": "Tag Spring",
+    "titleZh": "弹性标签",
+    "date": "2026-12-23",
+    "track": "core",
+    "description": "标签输入框：把词弹成可增删的胶囊。",
+    "hint": "输入后按回车添加。",
+    "tags": [
+      "标签",
+      "输入",
+      "表单",
+      "筛选",
+      "胶囊"
+    ],
+    "react": "<TagSpring value={tags} onChange={setTags} maxTags={8} />",
+    "element": "<md-muse-tag-spring></md-muse-tag-spring>",
+    "playground": {
+      "component": "TagSpring",
+      "tag": "md-muse-tag-spring",
+      "files": [
+        "TagSpring.tsx",
+        "tag-spring.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "字段名称",
+          "max": 20,
+          "default": "文章标签"
+        },
+        {
+          "key": "maxTags",
+          "type": "range",
+          "label": "标签上限",
+          "min": 2,
+          "max": 12,
+          "step": 1,
+          "unit": "个",
+          "default": 8
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "强调色",
+          "options": {
+            "clay": "陶红",
+            "ink": "墨黑",
+            "pine": "松绿"
+          },
+          "default": "clay",
+          "swatchStyle": "blocks",
+          "swatches": {
+            "clay": [
+              "#fff8f2",
+              "#f0e9da",
+              "#c8502e"
+            ],
+            "ink": [
+              "#f4f0e6",
+              "#e8e2d4",
+              "#2b2620"
+            ],
+            "pine": [
+              "#f2f7f3",
+              "#e2efe8",
+              "#1f6f5c"
+            ]
+          }
+        }
+      ],
+      "presets": {
+        "少量标签": {
+          "maxTags": 3,
+          "tone": "clay"
+        },
+        "墨黑": {
+          "maxTags": 8,
+          "tone": "ink"
+        },
+        "松绿多标签": {
+          "maxTags": 12,
+          "tone": "pine"
+        }
+      }
+    },
+    "promotedFrom": "muse-tag-spring"
   }
 ]

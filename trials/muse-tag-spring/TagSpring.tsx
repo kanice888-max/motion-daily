@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import "./tag-spring.css"
 
 export type TagSpringProps = {
@@ -39,16 +39,24 @@ export function TagSpring({
   const tags = value ?? inner
   const [draft, setDraft] = useState("")
   const [armed, setArmed] = useState(-1) // chip index armed for backspace delete
-  const [pulse, setPulse] = useState(-1) // duplicate chip index
-  const [leaving, setLeaving] = useState<string | null>(null)
+  const [pulse, setPulse] = useState(-1)
+  const [noteVisible, setNoteVisible] = useState(false)
+  const [leaving, setLeaving] = useState<string[]>([])
   const [note, setNote] = useState("")
   const [entering, setEntering] = useState<string[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
+  const inputId = useId()
   const timers = useRef<number[]>([])
+  const enteringTimer = useRef(0)
+  const pulseTimer = useRef(0)
+  const noteTimer = useRef(0)
+  const tagsRef = useRef(tags); tagsRef.current = tags
   const full = tags.length >= maxTags
 
   useEffect(() => () => { timers.current.forEach(clearTimeout) }, [])
   useEffect(() => { if (!note) return; if (armed >= 0) return; const t = setTimeout(() => setNote(""), 4000); return () => clearTimeout(t) }, [note, armed])
+  // Host may shrink the list externally; never keep armed/pulse pointing past it.
+  useEffect(() => { if (armed >= tags.length) setArmed(-1); if (pulse >= tags.length) setPulse(-1) }, [tags.length, armed, pulse])
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)) }
 
   const commit = (next: string[]) => { if (value === undefined) setInner(next); onChange?.(next) }
@@ -56,19 +64,27 @@ export function TagSpring({
   const addMany = (raw: string[]) => {
     if (disabled) return
     const next = [...tags]
-    let dup = -1, added = 0
+    let dup = -1, added = 0, dropped = 0
     for (const r of raw) {
       const t = norm(r)
       if (!t) continue
       const at = next.findIndex(x => x.toLowerCase() === t.toLowerCase())
       if (at >= 0) { dup = at; continue }
-      if (next.length >= maxTags) break
+      if (next.length >= maxTags) { dropped++; continue }
       next.push(t); added++
     }
-    if (added) { commit(next); setEntering(next.slice(tags.length)); later(() => setEntering([]), 500); setNote(`已添加 ${added} 个标签，共 ${next.length} 个`) }
+    if (added) {
+      commit(next); setEntering(next.slice(tags.length))
+      clearTimeout(enteringTimer.current)
+      enteringTimer.current = window.setTimeout(() => setEntering([]), 500)
+      setNote(dropped ? `已添加 ${added} 个，已达上限 ${maxTags} 个` : `已添加 ${added} 个标签，共 ${next.length} 个`)
+    }
     if (dup >= 0) {
-      setPulse(dup); setNote(`「${next[dup]}」已存在`)
-      later(() => setPulse(-1), 650)
+      setPulse(dup); setNote(`「${next[dup]}」已存在`); setNoteVisible(true)
+      clearTimeout(pulseTimer.current)
+      pulseTimer.current = window.setTimeout(() => setPulse(-1), 650)
+      clearTimeout(noteTimer.current)
+      noteTimer.current = window.setTimeout(() => setNoteVisible(false), 1800)
     } else if (!added && next.length >= maxTags) {
       setNote(`最多 ${maxTags} 个标签`)
     }
@@ -76,20 +92,24 @@ export function TagSpring({
   }
 
   const remove = (tag: string) => {
-    if (disabled || leaving) return
-    setLeaving(tag)
+    if (disabled || leaving.includes(tag)) return
+    setLeaving(l => [...l, tag])
     later(() => {
-      commit(tags.filter(t => t !== tag))
-      setLeaving(null); setArmed(-1)
+      const cur = [...tagsRef.current]
+      const at = cur.indexOf(tag)
+      if (at >= 0) { cur.splice(at, 1); commit(cur) }
+      setLeaving(l => l.filter(t => t !== tag)); setArmed(-1)
       setNote(`已删除「${tag}」`)
       inputRef.current?.focus()
     }, 180)
   }
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return // IME candidate confirmation is not a commit
     if (e.key === "Enter" || e.key === "," || e.key === "，") {
       e.preventDefault()
-      if (draft.trim()) { addMany([draft]); setDraft("") }
+      if (full) setNote(`最多 ${maxTags} 个标签`)
+      else if (draft.trim()) { addMany([draft]); setDraft("") }
     } else if (e.key === "Backspace" && draft === "" && tags.length) {
       e.preventDefault()
       if (armed === tags.length - 1) remove(tags[tags.length - 1])
@@ -103,14 +123,14 @@ export function TagSpring({
     <div className={`md-tag-spring${className ? " " + className : ""}`} style={{ ...TONES[tone], ...style }}
       data-disabled={disabled || undefined}
       onClick={() => inputRef.current?.focus()}>
-      <span className="md-tag-spring__label" id={undefined}>{label}</span>
+      <label className="md-tag-spring__label" htmlFor={inputId}>{label}</label>
       <div className="md-tag-spring__field" data-full={full || undefined}>
         {tags.map((tag, i) => (
           <span key={tag}
             className="md-tag-spring__chip"
             data-armed={armed === i || undefined}
             data-pulse={pulse === i || undefined}
-            data-leaving={leaving === tag || undefined}
+            data-leaving={leaving.includes(tag) || undefined}
             data-entering={entering.includes(tag) || undefined} title={tag}>
             <span className="md-tag-spring__chip-text">{tag}</span>
             <button type="button" className="md-tag-spring__x" disabled={disabled}
@@ -118,10 +138,9 @@ export function TagSpring({
               onClick={e => { e.stopPropagation(); remove(tag) }}>×</button>
           </span>
         ))}
-        <input ref={inputRef} className="md-tag-spring__input" type="text"
-          value={draft} disabled={disabled || full}
-          placeholder={full ? `已达上限 ${maxTags} 个` : tags.length ? "" : placeholder}
-          aria-label={label}
+        <input ref={inputRef} id={inputId} className="md-tag-spring__input" type="text"
+          value={draft} disabled={disabled} readOnly={full}
+          placeholder={full ? `已达上限 ${maxTags} 个` : tags.length ? "继续添加…" : placeholder}
           onChange={e => setDraft(e.target.value)}
           onKeyDown={onKey}
           onBlur={() => { if (draft.trim()) { addMany([draft]); setDraft("") } setArmed(-1) }}
@@ -130,7 +149,10 @@ export function TagSpring({
             if (/[,，\n]/.test(text)) { e.preventDefault(); addMany(text.split(/[,，\n]/)) }
           }} />
       </div>
-      <span className="md-tag-spring__note" aria-live="polite">{note}</span>
+      <div className="md-tag-spring__capacity" aria-hidden="true" data-full={full || undefined}>
+        <span style={{ width: `${maxTags > 0 ? Math.min(100, (tags.length / maxTags) * 100) : 100}%` }} />
+      </div>
+      <span className="md-tag-spring__note" data-visible={noteVisible || undefined} aria-live="polite">{note}</span>
     </div>
   )
 }

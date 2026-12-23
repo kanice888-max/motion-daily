@@ -2,7 +2,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { TagSpring, type TagSpringProps } from "./TagSpring"
 
 class TagSpringElement extends HTMLElement {
-  static observedAttributes = ["data-props", "label", "placeholder", "max-tags"]
+  static observedAttributes = ["data-props", "label", "placeholder", "max-tags", "tone"]
   private root?: Root
   private resetKey = 0
 
@@ -28,7 +28,7 @@ class TagSpringElement extends HTMLElement {
         label={typeof p.label === "string" ? p.label
           : this.getAttribute("label") || undefined}
         disabled={p.disabled}
-        tone={p.tone === "ink" || p.tone === "pine" ? p.tone : "clay"}
+        tone={p.tone === "ink" || p.tone === "pine" ? p.tone : this.getAttribute("tone") === "ink" || this.getAttribute("tone") === "pine" ? this.getAttribute("tone") as "ink" | "pine" : "clay"}
         onChange={tags =>
           this.dispatchEvent(new CustomEvent("tag-spring-change", { bubbles: true, detail: { tags } }))}
       />,

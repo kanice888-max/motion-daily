@@ -9,7 +9,12 @@ function parseItems(raw: string | null): QuietToastItem[] {
   if (!raw) return FALLBACK
   try {
     const parsed = JSON.parse(raw)
-    if (Array.isArray(parsed)) return parsed
+    if (Array.isArray(parsed)) {
+      return parsed.filter(
+        (entry): entry is QuietToastItem =>
+          entry != null && typeof entry.id === "string" && typeof entry.title === "string",
+      )
+    }
   } catch {
     // Fallback when attribute JSON is invalid.
   }
@@ -34,7 +39,8 @@ class QuietToastElement extends HTMLElement {
     this.root = createRoot(this)
     this.renderToasts()
   }
-  attributeChangedCallback() {
+  attributeChangedCallback(name: string) {
+    if (name === "items") this.customItems = undefined
     this.renderToasts()
   }
   private renderToasts() {

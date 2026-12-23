@@ -30,7 +30,7 @@ class StepRailElement extends HTMLElement {
     this.root.render(
       <StepRail
         key={this.resetKey}
-        steps={Array.isArray(p.steps) && p.steps.length ? p.steps : FALLBACK}
+        steps={Array.isArray(p.steps) ? p.steps : FALLBACK}
         value={current}
         orientation={p.orientation ?? (this.getAttribute("orientation") === "vertical" ? "vertical" : "horizontal")}
         allowBack={p.allowBack}

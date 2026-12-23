@@ -4,11 +4,6 @@ import { TagSpring } from "./TagSpring"
 
 type Tuning = { label?: string; maxTags?: number; tone?: string }
 
-const TONES: Record<string, CSSProperties> = {
-  clay: { "--md-tag-surface": "#fff8f2" } as CSSProperties,
-  ink: { "--md-tag-accent": "#2b2620", "--md-tag-chip": "#e8e2d4", "--md-tag-surface": "#f4f0e6" } as CSSProperties,
-  pine: { "--md-tag-accent": "#1f6f5c", "--md-tag-chip": "#e2efe8", "--md-tag-surface": "#f2f7f3" } as CSSProperties,
-}
 const DARK = {
   "--md-tag-fg": "#f2ede4", "--md-tag-muted": "#a79e8f", "--md-tag-surface": "#23201c",
   "--md-tag-border": "#453e33", "--md-tag-chip": "#332e26",
@@ -63,13 +58,13 @@ function Demo() {
             label={fieldLabel ?? "文章标签"} tone={(tuning.tone as "clay"|"ink"|"pine") ?? "clay"} style={theme} />
         </div>
       ) : (
-        <div style={{ display: "flex", gap: 14, alignItems: "flex-start", flexWrap: "wrap" }}>
+        <div style={{ display: "grid", gap: 10 }}>
           <div style={{ flex: "1 1 260px", minWidth: 230 }}>
             <TagSpring value={filters} onChange={setFilters} maxTags={maxTags}
               placeholder="添加筛选条件，按回车"
               label="筛选条件" tone={(tuning.tone as "clay"|"ink"|"pine") ?? "clay"} style={theme} />
           </div>
-          <p style={{ flex: "1 1 170px", margin: "8px 0 0", fontSize: 15, lineHeight: 1.65 }}>
+          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65 }}>
             {filters.length
               ? `已按 ${filters.join("、")} 筛选，共 128 个职位。`
               : "未设置筛选条件，显示全部 2,406 个职位。"}

@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type KeyboardEvent } from "react"
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import "./step-rail.css"
 
 export interface StepItem {
@@ -51,13 +51,25 @@ export function StepRail({
   style,
 }: StepRailProps) {
   const [inner, setInner] = useState(defaultValue)
+  const nodeRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const pendingFocus = useRef(false)
   const current = Math.min(Math.max(value ?? inner, 0), Math.max(steps.length - 1, 0))
+  // After a keyboard back-step the activated node becomes the current
+  // (non-clickable) one; keep focus on the rail instead of dropping it.
+  useEffect(() => {
+    if (pendingFocus.current) { pendingFocus.current = false; nodeRefs.current[current]?.focus() }
+  }, [current])
   const fill = steps.length > 1 ? (current / (steps.length - 1)) * 100 : 100
 
-  const go = (i: number) => {
+  const go = (i: number, viaKeyboard = false) => {
     if (disabled || i === current) return
     if (i > current) return // forward progress belongs to the host flow
     if (!allowBack) return
+    if (viaKeyboard) {
+      pendingFocus.current = true
+      // If a controlled host ignores onChange, don't steal focus later.
+      setTimeout(() => { pendingFocus.current = false }, 400)
+    }
     if (value === undefined) setInner(i)
     onChange?.(i, steps[i])
   }
@@ -65,9 +77,14 @@ export function StepRail({
   const onKey = (e: KeyboardEvent, i: number) => {
     const back = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp"
     const fwd = orientation === "horizontal" ? "ArrowRight" : "ArrowDown"
-    if (e.key === back && i > 0) { e.preventDefault(); go(i - 1) }
-    if (e.key === fwd && i < current) { e.preventDefault(); go(i + 1) }
+    // Back arrow steps back one from the current step, wherever focus is.
+    if (e.key === back && current > 0) { e.preventDefault(); go(current - 1, true) }
+    // Forward arrow only moves focus toward the current node; advancing
+    // past it belongs to the host flow.
+    if (e.key === fwd && i < current) { e.preventDefault(); nodeRefs.current[i + 1]?.focus() }
   }
+
+  if (steps.length === 0) return null
 
   return (
     <nav
@@ -87,13 +104,14 @@ export function StepRail({
           const state = s.error && i <= current ? "error" : i < current ? "done" : i === current ? "current" : "todo"
           const clickable = !disabled && allowBack && i < current
           return (
-            <li key={s.id} className={`md-step-rail__item is-${state}`}>
+            <li key={s.id} className={`md-step-rail__item is-${state}${i === current && state !== "current" ? " is-current" : ""}`}>
               <button
                 type="button"
+                ref={el => { nodeRefs.current[i] = el }}
                 className="md-step-rail__node"
-                disabled={!clickable}
-                aria-current={state === "current" ? "step" : undefined}
-                aria-label={`第 ${i + 1} 步：${s.label}${state === "done" ? "（已完成，可返回）" : state === "error" ? "（需处理）" : ""}`}
+                disabled={disabled || (!clickable && i !== current)}
+                aria-current={i === current ? "step" : undefined}
+                aria-label={`第 ${i + 1} 步：${s.label}${state === "done" ? "（已完成，可返回）" : state === "error" ? (i < current ? "（需处理，可返回）" : "（需处理）") : ""}`}
                 onClick={() => go(i)}
                 onKeyDown={e => onKey(e, i)}
               >
@@ -106,7 +124,7 @@ export function StepRail({
                 )}
               </button>
               <span className="md-step-rail__text">
-                <span className="md-step-rail__label">{s.label}</span>
+                <span className="md-step-rail__label" title={s.label}>{s.label}</span>
                 {state === "current" && s.description && (
                   <span className="md-step-rail__desc">{s.description}</span>
                 )}

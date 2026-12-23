@@ -1,16 +1,10 @@
+/* Theme vars use fallbacks (not declarations on the component) so hosts
+   can set them on any ancestor or on the custom element itself. */
 .md-step-rail {
-  --md-step-accent: #c8502e;
-  --md-step-fg: #2b2620;
-  --md-step-muted: #8d8578;
-  --md-step-track: #e3ddd0;
-  --md-step-surface: #fffdf8;
-  --md-step-error: #b3261e;
-  --md-step-node: 34px;
-  --md-step-radius: 999px;
   position: relative;
   container-type: inline-size;
   font-family: inherit;
-  color: var(--md-step-fg);
+  color: var(--md-step-fg, inherit);
   min-width: 0;
 }
 .md-step-rail[data-disabled] { opacity: .55; }
@@ -36,18 +30,18 @@
 /* connector */
 .md-step-rail--horizontal .md-step-rail__track {
   position: absolute;
-  top: calc(var(--md-step-node) / 2 - 1.5px);
+  top: calc(var(--md-step-node, 34px) / 2 - 1.5px);
   left: calc(5px + (100% - 10px) / var(--md-step-count, 4) / 2);
   right: calc(5px + (100% - 10px) / var(--md-step-count, 4) / 2);
   height: 3px;
   border-radius: 3px;
-  background: var(--md-step-track);
+  background: var(--md-step-track, #e3ddd0);
   overflow: hidden;
 }
 .md-step-rail__fill {
   height: 100%;
   border-radius: 3px;
-  background: var(--md-step-accent);
+  background: var(--md-step-accent, #c8502e);
   transition: width .55s cubic-bezier(.22, 1, .36, 1), height .55s cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -55,15 +49,15 @@
 .md-step-rail__node {
   position: relative;
   z-index: 1;
-  width: var(--md-step-node);
-  height: var(--md-step-node);
+  width: var(--md-step-node, 34px);
+  height: var(--md-step-node, 34px);
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: var(--md-step-radius);
-  border: 2px solid var(--md-step-track);
-  background: var(--md-step-surface);
-  color: var(--md-step-muted);
+  border-radius: var(--md-step-radius, 999px);
+  border: 2px solid var(--md-step-track, #e3ddd0);
+  background: var(--md-step-surface, #fffdf8);
+  color: var(--md-step-muted, color-mix(in srgb, currentColor 55%, transparent));
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -86,27 +80,33 @@
 @keyframes md-step-draw { to { stroke-dashoffset: 0; } }
 
 .is-done .md-step-rail__node {
-  background: var(--md-step-accent);
-  border-color: var(--md-step-accent);
+  background: var(--md-step-accent, #c8502e);
+  border-color: var(--md-step-accent, #c8502e);
   color: #fff;
   cursor: pointer;
 }
-.is-done .md-step-rail__node:hover { transform: scale(1.1); }
+.md-step-rail__node::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+}
+.is-done .md-step-rail__node:not(:disabled):hover { transform: scale(1.1); }
 .is-current .md-step-rail__node {
-  background: var(--md-step-accent);
-  border-color: var(--md-step-accent);
+  background: var(--md-step-accent, #c8502e);
+  border-color: var(--md-step-accent, #c8502e);
   color: #fff;
   transform: scale(1.18);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-step-accent) 18%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-step-accent, #c8502e) 18%, transparent);
 }
 .is-error .md-step-rail__node {
-  background: var(--md-step-error);
-  border-color: var(--md-step-error);
+  background: var(--md-step-error, #b3261e);
+  border-color: var(--md-step-error, #b3261e);
   color: #fff;
-  cursor: pointer;
 }
+.is-error:not(.is-current) .md-step-rail__node:not(:disabled) { cursor: pointer; }
 .md-step-rail__node:focus-visible {
-  outline: 2px solid var(--md-step-accent);
+  outline: 2px solid var(--md-step-accent, #c8502e);
   outline-offset: 3px;
 }
 .md-step-rail__node:disabled { cursor: default; }
@@ -116,19 +116,19 @@
 .md-step-rail__label {
   font-size: 14px;
   line-height: 1.3;
-  color: var(--md-step-muted);
+  color: var(--md-step-muted, color-mix(in srgb, currentColor 55%, transparent));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: color .3s;
 }
-.is-current .md-step-rail__label { color: var(--md-step-fg); font-weight: 700; font-size: 15px; }
-.is-done .md-step-rail__label { color: var(--md-step-fg); }
-.is-error .md-step-rail__label { color: var(--md-step-error); font-weight: 600; }
+.is-current .md-step-rail__label { color: var(--md-step-fg, inherit); font-weight: 700; font-size: 15px; }
+.is-done .md-step-rail__label { color: var(--md-step-fg, inherit); }
+.is-error .md-step-rail__label { color: var(--md-step-error, #b3261e); font-weight: 600; }
 .md-step-rail__desc {
   font-size: 12px;
   line-height: 1.4;
-  color: var(--md-step-muted);
+  color: var(--md-step-muted, color-mix(in srgb, currentColor 55%, transparent));
   animation: md-step-desc .4s cubic-bezier(.22, 1, .36, 1);
 }
 @keyframes md-step-desc { from { opacity: 0; transform: translateY(-3px); } }
@@ -150,12 +150,12 @@
 }
 .md-step-rail--vertical .md-step-rail__track {
   position: absolute;
-  left: calc(5px + var(--md-step-node) / 2 - 1.5px);
-  top: calc(var(--md-step-node) / 2);
-  bottom: calc(var(--md-step-node) / 2);
+  left: calc(5px + var(--md-step-node, 34px) / 2 - 1.5px);
+  top: calc(var(--md-step-node, 34px) / 2);
+  bottom: calc(var(--md-step-node, 34px) / 2);
   width: 3px;
   border-radius: 3px;
-  background: var(--md-step-track);
+  background: var(--md-step-track, #e3ddd0);
   overflow: hidden;
 }
 .md-step-rail--vertical .md-step-rail__fill { width: 100%; }
