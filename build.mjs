@@ -19,7 +19,7 @@ const host="https://kanice888-max.github.io/motion-daily/"
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
 const no=c=>{const items=c.trial?trials.filter(t=>t.collection===c.collection&&t.batch===c.batch):library(c.collection);return String(c.trial?items.indexOf(c)+1:items.length-items.indexOf(c)).padStart(3,"0")}
 const location=c=>c.trial?"trials/"+c.slug:c.slug
-// One-time owner-approved promotion of the December 22 experiments.
+// Explicit owner-approved trial promotions. December 22 is the legacy default date; later approvals must pin their exact date.
 const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-check-2"],"muse-gear-dial":["muse","muse-gear-dial"],
  "dot-paragraph-loom":["dot","dot-paragraph-loom"],
  "dot-sweep-select":["dot","dot-sweep-select"],
@@ -30,7 +30,8 @@ const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-chec
  "dot-orbit-order":["dot","dot-orbit-order"],
  "dot-depth-chronicle":["dot","dot-depth-chronicle"],
  "dot-trace-receipt":["dot","dot-trace-receipt"],
- "dot-range-echo":["dot","dot-range-echo"],"muse-split-bar":["muse","muse-split-bar"],"muse-seat-ribbon":["muse","muse-seat-ribbon"]}
+ "dot-range-echo":["dot","dot-range-echo"],"muse-split-bar":["muse","muse-split-bar"],"muse-seat-ribbon":["muse","muse-seat-ribbon"],
+ "chroma-loupe":["dot","chroma-loupe","2026-12-23"]}
 function sourcePath(c){
   // Replacements keep the published slug and promotion history, with new source under components/.
   if(c.replaces || (!c.trial && !c.promotedFrom))return "components/"+c.category+"/"+c.slug
@@ -38,7 +39,7 @@ function sourcePath(c){
   return "trials/"+(c.promotedFrom??c.slug)
 }
 const daily=catalog.filter(c=>!c.promotedFrom)
-if(catalog.some(c=>c.promotedFrom&&(c.date!=="2026-12-22"||promotions[c.slug]?.[0]!==c.collection||promotions[c.slug]?.[1]!==c.promotedFrom)))throw Error("Unapproved trial promotion")
+if(catalog.some(c=>c.promotedFrom&&(c.date!==(promotions[c.slug]?.[2]??"2026-12-22")||promotions[c.slug]?.[0]!==c.collection||promotions[c.slug]?.[1]!==c.promotedFrom)))throw Error("Unapproved trial promotion")
 if(new Set(catalog.filter(c=>c.promotedFrom).map(c=>c.promotedFrom)).size!==catalog.filter(c=>c.promotedFrom).length||trials.some(t=>catalog.some(c=>c.promotedFrom===t.slug)))throw Error("Duplicate promoted trial")
 if (!catalog.length || new Set(catalog.map(c=>c.slug)).size!==catalog.length || new Set(daily.map(c=>c.collection+"/"+c.date)).size!==daily.length) throw Error("Check globally unique slugs and one work per collection/date")
 if(catalog.some(c=>["dot","muse","trials","docs"].includes(c.slug)))throw Error("Reserved slug")
