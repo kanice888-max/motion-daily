@@ -327,5 +327,22 @@
     ],
     "promotedFrom": "muse-seat-ribbon",
     "track": "original"
+  },
+  {
+    "slug": "route-fork",
+    "collection": "dot",
+    "category": "inputs",
+    "title": "Route Fork",
+    "date": "2026-12-23",
+    "description": "把互斥选项变成一条可切换的线路。连接线沿分岔转向当前选择，状态始终清晰可见。",
+    "hint": "点选任一线路的终点，或用 Tab 聚焦后按方向键切换。",
+    "react": "<RouteFork label=\"Delivery method\" items={routes} defaultValue=\"express\" onChange={setRoute} />",
+    "element": "<md-route-fork data-props=\"{&quot;label&quot;:&quot;Delivery method&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;standard&quot;,&quot;label&quot;:&quot;Standard&quot;,&quot;detail&quot;:&quot;3–5 business days · Free&quot;},{&quot;id&quot;:&quot;express&quot;,&quot;label&quot;:&quot;Express&quot;,&quot;detail&quot;:&quot;Next business day · $12&quot;},{&quot;id&quot;:&quot;pickup&quot;,&quot;label&quot;:&quot;Collect in store&quot;,&quot;detail&quot;:&quot;Ready within 2 hours&quot;}],&quot;defaultValue&quot;:&quot;express&quot;}\"></md-route-fork>",
+    "tags": [
+      "单选",
+      "线路",
+      "切换"
+    ],
+    "track": "core"
   }
 ]
