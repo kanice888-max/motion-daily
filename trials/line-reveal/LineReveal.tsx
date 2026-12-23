@@ -29,6 +29,8 @@ export function LineReveal({text, direction="up", delay=120, duration=650, resta
     if (!text || text.length>2048 || !text.trim() || !enabled || media.matches || !el.animate) return
     let alive=true
     const motion: Animation[]=[]
+    let inView=true
+    const updateVisibility=()=>{if(!alive)return;for(const a of motion){if(inView&&!document.hidden){if(a.playState==="paused")a.play()}else if(a.playState==="running")a.pause()}}
     const finish=()=>{
       if (!alive) return
       alive=false
@@ -39,6 +41,7 @@ export function LineReveal({text, direction="up", delay=120, duration=650, resta
       resize.disconnect()
       visibility?.disconnect()
       media.removeEventListener("change", finish)
+      document.removeEventListener("visibilitychange",updateVisibility)
       document.fonts?.removeEventListener("loadingdone", finish)
     }
     // Measure the browser's real wrapping, including blank lines and mixed scripts.
@@ -49,10 +52,7 @@ export function LineReveal({text, direction="up", delay=120, duration=650, resta
     })
     const visibility=typeof IntersectionObserver==="undefined" ? null : new IntersectionObserver(entries=>{
       if(!alive) return
-      for(const a of motion) {
-        if(entries[0].isIntersecting) { if(a.playState==="paused") a.play() }
-        else if(a.playState==="running") a.pause()
-      }
+      inView=entries[0].isIntersecting;updateVisibility()
     })
     const range=document.createRange()
     range.selectNodeContents(el)
@@ -87,6 +87,8 @@ export function LineReveal({text, direction="up", delay=120, duration=650, resta
     resize.observe(el)
     visibility?.observe(el)
     media.addEventListener("change",finish)
+    document.addEventListener("visibilitychange",updateVisibility)
+    updateVisibility()
     document.fonts?.addEventListener("loadingdone",finish)
     Promise.all(motion.map(a=>a.finished)).then(finish,finish)
     return finish
