@@ -28,13 +28,13 @@
 
 构建后可运行 `node tests/dot-replacements.cjs`。测试环境需能加载 Playwright，Windows 默认使用 Edge，可用 `CHROMIUM_BIN` 指定浏览器。设置 `REVIEW_DIR` 后可保留过程截图。复制测试在浏览器中替换剪贴板接口，不读写系统剪贴板。
 
-选题对照了 [Animate UI](https://animate-ui.com/docs/primitives) 的选择和复制控件、[Motion-Primitives](https://motion-primitives.com/docs/in-view) 的可见性动效、[Magic UI](https://magicui.design/docs/components/file-tree) 的文件层级、[Cult UI](https://www.cult-ui.com/docs/components/sortable-list) 的列表排序、[React Bits](https://reactbits.dev/components/animated-list) 的列表动效和 [Fancy Components](https://www.fancycomponents.dev/docs/components/text/scroll-and-swap) 的滚动反馈。字段显隐的产品边界参考 [Vercel 的变量管理](https://vercel.com/docs/environment-variables/sensitive-environment-variables)。Privacy Veil 仅用于已获准查看的字段，不负责访问控制。
+这批旧作的历史来源保存在[当时的版本](https://github.com/kanice888-max/motion-daily/blob/a7a4a3a1f0c32162b4a9a64d3cb9bdd387a75fea/README.md#L31)，不作为创作依据。Privacy Veil 仅用于已获准查看的字段，不负责访问控制。
 
 ## 双作品库
 
 Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。品牌首页的 Docs 进入 `/docs/` 下的 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验默认仍与正式目录分开。2026-12-22 用户特批将当日既有三个试验（Tuck Card、Frame Shift、Gear Dial）补收录进各自作品库，保留真实日期及旧链接；由受限的 `promotedFrom` 标记，不计入新增每日创作数量。同日用户再次特批将十类原创探索全部收录进 Dot 正式实例（仅限 `trials/dot-ten/manifest.json` 的既有十件），同样保存原日期、作者、原链接与独立演示。上述两次补收录例外仅限已批准的这十三件；同日晚用户再次特批将 Muse 的 Split Bar、Bead Count、Seat Ribbon 三件试验补收录进 Muse 正式实例（Echo Gate 保留隔离试验），同样保留原日期与旧链接。未来仍遵循每日一件规则。
 
-Dot 与 Muse 均可自由选择全部类别、轨道和视觉风格，共用生成规则与质量标准。原创优先，先独立构思并完成初版，再按需查阅外部同类组件。所有作者选题前先读 [AGENTS.md](AGENTS.md)，核对两库选题，按 [design.md](design.md) 第 5 节实测。发布前统一按作者总规范的[综合评分与发布条件](AGENTS.md#综合评分与发布条件)完成 100 分制技术评分，入库线为 90 分。已有作品改版前保存原版画面与交互，改后按同一条件对比，结果写入作品 README。
+Dot 与 Muse 均可自由选择全部类别、轨道和视觉风格，共用生成规则与质量标准。基础款和原创款均须独立构思、设计和实现。创作全程仅允许查阅解决具体技术问题的外部技术文档，不查阅外部组件、设计案例或趋势榜单。查重仅限 Dot 和 Muse 两库已有作品与在做选题。所有作者选题前先读 [AGENTS.md](AGENTS.md)，核对两库选题，按 [design.md](design.md) 第 5 节实测。发布前统一按作者总规范的[综合评分与发布条件](AGENTS.md#综合评分与发布条件)完成 100 分制技术评分，入库线为 90 分。已有作品改版前保存原版画面与交互，改后按同一条件对比，结果写入作品 README。
 
 ## 品牌首页
 
