@@ -70,6 +70,7 @@ npm run preview
 
 - 参考 [Line Reveal](trials/line-reveal/README.md) 及 [trials.json](trials.json) 中的 playground 声明。默认详情和 HTML 演示始终沿用原模板。「调整效果」在同一页的演示与使用方法之间默认展开。直接更新原演示，禁止照搬其他站点的调参页面或要求用户进入子页。
 - component 对应同名 React 文件的具名导出，tag 是自定义元素名。files 按组件 TSX、样式、其他源码排列。dependencies 描述运行要求。fields 支持 text、select、range，设置 key、label、默认值和范围或选项，presets 仅覆盖指定字段。
+- 调参区的 `select` 字段用带文字的单选按钮组呈现，保留方向键操作。方向和动静状态带图标。配色选项可声明 `swatches`，按选项键提供底色、线条色和强调色三个六位十六进制色值，见 [Tideprint](trials/tideprint/README.md)。验收时检查选中反馈、键盘焦点、手机触控、明暗模式与代码同步。
 - [playground.mjs](playground.mjs) 生成界面，[site.js](site.js) 维护当前配置及两种代码。React 的 demo.tsx 在 #demo 上监听 md-preview 事件，使用 detail 渲染。HTML 监听 data-props 属性更新，重复写入相同值也要支持重播。回调留在宿主代码。示例中只传可序列化参数。
 - 完成构建后用 `node tests/playground.cjs` 验证独立页面接入、预设、分享、收藏和复用。需能通过 NODE_PATH 加载 Playwright，并已安装 Edge。新旧版截图可分别运行 `node tests/compare-stages.cjs before` 与 `node tests/compare-stages.cjs after`，保存在 node_modules/.review。
 
