@@ -8,24 +8,82 @@
     "track": "core",
     "description": "让文字按实际换行逐行浮现。换上你的标题，调整方向与节奏，再复制当前效果。",
     "hint": "重播或调整逐行出现的节奏。",
-    "tags": ["逐行", "文字动画", "标题", "排版", "text", "reveal"],
+    "tags": [
+      "逐行",
+      "文字动画",
+      "标题",
+      "排版",
+      "text",
+      "reveal"
+    ],
     "react": "<LineReveal text={\"Good things\\ntake time.\"} />",
     "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
     "playground": {
       "component": "LineReveal",
       "tag": "md-line-reveal",
-      "files": ["LineReveal.tsx", "line-reveal.css", "embed.tsx"],
+      "files": [
+        "LineReveal.tsx",
+        "line-reveal.css",
+        "embed.tsx"
+      ],
       "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
       "fields": [
-        {"key":"text","type":"text","label":"文字","max":180,"default":"Good things\ntake time."},
-        {"key":"direction","type":"select","label":"方向","options":{"up":"向上","down":"向下","left":"向左","right":"向右"},"default":"up"},
-        {"key":"delay","type":"range","label":"逐行间隔","min":0,"max":400,"step":5,"unit":"ms","default":120},
-        {"key":"duration","type":"range","label":"动画时长","min":100,"max":1400,"step":25,"unit":"ms","default":650}
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "max": 180,
+          "default": "Good things\ntake time."
+        },
+        {
+          "key": "direction",
+          "type": "select",
+          "label": "方向",
+          "options": {
+            "up": "向上",
+            "down": "向下",
+            "left": "向左",
+            "right": "向右"
+          },
+          "default": "up"
+        },
+        {
+          "key": "delay",
+          "type": "range",
+          "label": "逐行间隔",
+          "min": 0,
+          "max": 400,
+          "step": 5,
+          "unit": "ms",
+          "default": 120
+        },
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "动画时长",
+          "min": 100,
+          "max": 1400,
+          "step": 25,
+          "unit": "ms",
+          "default": 650
+        }
       ],
       "presets": {
-        "轻盈":{"direction":"up","delay":120,"duration":650},
-        "利落":{"direction":"left","delay":45,"duration":325},
-        "舒缓":{"direction":"down","delay":215,"duration":1050}
+        "轻盈": {
+          "direction": "up",
+          "delay": 120,
+          "duration": 650
+        },
+        "利落": {
+          "direction": "left",
+          "delay": 45,
+          "duration": 325
+        },
+        "舒缓": {
+          "direction": "down",
+          "delay": 215,
+          "duration": 1050
+        }
       }
     }
   },
@@ -111,5 +169,73 @@
     "hint": "拖动分界手柄；方向键微调，Home/End 到边界，触摸中断恢复原值。",
     "react": "<BalanceRail items={channels} value={allocation} unit=\"%\" label=\"Campaign budget\" onChange={setAllocation} />",
     "element": "<md-balance-rail label=\"Campaign budget\" unit=\"%\" value='[42,34,24]' items='[{\"id\":\"search\",\"label\":\"Search\",\"minimum\":10},{\"id\":\"social\",\"label\":\"Social\",\"minimum\":8},{\"id\":\"content\",\"label\":\"Content\",\"minimum\":10}]'></md-balance-rail>"
+  },
+  {
+    "slug": "muse-fan-deck",
+    "collection": "muse",
+    "category": "cards",
+    "title": "Fan Deck",
+    "date": "2026-12-23",
+    "track": "original",
+    "description": "一组卡片以底部为轴扇形展开，选中卡升起；点选、横拖扫选或方向键在一叠候选里挑一张。",
+    "hint": "点选卡片，或按住左右拖动扫选；方向键也可切换。",
+    "tags": [
+      "扇形",
+      "卡片选择",
+      "扫选",
+      "模板",
+      "歌单"
+    ],
+    "react": "<FanDeck items={items} value={id} onChange={setId} />",
+    "element": "<md-muse-fan-deck></md-muse-fan-deck>",
+    "playground": {
+      "component": "FanDeck",
+      "tag": "md-muse-fan-deck",
+      "files": [
+        "FanDeck.tsx",
+        "fan-deck.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "无障碍名称",
+          "max": 40,
+          "default": "选择演示模板"
+        },
+        {
+          "key": "spread",
+          "type": "range",
+          "label": "扇形张角",
+          "min": 4,
+          "max": 16,
+          "step": 1,
+          "unit": "°",
+          "default": 9
+        },
+        {
+          "key": "lift",
+          "type": "range",
+          "label": "选中升起",
+          "min": 0,
+          "max": 48,
+          "step": 2,
+          "unit": "px",
+          "default": 26
+        }
+      ],
+      "presets": {
+        "收拢": {
+          "spread": 5,
+          "lift": 18
+        },
+        "展开": {
+          "spread": 14,
+          "lift": 34
+        }
+      }
+    }
   }
 ]
