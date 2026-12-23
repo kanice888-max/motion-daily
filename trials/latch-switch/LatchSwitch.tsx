@@ -1,39 +1,33 @@
 import {useId,useState,type CSSProperties} from "react"
 import "./latch-switch.css"
 export type LatchSwitchProps={label?:string;onLabel?:string;offLabel?:string;value?:boolean;defaultValue?:boolean;disabled?:boolean;onChange?:(v:boolean)=>void;className?:string;style?:CSSProperties}
-export function LatchSwitch({label="Switch",onLabel="On",offLabel="Off",value,defaultValue=false,disabled,onChange,className="",style}:LatchSwitchProps){
+export function LatchSwitch({label="Switch",onLabel="I",offLabel="O",value,defaultValue=false,disabled,onChange,className="",style}:LatchSwitchProps){
  const [local,set]=useState(defaultValue),on=value??local,id=useId().replace(/[^a-z0-9_-]/gi,"")
  function toggle(){if(disabled)return;if(value===undefined)set(!on);onChange?.(!on)}
  const paint=(key:string)=>"url(#"+id+key+")"
- return <div className={"md-latch-switch "+className} style={style}>
- <div className="ls-heading"><span className="ls-title">{label}</span><span className="ls-current"><i data-on={on}/>{on?onLabel:offLabel}</span></div>
- <button type="button" role="switch" aria-label={label} aria-checked={on} disabled={disabled} onClick={toggle} className="ls-button">
- <svg className="ls-mechanism" viewBox="0 0 320 172" aria-hidden="true">
+ return <button type="button" role="switch" aria-label={label} aria-checked={on} disabled={disabled} onClick={toggle} className={"md-latch-switch "+className} style={style}>
+ <svg className="ls-mechanism" viewBox="0 0 136 80" aria-hidden="true">
  <defs>
- <linearGradient id={id+"plate"} x1="0" y1="0" x2=".9" y2="1"><stop stopColor="#d3d4cd"/><stop offset=".2" stopColor="#858b86"/><stop offset=".55" stopColor="#b8bcb5"/><stop offset="1" stopColor="#686d69"/></linearGradient>
- <linearGradient id={id+"well"} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#111815"/><stop offset=".6" stopColor="#3e4941"/><stop offset="1" stopColor="#151d19"/></linearGradient>
- <linearGradient id={id+"lever"} x1="0" y1="0" x2="1" y2=".25"><stop stopColor="#515752"/><stop offset=".2" stopColor="#b8bcb6"/><stop offset=".49" stopColor="#f2f2e9"/><stop offset=".68" stopColor="#b6bab4"/><stop offset="1" stopColor="#626864"/></linearGradient>
- <radialGradient id={id+"pivot"} cx=".35" cy=".28" r=".72"><stop stopColor="#eee"/><stop offset=".40" stopColor="#a3aba3"/><stop offset=".72" stopColor="#6a716b"/><stop offset="1" stopColor="#303b32"/></radialGradient>
+ <linearGradient id={id+"plate"} x1="0" y1="0" x2=".2" y2="1"><stop stopColor="#f1f0eb"/><stop offset=".43" stopColor="#d9d9d4"/><stop offset="1" stopColor="#a5aaa8"/></linearGradient>
+ <linearGradient id={id+"well"} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#262d2b"/><stop offset="1" stopColor="#515955"/></linearGradient>
+ <linearGradient id={id+"lever"} x1="0" y1="0" x2="1" y2="0"><stop stopColor="#777e7b"/><stop offset=".19" stopColor="#c1c4bf"/><stop offset=".49" stopColor="#fcfcf6"/><stop offset=".74" stopColor="#d2d5ce"/><stop offset="1" stopColor="#838b86"/></linearGradient>
+ <radialGradient id={id+"pivot"} cx=".33" cy=".22" r=".75"><stop stopColor="#f1f2ee"/><stop offset=".6" stopColor="#a6aea8"/><stop offset="1" stopColor="#6e7872"/></radialGradient>
  </defs>
- <rect x="10" y="7" width="300" height="154" rx="20" fill="#101814"/>
- <rect x="10" y="3" width="300" height="154" rx="20" fill={paint("plate")} stroke="#e2e5d7" strokeWidth=".7"/>
- {Array.from({length:25},(_,i)=><path key={i} d={"M29 "+(10+i*5.6)+"H291"} stroke="#24372a" strokeOpacity=".08" strokeWidth=".55"/>)}
- <path d="M66 69 Q160 -18 254 69 L210 135 H110Z" fill="#405047" stroke="#e3e4d7" strokeWidth="1.5"/>
- <path d="M66 65 Q160 -22 254 65 L210 130 H110Z" fill={paint("well")} stroke="#1b211b" strokeWidth="2"/>
- <path d="M90 53 Q160 -3 230 53" stroke="#c3c9b2" strokeOpacity=".58" strokeWidth="1.5" strokeDasharray="2 6" fill="none"/>
- {[-42,42].map((a,i)=><g key={a} transform={"rotate("+a+" 160 112)"}><rect x="137" y="19" width="46" height="45" rx="8" fill="#0b120d" stroke={on===!!i?"#dbe2a5":"#667264"} strokeWidth="1.5"/><rect x="141" y="23" width="38" height="37" rx="6" fill="#1c281d"/></g>)}
- <g className="ls-arm" style={{transform:"rotate("+(on?42:-42)+"deg)"}}>
- <path d="M148 27H172L177 90Q185 106 173 120H147Q135 106 143 90Z" fill="#060c08" opacity=".7" transform="translate(3 5)"/>
- <path d="M146 24H174L176 85Q185 105 173 119H147Q135 105 144 85Z" fill={paint("lever")} stroke="#fbfae8" strokeWidth=".7"/>
- <rect x="137" y="20" width="46" height="33" rx="7" fill="#424941" stroke="#252d27"/>
- <rect x="137" y="17" width="46" height="31" rx="7" fill={paint("lever")} stroke="#e2e5dc" strokeWidth=".8"/>
- {[25,30,35,40].map(y=><path key={y} d={"M144 "+y+"h32"} stroke="#5e645a" strokeWidth="1.7" strokeLinecap="round"/>)}
+ <rect x="3" y="5" width="130" height="73" rx="16" fill="#28332e" opacity=".13"/>
+ <rect x="3" y="2" width="130" height="73" rx="16" fill={paint("plate")} stroke="#8a938d" strokeWidth=".55"/>
+ <rect x="7" y="6" width="122" height="65" rx="13" fill="none" stroke="#fff" strokeOpacity=".65" strokeWidth=".8"/>
+ <path d="M29 34 Q68 -2 107 34 L89 64 H47 Z" fill={paint("well")} stroke="#777f79" strokeWidth=".6"/>
+ {[-44,44].map((a,i)=><g key={a} transform={"rotate("+a+" 68 55)"}><rect x="56.5" y="7" width="23" height="22" rx="5.5" fill="#181f1c" stroke={on===!!i?"#d4e3b3":"#737b73"} strokeWidth=".9"/><path d="M60 10H76" stroke="#fff" strokeOpacity=".12" strokeLinecap="round"/></g>)}
+ <g className="ls-arm" style={{transform:"rotate("+(on?44:-44)+"deg)"}}>
+  <path d="M63 12H73L76 48Q77 54 73 60H63Q59 54 60 48Z" fill="#1b231d" opacity=".5" transform="translate(2 2)"/>
+  <path d="M63 11H73L76 49Q78 55 73 61H63Q58 55 60 49Z" fill={paint("lever")} stroke="#fff" strokeWidth=".6"/>
+  <rect x="57" y="7" width="22" height="19" rx="5" fill={paint("lever")} stroke="#f5f6ee" strokeWidth=".6"/>
+  <path d="M61 13h14M61 17h14M61 21h14" stroke="#7c8580" strokeWidth="1.15" strokeLinecap="round"/>
  </g>
- <circle cx="160" cy="112" r="18" fill="#283329" stroke="#d5dbcc" strokeWidth="1.2"/>
- <circle cx="160" cy="112" r="12.8" fill={paint("pivot")} stroke="#a4ad9d" strokeWidth=".8"/>
- <path d="M153 112h14" stroke="#263c2d" strokeWidth="2.5" strokeLinecap="round" transform="rotate(-28 160 112)"/>
- {[["32","25"],["288","25"],["32","136"],["288","136"]].map(([x,y])=><g key={x+y}><circle cx={x} cy={y} r="6.5" fill="#6d776d" stroke="#e1e4d7" strokeWidth="1"/><path d={"M"+(Number(x)-3)+" "+y+"h6"} stroke="#293a2e" strokeWidth="1.5"/></g>)}
+ <circle cx="68" cy="55" r="7.5" fill={paint("pivot")} stroke="#5b655e" strokeWidth=".8"/>
+ <path d="M64.5 55h7" stroke="#3f4943" strokeWidth="1.2" strokeLinecap="round" transform="rotate(-25 68 55)"/>
+ <circle className="ls-status" cx="18" cy="39" r="3.5" data-on={false} data-selected={!on}/><circle className="ls-status" cx="118" cy="39" r="3.5" data-on={true} data-selected={on}/>
+ <text x="18" y="53" textAnchor="middle" className="ls-state-symbol">{offLabel.length>2?"O":offLabel}</text><text x="118" y="53" textAnchor="middle" className="ls-state-symbol">{onLabel.length>2?"I":onLabel}</text>
  </svg>
- <span className="ls-states"><span data-selected={!on}>{offLabel}</span><span data-selected={on}>{onLabel}</span></span></button>
- </div>
+ </button>
 }

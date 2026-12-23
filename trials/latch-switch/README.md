@@ -1,36 +1,28 @@
 # Latch Switch · original
 
-老式机械接点的扁平拨片，移动到两侧凹槽而不是圆形滑块；区别于 Crest 的连续值和 Gear Dial 的旋钮。
-
-模拟小型金属拨片的支点和落槽，开关状态由拨片真实位置决定。
+可独立嵌入设置行、工具栏的微型机械拨片。固定轴心、两侧凹槽、金属刻纹与微小状态指示是本体；不带业务标题、大背景、外围应用卡片或重复状态栏。无需把示例包裹层一并复制。
 
 ## 最小调用
 
 ```tsx
-import {LatchSwitch} from './LatchSwitch'
-<LatchSwitch {...{"label": "加入作品收藏", "onLabel": "已收藏", "offLabel": "未收藏", "defaultValue": true}} />
+import {LatchSwitch} from "./LatchSwitch"
+<LatchSwitch label="环境灯光" value={enabled} onChange={setEnabled}/>
 ```
 
 ```html
 <link rel="stylesheet" href="./embed.css">
 <script defer src="./embed.js"></script>
-<md-latch-switch data-props='{&quot;label&quot;:&quot;Ambient lighting&quot;,&quot;onLabel&quot;:&quot;On&quot;,&quot;offLabel&quot;:&quot;Off&quot;}'></md-latch-switch>
+<md-latch-switch data-props='{"label":"环境灯光","defaultValue":false}'></md-latch-switch>
 ```
 
-宿主负责布局和真实数据；组件只负责显示和适用的交互。两种结构：设备控制面板 / 文章收藏设置。Props 见导出的 LatchSwitchProps；默认值见组件参数。通过 --md-surface、--md-fg（文字型）、--md-accent 与 --md-radius 改变主题，具体其他变量见 CSS。HTML 可用 data-props 或 setProps(next) 原位更新。 React onChange 接收真实新值；HTML 监听 latch-change，event.detail.value 为对应新值。
+默认宽度 144px，宿主通过 --ls-width 调整（保留不少于44px的触控目标）；--md-accent 控制状态高光、--md-radius 作用于焦点轮廓。label 是可访问名称，布置可见业务标签由宿主负责。onLabel/offLabel 可传不超过两个字符的标记；更长文案不被强行写到拨片上。支持受控 value、非受控 defaultValue 与 disabled，onChange(newValue)；HTML 监听 latch-change 的 event.detail.value，可通过 element.setProps(next) 更新值。
 
-本作独立创作；只与 Motion Daily 两库已有作品查重，未使用外部设计案例、专属素材或第三方代码。
+## 独立使用与测试 · 2026-12-23
 
-## Design Review（试作简版）· 2026-12-23
+此前带完整墨绿色演示卡和重复状态栏的版本已经被用户退回（基准 f2ac2a1，此次只更换控件本体）。新设计用更紧凑浅金属面、尺寸合理的拨片、轴心、凹槽和少量标记传达触感；组件无业务面板。与 Crest Slider 的连续值及 Gear Dial 旋钮不同，纯机械二态拨动。独立构思，无外部设计案例。
 
-按最新版 AGENTS.md 日常试作档，只记录实际结果，不做正式 100 分制评分。
+- 8 组技术回归：1440/390px React/HTML、1080px 主内容与 260px 侧栏接入；触控、键盘、外部状态、多实例、快速反向与禁用验证通过。
+- 裸控件额外 4 组：1080/390px 的独立 React 和无预装 React 的普通 HTML。设置行与窄侧栏直接插入，不隐藏节点、不覆盖私有样式；实测开关宽度 ≤145px、宿主文本不被控件包含、真实回调更新。
+- 复现：npm run build；ONLY=latch-switch CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py；CHROMIUM_BIN=/tmp/chromium python tests/bare-controls.py；CHROMIUM_BIN=/tmp/chromium python tests/dec23-three-states.py。仍为隔离试作，不计新增正式名额。
 
-- Dot 云端 Chromium / Playwright：React 详情页与独立 HTML 演示各在 1440px、390px（模拟触控与减少动态效果）实测；另外构建 React 真实宿主与普通 HTML，均采用主内容 1080px 与 260px 的侧栏模块（360px 视口），分别传入两套配置，保留宿主前后内容，并以 CSS 变量覆盖深色主题。网站明暗模式切换后检查组件可见性和无横向溢出。
-- 点击、空格和触控切换真实 checked 值，第二套中文状态；独立宿主验证回调。
-- 8 组该作品页面/宿主实测通过，无浏览器错误。复测命令：npm run build 后运行 `ONLY=latch-switch CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py`；另存测试截图，未提交中间图。未实测真实手机、Safari / Firefox 及所有异常业务数据；不宣称正式入库完成。
-
-本次为额外隔离试验，不改变正式作品、名额、公共模板和定时任务。
-
-## 视觉改版 · 2026-12-23
-
-基准 44052b0；旧版胶囊杆沿轨道平移，支点不能成立。改版用 SVG 完整构造双固定槽、拉丝金属壳、独立轴销与拨臂，旋转中心固定，状态灯与公开状态同步。独立审稿员在 1440/390px React/HTML 中核对 OFF/ON、落槽、轴心和窄屏，结论 **PASS**。8 组回归及多实例、快速反向、受控回调、禁用状态通过。
+独立审稿员结论：**本体与演示分离 PASS；视觉完成度 PASS。** 在 1440/390px 实际 React/HTML 页面及另建真实宿主中实测；状态点隐去会削弱通电状态辨识，保留有意义，而旧应用外壳已去除。薄边、下沉凹槽、固定轴和拨臂形成必要机械轮廓。
