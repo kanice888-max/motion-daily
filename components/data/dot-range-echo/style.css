@@ -1,0 +1,22 @@
+.md-planner {--paper:var(--md-surface,#182235);--ink:var(--md-fg,#f5f7fa);--signature:#79e2bf;padding:12px 20px 14px}
+.md-planner .sp-head {display:flex;justify-content:space-between;gap:12px;align-items:center}
+.md-planner .sp-head button {flex:none;color:var(--accent);padding:0 4px}
+.md-planner .sp-usage {font-size:16px;color:var(--muted);margin-top:6px}
+.md-planner strong {font-size:clamp(32px,12cqi,52px);line-height:1.15;letter-spacing:-.045em;color:var(--ink);font-weight:550}
+.md-planner .sp-delta {color:var(--accent);min-height:21px;margin-top:5px}
+.md-planner .sp-meter {display:flex;position:relative;height:34px;background:var(--line);margin:17px 0;border-radius:calc(var(--radius)*.38);overflow:hidden}
+.md-planner .sp-meter b {position:absolute;width:2px;background:var(--ink);height:100%}
+.md-planner .sp-meter span {background:repeating-linear-gradient(120deg,transparent 0 4px,currentColor 4px 5px,transparent 5px 8px);border-right:2px solid var(--paper);transition:width .24s ease-out}
+.md-planner .sp-meter i {display:block;height:100%;background:currentColor;transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.md-planner .sp-meter [data-free=true] i {transform:scaleX(0)}
+.md-planner label {display:grid;position:relative;grid-template-columns:20px 1fr minmax(0,auto);align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line);padding:7px 0}
+.md-planner input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.md-planner input:disabled {cursor:default}
+.md-planner .sp-box {display:grid;place-items:center;width:19px;height:19px;box-shadow:inset 0 0 0 2px currentColor;border-radius:calc(var(--radius)*.28)}
+.md-planner input:checked + .sp-box {background:currentColor}
+.md-planner input:disabled:not(:checked) + .sp-box {border-radius:50%;width:10px;height:10px;margin-left:4px;background:currentColor}
+.md-planner input:focus-visible + .sp-box {outline:2px solid var(--ink);outline-offset:3px}
+.md-planner .sp-box svg {color:var(--paper);stroke-width:3}
+.md-planner small {color:var(--muted)}
+.md-planner label b {font-weight:500;text-align:right}
+.md-planner input:checked ~ b {text-decoration:line-through;color:var(--muted)}

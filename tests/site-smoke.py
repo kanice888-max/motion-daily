@@ -2,7 +2,9 @@
 from playwright.sync_api import sync_playwright
 from os import environ
 from sys import argv
-import re
+import re,json
+from pathlib import Path
+trial_ids={item["slug"] for item in json.loads(Path("trials.json").read_text(encoding="utf8")) if item.get("collection","dot")=="dot" and not item.get("batch")}
 base=argv[1].rstrip('/')+'/'
 paths=['crest/','crest/demo.html','tuck-card/','tuck-card/demo.html','frame-shift/','frame-shift/demo.html','trials/dot-check/','trials/dot-check/demo.html','trials/dot-check-2/','trials/dot-check-2/demo.html']
 with sync_playwright() as p:
@@ -20,14 +22,16 @@ with sync_playwright() as p:
    assert page.locator('.category-tab').count()==11
    assert page.locator('.archive-item,.gallery-item').count()==0
    assert page.locator('#usage').count()==1
-   assert page.locator('.trial-link').count()==0
+   assert set(page.locator('.trial-link').evaluate_all("links=>links.map(a=>a.pathname.split('/').at(-2))"))==trial_ids
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path,page.evaluate('document.documentElement.scrollWidth'))
-   component=page.locator('#demo').locator('.md-crest,.md-tuck,.md-frame')
+   component=page.locator('#demo').locator('.md-crest,.md-tuck,.md-slots')
    component.wait_for()
    bg=component.evaluate('e=>getComputedStyle(e).backgroundColor')
-   # Tuck and Frame now use standalone objects, not a colored wrapper.
-   assert bg in ['rgb(25, 62, 205)','rgba(0, 0, 0, 0)'],(path,bg)
-   surface=component.locator('.md-tuck-pocket-front,.md-frame-controls')
+   if path.startswith(('frame-shift','trials/dot-check-2')):
+    assert bg=='rgb(255, 255, 255)'
+   else:
+    assert bg in ['rgb(25, 62, 205)','rgba(0, 0, 0, 0)'],(path,bg)
+   surface=component.locator('.md-tuck-pocket-front,.ts-summary')
    surface_bg=surface.evaluate('e=>getComputedStyle(e).backgroundImage+getComputedStyle(e).backgroundColor') if surface.count() else None
    initial=page.locator('html').get_attribute('data-theme')
    page.locator('#theme-toggle').click()
@@ -53,8 +57,8 @@ with sync_playwright() as p:
      page.locator('[data-component-title]').fill('Contrast')
      assert page.get_by_role('slider',name='Contrast').count()==1
    elif not path or path.startswith(('frame-shift','trials/dot-check-2')):
-    page.locator('.md-frame-opt').nth(2).click()
-    assert component.get_attribute('data-ratio')=='4:5'
+    component.locator('input:enabled').last.click()
+    assert component.locator('input:checked').input_value()=='a5'
    else:
     page.get_by_role('button',name='Archive').click()
     assert component.get_attribute('data-archived')=='true'

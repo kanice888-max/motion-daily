@@ -54,21 +54,22 @@
   },
   {
     "slug": "frame-shift",
-    "category": "media",
-    "title": "Frame Shift",
+    "category": "inputs",
+    "title": "Time Slots",
     "date": "2026-12-22",
-    "description": "锁定画面构图焦点，比例变化围绕焦点展开；橙色触点与白色裁切框保持可辨，临近边界时以虚线牵引提示。",
-    "hint": "拖动画面中的橙色焦点；悬停预览比例，点击确认。聚焦画面后按方向键移动。",
-    "react": "<FrameShift src={imageUrl} alt={\"Architectural landscape\"} initialRatio={\"16:9\"} initialFocus={{\"x\": 52, \"y\": 40}} onChange={handleChange} />",
-    "element": "<md-frame-shift data-props=\"{&quot;src&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgYXJpYS1oaWRkZW49InRydWUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iX1JfMF9za3kiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTEyMDY3Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiM0MDZhYjEiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkNjk4OGUiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iX1JfMF9zdW4iIGN4PSIuMzIiIGN5PSIuMjciIHI9Ii44Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmZmMWI1Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuMzYiIHN0b3AtY29sb3I9IiNmZmI3NmMiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjYwMmYiPjwvc3RvcD48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iX1JfMF9hcmNoIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iLjY1Ij48c3RvcCBzdG9wLWNvbG9yPSIjZjdjNGE5Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2RlODQ2YiI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ExNGM0OSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJfUl8wX2Zsb29yIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2U2YTc5MCI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkzNTk2NSI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJfUl8wX2hpbGwiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYzc3OTc1Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTk0ZjhkIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48cGF0dGVybiBpZD0iX1JfMF9ncmFpbiIgd2lkdGg9IjciIGhlaWdodD0iNyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTEgMWguNU00IDVoLjQiIHN0cm9rZT0iI2ZmZiIgb3BhY2l0eT0iLjEyIiBzdHJva2Utd2lkdGg9Ii42NSI+PC9wYXRoPjwvcGF0dGVybj48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNfUl8wX3NreSkiIGQ9Ik0wIDBoNDAwdjMwMEgweiI+PC9wYXRoPjxnIHN0cm9rZT0iI2Q5ZDlmMyIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iLjE4IiBzdHJva2Utd2lkdGg9Ii43Ij48cGF0aCBkPSJNMCA2OFExNTcgMzAgNDAwIDc2TTAgODBRMTU4IDQ0IDQwMCA4OU0wIDk0UTE2MCA1OSA0MDAgMTAyIj48L3BhdGg+PC9nPjxjaXJjbGUgY3g9IjIwOCIgY3k9IjEyMCIgcj0iMzkiIGZpbGw9InVybCgjX1JfMF9zdW4pIj48L2NpcmNsZT48cGF0aCBmaWxsPSIjODU3Mjk5IiBkPSJNMCAxNjRRNzQgMTM1IDE0NiAxNzRUMjk1IDE2NFEzNDggMTM4IDQwMCAxNTFWMzAwSDBaIj48L3BhdGg+PHBhdGggZmlsbD0idXJsKCNfUl8wX2hpbGwpIiBkPSJNMCAxODRRNzIgMTYzIDEzNCAxODdUMjUwIDE4NVEzMjMgMTU4IDQwMCAxODNWMzAwSDBaIj48L3BhdGg+PHBhdGggZmlsbD0idXJsKCNfUl8wX2Zsb29yKSIgZD0iTTAgMjA5UTk2IDE5MiAxOTYgMjEzUTI4OCAyMjkgNDAwIDIwM1YzMDBIMFoiPjwvcGF0aD48cGF0aCBkPSJNNzQgMzAwVjE3MWExMTggMTE4IDAgMCAxIDIzNiAwdjEyOWgtNTNWMTcxYTY1IDY1IDAgMCAwLTEzMCAwdjEyOVoiIGZpbGw9IiM1ZTQ1NWIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwIDIpIj48L3BhdGg+PHBhdGggZD0iTTY1IDMwMFYxNzFhMTE4IDExOCAwIDAgMSAyMzYgMHYxMjloLTUzVjE3MWE2NSA2NSAwIDAgMC0xMzAgMHYxMjlaIiBmaWxsPSJ1cmwoI19SXzBfYXJjaCkiPjwvcGF0aD48cGF0aCBkPSJNNjUgMzAwVjE3MWExMTggMTE4IDAgMCAxIDIzNiAwIiBzdHJva2U9IiNmZmUxYzciIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjgiIGZpbGw9Im5vbmUiPjwvcGF0aD48cGF0aCBkPSJNMTE4IDMwMGwxMzAtNDZoODlsLTg5IDQ2eiIgZmlsbD0iIzYwM2U1YiIgb3BhY2l0eT0iLjI2Ij48L3BhdGg+PHBhdGggZD0iTTAgMjQ4cTY0LTE2IDExNy01TTI2MyAyNTRxNjUtMTEgMTM3IDZNMCAyNzBxNTctMTMgMTEyLTlNMjkzIDI3OXE1NS04IDEwNyA1IiBzdHJva2U9IiNmZmYwZDkiIG9wYWNpdHk9Ii4zNSIgc3Ryb2tlLXdpZHRoPSIuOCIgZmlsbD0ibm9uZSI+PC9wYXRoPjxwYXRoIGZpbGw9InVybCgjX1JfMF9ncmFpbikiIGQ9Ik0wIDBoNDAwdjMwMEgweiI+PC9wYXRoPjwvc3ZnPg==&quot;,&quot;alt&quot;:&quot;Architectural landscape&quot;,&quot;initialRatio&quot;:&quot;16:9&quot;,&quot;initialFocus&quot;:{&quot;x&quot;:52,&quot;y&quot;:40}}\"></md-frame-shift>",
+    "description": "按日期挑选可预约的时段。切换日期查看余量时保留已选时间，售罄的时段自动跳过。",
+    "hint": "先选日期，再点可用时间。键盘可用 Tab 和方向键。",
+    "react": "<TimeSlots label={\"预约设计咨询 · 30 分钟\"} defaultValue={\"a1\"} items={items} onChange={handleChange} />",
+    "element": "<md-time-slots data-props=\"{&quot;label&quot;:&quot;预约设计咨询 · 30 分钟&quot;,&quot;defaultValue&quot;:&quot;a1&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;label&quot;:&quot;周一 12/28&quot;,&quot;slots&quot;:[{&quot;id&quot;:&quot;a0&quot;,&quot;label&quot;:&quot;09:00&quot;,&quot;disabled&quot;:true},{&quot;id&quot;:&quot;a1&quot;,&quot;label&quot;:&quot;10:30&quot;},{&quot;id&quot;:&quot;a2&quot;,&quot;label&quot;:&quot;11:00&quot;},{&quot;id&quot;:&quot;a3&quot;,&quot;label&quot;:&quot;13:30&quot;},{&quot;id&quot;:&quot;a4&quot;,&quot;label&quot;:&quot;14:00&quot;,&quot;disabled&quot;:true},{&quot;id&quot;:&quot;a5&quot;,&quot;label&quot;:&quot;16:30&quot;}]},{&quot;id&quot;:&quot;b&quot;,&quot;label&quot;:&quot;周二 12/29&quot;,&quot;slots&quot;:[{&quot;id&quot;:&quot;b0&quot;,&quot;label&quot;:&quot;09:00&quot;},{&quot;id&quot;:&quot;b1&quot;,&quot;label&quot;:&quot;10:30&quot;},{&quot;id&quot;:&quot;b2&quot;,&quot;label&quot;:&quot;11:00&quot;,&quot;disabled&quot;:true},{&quot;id&quot;:&quot;b3&quot;,&quot;label&quot;:&quot;13:30&quot;},{&quot;id&quot;:&quot;b4&quot;,&quot;label&quot;:&quot;14:00&quot;},{&quot;id&quot;:&quot;b5&quot;,&quot;label&quot;:&quot;16:30&quot;}]},{&quot;id&quot;:&quot;c&quot;,&quot;label&quot;:&quot;周三 12/30&quot;,&quot;slots&quot;:[{&quot;id&quot;:&quot;c0&quot;,&quot;label&quot;:&quot;09:00&quot;},{&quot;id&quot;:&quot;c1&quot;,&quot;label&quot;:&quot;10:30&quot;,&quot;disabled&quot;:true},{&quot;id&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;11:00&quot;},{&quot;id&quot;:&quot;c3&quot;,&quot;label&quot;:&quot;13:30&quot;,&quot;disabled&quot;:true},{&quot;id&quot;:&quot;c4&quot;,&quot;label&quot;:&quot;14:00&quot;,&quot;disabled&quot;:true},{&quot;id&quot;:&quot;c5&quot;,&quot;label&quot;:&quot;16:30&quot;}]}]}\"></md-time-slots>",
     "collection": "dot",
     "tags": [
-      "构图",
-      "比例切换",
-      "焦点"
+      "预约",
+      "时段",
+      "余量"
     ],
     "promotedFrom": "dot-check-2",
-    "track": "original"
+    "track": "core",
+    "replaces": "Frame Shift"
   },
   {
     "slug": "muse-gear-dial",
@@ -167,75 +168,81 @@
     "slug": "dot-proof-lens",
     "collection": "dot",
     "category": "media",
-    "title": "Proof Lens",
+    "title": "Image Drop",
     "date": "2026-12-22",
-    "description": "图像调色局部校对：把可移动的透镜滑过同一张图像，透镜内显示原始色彩，外部保持校色结果。",
-    "hint": "拖动圆形透镜比较图像；方向键移动，切换镜头尺寸。",
-    "react": "<ProofLens src={imageUrl} comparisonSrc={comparisonUrl} alt={\"Cool and warm comparison\"} labels={[\"Graded\", \"Original\"]} defaultValue={{\"x\": 0.64, \"y\": 0.46}} onChange={handleChange} />",
-    "element": "<md-dot-proof-lens data-props=\"{&quot;src&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Il9SXzBfd2FsbCIgeDE9IjAiIHgyPSIxIiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3MDlkYTAiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNDRlNTkiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iX1JfMF92YXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMzQ0ZTU5Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiNiMWMzYjYiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii43MiIgc3RvcC1jb2xvcj0iI2RiZTRjOCI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhkYTdhMCI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJfUl8wX2xpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjZGJlNGM4IiBzdG9wLW9wYWNpdHk9Ii41NSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2RiZTRjOCIgc3RvcC1vcGFjaXR5PSIwIj48L3N0b3A+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjX1JfMF93YWxsKSI+PC9yZWN0PjxwYXRoIGQ9Ik0wIDBIMTQ1TDQwMCAxODFWMjUwSDI3NloiIGZpbGw9IiNkYmU0YzgiIG9wYWNpdHk9Ii4yMSI+PC9wYXRoPjxyZWN0IHk9IjE5MCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzhkYTdhMCI+PC9yZWN0PjxwYXRoIGQ9Ik0wIDI1MEwxMzkgMTkwSDQwMFYyNTBaIiBmaWxsPSIjMzQ0ZTU5IiBvcGFjaXR5PSIuMjMiPjwvcGF0aD48cGF0aCBkPSJNNDIgMTkyVjg3YTUzIDUzIDAgMCAxIDEwNiAwdjEwNXoiIGZpbGw9IiMzNDRlNTkiIG9wYWNpdHk9Ii44NSI+PC9wYXRoPjxwYXRoIGQ9Ik01NSAxOTJWODlhNDAgNDAgMCAwIDEgODAgMHYxMDN6IiBmaWxsPSIjNzA5ZGEwIj48L3BhdGg+PHBhdGggZD0iTTY4IDE5MlY5NmEyNyAyNyAwIDAgMSA1NCAwdjk2eiIgZmlsbD0iI2IxYzNiNiI+PC9wYXRoPjxwYXRoIGQ9Ik04MSAxOTJWMTA0YTE0IDE0IDAgMCAxIDI4IDB2ODh6IiBmaWxsPSIjMzQ0ZTU5IiBvcGFjaXR5PSIuNzUiPjwvcGF0aD48Y2lyY2xlIGN4PSIyOTAiIGN5PSI2OSIgcj0iNDMiIGZpbGw9IiNkYmU0YzgiIG9wYWNpdHk9Ii44OCI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjkwIiBjeT0iNjkiIHI9Ijg4IiBmaWxsPSJ1cmwoI19SXzBfbGlnaHQpIj48L2NpcmNsZT48ZWxsaXBzZSBjeD0iMjc2IiBjeT0iMjIwIiByeD0iODMiIHJ5PSIxMCIgZmlsbD0iIzM1NTg2MiIgb3BhY2l0eT0iLjM1Ij48L2VsbGlwc2U+PHBhdGggZD0iTTIzNCAxMTJoMzZ2MjRjMCA4IDcgMTggMTggMjUgMTcgMTEgMjIgMzkgMTAgNTdxLTExIDExLTQ2IDExdC00Ny0xMWMtMTItMTgtNy00NiAxMC01NyAxMS03IDE4LTE3IDE5LTI1eiIgZmlsbD0idXJsKCNfUl8wX3Zhc2UpIj48L3BhdGg+PGVsbGlwc2UgY3g9IjI1MiIgY3k9IjExMiIgcng9IjE4IiByeT0iNSIgZmlsbD0iIzM0NGU1OSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIyNTIiIGN5PSIxMTIiIHJ4PSIxMSIgcnk9IjIuNSIgZmlsbD0iIzM1NTg2MiI+PC9lbGxpcHNlPjxwYXRoIGQ9Ik0yNTIgMTExcTItMzQgMzItNTdNMjUxIDExMFEyMjYgODMgMjIyIDY0TTI1MiAxMDZxNC0yOSA5LTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzNDRlNTkiIHN0cm9rZS13aWR0aD0iMS42Ij48L3BhdGg+PHBhdGggZD0iTTI3MiA3NXExMy00IDE4LTE2LTEyLTEtMTggMTZNMjM2IDg3cS0xNC0xLTIwLTEzIDEyIDEgMjAgMTNNMjU3IDgwcS02LTEyIDUtMTcgNCA5LTUgMTciIGZpbGw9IiMzNDRlNTkiPjwvcGF0aD48cGF0aCBkPSJNMzE0IDIxMmw0NS0zMCA0MSAydjMybC01NSAxOHoiIGZpbGw9IiNiMWMzYjYiPjwvcGF0aD48cGF0aCBkPSJNMzE0IDIxMmwzMSAyMiA1NS0xOHYtMjFsLTU1IDE5eiIgZmlsbD0iIzM1NTg2MiIgb3BhY2l0eT0iLjUzIj48L3BhdGg+PHBhdGggZD0iTTMzMiAxOThsMjgtMTIgMzIgMy0yOCAxMnoiIGZpbGw9IiNkYmU0YzgiIG9wYWNpdHk9Ii41Ij48L3BhdGg+PC9zdmc+&quot;,&quot;comparisonSrc&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Il9SXzBfd2FsbCIgeDE9IjAiIHgyPSIxIiB5MT0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiNjliODYiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3MjUzNDgiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iX1JfMF92YXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNzI1MzQ4Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiNkMmIzOGQiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii43MiIgc3RvcC1jb2xvcj0iI2Y2ZDZhYyI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JiNzg1OCI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJfUl8wX2xpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjZjZkNmFjIiBzdG9wLW9wYWNpdHk9Ii41NSI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y2ZDZhYyIgc3RvcC1vcGFjaXR5PSIwIj48L3N0b3A+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjX1JfMF93YWxsKSI+PC9yZWN0PjxwYXRoIGQ9Ik0wIDBIMTQ1TDQwMCAxODFWMjUwSDI3NloiIGZpbGw9IiNmNmQ2YWMiIG9wYWNpdHk9Ii4yMSI+PC9wYXRoPjxyZWN0IHk9IjE5MCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2JiNzg1OCI+PC9yZWN0PjxwYXRoIGQ9Ik0wIDI1MEwxMzkgMTkwSDQwMFYyNTBaIiBmaWxsPSIjNzI1MzQ4IiBvcGFjaXR5PSIuMjMiPjwvcGF0aD48cGF0aCBkPSJNNDIgMTkyVjg3YTUzIDUzIDAgMCAxIDEwNiAwdjEwNXoiIGZpbGw9IiM3MjUzNDgiIG9wYWNpdHk9Ii44NSI+PC9wYXRoPjxwYXRoIGQ9Ik01NSAxOTJWODlhNDAgNDAgMCAwIDEgODAgMHYxMDN6IiBmaWxsPSIjYjY5Yjg2Ij48L3BhdGg+PHBhdGggZD0iTTY4IDE5MlY5NmEyNyAyNyAwIDAgMSA1NCAwdjk2eiIgZmlsbD0iI2QyYjM4ZCI+PC9wYXRoPjxwYXRoIGQ9Ik04MSAxOTJWMTA0YTE0IDE0IDAgMCAxIDI4IDB2ODh6IiBmaWxsPSIjNzI1MzQ4IiBvcGFjaXR5PSIuNzUiPjwvcGF0aD48Y2lyY2xlIGN4PSIyOTAiIGN5PSI2OSIgcj0iNDMiIGZpbGw9IiNmNmQ2YWMiIG9wYWNpdHk9Ii44OCI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iMjkwIiBjeT0iNjkiIHI9Ijg4IiBmaWxsPSJ1cmwoI19SXzBfbGlnaHQpIj48L2NpcmNsZT48ZWxsaXBzZSBjeD0iMjc2IiBjeT0iMjIwIiByeD0iODMiIHJ5PSIxMCIgZmlsbD0iIzYyNDUzOCIgb3BhY2l0eT0iLjM1Ij48L2VsbGlwc2U+PHBhdGggZD0iTTIzNCAxMTJoMzZ2MjRjMCA4IDcgMTggMTggMjUgMTcgMTEgMjIgMzkgMTAgNTdxLTExIDExLTQ2IDExdC00Ny0xMWMtMTItMTgtNy00NiAxMC01NyAxMS03IDE4LTE3IDE5LTI1eiIgZmlsbD0idXJsKCNfUl8wX3Zhc2UpIj48L3BhdGg+PGVsbGlwc2UgY3g9IjI1MiIgY3k9IjExMiIgcng9IjE4IiByeT0iNSIgZmlsbD0iIzcyNTM0OCI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSIyNTIiIGN5PSIxMTIiIHJ4PSIxMSIgcnk9IjIuNSIgZmlsbD0iIzYyNDUzOCI+PC9lbGxpcHNlPjxwYXRoIGQ9Ik0yNTIgMTExcTItMzQgMzItNTdNMjUxIDExMFEyMjYgODMgMjIyIDY0TTI1MiAxMDZxNC0yOSA5LTQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3MjUzNDgiIHN0cm9rZS13aWR0aD0iMS42Ij48L3BhdGg+PHBhdGggZD0iTTI3MiA3NXExMy00IDE4LTE2LTEyLTEtMTggMTZNMjM2IDg3cS0xNC0xLTIwLTEzIDEyIDEgMjAgMTNNMjU3IDgwcS02LTEyIDUtMTcgNCA5LTUgMTciIGZpbGw9IiM3MjUzNDgiPjwvcGF0aD48cGF0aCBkPSJNMzE0IDIxMmw0NS0zMCA0MSAydjMybC01NSAxOHoiIGZpbGw9IiNkMmIzOGQiPjwvcGF0aD48cGF0aCBkPSJNMzE0IDIxMmwzMSAyMiA1NS0xOHYtMjFsLTU1IDE5eiIgZmlsbD0iIzYyNDUzOCIgb3BhY2l0eT0iLjUzIj48L3BhdGg+PHBhdGggZD0iTTMzMiAxOThsMjgtMTIgMzIgMy0yOCAxMnoiIGZpbGw9IiNmNmQ2YWMiIG9wYWNpdHk9Ii41Ij48L3BhdGg+PC9zdmc+&quot;,&quot;alt&quot;:&quot;Cool and warm comparison&quot;,&quot;labels&quot;:[&quot;Graded&quot;,&quot;Original&quot;],&quot;defaultValue&quot;:{&quot;x&quot;:0.64,&quot;y&quot;:0.46}}\"></md-dot-proof-lens>",
+    "description": "选取单张图片，在本地检查格式、体积和解码结果。可预览、替换或移除，校验失败时保留原图。",
+    "hint": "拖入图片或点击选择文件。演示只在本机预览，不上传。",
+    "react": "<ImageDrop label={\"文章封面\"} maxBytes={5242880} onChange={handleChange} />",
+    "element": "<md-image-drop data-props=\"{&quot;label&quot;:&quot;文章封面&quot;,&quot;maxBytes&quot;:5242880}\"></md-image-drop>",
     "batch": "dot-ten",
     "tags": [
-      "局部对照",
-      "图像"
+      "图片",
+      "拖放",
+      "文件校验"
     ],
     "promotedFrom": "dot-proof-lens",
-    "track": "core"
+    "track": "core",
+    "replaces": "Proof Lens"
   },
   {
     "slug": "dot-light-rake",
     "collection": "dot",
     "category": "fx",
-    "title": "Light Rake",
+    "title": "Privacy Veil",
     "date": "2026-12-22",
-    "description": "移动虚拟斜射光，每枚纹样按自身与光源的距离和方向计算高光／阴影；切换凸起与凹陷时，明暗关系真实反转。",
-    "hint": "拖动光源，或用方向键移动；在 Raised / Recessed 间切换对比浮雕和压纹。",
-    "react": "<LightRake cells={[{\"x\": 0, \"y\": 0, \"kind\": 0}, {\"x\": 1, \"y\": 0, \"kind\": 1}, {\"x\": 2, \"y\": 0, \"kind\": 2}, {\"x\": 3, \"y\": 0, \"kind\": 0}, {\"x\": 4, \"y\": 0, \"kind\": 1}, {\"x\": 5, \"y\": 0, \"kind\": 2}, {\"x\": 6, \"y\": 0, \"kind\": 0}, {\"x\": 0, \"y\": 1, \"kind\": 2}, {\"x\": 1, \"y\": 1, \"kind\": 0}, {\"x\": 2, \"y\": 1, \"kind\": 1}, {\"x\": 3, \"y\": 1, \"kind\": 2}, {\"x\": 4, \"y\": 1, \"kind\": 0}, {\"x\": 5, \"y\": 1, \"kind\": 1}, {\"x\": 6, \"y\": 1, \"kind\": 2}, {\"x\": 0, \"y\": 2, \"kind\": 1}, {\"x\": 1, \"y\": 2, \"kind\": 2}, {\"x\": 2, \"y\": 2, \"kind\": 0}, {\"x\": 3, \"y\": 2, \"kind\": 1}, {\"x\": 4, \"y\": 2, \"kind\": 2}, {\"x\": 5, \"y\": 2, \"kind\": 0}, {\"x\": 6, \"y\": 2, \"kind\": 1}, {\"x\": 0, \"y\": 3, \"kind\": 0}, {\"x\": 1, \"y\": 3, \"kind\": 1}, {\"x\": 2, \"y\": 3, \"kind\": 2}, {\"x\": 3, \"y\": 3, \"kind\": 0}, {\"x\": 4, \"y\": 3, \"kind\": 1}, {\"x\": 5, \"y\": 3, \"kind\": 2}, {\"x\": 6, \"y\": 3, \"kind\": 0}, {\"x\": 0, \"y\": 4, \"kind\": 2}, {\"x\": 1, \"y\": 4, \"kind\": 0}, {\"x\": 2, \"y\": 4, \"kind\": 1}, {\"x\": 3, \"y\": 4, \"kind\": 2}, {\"x\": 4, \"y\": 4, \"kind\": 0}, {\"x\": 5, \"y\": 4, \"kind\": 1}, {\"x\": 6, \"y\": 4, \"kind\": 2}, {\"x\": 0, \"y\": 5, \"kind\": 1}, {\"x\": 1, \"y\": 5, \"kind\": 2}, {\"x\": 2, \"y\": 5, \"kind\": 0}, {\"x\": 3, \"y\": 5, \"kind\": 1}, {\"x\": 4, \"y\": 5, \"kind\": 2}, {\"x\": 5, \"y\": 5, \"kind\": 0}, {\"x\": 6, \"y\": 5, \"kind\": 1}]} onChange={handleChange} />",
-    "element": "<md-dot-light-rake data-props=\"{&quot;cells&quot;:[{&quot;x&quot;:0,&quot;y&quot;:0,&quot;kind&quot;:0},{&quot;x&quot;:1,&quot;y&quot;:0,&quot;kind&quot;:1},{&quot;x&quot;:2,&quot;y&quot;:0,&quot;kind&quot;:2},{&quot;x&quot;:3,&quot;y&quot;:0,&quot;kind&quot;:0},{&quot;x&quot;:4,&quot;y&quot;:0,&quot;kind&quot;:1},{&quot;x&quot;:5,&quot;y&quot;:0,&quot;kind&quot;:2},{&quot;x&quot;:6,&quot;y&quot;:0,&quot;kind&quot;:0},{&quot;x&quot;:0,&quot;y&quot;:1,&quot;kind&quot;:2},{&quot;x&quot;:1,&quot;y&quot;:1,&quot;kind&quot;:0},{&quot;x&quot;:2,&quot;y&quot;:1,&quot;kind&quot;:1},{&quot;x&quot;:3,&quot;y&quot;:1,&quot;kind&quot;:2},{&quot;x&quot;:4,&quot;y&quot;:1,&quot;kind&quot;:0},{&quot;x&quot;:5,&quot;y&quot;:1,&quot;kind&quot;:1},{&quot;x&quot;:6,&quot;y&quot;:1,&quot;kind&quot;:2},{&quot;x&quot;:0,&quot;y&quot;:2,&quot;kind&quot;:1},{&quot;x&quot;:1,&quot;y&quot;:2,&quot;kind&quot;:2},{&quot;x&quot;:2,&quot;y&quot;:2,&quot;kind&quot;:0},{&quot;x&quot;:3,&quot;y&quot;:2,&quot;kind&quot;:1},{&quot;x&quot;:4,&quot;y&quot;:2,&quot;kind&quot;:2},{&quot;x&quot;:5,&quot;y&quot;:2,&quot;kind&quot;:0},{&quot;x&quot;:6,&quot;y&quot;:2,&quot;kind&quot;:1},{&quot;x&quot;:0,&quot;y&quot;:3,&quot;kind&quot;:0},{&quot;x&quot;:1,&quot;y&quot;:3,&quot;kind&quot;:1},{&quot;x&quot;:2,&quot;y&quot;:3,&quot;kind&quot;:2},{&quot;x&quot;:3,&quot;y&quot;:3,&quot;kind&quot;:0},{&quot;x&quot;:4,&quot;y&quot;:3,&quot;kind&quot;:1},{&quot;x&quot;:5,&quot;y&quot;:3,&quot;kind&quot;:2},{&quot;x&quot;:6,&quot;y&quot;:3,&quot;kind&quot;:0},{&quot;x&quot;:0,&quot;y&quot;:4,&quot;kind&quot;:2},{&quot;x&quot;:1,&quot;y&quot;:4,&quot;kind&quot;:0},{&quot;x&quot;:2,&quot;y&quot;:4,&quot;kind&quot;:1},{&quot;x&quot;:3,&quot;y&quot;:4,&quot;kind&quot;:2},{&quot;x&quot;:4,&quot;y&quot;:4,&quot;kind&quot;:0},{&quot;x&quot;:5,&quot;y&quot;:4,&quot;kind&quot;:1},{&quot;x&quot;:6,&quot;y&quot;:4,&quot;kind&quot;:2},{&quot;x&quot;:0,&quot;y&quot;:5,&quot;kind&quot;:1},{&quot;x&quot;:1,&quot;y&quot;:5,&quot;kind&quot;:2},{&quot;x&quot;:2,&quot;y&quot;:5,&quot;kind&quot;:0},{&quot;x&quot;:3,&quot;y&quot;:5,&quot;kind&quot;:1},{&quot;x&quot;:4,&quot;y&quot;:5,&quot;kind&quot;:2},{&quot;x&quot;:5,&quot;y&quot;:5,&quot;kind&quot;:0},{&quot;x&quot;:6,&quot;y&quot;:5,&quot;kind&quot;:1}]}\"></md-dot-light-rake>",
+    "description": "用斜纹遮住联系方式。需要核对时展开全文并复制，切换窗口或按 Esc 立即收起。",
+    "hint": "点击显示后可复制。仅遮挡画面，使用示例数据。",
+    "react": "<PrivacyVeil label={\"收件人电话\"} text={phone} onChange={handleChange} />",
+    "element": "<md-privacy-veil data-props=\"{&quot;label&quot;:&quot;收件人电话&quot;,&quot;text&quot;:&quot;138 0000 0000&quot;}\"></md-privacy-veil>",
     "batch": "dot-ten",
     "tags": [
-      "材质",
-      "局部光照",
-      "虚拟浮雕"
+      "字段显隐",
+      "遮罩",
+      "复制"
     ],
     "promotedFrom": "dot-light-rake",
-    "track": "original"
+    "track": "core",
+    "replaces": "Light Rake"
   },
   {
     "slug": "dot-orbit-order",
     "collection": "dot",
     "category": "physics",
-    "title": "Orbit Order",
+    "title": "Priority List",
     "date": "2026-12-22",
-    "description": "轨道上的队列可直接环形重排。拖动一个节点，其他节点保持顺序并为候选位置让位，松手完成重排。",
-    "hint": "拖动轨道上的任意点跨越槽位；键盘选择节点后用左右键移动。",
-    "react": "<OrbitOrder items={[{\"id\": \"A\", \"label\": \"A\"}, {\"id\": \"B\", \"label\": \"B\"}, {\"id\": \"C\", \"label\": \"C\"}, {\"id\": \"D\", \"label\": \"D\"}, {\"id\": \"E\", \"label\": \"E\"}, {\"id\": \"F\", \"label\": \"F\"}]} onChange={handleChange} />",
-    "element": "<md-dot-orbit-order data-props=\"{&quot;items&quot;:[{&quot;id&quot;:&quot;A&quot;,&quot;label&quot;:&quot;A&quot;},{&quot;id&quot;:&quot;B&quot;,&quot;label&quot;:&quot;B&quot;},{&quot;id&quot;:&quot;C&quot;,&quot;label&quot;:&quot;C&quot;},{&quot;id&quot;:&quot;D&quot;,&quot;label&quot;:&quot;D&quot;},{&quot;id&quot;:&quot;E&quot;,&quot;label&quot;:&quot;E&quot;},{&quot;id&quot;:&quot;F&quot;,&quot;label&quot;:&quot;F&quot;}]}\"></md-dot-orbit-order>",
+    "description": "调整任务的处理顺序。拖动时相邻行让位并预览新序号，松手才提交整份排序。",
+    "hint": "拖动左侧手柄，或用右侧箭头逐行调整。拖动时按 Esc 取消。",
+    "react": "<PriorityList label={\"今日处理顺序\"} items={items} onChange={handleChange} />",
+    "element": "<md-priority-list data-props=\"{&quot;label&quot;:&quot;今日处理顺序&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;cart&quot;,&quot;label&quot;:&quot;修复结算页报错&quot;,&quot;detail&quot;:&quot;商城 · 线上问题&quot;},{&quot;id&quot;:&quot;copy&quot;,&quot;label&quot;:&quot;核对上架文案&quot;,&quot;detail&quot;:&quot;内容 · 12 款商品&quot;},{&quot;id&quot;:&quot;pic&quot;,&quot;label&quot;:&quot;替换首页头图&quot;,&quot;detail&quot;:&quot;设计 · 移动端&quot;},{&quot;id&quot;:&quot;report&quot;,&quot;label&quot;:&quot;整理周报&quot;,&quot;detail&quot;:&quot;运营 · 本周数据&quot;}]}\"></md-priority-list>",
     "batch": "dot-ten",
     "tags": [
-      "轨道",
-      "排序",
-      "拖动"
+      "拖动排序",
+      "任务队列",
+      "键盘"
     ],
     "promotedFrom": "dot-orbit-order",
-    "track": "original"
+    "track": "core",
+    "replaces": "Orbit Order"
   },
   {
     "slug": "dot-depth-chronicle",
     "collection": "dot",
     "category": "scroll",
-    "title": "Milestone Rail",
+    "title": "Section Reader",
     "date": "2026-12-22",
-    "description": "滚动与跳转业务里程碑；时间和步骤来自宿主真实数据。",
-    "hint": "横向滚动，或点击章节编号，用方向键切换业务步骤。",
-    "react": "<DepthChronicle label={\"Project timeline\"} unit={\"days\"} items={[{\"id\": \"0\", \"title\": \"Define\", \"description\": \"Align scope and acceptance criteria.\", \"metric\": 0, \"symbol\": \"01\"}, {\"id\": \"1\", \"title\": \"Design\", \"description\": \"Review the first interactive prototype.\", \"metric\": 3, \"symbol\": \"02\"}, {\"id\": \"2\", \"title\": \"Build\", \"description\": \"Implement and verify the chosen flow.\", \"metric\": 10, \"symbol\": \"03\"}, {\"id\": \"3\", \"title\": \"Release\", \"description\": \"Ship the approved version.\", \"metric\": 14, \"symbol\": \"04\"}]} onChange={handleChange} />",
-    "element": "<md-dot-depth-chronicle data-props=\"{&quot;label&quot;:&quot;Project timeline&quot;,&quot;unit&quot;:&quot;days&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;0&quot;,&quot;title&quot;:&quot;Define&quot;,&quot;description&quot;:&quot;Align scope and acceptance criteria.&quot;,&quot;metric&quot;:0,&quot;symbol&quot;:&quot;01&quot;},{&quot;id&quot;:&quot;1&quot;,&quot;title&quot;:&quot;Design&quot;,&quot;description&quot;:&quot;Review the first interactive prototype.&quot;,&quot;metric&quot;:3,&quot;symbol&quot;:&quot;02&quot;},{&quot;id&quot;:&quot;2&quot;,&quot;title&quot;:&quot;Build&quot;,&quot;description&quot;:&quot;Implement and verify the chosen flow.&quot;,&quot;metric&quot;:10,&quot;symbol&quot;:&quot;03&quot;},{&quot;id&quot;:&quot;3&quot;,&quot;title&quot;:&quot;Release&quot;,&quot;description&quot;:&quot;Ship the approved version.&quot;,&quot;metric&quot;:14,&quot;symbol&quot;:&quot;04&quot;}]}\"></md-dot-depth-chronicle>",
+    "description": "长说明放在有限高度内，滚动时同步章节与阅读进度。直接点章节跳读，无需来回翻找。",
+    "hint": "点章节标题或在正文内滚动。点击右上角百分比回到开头。",
+    "react": "<SectionReader label={\"展览参观指南\"} items={items} onChange={handleChange} />",
+    "element": "<md-section-reader data-props=\"{&quot;label&quot;:&quot;展览参观指南&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;time&quot;,&quot;title&quot;:&quot;开放时间&quot;,&quot;text&quot;:&quot;周二至周日 10:00–18:00 开放，17:30 停止入场。周一闭馆布展。\\n周五夜场延长至 21:00，最后入场时间为 20:30。夜场与日场使用同一张门票。&quot;},{&quot;id&quot;:&quot;entry&quot;,&quot;title&quot;:&quot;入馆方式&quot;,&quot;text&quot;:&quot;请从东门进入，在一层服务台出示预约二维码。多人同行可使用同一订单依次核验。\\n有大件行李的观众，请先到入口右侧的寄存处办理寄存。无障碍电梯位于服务台旁。&quot;},{&quot;id&quot;:&quot;tour&quot;,&quot;title&quot;:&quot;导览服务&quot;,&quot;text&quot;:&quot;每日 11:00 和 15:00 各有一场中文导览，约 45 分钟。请提前十分钟在中庭集合。\\n自助语音导览可在各展厅入口扫码收听，请自备耳机。&quot;}]}\"></md-section-reader>",
     "batch": "dot-ten",
     "tags": [
-      "水平滚动",
-      "叙事"
+      "长文",
+      "章节跳转",
+      "阅读进度"
     ],
     "promotedFrom": "dot-depth-chronicle",
-    "track": "core"
+    "track": "core",
+    "replaces": "Milestone Rail"
   },
   {
     "slug": "dot-trace-receipt",
@@ -260,19 +267,21 @@
     "slug": "dot-range-echo",
     "collection": "dot",
     "category": "data",
-    "title": "Range Echo",
+    "title": "Space Planner",
     "date": "2026-12-22",
-    "description": "拖动当前数据窗口时，上一等长时间段以镜像式对照标记跟随移动，平均值及变化百分比实时重算。",
-    "hint": "拖动图表选区左／右边缘改变窗口，抓住中央平移；键盘方向键调节。",
-    "react": "<RangeEcho values={[24, 37, 29, 56, 44, 66, 48, 60, 65, 54, 73, 68, 83, 69, 91, 76]} defaultValue={[10, 14]} onChange={handleChange} />",
-    "element": "<md-dot-range-echo data-props=\"{&quot;values&quot;:[24,37,29,56,44,66,48,60,65,54,73,68,83,69,91,76],&quot;defaultValue&quot;:[10,14]}\"></md-dot-range-echo>",
+    "description": "勾选可清理项，色条原位露出斜纹，同时显示预计释放量和剩余空间。保留项始终计入用量。",
+    "hint": "勾选或取消任意类别，点击重置还原预估。不会删除数据。",
+    "react": "<SpacePlanner label={\"云盘空间\"} capacity={100} unit={\"GB\"} items={items} onChange={handleChange} />",
+    "element": "<md-space-planner data-props=\"{&quot;label&quot;:&quot;云盘空间&quot;,&quot;capacity&quot;:100,&quot;unit&quot;:&quot;GB&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;docs&quot;,&quot;label&quot;:&quot;工作文档&quot;,&quot;size&quot;:34,&quot;locked&quot;:true},{&quot;id&quot;:&quot;video&quot;,&quot;label&quot;:&quot;录屏备份&quot;,&quot;size&quot;:26.5},{&quot;id&quot;:&quot;copy&quot;,&quot;label&quot;:&quot;重复文件&quot;,&quot;size&quot;:16},{&quot;id&quot;:&quot;bin&quot;,&quot;label&quot;:&quot;回收站&quot;,&quot;size&quot;:9.5}]}\"></md-space-planner>",
     "batch": "dot-ten",
     "tags": [
-      "数据对照",
-      "时间窗口"
+      "空间用量",
+      "清理预估",
+      "容量"
     ],
     "promotedFrom": "dot-range-echo",
-    "track": "original"
+    "track": "original",
+    "replaces": "Range Echo"
   },
   {
     "slug": "muse-split-bar",

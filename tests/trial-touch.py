@@ -21,11 +21,9 @@ with sync_playwright() as p:
   print('PASS actual touch',url)
  for url in ['trials/dot-check-2/','trials/dot-check-2/demo.html']:
   page.goto(base+url,wait_until='networkidle')
-  w=page.locator('.md-frame');art=w.locator('.md-frame-art');art.scroll_into_view_if_needed()
-  box=art.bounding_box();drag(box['x']+box['width']*.45,box['y']+box['height']*.4,box['width']*.3,box['height']*.15)
-  assert float(w.evaluate("e=>e.style.getPropertyValue('--focus-x')").rstrip('%'))>65
-  page.locator('.md-frame-opt').nth(2).tap()
-  page.wait_for_function("document.querySelector('.md-frame').dataset.ratio === '4:5'",timeout=3000)
-  assert w.get_attribute('data-peek')==''
+  w=page.locator('.md-slots')
+  w.locator('.ts-days button').last.tap()
+  w.locator('input:enabled').last.tap()
+  assert w.locator('input:checked').input_value()=='c5'
   print('PASS actual touch',url)
  b.close()

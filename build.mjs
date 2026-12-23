@@ -29,7 +29,12 @@ const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-chec
  "dot-depth-chronicle":["dot","dot-depth-chronicle"],
  "dot-trace-receipt":["dot","dot-trace-receipt"],
  "dot-range-echo":["dot","dot-range-echo"],"muse-split-bar":["muse","muse-split-bar"],"muse-bead-count":["muse","muse-bead-count"],"muse-seat-ribbon":["muse","muse-seat-ribbon"]}
-const sourcePath=c=>c.batch==="dot-ten"?"trials/dot-ten/"+c.slug.slice(4):c.trial?"trials/"+c.slug:c.promotedFrom?"trials/"+c.promotedFrom:"components/"+c.category+"/"+c.slug
+function sourcePath(c){
+  // Replacements keep the published slug and promotion history, with new source under components/.
+  if(c.replaces || (!c.trial && !c.promotedFrom))return "components/"+c.category+"/"+c.slug
+  if(c.batch==="dot-ten")return "trials/dot-ten/"+c.slug.slice(4)
+  return "trials/"+(c.promotedFrom??c.slug)
+}
 const daily=catalog.filter(c=>!c.promotedFrom)
 if(catalog.some(c=>c.promotedFrom&&(c.date!=="2026-12-22"||promotions[c.slug]?.[0]!==c.collection||promotions[c.slug]?.[1]!==c.promotedFrom)))throw Error("Unapproved trial promotion")
 if(new Set(catalog.filter(c=>c.promotedFrom).map(c=>c.promotedFrom)).size!==catalog.filter(c=>c.promotedFrom).length||trials.some(t=>catalog.some(c=>c.promotedFrom===t.slug)))throw Error("Duplicate promoted trial")

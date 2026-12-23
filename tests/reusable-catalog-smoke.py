@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright,expect
 base=sys.argv[1].rstrip('/')+'/'
 data=[x for x in json.loads(Path('catalog.json').read_text()) if x['collection']=='dot']
 specs=[
-('crest','.md-crest','components/inputs/crest'),('tuck-card','.md-tuck','trials/dot-check'),('frame-shift','.md-frame','trials/dot-check-2'),('dot-paragraph-loom','.loom','trials/dot-ten/paragraph-loom'),('dot-sweep-select','.sweep','trials/dot-ten/sweep-select'),('dot-rail-atlas','.atlas','trials/dot-ten/rail-atlas'),('dot-peel-ticket','.peel','trials/dot-ten/peel-ticket'),('dot-proof-lens','.proof','trials/dot-ten/proof-lens'),('dot-light-rake','.rake','trials/dot-ten/light-rake'),('dot-orbit-order','.orbit','trials/dot-ten/orbit-order'),('dot-depth-chronicle','.depth','trials/dot-ten/depth-chronicle'),('dot-trace-receipt','.trace','trials/dot-ten/trace-receipt'),('dot-range-echo','.echo-range','trials/dot-ten/range-echo')]
+('crest','.md-crest','components/inputs/crest'),('tuck-card','.md-tuck','trials/dot-check'),('frame-shift','.md-slots','components/inputs/frame-shift'),('dot-paragraph-loom','.loom','trials/dot-ten/paragraph-loom'),('dot-sweep-select','.sweep','trials/dot-ten/sweep-select'),('dot-rail-atlas','.atlas','trials/dot-ten/rail-atlas'),('dot-peel-ticket','.peel','trials/dot-ten/peel-ticket'),('dot-proof-lens','.md-image-drop','components/media/dot-proof-lens'),('dot-light-rake','.md-veil','components/fx/dot-light-rake'),('dot-orbit-order','.md-priority','components/physics/dot-orbit-order'),('dot-depth-chronicle','.md-reader','components/scroll/dot-depth-chronicle'),('dot-trace-receipt','.trace','trials/dot-ten/trace-receipt'),('dot-range-echo','.md-planner','components/data/dot-range-echo')]
 shots=Path('/tmp/reuse-review');shots.mkdir(exist_ok=True)
 def examples(src):
  s=(Path(src)/'demo.tsx').read_text()
@@ -17,7 +17,9 @@ def central(page,w,slug,touch):
  elif slug=='tuck-card':
   initial=w.get_attribute('data-archived');click(w.get_by_role('button',name='Archive' if initial=='false' else 'Restore',exact=True));expect(w).to_have_attribute('data-archived','true' if initial=='false' else 'false')
  elif slug=='frame-shift':
-  click(w.locator('.md-frame-opt').last);expect(w).to_have_attribute('data-ratio','4:5');w.locator('.md-frame-art').press('ArrowRight')
+  click(w.locator('.ts-days button').last)
+  click(w.locator('input:enabled').last)
+  assert w.locator('input:checked').count()==1
  elif slug.endswith('paragraph-loom'):
   w.get_by_role('slider').press('Home');expect(w).to_have_attribute('data-cols','12')
   click(w.get_by_role('button',name='Justify'));expect(w).to_have_attribute('data-justify','true')
@@ -28,21 +30,28 @@ def central(page,w,slug,touch):
  elif slug.endswith('peel-ticket'):
   w.get_by_role('slider').press('End');expect(w).to_have_attribute('data-open','100');click(w.get_by_role('button',name='Fold'));expect(w).to_have_attribute('data-open','0')
  elif slug.endswith('proof-lens'):
-  before=int(w.get_attribute('data-x'));w.locator('.proof-stage').press('ArrowRight');assert int(w.get_attribute('data-x'))>=before
-  click(w.get_by_role('button',name='Large lens'));expect(w).to_have_attribute('data-size','large')
+  w.locator('input').set_input_files('brand/apple-touch-icon.png')
+  expect(w.locator('img')).to_be_visible()
+  click(w.get_by_role('button',name='移除图片'))
+  expect(w.locator('img')).to_have_count(0)
  elif slug.endswith('light-rake'):
-  stage=w.locator('.rake-sample');a=int(w.get_attribute('data-x'));stage.press('ArrowRight');assert int(w.get_attribute('data-x'))>=a
-  click(w.get_by_role('button',name='Raised'));expect(w).to_have_attribute('data-depth','raised');click(w.get_by_role('button',name='Recessed'));expect(w).to_have_attribute('data-depth','recessed')
+  click(w.locator('button').first);expect(w.locator('code')).to_be_visible()
+  w.locator('button').first.press('Escape');expect(w.locator('code')).to_have_count(0)
  elif slug.endswith('orbit-order'):
-  a=w.get_attribute('data-order');w.locator('.orbit-node').first.press('ArrowRight');assert w.get_attribute('data-order')!=a
+  first=w.locator('li').first
+  before=first.get_attribute('data-id')
+  click(first.locator('button').last)
+  assert w.locator('li').nth(1).get_attribute('data-id')==before
  elif slug.endswith('depth-chronicle'):
-  e=w.locator('.depth-tabs button').last;click(e);expect(w).to_have_attribute('data-chapter',str(w.locator('.depth-tabs button').count()-1))
+  e=w.locator('.sr-tabs button').last;click(e);expect(e).to_have_attribute('aria-current','true')
  elif slug.endswith('trace-receipt'):
   e=w.locator('.trace-name').first;click(e);expect(e).to_have_attribute('aria-expanded','true');assert w.locator('.trace-detail').is_visible()
   buttons=w.locator('.trace-action')
   if buttons.count():click(buttons.first)
  elif slug.endswith('range-echo'):
-  a=w.get_attribute('data-range');w.get_by_role('button',name='Range end').press('ArrowLeft');assert w.get_attribute('data-range')!=a
+  click(w.locator('input:enabled').first)
+  expect(w.get_by_role('status')).to_contain_text('预计释放')
+  click(w.get_by_role('button'));expect(w.locator('input:checked')).to_have_count(0)
 def fit(page,w,width):
  assert w.bounding_box()['width']<=width+1
  assert page.evaluate('document.documentElement.scrollWidth')<=width+1
