@@ -4,8 +4,8 @@
     "title": "Ink Register",
     "category": "type",
     "track": "original",
-    "description": "双层油墨错版，让标题像套色印刷尚未完全对齐。字仍由真实排版决定，调整错位即可改变印刷感。",
-    "hint": "拖动错版距离，换文字或回到精确套印。",
+    "description": "两块套印版分离时，半色调橘红墨点与深蓝墨迹错开，角部套准标记和标题同步移动。",
+    "hint": "调整错位距离，观察墨网和套准十字如何从重合变成偏版。",
     "collection": "dot",
     "date": "2026-12-23",
     "react": "<InkRegister {...{\"text\": \"印刷与空间\\n一张海报的标题\", \"offset\": 5, \"align\": \"center\"}} />",
@@ -70,8 +70,8 @@
     "title": "Latch Switch",
     "category": "inputs",
     "track": "original",
-    "description": "模拟小型金属拨片的支点和落槽，开关状态由拨片真实位置决定。",
-    "hint": "点击或空格切换；支持禁用和宿主受控值。",
+    "description": "带轴销、双侧定位槽与拉丝金属拨臂的小型机械开关，拨臂始终绕同一支点落入另一侧槽。",
+    "hint": "点击金属拨片或按空格切换，观察固定轴销与另一侧落槽。",
     "collection": "dot",
     "date": "2026-12-23",
     "react": "<LatchSwitch {...{\"label\": \"加入作品收藏\", \"onLabel\": \"已收藏\", \"offLabel\": \"未收藏\", \"defaultValue\": true}} />",
@@ -225,18 +225,19 @@
   },
   {
     "slug": "vector-pad",
-    "title": "Vector Pad",
+    "title": "Pleat Split",
     "category": "physics",
     "track": "original",
-    "description": "在网格上直接改变两个独立方向的量，细线连接原点与当前坐标；也可单轴微调。",
-    "hint": "拖动网格定位；下面两条原生滑杆可键盘精调，Reset 归零。",
+    "description": "像手风琴的折纸分隔条，把两块独立内容的宽度直接绑在拖动位置上。两侧真实布局一起变化，而不是在图片上盖一条线。",
+    "hint": "拖动中间的折褶把手调整两栏宽度；方向键微调，1 : 1 恢复等宽。",
     "collection": "dot",
     "date": "2026-12-23",
-    "react": "<VectorPad {...{\"label\": \"音场平衡\", \"xLabel\": \"左右\", \"yLabel\": \"前后\", \"defaultValue\": {\"x\": -60, \"y\": 25}}} />",
-    "element": "<md-vector-pad data-props='{&quot;label&quot;:&quot;Light direction&quot;,&quot;xLabel&quot;:&quot;Horizontal&quot;,&quot;yLabel&quot;:&quot;Vertical&quot;,&quot;defaultValue&quot;:{&quot;x&quot;:45,&quot;y&quot;:30}}'></md-vector-pad>",
+    "react": "<PleatSplit {...{\"left\": {\"title\": \"编辑区\", \"text\": \"独立内容面板，可随拖动调整宽度。\"}, \"right\": {\"title\": \"检查器\", \"text\": \"参数面板随宽度变化，内容保留。\"}, \"defaultValue\": 64}} />",
+    "element": "<md-pleat-split data-props='{&quot;left&quot;:{&quot;title&quot;:&quot;Harbor&quot;,&quot;src&quot;:&quot;https://kanice888-max.github.io/motion-daily/assets/photos/harbor.webp&quot;,&quot;alt&quot;:&quot;Red boat in a blue harbor&quot;},&quot;right&quot;:{&quot;title&quot;:&quot;Low tide&quot;,&quot;text&quot;:&quot;A weathered red boat drifts alongside the quay. The morning light fractures into copper across the water.&quot;},&quot;defaultValue&quot;:44}'></md-pleat-split>",
     "tags": [
-      "Vector Pad",
-      "physics"
+      "Pleat Split",
+      "physics",
+      "resizable panes"
     ]
   },
   {
@@ -405,9 +406,21 @@
             "oxide": "铜红"
           },
           "swatches": {
-            "midnight": ["#102b30", "#8cbdb0", "#eaff93"],
-            "paper": ["#ede6d4", "#625f43", "#b44f29"],
-            "oxide": ["#3a1c1e", "#d58e75", "#ffcb87"]
+            "midnight": [
+              "#102b30",
+              "#8cbdb0",
+              "#eaff93"
+            ],
+            "paper": [
+              "#ede6d4",
+              "#625f43",
+              "#b44f29"
+            ],
+            "oxide": [
+              "#3a1c1e",
+              "#d58e75",
+              "#ffcb87"
+            ]
           },
           "default": "midnight"
         },

@@ -30,3 +30,7 @@ import {LatchSwitch} from './LatchSwitch'
 - 8 组该作品页面/宿主实测通过，无浏览器错误。复测命令：npm run build 后运行 `ONLY=latch-switch CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py`；另存测试截图，未提交中间图。未实测真实手机、Safari / Firefox 及所有异常业务数据；不宣称正式入库完成。
 
 本次为额外隔离试验，不改变正式作品、名额、公共模板和定时任务。
+
+## 视觉改版 · 2026-12-23
+
+基准 44052b0；旧版胶囊杆沿轨道平移，支点不能成立。改版用 SVG 完整构造双固定槽、拉丝金属壳、独立轴销与拨臂，旋转中心固定，状态灯与公开状态同步。独立审稿员在 1440/390px React/HTML 中核对 OFF/ON、落槽、轴心和窄屏，结论 **PASS**。8 组回归及多实例、快速反向、受控回调、禁用状态通过。

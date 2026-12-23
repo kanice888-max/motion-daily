@@ -165,25 +165,29 @@
     "slug": "vector-pad",
     "title": "Vector Pad",
     "a": {
-      "label": "Light direction",
-      "xLabel": "Horizontal",
-      "yLabel": "Vertical",
-      "defaultValue": {
-        "x": 45,
-        "y": 30
-      }
+      "left": {
+        "title": "Harbor",
+        "src": "/assets/photos/harbor.webp"
+      },
+      "right": {
+        "title": "Low tide",
+        "text": "A weathered red boat drifts alongside the quay. The morning light fractures into copper across the water."
+      },
+      "defaultValue": 44
     },
     "b": {
-      "label": "音场平衡",
-      "xLabel": "左右",
-      "yLabel": "前后",
-      "defaultValue": {
-        "x": -60,
-        "y": 25
-      }
+      "left": {
+        "title": "编辑区",
+        "text": "可拖动调整宽度。"
+      },
+      "right": {
+        "title": "检查器",
+        "text": "与内容宽度联动。"
+      },
+      "defaultValue": 64
     },
     "layouts": "灯光调节器 / 音场校准",
-    "event": "vector-change"
+    "event": "pleat-change"
   },
   {
     "slug": "scroll-shutter",
