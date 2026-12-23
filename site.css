@@ -130,8 +130,8 @@ body{margin:0;background:var(--site-bg);color:var(--site-ink);font:16px/1.65 Ari
 .finder form{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 #find-results a{color:inherit;text-decoration:none}
 #find-results a:hover{color:var(--site-accent)}
-#demo[data-preview="line-reveal"]{container-type:inline-size;text-align:center;color:var(--site-accent)}
-#demo[data-preview="line-reveal"] .md-line-reveal{font:italic 500 clamp(32px,14cqi,90px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+#demo[data-preview="line-reveal"],#work-line-reveal .gallery-demo{container-type:inline-size;text-align:center;color:var(--site-accent)}
+#demo[data-preview="line-reveal"] .md-line-reveal,#work-line-reveal .gallery-demo .md-line-reveal{font:italic 500 clamp(32px,14cqi,90px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
 .finder-row,#find-results>div:not([hidden]){display:flex;align-items:center;gap:4px}
 .finder-row{border:1px solid var(--site-line);border-radius:8px}
 .finder input,.finder button{font:inherit;color:inherit;background:none;border:0;padding:9px}
@@ -145,7 +145,7 @@ body{margin:0;background:var(--site-bg);color:var(--site-ink);font:16px/1.65 Ari
 /* Inline controls use the existing preview and the site's section dividers. */
 #demo[data-preview]{max-width:100%;margin-inline:auto}
 #demo[data-preview="line-reveal"]{max-height:clamp(230px,42vh,420px);overflow:auto;align-items:safe center}
-#demo[data-preview="line-reveal"] .md-line-reveal{padding-inline:4%}
+#demo[data-preview="line-reveal"] .md-line-reveal,#work-line-reveal .gallery-demo .md-line-reveal{padding-inline:4%}
 .preview-tools,#lab-replay,#preview-width{display:inline-flex;align-items:center;justify-content:center}
 .preview-tools{gap:12px;font:500 13px/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif;flex-wrap:wrap}
 #lab-replay{gap:5px;padding:8px 4px;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
