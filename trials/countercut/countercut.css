@@ -1,0 +1,14 @@
+.md-countercut{display:inline-block;height:1.1em;overflow:hidden;vertical-align:-.20em;position:relative;font:inherit;color:var(--md-fg,currentColor);font-variant-numeric:tabular-nums;line-height:1.12}
+.md-countercut .cc-display{display:inline-flex;height:1.1em;align-items:center;white-space:nowrap;vertical-align:top;line-height:1.1}
+.md-countercut .cc-digit{display:inline-block;position:relative;width:1ch;height:1.1em;overflow:hidden;vertical-align:baseline;flex:none;isolation:isolate}
+.md-countercut .cc-facet{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.md-countercut .cc-upper{clip-path:polygon(0 0,100% 0,100% 29%,0 42%)}
+.md-countercut .cc-middle{clip-path:polygon(0 41%,100% 28%,100% 62%,0 75%)}
+.md-countercut .cc-lower{clip-path:polygon(0 74%,100% 61%,100% 100%,0 100%)}
+.md-countercut .cc-track{display:block;position:absolute;inset-inline:0;top:0;height:33em}
+.md-countercut .cc-glyph{display:flex;width:100%;height:1.1em;align-items:center;justify-content:center;font:inherit;line-height:1.1;letter-spacing:normal}
+.md-countercut .cc-digit[data-moving=true] .cc-middle{color:var(--md-accent,#ef552f)}
+.md-countercut .cc-literal{display:flex;align-items:center;height:1.1em;line-height:1.1;flex:none}
+.md-countercut .cc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.md-countercut .cc-digit[data-moving=true] .cc-track{will-change:transform}
