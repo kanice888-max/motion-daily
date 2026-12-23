@@ -818,5 +818,70 @@
         }
       }
     }
+  },
+  {
+    "slug": "muse-step-rail",
+    "collection": "muse",
+    "category": "layout",
+    "title": "Step Rail",
+    "date": "2026-12-23",
+    "track": "core",
+    "description": "结账与开通向导的步骤条：连接线填充到当前步，完成节点画勾，当前步才展开说明，可点已完成步骤返回。",
+    "hint": "点下一步推进，或点已完成的圆点返回；方向键也可回退。",
+    "tags": [
+      "步骤条",
+      "结账",
+      "向导",
+      "进度",
+      "表单"
+    ],
+    "react": "<StepRail steps={steps} value={step} onChange={setStep} />",
+    "element": "<md-muse-step-rail></md-muse-step-rail>",
+    "playground": {
+      "component": "StepRail",
+      "tag": "md-muse-step-rail",
+      "files": [
+        "StepRail.tsx",
+        "step-rail.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "value",
+          "type": "range",
+          "label": "当前步骤",
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "unit": "步",
+          "default": 1
+        },
+        {
+          "key": "orientation",
+          "type": "select",
+          "label": "方向",
+          "options": {
+            "horizontal": "横向",
+            "vertical": "纵向"
+          },
+          "default": "horizontal"
+        }
+      ],
+      "presets": {
+        "第一步": {
+          "value": 0,
+          "orientation": "horizontal"
+        },
+        "最后一步": {
+          "value": 3,
+          "orientation": "horizontal"
+        },
+        "纵向侧栏": {
+          "value": 2,
+          "orientation": "vertical"
+        }
+      }
+    }
   }
 ]
