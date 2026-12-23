@@ -1,5 +1,70 @@
 [
   {
+    "slug": "countercut",
+    "title": "Countercut",
+    "category": "type",
+    "track": "original",
+    "description": "数值变化时，每个数字的三段斜切字面像不同速度的连续字带，沿真实数值方向滚动，落稳后重新拼成完整字形。",
+    "hint": "调整数值或选择预设，观察变化字位的三段字面如何错位并合拢。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<Countercut value={amount} precision={0} duration={420} />",
+    "element": "<md-countercut style=\"font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:clamp(40px,14vw,112px);letter-spacing:-.045em;text-align:center;width:100%;max-width:100%;padding:18px 0\" data-props='{&quot;value&quot;:2486,&quot;duration&quot;:420}'></md-countercut>",
+    "tags": [
+      "number",
+      "text",
+      "motion"
+    ],
+    "playground": {
+      "component": "Countercut",
+      "tag": "md-countercut",
+      "files": [
+        "Countercut.tsx",
+        "countercut.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM · 无外部动效依赖",
+      "fields": [
+        {
+          "key": "value",
+          "type": "range",
+          "label": "数值",
+          "min": 0,
+          "max": 9999,
+          "step": 1,
+          "unit": "",
+          "default": 2486
+        },
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "过渡时长",
+          "min": 140,
+          "max": 1200,
+          "step": 20,
+          "unit": "ms",
+          "default": 420
+        }
+      ],
+      "presets": {
+        "跨位上升": {
+          "value": 3000
+        },
+        "快速下降": {
+          "value": 982,
+          "duration": 300
+        },
+        "归零": {
+          "value": 0
+        },
+        "慢速变化": {
+          "value": 8765,
+          "duration": 840
+        }
+      }
+    }
+  },
+  {
     "slug": "ink-register",
     "title": "Ink Register",
     "category": "type",
