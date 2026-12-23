@@ -17,6 +17,8 @@
 
 **Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 组件与演示内不堆次要标签和说明文字，靠布局层级、位置关系和状态本身传达用途与结果；计数、状态复述、操作教程式的提示句能删则删，状态变化优先用控件自身的形变、位置和颜色反馈。保留理解操作必需的最小主提示（如字段名、输入占位）与无障碍名称、aria-live 播报——它们不算次要标签，但默认不额外占一行可见文字。
 
+**双语作品名：** 按 AGENTS.md 的共用规则，每件正式或试作必须同时写入 `titleZh`（中文主标题）和 `title`（英文副标题）；沿用共享展示模板，链接、slug、组件代码名仍用稳定英文标识。
+
 ## 3. 代码和目录
 
 技术栈：React + TypeScript，Node.js 24，esbuild。优先使用现有依赖、CSS/SVG/Canvas 与浏览器原生能力；避免没有必要的大型库、在线素材、外部运行时。
@@ -40,6 +42,7 @@
   "collection": "muse",
   "category": "physics",
   "title": "Your Original Name",
+  "titleZh": "原创中文名",
   "date": "YYYY-MM-DD",
   "description": "一句话说明交互及独创之处",
   "hint": "如何操作",
