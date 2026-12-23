@@ -3,7 +3,7 @@ from pathlib import Path
 import os,sys,json
 from playwright.sync_api import sync_playwright
 base=sys.argv[1].rstrip('/')+'/'
-items=[('tuck-card','md-tuck-card','.md-tuck'),('frame-shift','md-frame-shift','.md-frame'),('dot-paragraph-loom','md-dot-paragraph-loom','.loom'),('dot-sweep-select','md-dot-sweep-select','.sweep')]
+items=[('tuck-card','md-tuck-card','.md-tuck'),('frame-shift','md-time-slots','.md-slots'),('dot-paragraph-loom','md-dot-paragraph-loom','.loom'),('dot-sweep-select','md-dot-sweep-select','.sweep')]
 catalog={x['slug']:x['element'] for x in json.loads(Path('catalog.json').read_text())}
 dest=Path('dist/design-container-test.html')
 html='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px Arial;background:#f6f6f3;margin:12px}main{width:100%}.host{max-width:100%;margin:30px auto}h1{color:purple}</style><h1>Host text</h1><main>'+''.join(f'<link rel="stylesheet" href="{slug}/embed.css"><script defer src="{slug}/embed.js"></script><section class="host">{catalog[slug]}</section>' for slug,tag,sel in items)+'</main>'
@@ -32,7 +32,8 @@ try:
   # Verify each widget still responds after repeated resize and while narrow.
   page.locator('.md-tuck-pocket-front').click();assert page.locator('.md-tuck').get_attribute('data-archived')=='true'
   page.locator('.md-tuck-pocket-front').click();assert page.locator('.md-tuck').get_attribute('data-archived')=='false'
-  page.locator('.md-frame-opt').nth(2).click();assert page.locator('.md-frame').get_attribute('data-ratio')=='4:5'
+  page.locator('.md-slots input:enabled').last.click()
+  assert page.locator('.md-slots input:checked').input_value()=='a5'
   page.locator('.loom').get_by_role('slider').press('Home');assert page.locator('.loom').get_attribute('data-cols')=='12'
   page.locator('.sweep').get_by_role('button',name='Motion').press('Space');assert page.locator('.sweep').get_attribute('data-selected')=='4'
   assert not errors, errors

@@ -1,0 +1,50 @@
+/* Every embed ships this sheet. Later embeds must not override earlier palettes. */
+:where(.md-control) {
+  --paper: var(--md-surface, #fff);
+  --ink: var(--md-fg, #20232b);
+}
+.md-control {
+  --line: var(--md-border, color-mix(in srgb, var(--ink) 16%, var(--paper)));
+  --accent: var(--md-accent, var(--signature, #254edb));
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --wash: color-mix(in srgb, var(--accent) 8%, var(--paper));
+  --radius: var(--md-radius, 16px);
+  width: min(100%, 440px);
+  min-width: 0;
+  margin: auto;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+/* The gallery shell keeps the demo canvas light even on dark pages. */
+.md-control + button[data-example] { color:var(--site-ink,inherit) !important }
+.md-control, .md-control * { box-sizing: border-box }
+.md-control :where(button,input,select) { font: inherit; color: inherit; min-width: 0 }
+.md-control :where(button) {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  touch-action: manipulation; min-height: 40px; overflow-wrap: anywhere;
+  transition: background .16s, color .16s, transform .16s;
+}
+.md-control button:disabled {cursor: default; opacity: .48}
+.md-control button:enabled:active {transform: scale(.96)}
+.md-control :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.md-control svg { flex-shrink: 0; display: block }
+.md-control .mc-title {font-size: 17px; line-height: 1.4; font-weight: 650; letter-spacing: -.02em}
+.md-control .mc-note {color: var(--muted); font-size: 13px}
+.md-control .mc-empty {padding: 24px; text-align: center; color: var(--muted)}
+.md-control .mc-icon {display:grid; place-items:center; width:40px; border-radius:calc(var(--radius)*.6)}
+.md-control .mc-icon:enabled:hover {background: var(--wash); color: var(--accent)}
+@media (prefers-reduced-motion: reduce) {
+  .md-control *, .md-control *::before, .md-control *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+  .md-control button:enabled:active {transform:none}
+}

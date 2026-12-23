@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 base=sys.argv[1].rstrip('/')+'/'
 manifest=json.loads(Path('trials/dot-ten/manifest.json').read_text())
 formal=[x for x in json.loads(Path('catalog.json').read_text()) if x['collection']=='dot']
-names=['loom','sweep','atlas','peel','proof','rake','orbit','depth','trace','range']
+names=['loom','sweep','atlas','peel','image-drop','privacy-veil','priority-list','section-reader','trace','space-planner']
 shots=Path('/tmp/dot-ten-shots');shots.mkdir(exist_ok=True)
 def center(loc):
  loc.scroll_into_view_if_needed();b=loc.bounding_box();return b['x']+b['width']/2,b['y']+b['height']/2
@@ -40,22 +40,26 @@ def perform(page,w,name,touch):
   sheet=w.locator('.peel-sheet');drag(page,sheet,(.5,.8),(.5,.27),touch);assert int(w.get_attribute('data-open'))>=68
   sheet.focus();page.keyboard.press('ArrowUp');assert int(w.get_attribute('data-open'))>=80
   sheet.focus();page.keyboard.press('End');assert w.get_attribute('data-open')=='100'
- elif name=='proof':
-  stage=w.locator('.proof-stage');drag(page,stage,(.65,.45),(.28,.7),touch);assert int(w.get_attribute('data-x')) in range(25,32)
-  click(w.get_by_role('button',name='Large lens'),touch);assert w.get_attribute('data-size')=='large'
-  stage.focus();page.keyboard.press('ArrowRight');assert int(w.get_attribute('data-x'))>=30
- elif name=='rake':
-  stage=w.locator('.rake-sample');drag(page,stage,(.25,.25),(.8,.7),touch);assert int(w.get_attribute('data-x')) in range(77,83)
-  stage.focus();page.keyboard.press('ArrowLeft');assert int(w.get_attribute('data-x')) in range(70,77)
- elif name=='orbit':
-  field=w.locator('.orbit-field');drag(page,field,(.50,.15),(.80,.68),touch)
-  assert w.get_attribute('data-order')!='ABCDEF' and w.get_attribute('data-order')[2]=='A',w.get_attribute('data-order')
-  w.locator('[data-node="A"]').focus();page.keyboard.press('ArrowRight');assert w.get_attribute('data-order')[3]=='A'
- elif name=='depth':
-  click(w.get_by_role('button',name='04 · Release'),touch)
-  page.wait_for_function("document.querySelector('.depth').dataset.chapter==='3'",timeout=4000)
-  w.locator('.depth-rail').focus();page.keyboard.press('ArrowLeft')
-  page.wait_for_function("document.querySelector('.depth').dataset.chapter==='2'",timeout=4000)
+ elif name=='image-drop':
+  w.locator('input').set_input_files('brand/apple-touch-icon.png')
+  w.locator('img').wait_for()
+  click(w.get_by_role('button',name='移除图片'),touch)
+  w.locator('img').wait_for(state='detached')
+ elif name=='privacy-veil':
+  click(w.locator('button').first,touch)
+  assert w.locator('code').inner_text()=='138 0000 0000'
+  w.locator('button').first.press('Escape')
+  assert w.locator('code').count()==0
+ elif name=='priority-list':
+  drag(page,w.locator('.pl-grip').first,(.5,.5),(.5,2.1),touch)
+  assert w.locator('li').nth(1).get_attribute('data-id')=='cart'
+  w.locator('li').nth(1).locator('button').first.press('ArrowUp')
+  assert w.locator('li').first.get_attribute('data-id')=='cart'
+ elif name=='section-reader':
+  click(w.locator('.sr-tabs button').last,touch)
+  page.wait_for_function("document.querySelector('.sr-body').scrollTop>0")
+  click(w.locator('.sr-head button'),touch)
+  assert w.locator('.sr-tabs button').first.get_attribute('aria-current')=='true'
  elif name=='trace':
   assert w.get_attribute('data-phase')=='error'
   assert w.locator('.trace-row[data-state=done]').count()==1
@@ -65,9 +69,11 @@ def perform(page,w,name,touch):
   # Host owns task state; the React demo accepts the request, standalone HTML emits it without forging progress.
   assert w.get_attribute('data-phase') in ('error','running')
   assert w.locator('.trace-row[data-state=done]').count()==1
- elif name=='range':
-  plot=w.locator('.range-plot');drag(page,plot,(.75,.55),(.87,.55),touch);assert w.get_attribute('data-range')=='12-16',w.get_attribute('data-range')
-  w.get_by_role('button',name='Range end').focus();page.keyboard.press('ArrowLeft');assert w.get_attribute('data-range')=='12-15'
+ elif name=='space-planner':
+  click(w.locator('input:enabled').first,touch)
+  assert '26.5 GB' in w.get_by_role('status').inner_text()
+  w.get_by_role('button').press('Enter')
+  assert w.locator('input:checked').count()==0
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'),args=['--no-sandbox'])
  for mobile in (False,True):

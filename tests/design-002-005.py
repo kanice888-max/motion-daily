@@ -50,23 +50,14 @@ def tuck(page,w,width,touch,suffix):
  click(w.get_by_role('button',name='Restore'),touch);assert w.get_attribute('data-archived')=='false'
  paper.focus();page.keyboard.press('ArrowDown');assert w.get_attribute('data-archived')=='true'
  page.keyboard.press('ArrowUp');assert w.get_attribute('data-archived')=='false'
-def frame(page,w,width,touch,suffix):
- art=w.locator('.md-frame-art');art.scroll_into_view_if_needed()
- if not touch:
-  w.locator('.md-frame-opt').nth(2).hover();assert w.get_attribute('data-peek')=='4:5' and w.get_attribute('data-ratio')=='16:9'
-  shot(w,'frame',width,'peek',suffix)
- def mid():
-  assert w.get_attribute('data-dragging')=='true';shot(w,'frame',width,'drag',suffix)
- drag(page,art,[(.52,.40),(.92,.45),(.84,.62)],touch,mid)
- x=w.evaluate("e=>e.style.getPropertyValue('--focus-x')")
- assert float(x.strip('%'))>80
- click(w.locator('.md-frame-opt').nth(2),touch);assert w.get_attribute('data-ratio')=='4:5'
- assert w.evaluate("e=>e.style.getPropertyValue('--focus-x')")==x
- page.wait_for_timeout(480);crop=w.locator('.md-frame-crop').bounding_box();a=art.bounding_box()
- assert abs(crop['width']/crop['height']-.8)<.015 and crop['x']>=a['x']-1 and crop['x']+crop['width']<=a['x']+a['width']+1
- shot(w,'frame',width,'portrait',suffix)
- click(w.get_by_role('button',name='Reset focus'),touch);assert w.evaluate("e=>e.style.getPropertyValue('--focus-x')")=='52%'
- art.focus();page.keyboard.press('ArrowLeft');assert w.evaluate("e=>e.style.getPropertyValue('--focus-x')")=='50%'
+def slots(page,w,width,touch,suffix):
+ click(w.locator('.ts-days button').last,touch)
+ assert w.locator('input:checked').count()==0
+ click(w.locator('input:enabled').first,touch)
+ assert w.locator('input:checked').input_value()=='c0'
+ w.locator('input:checked').press('ArrowRight')
+ assert w.locator('input:checked').input_value()=='c2'
+ shot(w,'slots',width,'selected',suffix)
 def loom(page,w,width,touch,suffix):
  plane=w.get_by_role('slider',name='Column width')
  def safe():
@@ -94,7 +85,7 @@ def sweep(page,w,width,touch,suffix):
  w.get_by_role('button',name='Motion').focus();page.keyboard.press('Space');assert w.get_attribute('data-selected')=='4'
  if not touch:
   a=locpoint(field,.16,.38);b=locpoint(field,.83,.38);page.mouse.move(*a);page.mouse.down();page.mouse.move(*b,steps=5);field.dispatch_event('pointercancel',{'pointerId':1,'pointerType':'mouse'});page.mouse.up();assert w.get_attribute('data-selected')=='4'
-items=[('tuck-card','.md-tuck','tuck',tuck),('frame-shift','.md-frame','frame',frame),('dot-paragraph-loom','.loom','loom',loom),('dot-sweep-select','.sweep','sweep',sweep)]
+items=[('tuck-card','.md-tuck','tuck',tuck),('frame-shift','.md-slots','slots',slots),('dot-paragraph-loom','.loom','loom',loom),('dot-sweep-select','.sweep','sweep',sweep)]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ['CHROMIUM_BIN'],args=['--no-sandbox'])
  for width,height in [(1440,900),(390,844),(320,800)]:

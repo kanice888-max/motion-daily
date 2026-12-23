@@ -9,9 +9,26 @@
 | 2026-12-23 | [Route Fork](https://kanice888-max.github.io/motion-daily/route-fork/) | 按钮与输入 | [源码与说明](components/inputs/route-fork/) · [HTML](https://kanice888-max.github.io/motion-daily/route-fork/demo.html) |
 | 2026-12-22 | [Crest Slider](https://kanice888-max.github.io/motion-daily/crest/) | 按钮与输入 | [源码与说明](components/inputs/crest/) · [HTML](https://kanice888-max.github.io/motion-daily/crest/demo.html) |
 | 2026-12-22 | [Tuck Card](https://kanice888-max.github.io/motion-daily/tuck-card/) | 卡片与内容展示 | [源码与说明](trials/dot-check/) · [HTML](https://kanice888-max.github.io/motion-daily/tuck-card/demo.html) |
-| 2026-12-22 | [Frame Shift](https://kanice888-max.github.io/motion-daily/frame-shift/) | 图片与媒体 | [源码与说明](trials/dot-check-2/) · [HTML](https://kanice888-max.github.io/motion-daily/frame-shift/demo.html) |
+| 2026-12-22 | [Time Slots](https://kanice888-max.github.io/motion-daily/frame-shift/) | 按钮与输入 | [源码与说明](components/inputs/frame-shift/) · [HTML](https://kanice888-max.github.io/motion-daily/frame-shift/demo.html) |
 | 2026-12-22 | [Tether Triage](https://kanice888-max.github.io/motion-daily/muse-tether-triage/) (Muse) | 手势与交互操作 | [源码与说明](components/physics/muse-tether-triage/) · [HTML](https://kanice888-max.github.io/motion-daily/muse-tether-triage/demo.html) |
 | 2026-12-22 | [Gear Dial](https://kanice888-max.github.io/motion-daily/muse-gear-dial/) (Muse) | 按钮与输入 | [源码与说明](trials/muse-gear-dial/) · [HTML](https://kanice888-max.github.io/motion-daily/muse-gear-dial/demo.html) |
+
+## Dot 组件替换
+
+六个位置沿用编号、原发布日期、网址及试验别名。正式入口改从 `components` 构建，`catalog.json` 的 `replaces` 记录原名。原始试验和当年的评审留在 `trials`。旧的 React 导出、自定义元素和事件与新版不兼容，接入时请按下表中的说明更新。仍需原功能的项目可固定使用旧版源码或已下载的嵌入包。
+
+| 编号 | 原组件 | 新组件与接入说明 | 操作结果 |
+| --- | --- | --- | --- |
+| 013 | Range Echo | [Space Planner](components/data/dot-range-echo/) | 预估释放空间，返回候选项 ID，不删除文件 |
+| 011 | Milestone Rail | [Section Reader](components/scroll/dot-depth-chronicle/) | 长文跳读，返回当前章节 ID |
+| 010 | Orbit Order | [Priority List](components/physics/dot-orbit-order/) | 拖动或按键重排，提交完整顺序 |
+| 009 | Light Rake | [Privacy Veil](components/fx/dot-light-rake/) | 遮挡和复制联系方式，失焦收起 |
+| 008 | Proof Lens | [Image Drop](components/media/dot-proof-lens/) | 校验、预览并返回本地图片文件 |
+| 003 | Frame Shift | [Time Slots](components/inputs/frame-shift/) | 跨日浏览并选择可预约时段 |
+
+构建后可运行 `node tests/dot-replacements.cjs`。测试环境需能加载 Playwright，Windows 默认使用 Edge，可用 `CHROMIUM_BIN` 指定浏览器。设置 `REVIEW_DIR` 后可保留过程截图。复制测试在浏览器中替换剪贴板接口，不读写系统剪贴板。
+
+选题对照了 [Animate UI](https://animate-ui.com/docs/primitives) 的选择和复制控件、[Motion-Primitives](https://motion-primitives.com/docs/in-view) 的可见性动效、[Magic UI](https://magicui.design/docs/components/file-tree) 的文件层级、[Cult UI](https://www.cult-ui.com/docs/components/sortable-list) 的列表排序、[React Bits](https://reactbits.dev/components/animated-list) 的列表动效和 [Fancy Components](https://www.fancycomponents.dev/docs/components/text/scroll-and-swap) 的滚动反馈。字段显隐的产品边界参考 [Vercel 的变量管理](https://vercel.com/docs/environment-variables/sensitive-environment-variables)。Privacy Veil 仅用于已获准查看的字段，不负责访问控制。
 
 ## 双作品库
 

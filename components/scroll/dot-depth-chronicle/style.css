@@ -1,0 +1,15 @@
+.md-reader {--signature:#36519d;--paper:var(--md-surface,#fcfcfa);padding:0 18px}
+.md-reader .sr-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
+.md-reader .sr-head button {display:flex;align-items:center;gap:4px;font-weight:600;color:var(--accent);flex:none}
+.md-reader .sr-tabs {display:flex;gap:4px;overflow:auto;position:relative;padding:5px 3px 12px}
+.md-reader .sr-tabs button {padding:0 10px;flex:none;border-radius:calc(var(--radius)*.48);max-width:85%;font-size:13px}
+.md-reader button[aria-current=true] {color:var(--accent);background:var(--wash);font-weight:650}
+.md-reader .sr-bar {height:3px;background:var(--line)}
+.md-reader .sr-bar i {display:block;height:100%;background:var(--accent);transform-origin:left}
+.md-reader .sr-body {position:relative;overflow:auto;max-height:var(--md-reader-height,232px);scrollbar-width:thin;scrollbar-color:var(--line) transparent;margin-bottom:12px}
+.md-reader .sr-body[aria-disabled=true] {overflow:hidden}
+.md-reader .sr-body>div {padding:17px 7px 16px 1px;border-bottom:1px solid var(--line)}
+.md-reader .sr-body>div:last-child {border:0;min-height:var(--md-reader-height,232px)}
+.md-reader strong {display:flex;align-items:baseline;gap:10px;font-size:16px}
+.md-reader strong i {font:italic 26px Georgia,serif;color:var(--accent)}
+.md-reader p {margin:7px 0 0;line-height:1.85;white-space:pre-line;color:var(--muted)}

@@ -51,41 +51,15 @@ with sync_playwright() as p:
    print('PASS Tuck',width,name,'drag threshold, constant geometry, title visibility, reverse, keyboard')
   for name in ['trials/dot-check-2/','trials/dot-check-2/demo.html']:
    assert page.goto(base+name,wait_until='networkidle').status==200
-   w=page.locator('.md-frame');art=w.locator('.md-frame-art');crop=w.locator('.md-frame-crop')
-   art.wait_for();art.scroll_into_view_if_needed()
+   w=page.locator('.md-slots')
+   w.locator('.ts-days button').last.click()
+   assert w.locator('input:checked').count()==0
+   w.locator('input:enabled').first.click()
+   assert w.locator('input:checked').count()==1
+   w.locator('input:checked').press('ArrowRight')
+   assert w.locator('input:checked').input_value()=='c2'
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   if shots and name.endswith('/') and width==1280:w.screenshot(path='/tmp/frame-new-start.png')
-   # Hover on desktop previews a candidate without changing the applied ratio.
-   if width>=400:
-    w.locator('.md-frame-opt').nth(2).hover()
-    assert w.get_attribute('data-peek')=='4:5'
-    assert w.get_attribute('data-ratio')=='16:9'
-    assert w.locator('.md-frame-ghost').count()==1
-    if shots and name.endswith('/'):w.screenshot(path='/tmp/frame-new-peek.png')
-   rect=art.bounding_box()
-   # Reposition focus at far right, then commit a new ratio. Anchor stays put.
-   x,y=rect['x']+rect['width']*.89,rect['y']+rect['height']*.43
-   page.mouse.move(x,y);page.mouse.down();page.mouse.move(x-8,y+12,steps=5)
-   assert w.get_attribute('data-dragging')=='true'
-   page.mouse.up()
-   fx=w.evaluate("e=>e.style.getPropertyValue('--focus-x')")
-   fy=w.evaluate("e=>e.style.getPropertyValue('--focus-y')")
-   assert float(fx.rstrip('%'))>75
-   assert w.locator('.md-frame-tether').count()==1
-   w.locator('.md-frame-opt').nth(2).click()
-   assert w.get_attribute('data-ratio')=='4:5'
-   assert w.evaluate("e=>[e.style.getPropertyValue('--focus-x'),e.style.getPropertyValue('--focus-y')]")==[fx,fy]
-   page.wait_for_timeout(520)
-   a=art.bounding_box();c=crop.bounding_box()
-   assert abs(c['width']/c['height']-.8)<.012
-   assert c['x']>=a['x']-.5 and c['x']+c['width']<=a['x']+a['width']+.5
-   assert c['y']>=a['y']-.5 and c['y']+c['height']<=a['y']+a['height']+.5
-   if shots and name.endswith('/') and width==1280:w.screenshot(path='/tmp/frame-new-portrait.png')
-   art.focus();page.keyboard.press('ArrowLeft')
-   assert w.evaluate("e=>e.style.getPropertyValue('--focus-x')")!=fx
-   w.get_by_role('button',name='Reset focus').click()
-   assert w.evaluate("e=>e.style.getPropertyValue('--focus-x')")=='52%'
-   print('PASS Frame',width,name,'peek noncommittal, focus drag, clamp, ratio, keyboard, reset')
+   print('PASS Time Slots',width,name)
   assert not errors,errors
   page.close()
  b.close()

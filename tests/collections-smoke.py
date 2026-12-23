@@ -50,10 +50,10 @@ with sync_playwright() as p:
   assert page.locator('.gallery-item').evaluate_all('els=>els.every((e,i)=>!i||e.getBoundingClientRect().top>=els[i-1].getBoundingClientRect().bottom-1)')
   frame=page.locator('#work-frame-shift')
   frame.scroll_into_view_if_needed()
-  frame.locator('.md-frame').wait_for()
-  frame.locator('.md-frame-opt').nth(2).click()
-  assert frame.locator('.md-frame').get_attribute('data-ratio')=='4:5'
-  frame.locator('.md-frame-opt').first.click()
+  frame.locator('.md-slots').wait_for()
+  frame.locator('.ts-days button').last.click()
+  frame.locator('input:enabled').first.click()
+  assert frame.locator('input:checked').input_value()=='c0'
   page.locator('#theme-toggle').click()
   assert page.locator('html').get_attribute('data-theme')=='dark'
   if width==1440 and '--screenshots' in argv:page.screenshot(path='/tmp/gallery-dark.png')
@@ -84,9 +84,9 @@ with sync_playwright() as p:
   page.wait_for_url('**/tuck-card/')
   assert page.locator('#usage').count()==1
   assert page.locator('.gallery-item,.archive-item').count()==0
-  page.locator('.category-tab[href*="category=media"]').click()
-  page.wait_for_url('**/docs/?category=media#archive')
-  check_gallery(page,'dot',category='media')
+  page.locator('.category-tab[href*="category=inputs"]').click()
+  page.wait_for_url('**/docs/?category=inputs#archive')
+  check_gallery(page,'dot',category='inputs')
   assert frame.is_visible()
   tabs.nth(1).click()
   page.wait_for_url('**/muse/')

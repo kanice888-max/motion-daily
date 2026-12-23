@@ -1,0 +1,10 @@
+.md-veil {--signature:#b7ef9a; --paper:var(--md-surface,#192923); --ink:var(--md-fg,#f1f6e8); padding:20px}
+.md-veil .pv-strip {display:flex;align-items:center;min-height:78px;margin:9px 0 14px;padding:14px 12px;background:var(--wash);border:1px solid var(--line);border-radius:calc(var(--radius)*.55)}
+.md-veil .pv-mask {width:100%;height:34px;background:repeating-linear-gradient(111deg,transparent 0 4px,var(--accent) 4px 7px,transparent 7px 10px);mask-image:linear-gradient(90deg,#000, #0003);animation:pv-cover .18s ease-out}
+.md-veil code {font:600 17px/1.55 ui-monospace,monospace;letter-spacing:.03em;user-select:all;white-space:pre-wrap;animation:pv-open .28s ease-out}
+.md-veil .pv-tools {display:flex;gap:10px}
+.md-veil button {flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:calc(var(--radius)*.55);font-weight:600;padding:5px}
+.md-veil button:first-child {background:var(--accent);color:var(--md-on-accent,var(--paper))}
+.md-veil button:last-child:enabled:hover {background:var(--wash)}
+@keyframes pv-open {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+@keyframes pv-cover {from {transform:translateX(5px);opacity:.55}}

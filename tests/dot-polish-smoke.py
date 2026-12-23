@@ -77,21 +77,14 @@ with sync_playwright() as p:
    assert page.evaluate('document.documentElement.scrollWidth')<=width+1
    print('PASS Sweep',width,suffix or 'React','add/remove, trail, undo, cancellation')
    page.goto(base+'dot-light-rake/'+suffix,wait_until='networkidle')
-   w=page.get_by_test_id('rake');stage=w.locator('.rake-sample')
-   w.screenshot(path=str(shots/f'rake-{width}-start.png'))
-   drag(page,stage,(.25,.25),(.8,.7),lambda:w.screenshot(path=str(shots/f'rake-{width}-drag.png')),touch)
-   assert int(w.get_attribute('data-x')) in range(77,83)
-   def transforms():return stage.locator('g').evaluate_all("a=>a.map(g=>[g.children[0].getAttribute('transform'),g.children[1].getAttribute('transform'),g.children[0].getAttribute('opacity')])")
-   raised=transforms();assert len(set(v[0] for v in raised))>20 and len(set(v[2] for v in raised))>20
-   click(w.get_by_role('button',name='Recessed'),touch)
-   assert w.get_attribute('data-depth')=='recessed'
-   recessed=transforms()
-   assert all(r[0]==s[1] and r[1]==s[0] for r,s in zip(raised,recessed))
-   w.screenshot(path=str(shots/f'rake-{width}-recessed.png'))
-   click(w.get_by_role('button',name='Reset light'),touch)
-   assert w.get_attribute('data-depth')=='raised' and w.get_attribute('data-x')=='25'
-   assert page.evaluate('document.documentElement.scrollWidth')<=width+1
-   print('PASS Rake',width,suffix or 'React','local distance/direction, raised/recessed, reset')
+   w=page.get_by_test_id('privacy-veil')
+   assert w.locator('code').count()==0
+   click(w.locator('button').first,touch)
+   assert w.locator('code').inner_text()=='138 0000 0000'
+   w.screenshot(path=str(shots/f'veil-{width}-open.png'))
+   w.locator('button').first.press('Escape')
+   assert w.locator('code').count()==0
+   assert w.locator('button').last.is_disabled()
   assert not errors,errors
   page.close()
  b.close()
