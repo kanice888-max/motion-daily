@@ -19,7 +19,8 @@ export type TimeSlotsProps = {
 }
 
 export function TimeSlots({label, items=[], value, defaultValue="", onChange, disabled}: TimeSlotsProps) {
-  const name = useId()
+  // Independently bundled React roots can produce the same useId on one page.
+  const name = "md-time-slots-" + useId()
   const [chosen, select] = useValue(value, defaultValue, onChange)
   const selectedDay = items.find(d => d.slots.some(s => s.id === chosen))
   const selected = selectedDay?.slots.find(s => s.id === chosen)
