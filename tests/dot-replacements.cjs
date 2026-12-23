@@ -279,6 +279,16 @@ async function main(){
       for(const c of entries){
         gallery.set(c.slug,await page.getByTestId(keyFor(c)).evaluate(palette))
       }
+      const routes=page.locator("#work-route-fork")
+      await routes.scrollIntoViewIfNeeded()
+      const routeRadios=routes.locator('input[type="radio"]:enabled')
+      await routeRadios.last().press("Space")
+      const route=await routes.locator("input:checked").inputValue()
+      const slots=page.getByTestId("time-slots")
+      await slots.locator("input:enabled").last().click()
+      assert.equal(await slots.locator("input:checked").inputValue(),"a5")
+      assert.equal(await routes.locator("input:checked").inputValue(),route)
+      assert.deepEqual(errors,[])
       for(const c of entries){
         for(const html of [false,true]){
           console.log(width,c.title,html?"HTML":"React")
