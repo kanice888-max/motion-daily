@@ -75,3 +75,27 @@
   .md-ls__stage, .md-ls__sun, .md-ls__lane, .md-ls__seg, .md-ls__lanes { transition: none; }
   .md-ls__hint { animation: none; }
 }
+
+.md-ls__shade {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 230px 86px at top left,#071116b3,transparent),
+    linear-gradient(180deg,#071116ab,transparent 36%,transparent 60%,#071116b0),
+    linear-gradient(270deg,#07111699,transparent 36%);
+}
+.md-ls__shade ~ .md-ls__lanes {opacity:.88}
+.md-ls__shade ~ .md-ls__lanes .md-ls__lane:first-child .md-ls__ticks {
+  mask-image:linear-gradient(90deg,transparent 154px,#000 194px);
+}
+.md-ls__stage.is-scrubbing .md-ls__shade ~ .md-ls__lanes .md-ls__lane:first-child .md-ls__ticks {
+  mask-image:linear-gradient(90deg,transparent 205px,#000 235px);
+}
+.md-ls__shade ~ .md-ls__lanes .md-ls__lane:last-child .md-ls__ticks {
+  mask-image:linear-gradient(90deg,transparent 66px,#000 105px);
+}
+.md-ls__shade ~ .md-ls__lanes .md-ls__lane-label {color:white;text-shadow:0 1px 4px #000}
+.md-ls__shade ~ .md-ls__chapter {color:white}
+.md-ls__shade ~ .md-ls__hud span {opacity:.94}
+.md-ls__stage.is-scrubbing .md-ls__shade ~ .md-ls__lanes {opacity:1}
+@media (max-width:520px) {
+  .md-ls__stage:has(.md-ls__hint) .md-ls__chapter {visibility:hidden}
+}

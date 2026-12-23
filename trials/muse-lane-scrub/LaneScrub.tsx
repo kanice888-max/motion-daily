@@ -80,6 +80,8 @@ export function LaneScrub({
     for (const frame of sorted) if (frame.time <= time) found = frame
     return found
   }, [sorted, time])
+  const [failedSrc, setFailedSrc] = useState<string>()
+  const photo = current?.src && current.src !== failedSrc ? current.src : undefined
   const progress = duration > 0 ? time / duration : 0
 
   const commit = useCallback(
@@ -150,7 +152,7 @@ export function LaneScrub({
         ref={stageRef}
         className={`md-ls__stage${lane !== null ? " is-scrubbing" : ""}`}
         style={{
-          background: current?.src
+          background: photo
             ? undefined
             : `radial-gradient(120% 130% at 50% 0%, hsl(${hue} 38% 30%) 0%, hsl(${hue} 34% 17%) 55%, hsl(${hue} 30% 10%) 100%)`,
         }}
@@ -159,8 +161,10 @@ export function LaneScrub({
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        {current?.src ? <img className="md-ls__img" src={current.src} alt="" draggable={false} /> : null}
-        {!current?.src ? (
+        {photo ? <>
+          <img className="md-ls__img" src={photo} alt="" draggable={false} onError={()=>setFailedSrc(photo)} />
+          <span className="md-ls__shade" aria-hidden="true"/>
+        </> : (
           <>
             <span
               className="md-ls__sun"
@@ -169,7 +173,7 @@ export function LaneScrub({
             />
             <span className="md-ls__ridge" aria-hidden="true" />
           </>
-        ) : null}
+        )}
         <span className="md-ls__chapter" aria-hidden="true">{current?.label}</span>
         <div className="md-ls__lanes" aria-hidden="true">
           {LANES.map((item, index) => (

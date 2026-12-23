@@ -2,13 +2,14 @@ import { useState, type CSSProperties } from "react"
 import { createRoot } from "react-dom/client"
 import { LaneScrub, type LaneScrubFrame } from "./LaneScrub"
 
+const base=document.getElementById("demo")!.dataset.photoBase!
 const FRAMES: LaneScrubFrame[] = [
-  { id: "open", time: 0, label: "开场", hue: 24 },
-  { id: "problem", time: 18, label: "问题", hue: 205 },
-  { id: "demo", time: 47, label: "产品演示", hue: 160 },
-  { id: "data", time: 86, label: "数据", hue: 258 },
-  { id: "close", time: 112, label: "结尾", hue: 340 },
-]
+  {"id":"harbor","time":0,"label":"晨港","hue":181,"src":"harbor.webp"},
+  {"id":"citrus","time":18,"label":"早茶","hue":19,"src":"citrus.webp"},
+  {"id":"surf","time":47,"label":"逐浪","hue":172,"src":"surf.webp"},
+  {"id":"terrace","time":86,"label":"午后","hue":32,"src":"terrace.webp"},
+  {"id":"sail","time":112,"label":"归帆","hue":9,"src":"sail.webp"},
+].map(frame=>({...frame,src:base+frame.src}))
 
 const BRAND = {
   "--md-ls-accent": "#4cc38a",
@@ -28,7 +29,7 @@ function Demo() {
         frames={FRAMES}
         duration={128}
         value={time}
-        label="发布会录像定位"
+        label="海岸一日"
         onChange={change => {
           setTime(change.time)
           if (change.scrubbing) setLog(`定位中 ${change.time.toFixed(1)}s · 当前档位 ×${change.rate}`)
