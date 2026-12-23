@@ -32,7 +32,7 @@
 
 ## 双作品库
 
-Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。品牌首页的 Docs 进入 `/docs/` 下的 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验默认仍与正式目录分开。2026-12-22 用户特批将当日既有三个试验（Tuck Card、Frame Shift、Gear Dial）补收录进各自作品库，保留真实日期及旧链接；由受限的 `promotedFrom` 标记，不计入新增每日创作数量。同日用户再次特批将十类原创探索全部收录进 Dot 正式实例（仅限 `trials/dot-ten/manifest.json` 的既有十件），同样保存原日期、作者、原链接与独立演示。上述两次补收录例外仅限已批准的这十三件；同日晚用户再次特批将 Muse 的 Split Bar、Seat Ribbon 两件试验补收录进 Muse 正式实例，同样保留原日期与旧链接。2026-12-23 用户再次明确批准将 Chroma Loupe 从试验补收录进 Dot 正式作品库（仅此一件），保留原日期与旧链接，通过正式技术验收与独立审核，不占额外每日创作名额。2026-12-23 用户明确批准将 Ink Register、Scroll Shutter、Pulse Stamp、Line Reveal、Spine Index、Notice Ledger 六件既有隔离试作按完整新流程验收并补收录进 Dot 正式作品库（只限此六件），保留原作者、原创作日期和旧链接，不占额外每日名额。2026-12-24 用户明确批准将 Hinge Nav、Margin Note 两件原 2026-12-23 试作按完整流程评分、修改、独立复审后补收录（仅此两件），保留原日期与旧链接，不占当日新增名额。未来仍遵循每日一件规则。
+Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。品牌首页的 Docs 进入 `/docs/` 下的 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验默认仍与正式目录分开。2026-12-22 用户特批将当日既有三个试验（Tuck Card、Frame Shift、Gear Dial）补收录进各自作品库，保留真实日期及旧链接；由受限的 `promotedFrom` 标记，不计入新增每日创作数量。同日用户再次特批将十类原创探索全部收录进 Dot 正式实例（仅限 `trials/dot-ten/manifest.json` 的既有十件），同样保存原日期、作者、原链接与独立演示。上述两次补收录例外仅限已批准的这十三件；同日晚用户再次特批将 Muse 的 Split Bar、Seat Ribbon 两件试验补收录进 Muse 正式实例，同样保留原日期与旧链接。2026-12-23 用户再次明确批准将 Chroma Loupe 从试验补收录进 Dot 正式作品库（仅此一件），保留原日期与旧链接，通过正式技术验收与独立审核，不占额外每日创作名额。2026-12-23 用户明确批准将 Ink Register、Scroll Shutter、Pulse Stamp、Line Reveal、Spine Index、Notice Ledger 六件既有隔离试作按完整新流程验收并补收录进 Dot 正式作品库（只限此六件），保留原作者、原创作日期和旧链接，不占额外每日名额。2026-12-24 用户明确批准将 Hinge Nav、Margin Note 两件原 2026-12-23 试作按完整流程评分、修改、独立复审后补收录（仅此两件），保留原日期与旧链接，不占当日新增名额。2026-12-24 用户明确批准将 Quiet Toast、Step Rail、Tag Spring 三件既有 Muse 隔离试作按完整新流程评分修改并补收录进 Muse 正式作品库（只限此三件），保留原创作日期和旧链接，不占额外每日名额。未来仍遵循每日一件规则。
 
 Dot 与 Muse 均可自由选择全部类别、轨道和视觉风格，共用生成规则与质量标准。基础款和原创款均须独立构思、设计和实现。创作前在 [Godly](https://godly.design/sites/) 与 [It's Nice That](https://www.itsnicethat.com/graphic-design/) 寻找抽象视觉方向，不复制或直接引用作品；确定方向后独立构思实现，其他外部资料仅限具体技术问题的技术文档。查重仅限 Dot 和 Muse 两库已有作品与在做选题。具体流程见[创意选题与验收](#创意选题与验收)。
 
@@ -81,8 +81,6 @@ npm run preview
 ## 在线调参与检索
 
 在 Dot 或 Muse 作品库点击侧栏 CATEGORIES 或按 Ctrl/Cmd + K 打开搜索与收藏。支持按名称、描述、效果标签或作者搜索，星标收藏保存在当前浏览器。试验结果单独标注。运行预览后打开 `/trials/line-reveal/`，或直接打开构建后的 `dist/trials/line-reveal/demo.html`。在演示下方直接编辑文字、选择方向、拖动时间滑杆。演示与两种代码同步更新。预览宽度受所在列宽度限制。分享配置会将文字和参数编码在链接片段中，仅使用可分享的内容。本机链接只有在对方可访问同一页面时才能使用。
-
-**列表页快速体验（两库共用）**：本体已可直接操作时只保留必要提示；无直接入口的作品在 `playground.gallery` 声明必要的操作。例如 `{"replay":true}` 调用 HTML 元素公开的 `replay()`；`{"fields":["offset"]}` 从现有字段选择滑杆；`{"fields":["status","progress"],"when":{"progress":{"status":"working"}}}` 只在进行中显示进度。当前快速面板支持 range/select，合并已有 data-props，不改动本体其他数据。避免完整编辑器、重复控件和多余说明。用 `python tests/gallery-quick.py` 实测现有范例（可设置 CHROMIUM 路径），新增作品亦需验证真实列表交互。
 
 - 参考 [Line Reveal](trials/line-reveal/README.md) 及 [trials.json](trials.json) 中的 playground 声明。默认详情和 HTML 演示始终沿用原模板。「调整效果」在同一页的演示与使用方法之间默认展开。直接更新原演示，禁止照搬其他站点的调参页面或要求用户进入子页。
 - component 对应同名 React 文件的具名导出，tag 是自定义元素名。files 按组件 TSX、样式、其他源码排列。dependencies 描述运行要求。fields 支持 text、select、range，设置 key、label、默认值和范围或选项，presets 仅覆盖指定字段。

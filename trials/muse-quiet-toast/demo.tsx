@@ -10,6 +10,7 @@ const LIGHT = {
   "--md-qt-accent": "#2456d6",
   "--md-qt-success": "#178a50",
   "--md-qt-error": "#c93a3a",
+  "--md-qt-warning": "#9a6b12",
 } as CSSProperties
 
 const btn = (): CSSProperties => ({
@@ -33,7 +34,7 @@ function Demo() {
   const itemsRef = useRef(items)
   itemsRef.current = items
   const [light, setLight] = useState(false)
-  const [log, setLog] = useState("悬停或聚焦会暂停倒计时；向右滑可关闭，相同通知会自动合并计数。")
+  const [log, setLog] = useState("")
 
   const push = (item: Omit<QuietToastItem, "id">) => {
     seq.current += 1
@@ -100,7 +101,7 @@ function Demo() {
           setLog(item ? `已点击「${item.actionLabel}」：${item.title}。` : "已处理这条通知。")
         }}
       />
-      <p style={{ margin: 0, fontSize: 13, opacity: 0.65, textAlign: "center" }} aria-live="polite">{log}</p>
+      <p style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }} aria-live="polite">{log}</p>
     </div>
   )
 }
