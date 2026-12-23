@@ -372,5 +372,275 @@
       "键盘"
     ],
     "promotedFrom": "chroma-loupe"
+  },
+  {
+    "slug": "ink-register",
+    "title": "Ink Register",
+    "category": "type",
+    "track": "original",
+    "description": "两块套印版分离时，半色调橘红墨点与深蓝墨迹错开，角部套准标记和标题同步移动。",
+    "hint": "调整错位距离，观察墨网和套准十字如何从重合变成偏版。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<InkRegister {...{\"text\": \"印刷与空间\\n一张海报的标题\", \"offset\": 5, \"align\": \"center\"}} />",
+    "element": "<md-ink-register style=\"display:block;box-sizing:border-box;padding:34px 27px;background:#eee5c9;color:#203957;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(32px,7vw,88px);line-height:1.02;letter-spacing:-.06em;overflow:hidden\" data-props='{&quot;text&quot;:&quot;OFF\\nREGISTER&quot;,&quot;offset&quot;:12,&quot;align&quot;:&quot;left&quot;}'></md-ink-register>",
+    "tags": [
+      "Ink Register",
+      "type"
+    ],
+    "playground": {
+      "component": "InkRegister",
+      "tag": "md-ink-register",
+      "files": [
+        "InkRegister.tsx",
+        "ink-register.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "default": "OFF\nREGISTER",
+          "max": 80
+        },
+        {
+          "key": "offset",
+          "type": "range",
+          "label": "错位距离",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "key": "align",
+          "type": "select",
+          "label": "对齐",
+          "options": {
+            "left": "左对齐",
+            "center": "居中"
+          },
+          "default": "left"
+        }
+      ],
+      "presets": {
+        "精确套印": {
+          "offset": 0
+        },
+        "轻微错版": {
+          "offset": 5
+        },
+        "大胆错版": {
+          "offset": 20
+        }
+      }
+    },
+    "promotedFrom": "ink-register"
+  },
+  {
+    "slug": "scroll-shutter",
+    "title": "Scroll Shutter",
+    "category": "scroll",
+    "track": "original",
+    "description": "十二片微型快门由真实滚动进度顺次翻下；逐片闭合的光口与片缘表达进度。裸指示器只接收进度，阅读示例由宿主组合。",
+    "hint": "滚动阅读正文或聚焦正文按方向键，观察快门。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<ScrollShutter progress={scrollPercent} label=\"Reading progress\" />",
+    "element": "<md-scroll-shutter data-props='{&quot;label&quot;:&quot;Field notes&quot;,&quot;sections&quot;:[{&quot;title&quot;:&quot;01 / Approaching the shore&quot;,&quot;body&quot;:&quot;The coastline changes shape with the outgoing tide. A narrow channel appears beside the rocks.&quot;},{&quot;title&quot;:&quot;02 / The first light&quot;,&quot;body&quot;:&quot;At first light, the salt flats reflect the sky. Small ripples become visible where the wind crosses the pools.&quot;},{&quot;title&quot;:&quot;03 / Departure&quot;,&quot;body&quot;:&quot;The path is clear again. We leave the surface undisturbed.&quot;}],&quot;height&quot;:280}'></md-scroll-shutter>",
+    "tags": [
+      "Scroll Shutter",
+      "scroll"
+    ],
+    "promotedFrom": "scroll-shutter"
+  },
+  {
+    "slug": "pulse-stamp",
+    "title": "Pulse Stamp",
+    "category": "feedback",
+    "track": "original",
+    "description": "独立印章状态反馈：24段刻纹对应真实进度，完成与失败改变中心符号和印面倾斜，不自带业务卡片。",
+    "hint": "切换宿主状态，进度数值由参数提供，不模拟任务。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<PulseStamp {...{\"label\": \"同步照片\", \"status\": \"error\", \"progress\": 12}} />",
+    "element": "<md-pulse-stamp style=\"display:flex;justify-content:center;padding:25px 0;--md-fg:var(--site-ink,#232723);--md-surface:var(--site-bg,#f5f5f0)\" data-props='{&quot;label&quot;:&quot;Publishing&quot;,&quot;status&quot;:&quot;working&quot;,&quot;progress&quot;:63}'></md-pulse-stamp>",
+    "tags": [
+      "Pulse Stamp",
+      "feedback"
+    ],
+    "playground": {
+      "component": "PulseStamp",
+      "tag": "md-pulse-stamp",
+      "files": [
+        "PulseStamp.tsx",
+        "pulse-stamp.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "status",
+          "type": "select",
+          "label": "状态",
+          "options": {
+            "waiting": "等待",
+            "working": "进行中",
+            "success": "成功",
+            "error": "失败"
+          },
+          "default": "working"
+        },
+        {
+          "key": "progress",
+          "type": "range",
+          "label": "进度",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 63
+        }
+      ],
+      "presets": {
+        "等待": {
+          "status": "waiting",
+          "progress": 0
+        },
+        "进行中": {
+          "status": "working",
+          "progress": 63
+        },
+        "完成": {
+          "status": "success",
+          "progress": 100
+        },
+        "失败": {
+          "status": "error",
+          "progress": 0
+        }
+      }
+    },
+    "promotedFrom": "pulse-stamp"
+  },
+  {
+    "slug": "line-reveal",
+    "collection": "dot",
+    "category": "type",
+    "title": "Line Reveal",
+    "date": "2026-12-23",
+    "track": "core",
+    "description": "让文字按实际换行逐行浮现。换上你的标题，调整方向与节奏，再复制当前效果。",
+    "hint": "重播或调整逐行出现的节奏。",
+    "tags": [
+      "逐行",
+      "文字动画",
+      "标题",
+      "排版",
+      "text",
+      "reveal"
+    ],
+    "react": "<LineReveal text={\"Good things\\ntake time.\"} />",
+    "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
+    "playground": {
+      "component": "LineReveal",
+      "replayOnResize": true,
+      "tag": "md-line-reveal",
+      "files": [
+        "LineReveal.tsx",
+        "line-reveal.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "max": 180,
+          "default": "Good things\ntake time."
+        },
+        {
+          "key": "direction",
+          "type": "select",
+          "remount": true,
+          "label": "方向",
+          "options": {
+            "up": "向上",
+            "down": "向下",
+            "left": "向左",
+            "right": "向右"
+          },
+          "default": "up"
+        },
+        {
+          "key": "delay",
+          "type": "range",
+          "label": "逐行间隔",
+          "min": 0,
+          "max": 400,
+          "step": 5,
+          "unit": "ms",
+          "default": 120
+        },
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "动画时长",
+          "min": 100,
+          "max": 1400,
+          "step": 25,
+          "unit": "ms",
+          "default": 650
+        }
+      ],
+      "presets": {
+        "轻盈": {
+          "direction": "up",
+          "delay": 120,
+          "duration": 650
+        },
+        "利落": {
+          "direction": "left",
+          "delay": 45,
+          "duration": 325
+        },
+        "舒缓": {
+          "direction": "down",
+          "delay": 215,
+          "duration": 1050
+        }
+      }
+    },
+    "promotedFrom": "line-reveal"
+  },
+  {
+    "slug": "spine-index",
+    "collection": "dot",
+    "category": "layout",
+    "title": "Spine Index",
+    "date": "2026-12-22",
+    "description": "以刻度长度呈现真实章节体量，轻触或滑动激活章节；高斯波纹强调邻近刻度，章内游标显示真实阅读进度。窄容器自动改为上下布局。",
+    "hint": "点击、扫过或用方向键切换章节；正文预览是示例可选项。",
+    "react": "<SpineIndex items={sections} value={active} progress={0.45} disabled={loading} onValueChange={setActive} />",
+    "element": "<md-spine-index show-preview progress=\"0.45\" items='[{\"id\":\"overview\",\"label\":\"Overview\",\"weight\":220,\"meta\":\"220 w\",\"content\":\"Quick summary of the page structure and key goals.\"},{\"id\":\"architecture\",\"label\":\"Architecture\",\"weight\":980,\"meta\":\"980 w\",\"content\":\"Data flow, state boundaries, and reusable primitives.\"},{\"id\":\"api\",\"label\":\"API Reference\",\"weight\":1240,\"meta\":\"1.2k w\",\"content\":\"Props, events, CSS variables, and integration snippets.\"},{\"id\":\"faq\",\"label\":\"FAQ\",\"weight\":360,\"meta\":\"360 w\",\"content\":\"Common edge cases and migration tips.\"}]'></md-spine-index>",
+    "track": "original",
+    "promotedFrom": "spine-index"
+  },
+  {
+    "slug": "notice-ledger",
+    "collection": "dot",
+    "category": "feedback",
+    "title": "Notice Ledger",
+    "date": "2026-12-22",
+    "track": "core",
+    "description": "可复用内联通知栈。折叠时只显示首条及总数，展开后可按条处理，状态数据由宿主管理。",
+    "hint": "点击通知标题展开；点击每条右侧 × 清除通知。React 示例可切换第二套业务数据。",
+    "react": "<NoticeLedger label=\"Notifications\" items={items} expanded={open} onExpandedChange={setOpen} onDismiss={removeNotice} />",
+    "element": "<md-notice-ledger label=\"Notifications\" items='[{\"id\":\"a\",\"title\":\"Design review requested\",\"description\":\"Homepage · Alice has left 3 comments.\",\"time\":\"2m\",\"tone\":\"info\"},{\"id\":\"b\",\"title\":\"Version 2.8 deployed\",\"description\":\"Production · All checks passed.\",\"time\":\"14m\",\"tone\":\"success\"},{\"id\":\"c\",\"title\":\"Storage nearly full\",\"description\":\"18 GB of 20 GB used.\",\"time\":\"1h\",\"tone\":\"warning\"}]'></md-notice-ledger>",
+    "promotedFrom": "notice-ledger"
   }
 ]
