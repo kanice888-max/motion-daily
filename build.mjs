@@ -2,7 +2,7 @@ import {icon,iconLicense} from "./icons.mjs"
 import {inlineControls} from "./playground.mjs"
 import {landing} from "./landing.mjs"
 import {build} from "esbuild"
-import {readFile,writeFile,mkdir,copyFile,appendFile} from "node:fs/promises"
+import {readFile,writeFile,mkdir,copyFile,appendFile,readdir} from "node:fs/promises"
 import {createHash} from "node:crypto"
 
 const categories = {type:"文字与排版",inputs:"按钮与输入",layout:"导航与布局",cards:"卡片与内容展示",media:"图片与媒体",fx:"背景与视觉特效",physics:"手势与交互操作",scroll:"滚动与动效容器",feedback:"状态与反馈",data:"数据与可视化"}
@@ -44,6 +44,12 @@ if (!catalog.length || new Set(catalog.map(c=>c.slug)).size!==catalog.length || 
 if(catalog.some(c=>["dot","muse","trials","docs"].includes(c.slug)))throw Error("Reserved slug")
 if(new Set(trials.map(c=>c.slug)).size!==trials.length)throw Error("Duplicate trial slugs")
 await mkdir("dist",{recursive:true})
+// Shared demo photography stays out of the per-component JavaScript bundles.
+const photoDir="assets/photos"
+await mkdir("dist/"+photoDir,{recursive:true})
+for(const file of await readdir(photoDir)){
+  if(file.endsWith(".webp"))await copyFile(photoDir+"/"+file,"dist/"+photoDir+"/"+file)
+}
 await copyFile("site.css","dist/site.css")
 await copyFile("site.js","dist/site.js")
 // The HTML embed example is portable with only its local embed.js and embed.css.
@@ -133,6 +139,7 @@ function page(c,mode,group=c?.collection??"dot",legacy=false){
  const preview=!home&&c?.playground?inlineControls(c,esc):null
  const front=mode==="landing"
  const prefix=front?"./":(alias||legacy||c?.trial)?"../../":"../"
+ const localPhotos=markup=>markup.replaceAll(host+photoDir+"/",prefix+photoDir+"/")
  const current=library(group)
  const groupTrials=trials.filter(t=>t.collection===group&&!t.batch)
  const url=c?prefix+location(c)+"/":""
@@ -165,7 +172,7 @@ ${c.element}`:""
    const parts=x.title.split(" "),last=parts.pop(),link=prefix+location(x)+"/",query="?v="+x.assetVersion
    return `<article id="work-${x.slug}" class="site-hero gallery-item" data-group="${x.category}" data-track="${x.track}">
    <div class="hero-copy"><div class="site-tag">COMPONENT / ${no(x)} · ${tracks[x.track]} · ${categories[x.category]}</div><h2><a href="${link}">${esc(parts.join(" "))} <em>${esc(last)}</em></a></h2><p class="hero-description">${esc(x.description)}</p><div class="site-links"><a class="site-btn" href="${link}">查看组件${icon("ArrowUpRight",16)}</a></div></div>
-   <div class="site-stage"><div class="gallery-demo" data-css="${link}embed.css${query}" data-js="${link}embed.js${query}" aria-busy="true"><span class="demo-loading" role="status">加载演示…</span>${x.element}</div><p class="site-hint">${esc(x.hint)}</p></div></article>`
+   <div class="site-stage"><div class="gallery-demo" data-css="${link}embed.css${query}" data-js="${link}embed.js${query}" aria-busy="true"><span class="demo-loading" role="status">加载演示…</span>${localPhotos(x.element)}</div><p class="site-hint">${esc(x.hint)}</p></div></article>`
  }).join("")}
  <p id="archive-empty" class="site-muted gallery-empty"${current.length?" hidden":""}>此分类暂时没有作品。</p></section>`:""
  const parts=c?c.title.split(" "):[],last=parts.pop()
@@ -184,7 +191,7 @@ ${c.element}`:""
  const siteScript=html?`<script>${standaloneScript}</script>`:`<script src="${prefix}${siteJsName}"></script>`
  // Keep local relative assets in the portable HTML demo.
  const assets=html?"./embed":url+"demo"
- const mount=html&&c?c.element:""
+ const mount=html&&c?localPhotos(c.element):""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${front?"每日原创交互动效组件":esc(home?"Docs · "+collections[group]:c?.title??collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
@@ -198,7 +205,7 @@ ${home?`<div class="library-bar">${collectionNav}${trackTabs}</div>`:collectionN
 ${home?gallery:c?`<div class="site-hero"><div class="hero-copy"><div class="site-tag">${c.trial?"TRIAL":"COMPONENT"} / ${no(c)}${c.trial?"":" · "+tracks[c.track]} · ${categories[c.category]}${html?" · HTML":""}</div>
 <h1>${esc(parts.join(" "))} <em>${esc(last)}</em></h1><p class="hero-description">${esc(c.description)}</p>
 <div class="site-links"><a class="site-btn" href="${home?url:"#usage"}">使用方法${icon("ArrowDown",16)}</a><a href="${html?url:url+"demo.html"}">${html?"React":"HTML"} 演示${icon("ArrowUpRight",16)}</a><a href="${preview?"#source":source}">源码${icon(preview?"ArrowDown":"ArrowUpRight",16)}</a></div></div>
-<div class="site-stage"><div id="demo"${preview?` data-preview="${c.slug}"`:""}>${mount}</div>${crestControls}<p class="site-hint">${preview?.hint??esc(c.hint)}</p></div></div>`:`<div class="site-hero site-empty"><div class="hero-copy"><div class="site-tag">COLLECTION / ${collections[group].toUpperCase()}</div><h1>Made by <em>${collections[group]}.</em></h1><p class="hero-description">这里将收录 ${collections[group]} 每天创作的原创交互动效组件。</p><div class="site-links"><a class="site-btn" href="${github}/blob/main/MUSE.md">项目任务书${icon("ArrowUpRight",16)}</a></div></div><div class="empty-stage"><span>00</span><p>等待第一件作品</p></div></div>`}
+<div class="site-stage"><div id="demo" data-photo-base="${prefix}${photoDir}/"${preview?` data-preview="${c.slug}"`:""}>${mount}</div>${crestControls}<p class="site-hint">${preview?.hint??esc(c.hint)}</p></div></div>`:`<div class="site-hero site-empty"><div class="hero-copy"><div class="site-tag">COLLECTION / ${collections[group].toUpperCase()}</div><h1>Made by <em>${collections[group]}.</em></h1><p class="hero-description">这里将收录 ${collections[group]} 每天创作的原创交互动效组件。</p><div class="site-links"><a class="site-btn" href="${github}/blob/main/MUSE.md">项目任务书${icon("ArrowUpRight",16)}</a></div></div><div class="empty-stage"><span>00</span><p>等待第一件作品</p></div></div>`}
 ${preview?.controls??""}${home?"":usage}
 </main></div><footer class="site-footer">Motion Daily © ${(c?.date??catalog[0].date).slice(0,4)}<a href="${github}">kanice888-max${icon("ArrowUpRight",16)}</a></footer>`}
 ${front?"":finder}${siteScript}</body></html>`

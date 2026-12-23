@@ -36,3 +36,13 @@
 .atlas-panel{color:var(--md-panel-fg,#272a2a)}
 .atlas-panel[aria-pressed=true]>b{overflow-wrap:anywhere;white-space:normal}
 .ten.atlas .atlas-track>span[data-active=true]{color:var(--md-on-accent,white)}
+
+/* Anchor the photo to the panel center as the neighboring strips expand. */
+.atlas-panel>.atlas-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.atlas-panel:has(.atlas-photo){color:var(--md-photo-fg,#fff);text-shadow:0 1px 4px #0006}
+.atlas-panel:has(.atlas-photo)::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0613198c,transparent 32%,transparent 48%,#061319ba)}
+.atlas-panel:has(.atlas-photo) .atlas-id{z-index:1;font-weight:600}
+.atlas-panel:has(.atlas-photo):not([aria-pressed=true]){padding-inline:3px;align-items:center}
+.atlas-panel:has(.atlas-photo):not([aria-pressed=true]) .atlas-id{left:0;width:100%;text-align:center}
+.atlas-panel:has(.atlas-photo):not([aria-pressed=true])::before{background:linear-gradient(#061319a6,#0613192b 40%,#061319bf)}
+.ten.atlas .atlas-panel:has(.atlas-photo):focus-visible{outline:2px solid var(--md-accent,#193ecd);outline-offset:2px;z-index:2}

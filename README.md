@@ -64,6 +64,10 @@ npm run preview
 - 每日创作只设计和实现控件本身，不重新设计页面或外层版式。页面样式只作用于公共框架，组件自身通过 scoped CSS 变量保持隔离并支持宿主按需换肤。
 - 主展示页与普通 HTML 演示由统一模板生成，组件仅提供 React 与自定义元素入口。旧有独立页面源码保留作参考，不再作为公共展示模板。隔离试验使用 `trials.json`，不计入正式目录。
 
+## 共享图片
+
+[海岸一日](assets/photos/README.md) 收录五张 1080 × 720 的写实风格生成图，共约 0.51 MB。示例见 [Rail Atlas](trials/dot-ten/rail-atlas/README.md) 和 [Lane Scrub](trials/muse-lane-scrub/README.md)。图片按 URL 复用，不随嵌入脚本重复分发。运行 `node tests/photos.cjs` 检查预览、控件交互、图片解码和历史入口。
+
 ## 通用图标
 
 站点公共界面使用 [Lucide React](https://lucide.dev/guide/react)，由 [icons.mjs](icons.mjs) 在构建时生成内联 SVG。Dot 和 Muse 的作品按控件风格自由选择图标，详见[作者总规范](AGENTS.md#选题与交付)。
