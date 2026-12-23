@@ -1,5 +1,23 @@
 [
   {
+    "slug": "chroma-loupe",
+    "title": "Chroma Loupe",
+    "category": "media",
+    "track": "core",
+    "description": "在图像上抓取实际像素，圆形像素镜呈现邻域的 7×7 真实色块。十字定位与色值同步，松手才提交所选颜色。",
+    "hint": "在图上点击或拖动取色；方向键微调，Shift 加速，Enter 提交、Esc 取消。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<ChromaLoupe src=\"https://kanice888-max.github.io/motion-daily/assets/photos/harbor.webp\" alt=\"Harbor and coral fishing boat\" onChange={sample => console.log(sample.hex)} />",
+    "element": "<md-chroma-loupe data-props='{&quot;src&quot;:&quot;https://kanice888-max.github.io/motion-daily/assets/photos/citrus.webp&quot;,&quot;alt&quot;:&quot;Citrus fruit and coastal light&quot;,&quot;defaultPoint&quot;:{&quot;x&quot;:0.326,&quot;y&quot;:0.534}}'></md-chroma-loupe>",
+    "tags": [
+      "取色",
+      "图像",
+      "像素镜",
+      "键盘"
+    ]
+  },
+  {
     "slug": "countercut",
     "title": "Countercut",
     "category": "type",
