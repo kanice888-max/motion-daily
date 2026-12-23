@@ -30,3 +30,7 @@ import {InkRegister} from './InkRegister'
 - 8 组该作品页面/宿主实测通过，无浏览器错误。复测命令：npm run build 后运行 `ONLY=ink-register CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py`；另存测试截图，未提交中间图。未实测真实手机、Safari / Firefox 及所有异常业务数据；不宣称正式入库完成。
 
 本次为额外隔离试验，不改变正式作品、名额、公共模板和定时任务。
+
+## 视觉改版 · 2026-12-23
+
+基准 44052b0；旧版只有整层平移。改版保留文字和偏移公开参数，加入半色调橘红墨网、微角度套印偏差及同一数据驱动的角落套准十字。中文单独调整字距和行距。独立审稿员在 1440/390px React/HTML 中核对 0/12/24 偏移、复位与可读性，结论 **PASS**。8 组回归及多实例、快速调参、空文本和禁用状态通过。

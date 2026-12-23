@@ -1,32 +1,29 @@
-# Vector Pad · original
+# Pleat Split · original
 
-坐标纸上的力矢量，拖动中从原点显示真实方向与长度；与 Tether Triage 的方向动作和 Gear Dial 的单值旋转不同。
+替换原 Vector Pad（基准 44052b0、历史代码保留在 Git）。旧双轴定位既没有明确被操纵的对象，也没有足够的视觉表现，因此不继续换皮。Pleat Split 将折褶分隔条作为两栏真实布局的物理控制，拖动直接改变两块内容的宽度；不是 Bow Seam 的叠放图片对比。与 Rail Atlas、Sweep Select、Priority List 不重复：没有选项导航或顺序排列。
 
-在网格上直接改变两个独立方向的量，细线连接原点与当前坐标；也可单轴微调。
-
-## 最小调用
+## 接入
 
 ```tsx
-import {VectorPad} from './VectorPad'
-<VectorPad {...{"label": "音场平衡", "xLabel": "左右", "yLabel": "前后", "defaultValue": {"x": -60, "y": 25}}} />
+import {PleatSplit} from "./PleatSplit"
+<PleatSplit left={{title:"编辑区",text:"正文"}} right={{title:"检查器",text:"设置"}} defaultValue={44} onChange={setRatio}/>
 ```
 
 ```html
 <link rel="stylesheet" href="./embed.css">
 <script defer src="./embed.js"></script>
-<md-vector-pad data-props='{&quot;label&quot;:&quot;Light direction&quot;,&quot;xLabel&quot;:&quot;Horizontal&quot;,&quot;yLabel&quot;:&quot;Vertical&quot;,&quot;defaultValue&quot;:{&quot;x&quot;:45,&quot;y&quot;:30}}'></md-vector-pad>
+<md-pleat-split data-props='{"left":{"title":"编辑区","text":"正文"},"right":{"title":"检查器","text":"设置"},"defaultValue":44}'></md-pleat-split>
 ```
 
-宿主负责布局和真实数据；组件只负责显示和适用的交互。两种结构：灯光调节器 / 音场校准。Props 见导出的 VectorPadProps；默认值见组件参数。通过 --md-surface、--md-fg（文字型）、--md-accent 与 --md-radius 改变主题，具体其他变量见 CSS。HTML 可用 data-props 或 setProps(next) 原位更新。 React onChange 接收真实新值；HTML 监听 vector-change，event.detail.value 为对应新值。
+基准是两块内容的可用宽度（不含独立 44px 分隔条）。左右内容接受 title、src/alt 或 text；React 也允许 leftContent/rightContent 自定义内容。value 和 defaultValue 为左栏百分比，onChange 接收更新后的数值；HTML 事件 pleat-change 的 event.detail.value 为新值。支持 disabled、方向键、Home/End、1:1 恢复。窄容器自适应限制最小栏宽，受控值超出时仅显示钳制后的值，不主动提交；正文垂直滚动。CSS 变量 --md-surface、--md-fg、--md-accent、--md-radius、--md-border 可换肤。
 
-本作独立创作；只与 Motion Daily 两库已有作品查重，未使用外部设计案例、专属素材或第三方代码。
+本次是用户要求替换的隔离试作，不计入正式目录或当天新增名额。保留旧路径 /trials/vector-pad/；新调用接口不兼容旧 Vector Pad，避免伪装成原组件。
 
-## Design Review（试作简版）· 2026-12-23
+## Design Review · 2026-12-23
 
-按最新版 AGENTS.md 日常试作档，只记录实际结果，不做正式 100 分制评分。
+- 首轮候选独立视觉审核 REVISE：390px 折褶把手遮住正文。第二版将分隔条分配独立网格列，不再覆盖内容；动态安全宽度与正文纵向滚动保留操作。
+- 技术验收：Chromium/Playwright 1440、390px React/HTML、260px 独立侧栏与1080px主内容宿主的 8 组；公开属性更换两套真实内容、暗色主题、实际左右栏宽、键盘与回调。额外测试多实例和卸载、受控值、禁用、空内容、快速拖动反向、pointercancel、真实触摸拖动、240px 双格式极值下左右栏与44px分隔条完全不重叠。无控制台错误。复现：`npm run build`；`ONLY=vector-pad CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py`；`CHROMIUM_BIN=/tmp/chromium python tests/dec23-three-states.py`。
+- 技术原始分（20项，按 AGENTS.md 序号）：交互 10/10/10/10/10/10 → 30；动效 10/8/10/10/10 → 24；布局 10/10/8/8 → 18；可用性 10/10/10 → 15；工程 10/10 →10。合计 97/100。动效连续反向无明显突跳，但未做独立帧耗时剖析；240px 最窄正文可读且无重叠但需较多纵向滚动，长文本/窄布局各扣1分。未验证真实手机或 Safari/Firefox。该分只反映技术。
+- 四道否决题：①内容和宽度可替换（照片+文章，两栏文字）；②主内容与独立侧栏实际运行；③ React 和普通 HTML 使用公开参数、无内部源码改造；④独立构思、与两库图片对比/导航/reorder机制查重，保留物理折褶和真实布局能力。本作未申请正式入库，仍为试作。
 
-- Dot 云端 Chromium / Playwright：React 详情页与独立 HTML 演示各在 1440px、390px（模拟触控与减少动态效果）实测；另外构建 React 真实宿主与普通 HTML，均采用主内容 1080px 与 260px 的侧栏模块（360px 视口），分别传入两套配置，保留宿主前后内容，并以 CSS 变量覆盖深色主题。网站明暗模式切换后检查组件可见性和无横向溢出。
-- 拖动与触摸点按得到约 (+50,+50)，原生滑杆 Home 到 -100，Reset 返回 0/0，验证真实回调。
-- 8 组该作品页面/宿主实测通过，无浏览器错误。复测命令：npm run build 后运行 `ONLY=vector-pad CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py`；另存测试截图，未提交中间图。未实测真实手机、Safari / Firefox 及所有异常业务数据；不宣称正式入库完成。
-
-本次为额外隔离试验，不改变正式作品、名额、公共模板和定时任务。
+- 第二轮独立视觉复审：**PASS（试作发布）**。审稿员亲自比较 1440/390/240 三种宽度的 React/HTML 6 组，拖至极值、复位、Home 和中文样例都可操作；240px 文字折行需纵向阅读，实际触屏滚动可读后文。折褶专列与正文无重叠，机械结构与真实双栏响应保留。

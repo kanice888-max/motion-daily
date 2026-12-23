@@ -1,3 +1,3 @@
-import {VectorPad} from "./VectorPad"
+import {PleatSplit} from "./PleatSplit"
 import {defineWidget} from "../../components/shared/reuse"
-defineWidget("md-vector-pad",VectorPad,{"onChange": "vector-change"})
+defineWidget("md-pleat-split",PleatSplit,{onChange:"pleat-change"})
