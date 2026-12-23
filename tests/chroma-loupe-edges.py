@@ -5,7 +5,8 @@ d=Path(__file__).resolve().parents[1]/'dist'
 class H(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*_):pass
 s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(d)));threading.Thread(target=s.serve_forever,daemon=True).start()
-url=f'http://127.0.0.1:{s.server_port}/trials/chroma-loupe/review-plain.html'
+route=os.getenv('CHROMA_ROUTE','chroma-loupe' if (d/'chroma-loupe/index.html').exists() else 'trials/chroma-loupe')
+url=f'http://127.0.0.1:{s.server_port}/{route}/review-plain.html'
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_BIN','/tmp/chromium'),headless=True,args=['--no-sandbox'])
  page=b.new_page(viewport={'width':390,'height':844});errs=[];page.on('pageerror',lambda e:errs.append(str(e)));page.goto(url)

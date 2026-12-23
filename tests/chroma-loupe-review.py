@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import os, subprocess, tempfile, threading, http.server, functools, json, time
 root=Path(__file__).resolve().parents[1]
-dist=root/'dist'; trial=dist/'trials/chroma-loupe'
+dist=root/'dist'; route=os.getenv('CHROMA_ROUTE','chroma-loupe' if (dist/'chroma-loupe/index.html').exists() else 'trials/chroma-loupe'); trial=dist/route
 # Two actual structurally different hosts: standalone product-photo picker and narrow sidebar
 # with external color result and button. Both consume public Props, and both run with React
 # and ordinary custom-element HTML, without component edits or private CSS overrides.
@@ -10,7 +10,7 @@ react_entry=root/'trials/chroma-loupe/.review-host.tsx'
 react_entry.write_text('''import React,{useState} from 'react';import{createRoot}from'react-dom/client';import{ChromaLoupe}from'./ChromaLoupe';
 function Host(){const [result,set]=useState('');const [second,setSecond]=useState(true);return <main><h1>Palette research</h1><section><ChromaLoupe src="/assets/photos/citrus.webp" alt="Citrus" defaultPoint={{x:.35,y:.54}} onChange={s=>set(JSON.stringify(s))}/><output id="result">{result}</output></section><aside><h2>Material comparison</h2><button id="unmount" onClick={()=>setSecond(!second)}>Toggle secondary</button>{second&&<ChromaLoupe src="/assets/photos/harbor.webp" alt="Harbor" defaultPoint={{x:.72,y:.61}} style={{"--md-ring":"#2B2A32","--md-pill":"#26262D","--md-fg":"#fff"} as React.CSSProperties}/>}</aside></main>}createRoot(document.getElementById('root')!).render(<Host/>);''')
 try:
- subprocess.run(['node','-e','require("esbuild").buildSync({entryPoints:["trials/chroma-loupe/.review-host.tsx"],bundle:true,outfile:"dist/trials/chroma-loupe/review-react.js",jsx:"automatic"})'],cwd=root,check=True)
+ subprocess.run(['node','-e','require("esbuild").buildSync({entryPoints:["trials/chroma-loupe/.review-host.tsx"],bundle:true,outfile:process.argv[1],jsx:"automatic"})',str(trial/"review-react.js")],cwd=root,check=True)
 finally:react_entry.unlink(missing_ok=True)
 common='''<meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;padding:16px;background:#f1efe7;font:16px Arial}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:22px;align-items:start;max-width:850px;margin:auto}h1{grid-column:1/-1}section,aside{min-width:0}aside{background:#22242a;color:white;padding:12px;box-sizing:border-box}md-chroma-loupe{display:block;}output{display:block;overflow-wrap:anywhere;font:12px monospace;margin-top:9px} @media(max-width:580px){main{grid-template-columns:1fr}aside{max-width:240px}}</style>'''
 (trial/'review-react.html').write_text(common+'<link rel="stylesheet" href="review-react.css"><div id="root"></div><script src="review-react.js"></script>')
@@ -18,7 +18,7 @@ common='''<meta charset="utf-8"><meta name="viewport" content="width=device-widt
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(dist)));threading.Thread(target=srv.serve_forever,daemon=True).start()
-base=f'http://127.0.0.1:{srv.server_port}/trials/chroma-loupe/'
+base=f'http://127.0.0.1:{srv.server_port}/{route}/'
 reviewdir=Path(os.getenv('REVIEW_DIR','/tmp/chroma-review'));reviewdir.mkdir(exist_ok=True)
 def color_at(page,button,x,y):
  return button.evaluate('''(b,p)=>{let i=b.querySelector('img'), c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;let ct=c.getContext('2d');ct.drawImage(i,0,0);let data=ct.getImageData(Math.round(p.x*(c.width-1)),Math.round(p.y*(c.height-1)),1,1).data;return '#'+[...data.slice(0,3)].map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()}''',{'x':x,'y':y})
