@@ -65,6 +65,72 @@
     }
   },
   {
+    "slug": "ink-register",
+    "title": "Ink Register",
+    "category": "type",
+    "track": "original",
+    "description": "两块套印版分离时，半色调橘红墨点与深蓝墨迹错开，角部套准标记和标题同步移动。",
+    "hint": "调整错位距离，观察墨网和套准十字如何从重合变成偏版。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<InkRegister {...{\"text\": \"印刷与空间\\n一张海报的标题\", \"offset\": 5, \"align\": \"center\"}} />",
+    "element": "<md-ink-register data-props='{&quot;text&quot;:&quot;OFF\\nREGISTER&quot;,&quot;offset&quot;:12,&quot;align&quot;:&quot;left&quot;}'></md-ink-register>",
+    "tags": [
+      "Ink Register",
+      "type"
+    ],
+    "playground": {
+      "component": "InkRegister",
+      "tag": "md-ink-register",
+      "files": [
+        "InkRegister.tsx",
+        "ink-register.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "default": "OFF\nREGISTER",
+          "max": 80
+        },
+        {
+          "key": "offset",
+          "type": "range",
+          "label": "错位距离",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "key": "align",
+          "type": "select",
+          "label": "对齐",
+          "options": {
+            "left": "左对齐",
+            "center": "居中"
+          },
+          "default": "left"
+        }
+      ],
+      "presets": {
+        "精确套印": {
+          "offset": 0
+        },
+        "轻微错版": {
+          "offset": 5
+        },
+        "大胆错版": {
+          "offset": 20
+        }
+      }
+    }
+  },
+  {
     "slug": "latch-switch",
     "title": "Latch Switch",
     "category": "inputs",
@@ -240,6 +306,97 @@
     ]
   },
   {
+    "slug": "scroll-shutter",
+    "title": "Scroll Shutter",
+    "category": "scroll",
+    "track": "original",
+    "description": "真实滚动比例推动十二片蓝色快门逐格落下，快门和内容滚动实时对应。",
+    "hint": "滚动阅读正文或聚焦正文按方向键，观察快门。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<ScrollShutter {...{\"label\": \"使用指南\", \"sections\": [{\"title\": \"连接设备\", \"body\": \"接通电源并打开设备设置。请确认可用网络。\"}, {\"title\": \"选择工作区\", \"body\": \"从列表选择一个已有工作区或新建空白工作区。\"}, {\"title\": \"完成配置\", \"body\": \"确认各项参数后，返回主界面检查连接状态。\"}, {\"title\": \"故障排查\", \"body\": \"如连接失败，请重新选择网络并重试。\"}], \"height\": 210}} />",
+    "element": "<md-scroll-shutter data-props='{&quot;label&quot;:&quot;Field notes&quot;,&quot;sections&quot;:[{&quot;title&quot;:&quot;01 / Approaching the shore&quot;,&quot;body&quot;:&quot;The coastline changes shape with the outgoing tide. A narrow channel appears beside the rocks.&quot;},{&quot;title&quot;:&quot;02 / The first light&quot;,&quot;body&quot;:&quot;At first light, the salt flats reflect the sky. Small ripples become visible where the wind crosses the pools.&quot;},{&quot;title&quot;:&quot;03 / Departure&quot;,&quot;body&quot;:&quot;The path is clear again. We leave the surface undisturbed.&quot;}],&quot;height&quot;:280}'></md-scroll-shutter>",
+    "tags": [
+      "Scroll Shutter",
+      "scroll"
+    ]
+  },
+  {
+    "slug": "pulse-stamp",
+    "title": "Pulse Stamp",
+    "category": "feedback",
+    "track": "original",
+    "description": "进度像印章外圈的刻纹逐段着色，成功或失败时改变中心符号与印面倾斜。",
+    "hint": "切换宿主状态，进度数值由参数提供，不模拟任务。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<PulseStamp {...{\"label\": \"同步照片\", \"status\": \"error\", \"progress\": 12}} />",
+    "element": "<md-pulse-stamp data-props='{&quot;label&quot;:&quot;Publishing&quot;,&quot;status&quot;:&quot;working&quot;,&quot;progress&quot;:63}'></md-pulse-stamp>",
+    "tags": [
+      "Pulse Stamp",
+      "feedback"
+    ],
+    "playground": {
+      "component": "PulseStamp",
+      "tag": "md-pulse-stamp",
+      "files": [
+        "PulseStamp.tsx",
+        "pulse-stamp.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "状态名称",
+          "default": "Publishing",
+          "max": 80
+        },
+        {
+          "key": "status",
+          "type": "select",
+          "label": "状态",
+          "options": {
+            "waiting": "等待",
+            "working": "进行中",
+            "success": "成功",
+            "error": "失败"
+          },
+          "default": "working"
+        },
+        {
+          "key": "progress",
+          "type": "range",
+          "label": "进度",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 63
+        }
+      ],
+      "presets": {
+        "等待": {
+          "status": "waiting",
+          "progress": 0
+        },
+        "进行中": {
+          "status": "working",
+          "progress": 63
+        },
+        "完成": {
+          "status": "success",
+          "progress": 100
+        },
+        "失败": {
+          "status": "error",
+          "progress": 0
+        }
+      }
+    }
+  },
+  {
     "slug": "slope-ledger",
     "title": "Slope Ledger",
     "category": "data",
@@ -366,6 +523,96 @@
     }
   },
   {
+    "slug": "line-reveal",
+    "collection": "dot",
+    "category": "type",
+    "title": "Line Reveal",
+    "date": "2026-12-23",
+    "track": "core",
+    "description": "让文字按实际换行逐行浮现。换上你的标题，调整方向与节奏，再复制当前效果。",
+    "hint": "重播或调整逐行出现的节奏。",
+    "tags": [
+      "逐行",
+      "文字动画",
+      "标题",
+      "排版",
+      "text",
+      "reveal"
+    ],
+    "react": "<LineReveal text={\"Good things\\ntake time.\"} />",
+    "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
+    "playground": {
+      "component": "LineReveal",
+      "replayOnResize": true,
+      "tag": "md-line-reveal",
+      "files": [
+        "LineReveal.tsx",
+        "line-reveal.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "max": 180,
+          "default": "Good things\ntake time."
+        },
+        {
+          "key": "direction",
+          "type": "select",
+          "remount": true,
+          "label": "方向",
+          "options": {
+            "up": "向上",
+            "down": "向下",
+            "left": "向左",
+            "right": "向右"
+          },
+          "default": "up"
+        },
+        {
+          "key": "delay",
+          "type": "range",
+          "label": "逐行间隔",
+          "min": 0,
+          "max": 400,
+          "step": 5,
+          "unit": "ms",
+          "default": 120
+        },
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "动画时长",
+          "min": 100,
+          "max": 1400,
+          "step": 25,
+          "unit": "ms",
+          "default": 650
+        }
+      ],
+      "presets": {
+        "轻盈": {
+          "direction": "up",
+          "delay": 120,
+          "duration": 650
+        },
+        "利落": {
+          "direction": "left",
+          "delay": 45,
+          "duration": 325
+        },
+        "舒缓": {
+          "direction": "down",
+          "delay": 215,
+          "duration": 1050
+        }
+      }
+    }
+  },
+  {
     "slug": "clasp-confirm",
     "collection": "dot",
     "category": "inputs",
@@ -375,6 +622,18 @@
     "hint": "按住按钮，松手或 Esc 取消；合拢后等待宿主状态。示例按钮可返回成功、失败或复位。",
     "react": "<ClaspConfirm label=\"按住移入回收站\" thresholdLabel=\"将移入 18 个项目\" status={status} onConfirm={requestArchive} onUndo={requestRestore} />",
     "element": "<div class=\"clasp-html-example\" style=\"width:100%;max-width:440px;display:grid;gap:12px\"><md-clasp-confirm label=\"按住发布至生产\" threshold-label=\"松手取消，合拢提交发布请求\" pending-label=\"等待发布结果…\" error-label=\"发布失败，按住重试\" done-label=\"已发布 v2.4\" undo-duration=\"4000\" tone=\"primary\"></md-clasp-confirm><div style=\"display:flex;flex-wrap:wrap;justify-content:center;gap:8px\"><button type=\"button\" data-result=\"success\">宿主返回成功</button><button type=\"button\" data-result=\"error\">宿主返回失败</button><button type=\"button\" data-result=\"idle\">重置</button></div><script>(()=>{const host=document.currentScript.parentElement,w=host.querySelector(\"md-clasp-confirm\"),buttons=host.querySelectorAll(\"[data-result]\");function status(s){w.setAttribute(\"status\",s);buttons.forEach(b=>{b.disabled=b.dataset.result!==\"idle\"&&s!==\"pending\"})}w.addEventListener(\"clasp-confirm\",()=>status(\"pending\"));w.addEventListener(\"clasp-undo\",()=>status(\"idle\"));buttons.forEach(b=>b.addEventListener(\"click\",()=>status(b.dataset.result)));status(\"idle\")})()</script></div>",
+    "track": "original"
+  },
+  {
+    "slug": "spine-index",
+    "collection": "dot",
+    "category": "layout",
+    "title": "Spine Index",
+    "date": "2026-12-22",
+    "description": "以刻度长度呈现真实章节体量，轻触或滑动激活章节；高斯波纹强调邻近刻度，章内游标显示真实阅读进度。窄容器自动改为上下布局。",
+    "hint": "在左侧书脊刻度上上下滑动或拖动扫选，也可用键盘上下方向键 / Home / End 切换。",
+    "react": "<SpineIndex items={sections} value={active} progress={0.45} disabled={loading} onValueChange={setActive} />",
+    "element": "<md-spine-index progress=\"0.45\" items='[{\"id\":\"overview\",\"label\":\"Overview\",\"weight\":220,\"meta\":\"220 w\",\"content\":\"Quick summary of the page structure and key goals.\"},{\"id\":\"architecture\",\"label\":\"Architecture\",\"weight\":980,\"meta\":\"980 w\",\"content\":\"Data flow, state boundaries, and reusable primitives.\"},{\"id\":\"api\",\"label\":\"API Reference\",\"weight\":1240,\"meta\":\"1.2k w\",\"content\":\"Props, events, CSS variables, and integration snippets.\"},{\"id\":\"faq\",\"label\":\"FAQ\",\"weight\":360,\"meta\":\"360 w\",\"content\":\"Common edge cases and migration tips.\"}]'></md-spine-index>",
     "track": "original"
   },
   {
@@ -400,6 +659,18 @@
     "hint": "在画面上左右拖动定位，手指上移变精细、下移变快速；也可点章节段或用方向键。",
     "react": "<LaneScrub frames={[\n  {\n    \"id\": \"harbor\",\n    \"time\": 0,\n    \"label\": \"晨港\",\n    \"hue\": 181,\n    \"src\": \"https://kanice888-max.github.io/motion-daily/assets/photos/harbor.webp\"\n  },\n  {\n    \"id\": \"citrus\",\n    \"time\": 18,\n    \"label\": \"早茶\",\n    \"hue\": 19,\n    \"src\": \"https://kanice888-max.github.io/motion-daily/assets/photos/citrus.webp\"\n  },\n  {\n    \"id\": \"surf\",\n    \"time\": 47,\n    \"label\": \"逐浪\",\n    \"hue\": 172,\n    \"src\": \"https://kanice888-max.github.io/motion-daily/assets/photos/surf.webp\"\n  },\n  {\n    \"id\": \"terrace\",\n    \"time\": 86,\n    \"label\": \"午后\",\n    \"hue\": 32,\n    \"src\": \"https://kanice888-max.github.io/motion-daily/assets/photos/terrace.webp\"\n  },\n  {\n    \"id\": \"sail\",\n    \"time\": 112,\n    \"label\": \"归帆\",\n    \"hue\": 9,\n    \"src\": \"https://kanice888-max.github.io/motion-daily/assets/photos/sail.webp\"\n  }\n]} duration={128} defaultValue={47} label=\"海岸一日\" />",
     "element": "<md-muse-lane-scrub duration=\"128\" value=\"47\" label=\"海岸一日\" frames='[{\"id\":\"harbor\",\"time\":0,\"label\":\"晨港\",\"hue\":181,\"src\":\"https://kanice888-max.github.io/motion-daily/assets/photos/harbor.webp\"},{\"id\":\"citrus\",\"time\":18,\"label\":\"早茶\",\"hue\":19,\"src\":\"https://kanice888-max.github.io/motion-daily/assets/photos/citrus.webp\"},{\"id\":\"surf\",\"time\":47,\"label\":\"逐浪\",\"hue\":172,\"src\":\"https://kanice888-max.github.io/motion-daily/assets/photos/surf.webp\"},{\"id\":\"terrace\",\"time\":86,\"label\":\"午后\",\"hue\":32,\"src\":\"https://kanice888-max.github.io/motion-daily/assets/photos/terrace.webp\"},{\"id\":\"sail\",\"time\":112,\"label\":\"归帆\",\"hue\":9,\"src\":\"https://kanice888-max.github.io/motion-daily/assets/photos/sail.webp\"}]'></md-muse-lane-scrub>"
+  },
+  {
+    "slug": "notice-ledger",
+    "collection": "dot",
+    "category": "feedback",
+    "title": "Notice Ledger",
+    "date": "2026-12-22",
+    "track": "core",
+    "description": "可复用内联通知栈。折叠时只显示首条及总数，展开后可按条处理，状态数据由宿主管理。",
+    "hint": "点击通知标题展开；点击每条右侧 × 清除通知。React 示例可切换第二套业务数据。",
+    "react": "<NoticeLedger label=\"Notifications\" items={items} expanded={open} onExpandedChange={setOpen} onDismiss={removeNotice} />",
+    "element": "<md-notice-ledger label=\"Notifications\" items='[{\"id\":\"a\",\"title\":\"Design review requested\",\"description\":\"Homepage · Alice has left 3 comments.\",\"time\":\"2m\",\"tone\":\"info\"},{\"id\":\"b\",\"title\":\"Version 2.8 deployed\",\"description\":\"Production · All checks passed.\",\"time\":\"14m\",\"tone\":\"success\"},{\"id\":\"c\",\"title\":\"Storage nearly full\",\"description\":\"18 GB of 20 GB used.\",\"time\":\"1h\",\"tone\":\"warning\"}]'></md-notice-ledger>"
   },
   {
     "slug": "balance-rail",
@@ -620,8 +891,8 @@
     "title": "Tag Spring",
     "date": "2026-12-23",
     "track": "core",
-    "description": "标签输入框：回车或逗号把词弹成胶囊，粘贴自动拆分，重复标签原地脉冲提醒，退格先选中再删除。",
-    "hint": "输入后按回车添加标签；粘贴逗号分隔的一串可一次添加多个。",
+    "description": "标签输入框：把词弹成可增删的胶囊。",
+    "hint": "输入后按回车添加。",
     "tags": [
       "标签",
       "输入",

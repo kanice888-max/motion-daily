@@ -15,6 +15,8 @@
 
 按 [AGENTS.md](AGENTS.md#选题与交付) 独立设计、查重与交付，创作前先浏览 [Godly](https://godly.design/sites/) 与 [It's Nice That](https://www.itsnicethat.com/graphic-design/)，仅提炼视觉方向，不直接复制或引用任何作品。构思后独立制作，其他外部资料仅限解决具体技术问题的技术文档。作品的造型、配色与节奏由 Muse 决定。按 [design.md](design.md) 区分作品、业务案例和测试工具。
 
+**Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.** 组件与演示内不堆次要标签和说明文字，靠布局层级、位置关系和状态本身传达用途与结果；计数、状态复述、操作教程式的提示句能删则删，状态变化优先用控件自身的形变、位置和颜色反馈。保留理解操作必需的最小主提示（如字段名、输入占位）与无障碍名称、aria-live 播报——它们不算次要标签，但默认不额外占一行可见文字。
+
 ## 3. 代码和目录
 
 技术栈：React + TypeScript，Node.js 24，esbuild。优先使用现有依赖、CSS/SVG/Canvas 与浏览器原生能力；避免没有必要的大型库、在线素材、外部运行时。

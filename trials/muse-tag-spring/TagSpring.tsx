@@ -129,7 +129,6 @@ export function TagSpring({
             const text = e.clipboardData.getData("text")
             if (/[,，\n]/.test(text)) { e.preventDefault(); addMany(text.split(/[,，\n]/)) }
           }} />
-        <span className="md-tag-spring__count" aria-hidden="true">{tags.length > maxTags ? "已超上限" : `${tags.length}/${maxTags}`}</span>
       </div>
       <span className="md-tag-spring__note" aria-live="polite">{note}</span>
     </div>

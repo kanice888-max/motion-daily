@@ -7,7 +7,7 @@
 .md-tag-spring__label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.04em;margin:0 2px 8px}
 .md-tag-spring__field{
   display:flex;flex-wrap:wrap;box-sizing:border-box;max-width:100%;align-items:center;gap:7px;
-  background:var(--md-tag-surface);border:1.5px solid var(--md-tag-border);
+  background:var(--md-tag-surface);border:1.5px solid color-mix(in srgb,var(--md-tag-accent) 32%,var(--md-tag-border));
   border-radius:var(--md-tag-radius);padding:9px 12px;cursor:text;
   transition:border-color .18s ease, box-shadow .18s ease;
 }
@@ -22,7 +22,7 @@
  .md-tag-spring__chip[data-entering]{animation:md-tag-spring-in .38s cubic-bezier(.2,1.6,.35,1) both}
 @keyframes md-tag-spring-in{from{opacity:0;transform:translateY(8px) scale(.7)}to{opacity:1;transform:none}}
 .md-tag-spring__chip[data-armed]{background:var(--md-tag-accent);color:var(--md-tag-accent-fg)}
-.md-tag-spring__chip[data-pulse]{animation:md-tag-spring-pulse .6s ease}
+.md-tag-spring__chip[data-pulse]{animation:md-tag-spring-pulse .6s ease;outline:2px solid var(--md-tag-accent);outline-offset:1px}
 @keyframes md-tag-spring-pulse{0%,100%{transform:none}25%{transform:scale(1.14) rotate(-2deg)}55%{transform:scale(1.08) rotate(1.5deg)}}
 .md-tag-spring__chip[data-leaving]{opacity:0;transform:scale(.6);pointer-events:none}
 .md-tag-spring__chip-text{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -38,12 +38,9 @@
   font:inherit;font-size:15px;color:var(--md-tag-fg);padding:6px 2px;
 }
 .md-tag-spring__input::placeholder{color:var(--md-tag-muted)}
-.md-tag-spring__count{margin-left:auto;font-size:12px;color:var(--md-tag-muted);font-variant-numeric:tabular-nums;padding-left:6px}
-.md-tag-spring__note{display:block;min-height:20px;font-size:13px;color:var(--md-tag-muted);margin:7px 2px 0}
+.md-tag-spring__note{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
   .md-tag-spring__chip{animation:none;transition:none}
   .md-tag-spring__chip[data-pulse]{animation:none;outline:2px solid var(--md-tag-accent)}
   .md-tag-spring__field{transition:none}
 }
-
-.md-tag-spring__label::before{content:"";width:9px;height:9px;border-radius:999px;background:var(--md-tag-accent);flex:none}
