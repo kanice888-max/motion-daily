@@ -25,6 +25,7 @@ import { BowSeam } from "./BowSeam"
 | `defaultValue` | `number` | `50` | 非受控初始位置 |
 | `onChange` | `(value: number) => void` | — | 位置变化回调 |
 | `bow` | `number` | `28` | 最大弯曲幅度 px；`0` 为刚性线 |
+| `previewBend` | `number` | — | 外部驱动的分隔线弯曲 px（调参预览扫动用），设置时覆盖拖动弯曲 |
 | `label` | `string` | `拖动查看前后对比` | 无障碍名称 |
 | `disabled` | `boolean` | `false` | 禁用拖动与键盘 |
 | `className` / `style` | — | — | 宿主样式与 CSS 变量注入 |
@@ -64,7 +65,7 @@ const autumn = { label: "秋", caption: "秋：枫红", sky: ["#e8b07d", "#f7e3c
 
 ## 在线调参
 
-playground 字段：无障碍名称（text）、弯曲幅度（range 0–60px）、分隔线颜色（select，带色板）；预设「刚性线」「柔线」。
+playground 字段：无障碍名称（text）、弯曲幅度（range 0–60px）、分隔线颜色（select，陶红/墨绿/墨黑纯文字单选，不套整套配色的 swatches 波浪样本）；预设「刚性线」「柔线」。弯曲只在快速拖动时显现，静止改幅度/点预设/换颜色时演示自动扫动一次（刚性线保持笔直、柔线明显弯曲，线色短暂加粗高亮），改完当场可见；`prefers-reduced-motion` 时不扫动、只更新数值。
 
 ## 四道否决题
 
