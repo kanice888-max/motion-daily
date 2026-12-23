@@ -1,0 +1,5 @@
+.md-ink-register{display:grid;width:100%;position:relative;padding:clamp(16px,4vw,36px);box-sizing:border-box;color:var(--md-fg,#181b21);background:var(--md-surface,#F1EADB);border-radius:var(--md-radius,0);font-family:inherit;container-type:inline-size;overflow:hidden;font-weight:850;letter-spacing:-.075em;line-height:.98;white-space:pre-wrap;overflow-wrap:anywhere;isolation:isolate}
+.md-ink-register .ir-print{grid-area:1/1;min-width:0;font-size:clamp(24px,13cqi,78px);transition:transform 230ms cubic-bezier(.2,.8,.3,1)}
+.md-ink-register .ir-under{color:var(--md-accent,#ff5b32);transform:translate(var(--register-offset),calc(var(--register-offset)*.55));pointer-events:none;user-select:none}
+.md-ink-register .ir-top{position:relative}
+@media(prefers-reduced-motion:reduce){.md-ink-register .ir-print{transition:none}}
