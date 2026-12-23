@@ -9,6 +9,9 @@
   --md-fan-card-h: 178px;
   --md-fan-step: 63px;
   position: relative;
+  /* The fan scales as one piece with its container instead of
+     squeezing cards at narrow widths. */
+  container-type: inline-size;
   height: calc(var(--md-fan-card-h) + 84px);
   min-width: 0;
   font-family: inherit;
@@ -16,6 +19,13 @@
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+}
+@supports (width: 1cqw) {
+  .md-fan {
+    --md-fan-card-w: clamp(92px, 26cqw, 128px);
+    --md-fan-card-h: calc(var(--md-fan-card-w) * 1.39);
+    --md-fan-step: calc(var(--md-fan-card-w) * 0.49);
+  }
 }
 .md-fan--empty {
   display: grid; place-items: center; height: 160px;
@@ -53,23 +63,76 @@
   border-color: color-mix(in srgb, var(--md-fan-tone) 70%, transparent);
   box-shadow: 0 22px 38px rgba(29,26,22,.2), inset 0 1px 0 rgba(255,255,255,.8);
 }
-.md-fan__card:disabled { opacity: .42; cursor: not-allowed; filter: saturate(.4); }
+/* Disabled stays readable: desaturated + diagonal stripes + badge,
+   never faded to illegibility. */
+.md-fan__card:disabled {
+  opacity: .86;
+  cursor: not-allowed;
+  filter: saturate(.3);
+  background:
+    repeating-linear-gradient(45deg, rgba(127,127,127,.13) 0 7px, transparent 7px 14px),
+    linear-gradient(165deg, var(--md-fan-surface) 55%, color-mix(in srgb, var(--md-fan-tone) 10%, var(--md-fan-surface)));
+}
+.md-fan__badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--md-fan-fg) 35%, transparent);
+  font-size: 12px; font-weight: 700; line-height: 1.4;
+  color: var(--md-fan-fg);
+}
+/* Pip, spine title and index sit in the exposed outer strip of an
+   unselected card (left edge for left cards, right edge for right
+   cards). The spine title is vertical small type, readable at rest
+   on touch — no hover needed to tell the options apart. The full
+   horizontal title + subtitle belong to the selected card (and to
+   disabled cards, which sit on top), so a neighbour never clips a
+   first character. */
 .md-fan__pip {
-  width: 26px; height: 26px; border-radius: 50%;
+  flex: none;
+  align-self: flex-end;
+  width: clamp(20px, 20%, 26px); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 35% 32%, color-mix(in srgb, var(--md-fan-tone) 55%, #fff), var(--md-fan-tone));
   box-shadow: inset 0 -3px 6px rgba(0,0,0,.18);
 }
 .md-fan__title { font-size: 17px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
 .md-fan__sub { font-size: 12.5px; line-height: 1.45; color: var(--md-fan-muted); }
+.md-fan__card:not(.is-selected):not(:disabled) .md-fan__title,
+.md-fan__card:not(.is-selected):not(:disabled) .md-fan__sub {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .22s ease, transform .22s ease;
+  pointer-events: none;
+}
+.md-fan__spine {
+  position: absolute; top: 54px; bottom: 46px;
+  display: flex; align-items: center;
+  writing-mode: vertical-rl;
+  font-size: 13.5px; font-weight: 700; line-height: 1;
+  letter-spacing: .22em; white-space: nowrap; overflow: hidden;
+  color: var(--md-fan-fg); opacity: .92;
+  pointer-events: none;
+}
+.md-fan__card.is-left .md-fan__spine { left: 11px; }
+.md-fan__card.is-right .md-fan__spine { right: 11px; }
+.md-fan__card.is-left .md-fan__pip,
+.md-fan__card.is-left .md-fan__index { align-self: flex-start; }
+.md-fan__card:hover:not(:disabled) .md-fan__spine { opacity: 1; }
 .md-fan__index {
-  margin-top: auto; font-size: 12px; font-weight: 700; letter-spacing: .14em;
+  margin-top: auto; align-self: flex-end;
+  font-size: 12px; font-weight: 700; letter-spacing: .14em;
   color: color-mix(in srgb, var(--md-fan-tone) 75%, var(--md-fan-muted));
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 480px) {
-  .md-fan { --md-fan-card-w: 96px; --md-fan-card-h: 142px; --md-fan-step: 42px; }
+@container (max-width: 430px) {
+  .md-fan__card { padding: 12px 10px; }
   .md-fan__title { font-size: 15px; }
+  .md-fan__spine { top: 48px; bottom: 40px; font-size: 12.5px; letter-spacing: .18em; }
+  .md-fan__card.is-left .md-fan__spine { left: 9px; }
+  .md-fan__card.is-right .md-fan__spine { right: 9px; }
+  .md-fan__sub { font-size: 11.5px; }
+  .md-fan__badge { font-size: 11px; padding: 2px 7px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .md-fan__card { transition: none; }
+  .md-fan__card .md-fan__title, .md-fan__card .md-fan__sub { transition: none; }
 }

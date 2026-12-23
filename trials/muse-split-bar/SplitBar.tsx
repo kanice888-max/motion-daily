@@ -33,6 +33,23 @@ function equalSplit(total: number, count: number, step: number): number[] {
   return amounts
 }
 
+/** Integer percentages by largest remainder, so they always sum to 100. */
+function percentages(amounts: number[], total: number): number[] {
+  if (total <= 0) return amounts.map(() => 0)
+  const exact = amounts.map(a => (a / total) * 100)
+  const out = exact.map(v => Math.floor(v))
+  let rest = 100 - out.reduce((a, b) => a + b, 0)
+  const order = exact
+    .map((v, i) => ({i, frac: v - Math.floor(v)}))
+    .sort((a, b) => b.frac - a.frac || a.i - b.i)
+  for (const {i} of order) {
+    if (rest <= 0) break
+    out[i] += 1
+    rest -= 1
+  }
+  return out
+}
+
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -42,17 +59,28 @@ export function SplitBar({title, total = 360, people, min = 20, step = 5, style,
   const usable = people.length >= 2 && total >= MIN * people.length && total > 0
   const [amounts, setAmounts] = useState<number[]>(() => equalSplit(total, people.length, STEP))
   // Visual amounts chase the logical amounts through a lightly damped
-  // spring so numbers roll and a compressed segment bulges slightly
-  // (scaleY capped at +6%): the deformation only signals which side is
-  // being squeezed. The total stays conserved; every transfer is pairwise.
+  // spring so a compressed segment bulges/brightens slightly (scaleY
+  // capped at +6%): the deformation only signals which side is being
+  // squeezed. Displayed numbers always read the clamped logical amounts,
+  // so overshoot past the minimum never shows a below-minimum figure.
+  // The total stays conserved; every transfer is pairwise.
   const [visual, setVisual] = useState<number[]>(() => equalSplit(total, people.length, STEP))
   const [dragging, setDragging] = useState<number | null>(null)
   const [stretch, setStretch] = useState(0)
   const [detent, setDetent] = useState<{handle: number; tick: number} | null>(null)
   // Transient minimum-limit feedback: which party hit the floor, and via
   // which handle, so the handle can show its at-limit state.
-  const [limit, setLimit] = useState<{handle: number; name: string} | null>(null)
+  const [limit, setLimit] = useState<{handle: number; name: string; color: string} | null>(null)
   const barRef = useRef<HTMLDivElement>(null)
+  const [barWidth, setBarWidth] = useState(0)
+  useEffect(() => {
+    const el = barRef.current
+    if (!el || typeof ResizeObserver === "undefined") return
+    const ro = new ResizeObserver(() => setBarWidth(el.clientWidth))
+    ro.observe(el)
+    setBarWidth(el.clientWidth)
+    return () => ro.disconnect()
+  }, [usable])
   const dragRef = useRef<{handle: number; startX: number; lastX: number; startAmounts: number[]} | null>(null)
   const amountsRef = useRef(amounts)
   amountsRef.current = amounts
@@ -62,8 +90,8 @@ export function SplitBar({title, total = 360, people, min = 20, step = 5, style,
   const rafRef = useRef<number | null>(null)
   const detentTimer = useRef<number | undefined>(undefined)
   const limitTimer = useRef<number | undefined>(undefined)
-  const showLimit = useCallback((handle: number, name: string, hold = false) => {
-    setLimit({handle, name})
+  const showLimit = useCallback((handle: number, name: string, color: string, hold = false) => {
+    setLimit({handle, name, color})
     window.clearTimeout(limitTimer.current)
     if (!hold) limitTimer.current = window.setTimeout(() => setLimit(null), 1800)
   }, [])
@@ -184,7 +212,7 @@ export function SplitBar({title, total = 360, people, min = 20, step = 5, style,
     const excess = rawDelta - applied
     if (Math.abs(excess) > STEP) {
       // Dragging past the floor: name the party that cannot give more.
-      showLimit(drag.handle, excess > 0 ? people[drag.handle + 1].name : people[drag.handle].name, true)
+      showLimit(drag.handle, excess > 0 ? people[drag.handle + 1].name : people[drag.handle].name, excess > 0 ? people[drag.handle + 1].color : people[drag.handle].color, true)
     } else if (limit?.handle === drag.handle) {
       setLimit(null)
     }
@@ -218,7 +246,7 @@ export function SplitBar({title, total = 360, people, min = 20, step = 5, style,
     const next = moveBoundary(handle, delta, amountsRef.current)
     const applied = next[handle] - amountsRef.current[handle]
     if (applied !== Math.round(delta / STEP) * STEP && delta !== 0) {
-      showLimit(handle, delta > 0 ? people[handle + 1].name : people[handle].name)
+      showLimit(handle, delta > 0 ? people[handle + 1].name : people[handle].name, delta > 0 ? people[handle + 1].color : people[handle].color)
     } else {
       setLimit(null)
     }
@@ -277,76 +305,152 @@ export function SplitBar({title, total = 360, people, min = 20, step = 5, style,
         </div>
       </div>
 
-      <div className="msb-bar" ref={barRef} role="group" aria-label={`可分配总量条，总量 ${total} 元，拖动把手重新分配`}>
-        {people.map((person, i) => {
-          const pct = (visual[i] / total) * 100
-          // Strain: how far the visual segment lags its logical size.
-          // Compressed segments bulge taller, stretched ones go thinner.
-          const strain = Math.max(-1, Math.min(1, (visual[i] - amounts[i]) / 90))
-          return (
+      {(() => {
+        const pcts = percentages(amounts, total)
+        // A segment narrower than ~104px cannot hold name + amount + pct;
+        // its label moves below the bar instead of being clipped inside.
+        const segPx = visual.map(v => (barWidth > 0 ? (v / total) * barWidth : (v / total) * 480))
+        const narrow = segPx.map(px => px < 104)
+        // Outside labels centred on their segment, clamped into the bar;
+        // labels that would collide drop to a second row.
+        let lastRight = -Infinity
+        const outside = people.map((person, i) => {
+          if (!narrow[i]) return null
+          const start = visual.slice(0, i).reduce((a, b) => a + b, 0)
+          const centre = ((start + visual[i] / 2) / total) * 100
+          const row = centre - lastRight < 24 ? 1 : 0
+          if (row === 0) lastRight = centre
+          return {person, i, centre, row}
+        })
+        const rows = outside.some(o => o?.row === 1) ? 2 : outside.some(Boolean) ? 1 : 0
+        // Handles closer than a grip width stagger vertically + in z-order
+        // so both stay grabbable when a segment is squeezed to the floor.
+        const handleLeft = people.slice(0, -1).map((_, h) =>
+          (visual.slice(0, h + 1).reduce((a, b) => a + b, 0) / total) * 100,
+        )
+        const crowded = handleLeft.map((left, h) => {
+          const px = (pct: number) => (barWidth > 0 ? (pct / 100) * barWidth : pct * 4.8)
+          const prev = h > 0 ? px(left - handleLeft[h - 1]) : Infinity
+          const next = h < handleLeft.length - 1 ? px(handleLeft[h + 1] - left) : Infinity
+          return Math.min(prev, next) < 40
+        })
+        return (
+          <>
             <div
-              key={person.id}
-              className={`msb-segment${pct < 11 ? " is-narrow" : ""}`}
-              style={
-                {
-                  width: `${pct}%`,
-                  "--msb-c": person.color,
-                  transform: `scaleY(${1 + Math.abs(strain) * 0.06})`,
-                } as React.CSSProperties
-              }
-              data-person={person.id}
+              className="msb-bar"
+              ref={barRef}
+              role="group"
+              aria-label={`可分配总量条，总量 ${total} 元，拖动把手重新分配`}
+              style={rows ? {marginBottom: rows * 24 + 6} : undefined}
             >
-              <span className="msb-seg-name">{person.name}</span>
-              <span className="msb-seg-amount">
-                ¥{Math.round(visual[i])}
-                <small className="msb-seg-pct">{Math.round((amounts[i] / total) * 100)}%</small>
-              </span>
+              <div className="msb-track">
+                {people.map((person, i) => {
+                  const pct = (visual[i] / total) * 100
+                  // Strain: how far the visual segment lags its logical size.
+                  // The track clips the bar ends, so the squeeze reads as a
+                  // slight brightening plus the bulge inside the clip.
+                  const strain = Math.max(-1, Math.min(1, (visual[i] - amounts[i]) / 90))
+                  return (
+                    <div
+                      key={person.id}
+                      className={`msb-segment${narrow[i] ? " is-narrow" : ""}`}
+                      style={
+                        {
+                          width: `${pct}%`,
+                          "--msb-c": person.color,
+                          transform: `scaleY(${1 + Math.abs(strain) * 0.06})`,
+                          filter: strain ? `brightness(${1 + Math.abs(strain) * 0.14})` : undefined,
+                        } as React.CSSProperties
+                      }
+                      data-person={person.id}
+                    >
+                      {!narrow[i] && (
+                        <>
+                          <span className="msb-seg-name">{person.name}</span>
+                          <span className="msb-seg-amount">
+                            ¥{amounts[i]}
+                            <small className="msb-seg-pct">{pcts[i]}%</small>
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+              {outside.map(
+                o =>
+                  o && (
+                    <span
+                      key={o.person.id}
+                      className="msb-outside"
+                      data-outside={o.person.id}
+                      style={
+                        {
+                          left: `${Math.max(9, Math.min(91, o.centre))}%`,
+                          top: `calc(100% + ${8 + o.row * 24}px)`,
+                          "--msb-c": o.person.color,
+                        } as React.CSSProperties
+                      }
+                    >
+                      <i aria-hidden="true" />
+                      {o.person.name} ¥{amounts[o.i]} {pcts[o.i]}%
+                    </span>
+                  ),
+              )}
+              {people.slice(0, -1).map((person, handle) => {
+                const left = handleLeft[handle]
+                const isDetent = detent?.handle === handle
+                const offsetY = crowded[handle] ? (handle % 2 === 0 ? -17 : 17) : 0
+                return (
+                  <div
+                    key={person.id}
+                    className={`msb-handle${dragging === handle ? " is-dragging" : ""}${isDetent ? " is-detent" : ""}${limit?.handle === handle ? " is-limit" : ""}${crowded[handle] ? " is-crowded" : ""}`}
+                    style={
+                      {
+                        left: `${left}%`,
+                        top: `calc(50% + ${offsetY}px)`,
+                        zIndex: dragging === handle ? 5 : crowded[handle] ? 3 + (handle % 2) : 2,
+                        "--msb-limit-c": limit?.handle === handle ? limit.color : undefined,
+                      } as React.CSSProperties
+                    }
+                    role="slider"
+                    tabIndex={0}
+                    aria-label={`${people[handle].name}与${people[handle + 1].name}之间的分界，${people[handle].name}占 ${amounts[handle]} 元`}
+                    aria-valuemin={MIN}
+                    aria-valuemax={amounts[handle] + amounts[handle + 1] - MIN}
+                    aria-valuenow={amounts[handle]}
+                    aria-valuetext={`${people[handle].name} ¥${amounts[handle]}，${people[handle + 1].name} ¥${amounts[handle + 1]}${amounts[handle] <= MIN ? `，${people[handle].name}已到最低 ¥${MIN}` : amounts[handle + 1] <= MIN ? `，${people[handle + 1].name}已到最低 ¥${MIN}` : ""}`}
+                    data-handle={handle}
+                    onPointerDown={onPointerDown(handle)}
+                    onPointerMove={onPointerMove}
+                    onPointerUp={endDrag}
+                    onPointerCancel={endDrag}
+                    onKeyDown={onKeyDown(handle)}
+                    onDoubleClick={() => equalizePair(handle)}
+                  >
+                    <span
+                      className="msb-grip"
+                      aria-hidden="true"
+                      key={isDetent ? detent.tick : "idle"}
+                      style={
+                        dragging === handle
+                          ? {transform: `scale(1.08) scaleX(${1 + Math.abs(stretch) / 90}) rotate(${stretch * 0.2}deg)`}
+                          : undefined
+                      }
+                    >
+                      <i />
+                      <i />
+                    </span>
+                  </div>
+                )
+              })}
             </div>
-          )
-        })}
-        {people.slice(0, -1).map((person, handle) => {
-          const left = (visual.slice(0, handle + 1).reduce((a, b) => a + b, 0) / total) * 100
-          const isDetent = detent?.handle === handle
-          return (
-            <div
-              key={person.id}
-              className={`msb-handle${dragging === handle ? " is-dragging" : ""}${isDetent ? " is-detent" : ""}${limit?.handle === handle ? " is-limit" : ""}`}
-              style={{left: `${left}%`}}
-              role="slider"
-              tabIndex={0}
-              aria-label={`${people[handle].name}与${people[handle + 1].name}之间的分界，${people[handle].name}占 ${amounts[handle]} 元`}
-              aria-valuemin={MIN}
-              aria-valuemax={amounts[handle] + amounts[handle + 1] - MIN}
-              aria-valuenow={amounts[handle]}
-              aria-valuetext={`${people[handle].name} ¥${amounts[handle]}，${people[handle + 1].name} ¥${amounts[handle + 1]}${amounts[handle] <= MIN ? `，${people[handle].name}已到最低 ¥${MIN}` : amounts[handle + 1] <= MIN ? `，${people[handle + 1].name}已到最低 ¥${MIN}` : ""}`}
-              data-handle={handle}
-              onPointerDown={onPointerDown(handle)}
-              onPointerMove={onPointerMove}
-              onPointerUp={endDrag}
-              onPointerCancel={endDrag}
-              onKeyDown={onKeyDown(handle)}
-              onDoubleClick={() => equalizePair(handle)}
-            >
-              <span
-                className="msb-grip"
-                aria-hidden="true"
-                key={isDetent ? detent.tick : "idle"}
-                style={
-                  dragging === handle
-                    ? {transform: `scale(1.08) scaleX(${1 + Math.abs(stretch) / 90}) rotate(${stretch * 0.2}deg)`}
-                    : undefined
-                }
-              >
-                <i />
-                <i />
-              </span>
-            </div>
-          )
-        })}
-      </div>
+          </>
+        )
+      })()}
 
       <div className="msb-foot">
-        <span className="msb-limit-note" aria-live="polite">
+        <span className="msb-limit-note" aria-live="polite" style={limit ? {color: limit.color} : undefined}>
           {limit ? `${limit.name} 已到最低 ¥${MIN}` : ""}
         </span>
         <button

@@ -1,3 +1,4 @@
+import { Lock } from "lucide-react"
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
 import "./fan-deck.css"
 
@@ -38,8 +39,15 @@ export function FanDeck({
   className,
   style,
 }: FanDeckProps) {
-  const firstEnabled = items.find(i => !i.disabled)?.id
-  const [inner, setInner] = useState(defaultValue ?? firstEnabled)
+  const midEnabled = (() => {
+    const midIndex = Math.floor((items.length - 1) / 2)
+    for (let d = 0; d < items.length; d++) {
+      if (items[midIndex + d] && !items[midIndex + d].disabled) return items[midIndex + d].id
+      if (items[midIndex - d] && !items[midIndex - d].disabled) return items[midIndex - d].id
+    }
+    return undefined
+  })()
+  const [inner, setInner] = useState(defaultValue ?? midEnabled)
   const selectedId = value ?? inner
   const selectedIndex = Math.max(0, items.findIndex(i => i.id === selectedId))
   const [hover, setHover] = useState<number | null>(null)
@@ -115,6 +123,11 @@ export function FanDeck({
         const offset = i - mid
         const isSelected = i === selectedIndex
         const raised = isSelected ? lift : hover === i ? lift * 0.45 : 0
+        // Cards stack by distance from the selected one, so every
+        // unselected card exposes its outer strip (left cards their
+        // left edge, right cards their right edge) where the spine
+        // title sits — readable at rest, no hover needed on touch.
+        const side = i < selectedIndex ? "is-left" : i > selectedIndex ? "is-right" : "is-centre"
         return (
           <button
             key={item.id}
@@ -122,13 +135,13 @@ export function FanDeck({
             type="button"
             role="radio"
             aria-checked={isSelected}
-            aria-label={item.subtitle ? `${item.title}，${item.subtitle}` : item.title}
+            aria-label={item.disabled ? `${item.title}，${item.subtitle ?? "不可用"}` : item.subtitle ? `${item.title}，${item.subtitle}` : item.title}
             disabled={item.disabled}
             tabIndex={isSelected ? 0 : -1}
-            className={`md-fan__card ${isSelected ? "is-selected" : ""}`}
+            className={`md-fan__card ${side} ${isSelected ? "is-selected" : ""} ${item.disabled ? "is-disabled" : ""}`}
             style={{
-              transform: `translate(calc(-50% + ${offset} * var(--md-fan-step, 63px)), ${-raised}px) rotate(${offset * spread}deg)`,
-              zIndex: isSelected ? items.length + 1 : items.length - i,
+              transform: `translate(calc(-50% + ${offset} * var(--md-fan-step, 63px) + ${item.disabled ? Math.sign(offset || 1) * 12 : 0}px), ${-raised}px) rotate(${offset * spread}deg)`,
+              zIndex: item.disabled ? items.length + 2 : isSelected ? items.length + 1 : hover === i ? items.length : items.length - Math.abs(i - selectedIndex),
               ["--md-fan-tone" as string]: item.tone,
             } as CSSProperties}
             onClick={() => { if (!drag.current?.moved) select(i) }}
@@ -139,8 +152,18 @@ export function FanDeck({
             onBlur={() => setHover(null)}
           >
             <span className="md-fan__pip" aria-hidden="true" />
+            {!isSelected && !item.disabled ? (
+              <span className="md-fan__spine" aria-hidden="true">{item.title}</span>
+            ) : null}
             <span className="md-fan__title">{item.title}</span>
-            {item.subtitle ? <span className="md-fan__sub">{item.subtitle}</span> : null}
+            {item.disabled ? (
+              <span className="md-fan__badge">
+                <Lock size={12} strokeWidth={2.2} aria-hidden="true" />
+                {item.subtitle ?? "不可用"}
+              </span>
+            ) : item.subtitle ? (
+              <span className="md-fan__sub">{item.subtitle}</span>
+            ) : null}
             <span className="md-fan__index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
           </button>
         )

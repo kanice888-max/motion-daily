@@ -50,6 +50,10 @@ export function GearDial({
   const [innerValue, setInnerValue] = useState(() => clamp(defaultValue ?? min + range / 2))
   const value = controlledValue === undefined ? innerValue : clamp(controlledValue)
   const [gear, setGear] = useState<GearName>("standard")
+  // Ring under the pointer before any press: pre-lights that zone and
+  // previews its gear in the chip, so the three rings are discoverable
+  // at rest instead of only mid-drag.
+  const [hoverGear, setHoverGear] = useState<GearName | null>(null)
   const [dragging, setDragging] = useState(false)
   const [spinning, setSpinning] = useState(false)
   const [detent, setDetent] = useState(0)
@@ -118,7 +122,11 @@ export function GearDial({
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current
-    if (!drag || drag.id !== e.pointerId) return
+    if (!drag) {
+      if (!disabled && e.pointerType === "mouse") setHoverGear(gearAt(e)?.gear ?? null)
+      return
+    }
+    if (drag.id !== e.pointerId) return
     const hit = gearAt(e)
     if (!hit) return
     let delta = hit.angle - drag.angle
@@ -194,37 +202,50 @@ export function GearDial({
       PageUp: range / 10,
       PageDown: -range / 10,
     }
+    const keyGear: GearName = e.shiftKey || e.key.startsWith("Page") ? "coarse" : "standard"
     if (e.key === "Home") {
       e.preventDefault()
       stopSpin()
-      apply(min, gear)
+      apply(min, keyGear)
     } else if (e.key === "End") {
       e.preventDefault()
       stopSpin()
-      apply(max, gear)
+      apply(max, keyGear)
     } else if (e.key in keys) {
       e.preventDefault()
       stopSpin()
-      apply(valueRef.current + keys[e.key], gear)
+      apply(valueRef.current + keys[e.key], keyGear)
     }
   }
 
   const frac = range === 0 ? 0 : (value - min) / range
+  // Chip shows a gear only while it is actually engaged (drag / inertia /
+  // hover preview); at rest it returns to a neutral hint instead of
+  // hanging on to the last-used gear.
+  const liveGear = dragging || spinning ? gear : null
+  const shownGear = liveGear ?? hoverGear
+  const isBrightness = label.includes("亮度")
   const pointerAngle = -135 + frac * 270
   const arc = 2 * Math.PI * 46
   const ticks = Array.from({length: 41}, (_, i) => i)
 
   return (
-    <div className={`md-gear${disabled ? " is-disabled" : ""}${className ? ` ${className}` : ""}`} style={style}>
+    <div
+      className={`md-gear${disabled ? " is-disabled" : ""}${isBrightness ? " is-brightness" : ""}${className ? ` ${className}` : ""}`}
+      style={{...style, "--md-gear-level": frac} as CSSProperties}
+    >
       <div className="md-gear__head">
         <span className="md-gear__label">{label}</span>
-        <span className={`md-gear__gear md-gear__gear--${gear}${dragging || spinning ? " is-live" : ""}`}>
-          {GEARS[gear].text}
+        <span
+          className={`md-gear__gear${shownGear ? ` md-gear__gear--${shownGear}` : " md-gear__gear--neutral"}${liveGear ? " is-live" : hoverGear ? " is-hover" : ""}`}
+          data-gear-chip={shownGear ?? "neutral"}
+        >
+          {shownGear ? GEARS[shownGear].text : "外慢 · 内快"}
         </span>
       </div>
       <div
         ref={dialRef}
-        className={`md-gear__dial md-gear__dial--${gear}${dragging ? " is-dragging" : ""}${dragging || spinning ? " is-live" : ""}`}
+        className={`md-gear__dial${shownGear ? ` md-gear__dial--${shownGear}` : ""}${dragging ? " is-dragging" : ""}${liveGear ? " is-live" : hoverGear ? " is-hover" : ""}`}
         role="slider"
         tabIndex={disabled ? -1 : 0}
         aria-label={label}
@@ -233,17 +254,31 @@ export function GearDial({
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={Math.round(value)}
-        aria-valuetext={`${Math.round(value)}${unit}，${GEARS[gear].text}`}
+        aria-valuetext={`${Math.round(value)}${unit}${shownGear ? `，${GEARS[shownGear].text}` : ""}`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={cancelDrag}
+        onPointerLeave={() => setHoverGear(null)}
         onKeyDown={onKeyDown}
       >
         <svg className="md-gear__rings" viewBox="0 0 100 100" aria-hidden="true">
           <circle className="md-gear__zone md-gear__zone--fine" cx="50" cy="50" r="44.5" />
           <circle className="md-gear__zone md-gear__zone--standard" cx="50" cy="50" r="32" />
           <circle className="md-gear__zone md-gear__zone--coarse" cx="50" cy="50" r="19" />
+          {/* Zone boundaries + per-zone dot density (fine densest, coarse
+              sparsest) keep the three rings legible at rest. */}
+          <circle className="md-gear__bound" cx="50" cy="50" r="39" />
+          <circle className="md-gear__bound" cx="50" cy="50" r="25" />
+          {Array.from({length: 24}, (_, i) => {
+            const a = (i * 15 * Math.PI) / 180
+            return <circle key={`s${i}`} className="md-gear__dot md-gear__dot--standard" cx={50 + 32 * Math.cos(a)} cy={50 + 32 * Math.sin(a)} r="0.65" />
+          })}
+          {Array.from({length: 8}, (_, i) => {
+            const a = ((i * 45 + 22) * Math.PI) / 180
+            return <circle key={`c${i}`} className="md-gear__dot md-gear__dot--coarse" cx={50 + 22 * Math.cos(a)} cy={50 + 22 * Math.sin(a)} r="0.95" />
+          })}
+          {frac > 0 && (
           <circle
             className="md-gear__arc"
             cx="50"
@@ -252,14 +287,15 @@ export function GearDial({
             strokeDasharray={`${arc * 0.75 * frac} ${arc}`}
             transform="rotate(135 50 50)"
           />
+          )}
           {ticks.map(i => {
-            const a = ((-135 + i * 6.75) * Math.PI) / 180
+            const a = ((135 + i * 6.75) * Math.PI) / 180
             const major = i % 10 === 0
             const r1 = major ? 40.5 : 42.5
             return (
               <line
                 key={i}
-                className={`md-gear__tick${i / 40 <= frac ? " is-on" : ""}${major ? " is-major" : ""}`}
+                className={`md-gear__tick${frac > 0 && i <= frac * 40 + 1e-9 ? " is-on" : ""}${major ? " is-major" : ""}`}
                 x1={50 + r1 * Math.cos(a)}
                 y1={50 + r1 * Math.sin(a)}
                 x2={50 + 45 * Math.cos(a)}
@@ -269,7 +305,7 @@ export function GearDial({
           })}
           <g transform={`rotate(${pointerAngle} 50 50)`}>
             <line className="md-gear__pointer" x1="50" y1="29" x2="50" y2="13" />
-            <circle className="md-gear__tip" cx="50" cy="11.5" r="2.6" />
+            <circle className={`md-gear__tip${frac <= 0 ? " is-zero" : ""}`} cx="50" cy="11.5" r="2.6" />
           </g>
         </svg>
         <div className="md-gear__readout" aria-hidden="true">

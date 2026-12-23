@@ -141,7 +141,7 @@ export function BowSeam({
     points.push(`${x.toFixed(2)}% ${(t * 100).toFixed(1)}%`)
   }
   const clip = `polygon(${points.join(", ")}, 100% 100%, 100% 0%)`
-  const knobX = pos + bendPct
+  const knobX = clamp(pos + bendPct, 0, 100)
 
   return (
     <div className={`md-seam${className ? ` ${className}` : ""}${disabled ? " is-disabled" : ""}`} style={style}>
@@ -172,6 +172,7 @@ export function BowSeam({
         <span className="md-seam__knob" style={{ left: `${knobX}%` }} aria-hidden="true">‹ ›</span>
         <span className="md-seam__tag is-before" style={{ opacity: pos < 18 ? 0 : 1 }}>{before.label}</span>
         <span className="md-seam__tag is-after" style={{ opacity: pos > 82 ? 0 : 1 }}>{after.label}</span>
+        <span className="md-seam__label-echo" aria-hidden="true">{label}</span>
       </div>
       {(before.caption || after.caption) && (
         <p className="md-seam__caption" aria-live="polite">

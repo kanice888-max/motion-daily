@@ -60,6 +60,7 @@ export function LaneScrub({
   const [inner, setInner] = useState(() => clamp(defaultValue, 0, duration))
   const time = clamp(value ?? inner, 0, duration)
   const [lane, setLane] = useState<number | null>(null)
+  const [playing, setPlaying] = useState(false)
   // One-time first-use hint: shown briefly, dismissed by the first touch/key.
   // It never changes the value and never fires a callback.
   const [showHint, setShowHint] = useState(true)
@@ -69,10 +70,22 @@ export function LaneScrub({
     return () => window.clearTimeout(timer)
   }, [showHint])
   const dismissHint = useCallback(() => setShowHint(false), [])
-  const drag = useRef<{ pointerId: number; lastX: number; time: number } | null>(null)
+  const drag = useRef<{
+    pointerId: number
+    lastX: number
+    startX: number
+    startT: number
+    moved: number
+    origin: "stage" | "strip"
+    time: number
+  } | null>(null)
+  const suppressSegClick = useRef(0)
   const stageRef = useRef<HTMLDivElement>(null)
+  const stripRef = useRef<HTMLDivElement>(null)
   const callbacks = useRef({ onChange, onScrubEnd })
   callbacks.current = { onChange, onScrubEnd }
+  const timeRef = useRef(time)
+  timeRef.current = time
 
   const sorted = useMemo(() => [...frames].sort((a, b) => a.time - b.time), [frames])
   const current = useMemo(() => {
@@ -94,6 +107,23 @@ export function LaneScrub({
     [duration, value],
   )
 
+  // Playback: the play button really advances the position, like a
+  // video player; scrubbing or reaching the end pauses it.
+  useEffect(() => {
+    if (!playing) return
+    const timer = window.setInterval(() => {
+      const next = timeRef.current + 0.1
+      if (next >= duration) {
+        commit(duration, 1, false)
+        setPlaying(false)
+        callbacks.current.onScrubEnd?.(duration)
+      } else {
+        commit(next, 1, false)
+      }
+    }, 100)
+    return () => window.clearInterval(timer)
+  }, [playing, duration, commit])
+
   const laneAt = (clientY: number): number => {
     const rect = stageRef.current?.getBoundingClientRect()
     if (!rect || rect.height === 0) return 2
@@ -101,17 +131,35 @@ export function LaneScrub({
     return Math.floor(ratio * LANES.length)
   }
 
-  const onPointerDown = (event: ReactPointerEvent) => {
+  const onPointerDown = (event: ReactPointerEvent, origin: "stage" | "strip") => {
     dismissHint()
-    if ((event.target as HTMLElement).closest("button")) return
-    drag.current = { pointerId: event.pointerId, lastX: event.clientX, time }
-    setLane(laneAt(event.clientY))
+    if (origin === "stage" && (event.target as HTMLElement).closest("button")) return
+    setPlaying(false)
+    drag.current = {
+      pointerId: event.pointerId,
+      lastX: event.clientX,
+      startX: event.clientX,
+      startT: performance.now(),
+      moved: 0,
+      origin,
+      time,
+    }
+    if (origin === "stage") setLane(laneAt(event.clientY))
     try { (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId) } catch { /* synthetic pointers */ }
   }
   const onPointerMove = (event: ReactPointerEvent) => {
     const state = drag.current
     const rect = stageRef.current?.getBoundingClientRect()
     if (!state || !rect || rect.width === 0) return
+    state.moved = Math.max(state.moved, Math.abs(event.clientX - state.startX))
+    if (state.origin === "strip") {
+      // The chapter strip scrubs at normal rate across its full width.
+      const stripRect = stripRef.current?.getBoundingClientRect()
+      if (!stripRect || stripRect.width === 0) return
+      const ratio = clamp((event.clientX - stripRect.left) / stripRect.width, 0, 1)
+      state.time = commit(ratio * duration, 1, true)
+      return
+    }
     const laneIndex = laneAt(event.clientY)
     setLane(laneIndex)
     const rate = LANES[laneIndex].rate
@@ -119,13 +167,31 @@ export function LaneScrub({
     state.lastX = event.clientX
     state.time = commit(state.time + (dx / rect.width) * duration * rate, rate, true)
   }
-  const endDrag = () => {
-    if (!drag.current) return
-    const final = drag.current.time
+  const endDrag = (event: ReactPointerEvent) => {
+    const state = drag.current
+    if (!state) return
     drag.current = null
     setLane(null)
-    callbacks.current.onChange?.({ time: final, rate: 1, scrubbing: false })
-    callbacks.current.onScrubEnd?.(final)
+    const isTap = state.moved < 6 && performance.now() - state.startT < 350
+    if (isTap) {
+      // Tap-to-seek: a short tap on the picture (or chapter strip)
+      // jumps straight to that position, like a video player.
+      const rect = (state.origin === "strip" ? stripRef.current : stageRef.current)?.getBoundingClientRect()
+      if (rect && rect.width > 0) {
+        const ratio = clamp((event.clientX - rect.left) / rect.width, 0, 1)
+        const final = commit(ratio * duration, 1, false)
+        suppressSegClick.current = performance.now()
+        callbacks.current.onScrubEnd?.(final)
+        return
+      }
+    }
+    if (state.origin === "strip") suppressSegClick.current = performance.now()
+    callbacks.current.onChange?.({ time: state.time, rate: 1, scrubbing: false })
+    callbacks.current.onScrubEnd?.(state.time)
+  }
+  const cancelDrag = () => {
+    drag.current = null
+    setLane(null)
   }
 
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -140,26 +206,36 @@ export function LaneScrub({
     else if (event.key === "End") next = duration
     if (next === null) return
     event.preventDefault()
+    setPlaying(false)
     const final = commit(next, event.shiftKey ? 0.1 : 1, false)
     callbacks.current.onScrubEnd?.(final)
   }
 
   const hue = current?.hue ?? 210
+  const scrubbing = lane !== null
 
   return (
     <div className="md-ls" style={style}>
       <div
         ref={stageRef}
-        className={`md-ls__stage${lane !== null ? " is-scrubbing" : ""}`}
+        className={`md-ls__stage${scrubbing ? " is-scrubbing" : ""}`}
         style={{
           background: photo
             ? undefined
             : `radial-gradient(120% 130% at 50% 0%, hsl(${hue} 38% 30%) 0%, hsl(${hue} 34% 17%) 55%, hsl(${hue} 30% 10%) 100%)`,
         }}
-        onPointerDown={onPointerDown}
+        role="slider"
+        tabIndex={0}
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={Math.round(duration)}
+        aria-valuenow={Math.round(time)}
+        aria-valuetext={`${formatLaneTime(time)}，${current?.label ?? ""}`}
+        onKeyDown={onKeyDown}
+        onPointerDown={event => onPointerDown(event, "stage")}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerCancel={cancelDrag}
       >
         {photo ? <>
           <img className="md-ls__img" src={photo} alt="" draggable={false} onError={()=>setFailedSrc(photo)} />
@@ -175,6 +251,8 @@ export function LaneScrub({
           </>
         )}
         <span className="md-ls__chapter" aria-hidden="true">{current?.label}</span>
+        {/* Precision lanes only fade in while scrubbing; at rest the
+            stage reads as a video player. */}
         <div className="md-ls__lanes" aria-hidden="true">
           {LANES.map((item, index) => (
             <div key={item.name} className={`md-ls__lane${index === lane ? " is-active" : ""}`}>
@@ -188,29 +266,48 @@ export function LaneScrub({
           <span>/ {formatLaneTime(duration)}</span>
           {lane !== null ? <em>×{LANES[lane].rate}</em> : null}
         </div>
-        {showHint ? (
-          <span className="md-ls__hint" aria-hidden="true">左右拖动定位 · 上细下快</span>
+        {!scrubbing ? (
+          <button
+            type="button"
+            className={`md-ls__play${playing ? " is-playing" : ""}`}
+            aria-label={playing ? "暂停" : "播放"}
+            onClick={() => {
+              dismissHint()
+              if (!playing && time >= duration) commit(0, 1, false)
+              setPlaying(v => !v)
+            }}
+          >
+            {playing ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+            )}
+          </button>
+        ) : null}
+        <span className="md-ls__progress" aria-hidden="true">
+          <i style={{ width: `${progress * 100}%` }} />
+        </span>
+        {showHint && !scrubbing ? (
+          <span className="md-ls__hint" aria-hidden="true">左右拖动定位 · 上细下快 · 点按跳到该处</span>
         ) : null}
       </div>
 
       <div
+        ref={stripRef}
         className="md-ls__strip"
-        role="slider"
-        tabIndex={0}
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={Math.round(duration)}
-        aria-valuenow={Math.round(time)}
-        aria-valuetext={`${formatLaneTime(time)}，${current?.label ?? ""}`}
-        onKeyDown={onKeyDown}
-        onPointerDown={onPointerDown}
+        onPointerDown={event => onPointerDown(event, "strip")}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerCancel={cancelDrag}
       >
         {sorted.map((frame, index) => {
           const start = frame.time
           const end = sorted[index + 1]?.time ?? duration
+          // Accent fills only the played part of the strip: past
+          // chapters full, current chapter up to the playhead,
+          // future chapters stay neutral — the segment itself is
+          // never painted whole, so it cannot be misread as progress.
+          const fill = end > start ? clamp((time - start) / (end - start), 0, 1) : 0
           return (
             <button
               key={frame.id}
@@ -219,16 +316,22 @@ export function LaneScrub({
               style={{
                 left: `${(start / duration) * 100}%`,
                 width: `${Math.max(0, ((end - start) / duration) * 100)}%`,
-                background: `linear-gradient(180deg, hsl(${frame.hue ?? 210} 42% ${frame.id === current?.id ? 46 : 34}%), hsl(${frame.hue ?? 210} 40% ${frame.id === current?.id ? 34 : 24}%))`,
               }}
               aria-label={`跳到 ${formatLaneTime(frame.time)} ${frame.label}`}
               data-label={frame.label}
               onClick={() => {
+                // A tap/drag on the strip already seeked by position;
+                // only a plain keyboard-style click jumps to chapter start.
+                if (performance.now() - suppressSegClick.current < 400) return
                 dismissHint()
+                setPlaying(false)
                 const final = commit(frame.time, 1, false)
                 callbacks.current.onScrubEnd?.(final)
               }}
-            />
+            >
+              <i className="md-ls__seg-fill" style={{ width: `${fill * 100}%` }} aria-hidden="true" />
+              <span className="md-ls__seg-label" aria-hidden="true">{frame.label}</span>
+            </button>
           )
         })}
         <span className="md-ls__playhead" style={{ left: `${progress * 100}%` }} aria-hidden="true" />

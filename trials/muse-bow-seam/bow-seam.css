@@ -4,6 +4,7 @@
   --md-seam-fg: #2b2620;
   --md-seam-radius: 18px;
   --md-seam-ratio: 16 / 10;
+  --md-seam-echo-display: block;
   font-family: inherit;
   color: var(--md-seam-fg);
 }
@@ -66,4 +67,15 @@
 .md-seam__caption { margin: 10px 2px 0; font-size: 14px; text-align: center; opacity: .82; }
 @media (prefers-reduced-motion: reduce) {
   .md-seam__tag { transition: none; }
+}
+
+.md-seam__label-echo {
+  display: var(--md-seam-echo-display);
+  position: absolute; left: 12px; bottom: 10px;
+  max-width: calc(100% - 24px);
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(20,16,12,.45); color: rgba(255,255,255,.92);
+  font-size: 11.5px; line-height: 1.5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: none;
 }

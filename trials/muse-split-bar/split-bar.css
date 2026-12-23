@@ -54,11 +54,39 @@
 }
 .msb-bar {
   position: relative;
-  display: flex;
   height: 84px;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+}
+/* The track owns the end radii and clips both ends identically; handles
+   and outside labels are siblings, so they are never clipped by it. */
+.msb-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  border-radius: calc(var(--msb-radius) - 6px);
+  overflow: hidden;
+}
+.msb-outside {
+  position: absolute;
+  z-index: 1;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--msb-c);
+}
+.msb-outside i {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--msb-c);
+  flex: none;
 }
 .msb-segment {
   position: relative;
@@ -74,12 +102,6 @@
   background: var(--msb-c);
   transform-origin: center;
   will-change: width, transform;
-}
-.msb-segment:first-child {
-  border-radius: calc(var(--msb-radius) - 6px) 6px 6px calc(var(--msb-radius) - 6px);
-}
-.msb-segment:last-of-type {
-  border-radius: 6px calc(var(--msb-radius) - 6px) calc(var(--msb-radius) - 6px) 6px;
 }
 .msb-seg-name {
   max-width: 100%;
@@ -105,13 +127,8 @@
   font-weight: 600;
   opacity: 0.85;
 }
-.msb-segment.is-narrow .msb-seg-name,
-.msb-segment.is-narrow .msb-seg-pct {
-  display: none;
-}
-.msb-segment.is-narrow .msb-seg-amount {
-  font-size: 14px;
-}
+/* Narrow segments carry no text inside; name + amount + pct sit below
+   the bar in .msb-outside, centred on the segment. */
 .msb-handle {
   position: absolute;
   top: 50%;
@@ -155,14 +172,18 @@
 /* At the minimum floor the grip takes the accent ring: the constraint is
    visible on the handle itself, paired with the transient note below. */
 .msb-handle.is-limit .msb-grip {
-  box-shadow: 0 0 0 3px var(--msb-accent), 0 3px 12px rgba(34, 48, 42, 0.28);
+  box-shadow: 0 0 0 3px var(--msb-limit-c, var(--msb-accent)), 0 3px 12px rgba(34, 48, 42, 0.28);
 }
 .msb-handle.is-dragging .msb-grip {
   box-shadow: 0 6px 18px rgba(34, 48, 42, 0.34), inset 0 0 0 1px var(--msb-border);
   transition: box-shadow 140ms ease;
 }
 .msb-handle.is-dragging.is-limit .msb-grip {
-  box-shadow: 0 0 0 3px var(--msb-accent), 0 6px 18px rgba(34, 48, 42, 0.34);
+  box-shadow: 0 0 0 3px var(--msb-limit-c, var(--msb-accent)), 0 6px 18px rgba(34, 48, 42, 0.34);
+}
+.msb-handle.is-crowded .msb-grip {
+  width: 19px;
+  height: 42px;
 }
 .msb-handle.is-detent .msb-grip {
   animation: msb-detent 160ms ease-out;
