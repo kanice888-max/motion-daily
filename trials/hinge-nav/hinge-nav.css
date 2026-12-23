@@ -11,3 +11,14 @@
 .md-hinge-nav [aria-current=page]{font-weight:750}
 .md-hinge-nav :is(button,a):focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){.md-hinge-nav *{transition:none!important}}
+/* The original acid-green flap folds on its upper seam. The grid owns actual
+ * occupied layout; perspective is transient and never affects hitboxes at rest. */
+.md-hinge-nav .hn-trigger>span,.md-hinge-nav .hn-list>button>span,.md-hinge-nav .hn-list>a>span{min-width:0;overflow-wrap:anywhere}
+.md-hinge-nav .hn-fold{perspective:1000px;transform-style:preserve-3d;overflow:hidden;transition:grid-template-rows .32s cubic-bezier(.22,.77,.24,1)}
+.md-hinge-nav .hn-list{max-height:min(60vh,420px);transform-origin:50% 0;transform:rotateX(-68deg);transition:transform .32s cubic-bezier(.22,.77,.24,1),filter .32s;filter:brightness(.86)}
+.md-hinge-nav .hn-fold[data-open=true]>.hn-list{transform:rotateX(0);filter:brightness(1)}
+.md-hinge-nav .hn-fold[data-open=true]>.hn-list{overflow-y:auto}
+.md-hinge-nav .hn-list>small{flex:none}
+.md-hinge-nav .hn-list small{flex:none}
+.md-hinge-nav .hn-list :is(button,a):hover:not(:disabled){background:color-mix(in srgb,currentColor 7%,transparent)}
+.md-hinge-nav .hn-list button:disabled{opacity:.5}

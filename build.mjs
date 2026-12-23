@@ -37,7 +37,9 @@ const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-chec
  "pulse-stamp":["dot","pulse-stamp","2026-12-23"],
  "line-reveal":["dot","line-reveal","2026-12-23"],
  "spine-index":["dot","spine-index","2026-12-22"],
- "notice-ledger":["dot","notice-ledger","2026-12-22"]}
+ "notice-ledger":["dot","notice-ledger","2026-12-22"],
+ "hinge-nav":["dot","hinge-nav","2026-12-23"],
+ "margin-note":["dot","margin-note","2026-12-23"]}
 function sourcePath(c){
   // Replacements keep the published slug and promotion history, with new source under components/.
   if(c.replaces || (!c.trial && !c.promotedFrom))return "components/"+c.category+"/"+c.slug
