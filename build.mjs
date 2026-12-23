@@ -1,5 +1,5 @@
 import {icon,iconLicense} from "./icons.mjs"
-import {inlineControls} from "./playground.mjs"
+import {inlineControls,galleryControls} from "./playground.mjs"
 import {landing} from "./landing.mjs"
 import {build} from "esbuild"
 import {readFile,writeFile,mkdir,copyFile,appendFile,readdir} from "node:fs/promises"
@@ -105,6 +105,7 @@ for(const c of entries){
        fields.some(f=>!/^\w+$/.test(f.key)||!["text","range","select"].includes(f.type))||
        files.some(file=>!/^[-\w]+\.(tsx|css)$/.test(file))) throw Error("Invalid playground "+c.slug)
     c.sources=await Promise.all(files.map(file=>readFile(src+"/"+file,"utf8")))
+    if(c.playground.gallery)galleryControls(c,esc) // validate the compact gallery configuration
   }
   const dest="dist/"+location(c)
   await mkdir(dest,{recursive:true})
@@ -156,6 +157,7 @@ function page(c,mode,group=c?.collection??"dot",legacy=false){
  const front=mode==="landing"
  const prefix=front?"./":(alias||legacy||c?.trial)?"../../":"../"
  const localPhotos=markup=>markup.replaceAll(host+photoDir+"/",prefix+photoDir+"/")
+ const demoMarkup=x=>localPhotos(x.previewElement??x.element)
  const current=library(group)
  const groupTrials=trials.filter(t=>t.collection===group&&!t.batch)
  const url=c?prefix+location(c)+"/":""
@@ -186,9 +188,10 @@ ${c.element}`:""
  <h1 class="visually-hidden">${collections[group]} 作品库</h1>
  ${current.map(x=>{
    const link=prefix+location(x)+"/",query="?v="+x.assetVersion
+   const quick=galleryControls(x,esc)
    return `<article id="work-${x.slug}" class="site-hero gallery-item" data-group="${x.category}" data-track="${x.track}">
    <div class="hero-copy"><div class="site-tag">COMPONENT / ${no(x)} · ${tracks[x.track]} · ${categories[x.category]}</div><h2 class="work-title"><a href="${link}">${workName(x)}</a></h2><p class="hero-description">${esc(x.description)}</p><div class="site-links"><a class="site-btn" href="${link}">查看组件${icon("ArrowUpRight",16)}</a></div></div>
-   <div class="site-stage"><div class="gallery-demo" data-css="${link}embed.css${query}" data-js="${link}embed.js${query}" aria-busy="true"><span class="demo-loading" role="status">加载演示…</span>${localPhotos(x.element)}</div><p class="site-hint">${esc(x.hint)}</p></div></article>`
+   <div class="site-stage"><div class="gallery-demo" data-css="${link}embed.css${query}" data-js="${link}embed.js${query}" aria-busy="true"><span class="demo-loading" role="status">加载演示…</span>${demoMarkup(x)}</div>${quick||`<p class="site-hint">${esc(x.hint)}</p>`}</div></article>`
  }).join("")}
  <p id="archive-empty" class="site-muted gallery-empty"${current.length?" hidden":""}>此分类暂时没有作品。</p></section>`:""
  const usage=c?`<section id="usage" class="site-section"><div class="section-row"><h2>使用方法</h2><time>${c.date}</time></div>
@@ -206,7 +209,7 @@ ${c.element}`:""
  const siteScript=html?`<script>${standaloneScript}</script>`:`<script src="${prefix}${siteJsName}"></script>`
  // Keep local relative assets in the portable HTML demo.
  const assets=html?"./embed":url+"demo"
- const mount=html&&c?localPhotos(c.element):""
+ const mount=html&&c?demoMarkup(c):""
  const crestControls=html&&c?.slug==="crest"?`<label class="example-control">调整标题 <input data-component-title value="Intensity" maxlength="18"></label>`:""
  return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${front?"每日原创交互动效组件":esc(home?"Docs · "+collections[group]:c?`${c.titleZh} · ${c.title}`:collections[group])} · Motion Daily${html?" · HTML":""}</title>${earlyTheme}
