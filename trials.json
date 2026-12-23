@@ -738,23 +738,6 @@
             "brand": "墨绿",
             "ink": "墨黑"
           },
-          "swatches": {
-            "paper": [
-              "#f6f1e8",
-              "#8d8f88",
-              "#c8502e"
-            ],
-            "brand": [
-              "#eef4f0",
-              "#3d5a74",
-              "#1f6f5c"
-            ],
-            "ink": [
-              "#f2ede4",
-              "#5b7a94",
-              "#2b2620"
-            ]
-          },
           "default": "paper"
         }
       ],

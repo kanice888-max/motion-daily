@@ -25,6 +25,8 @@ export type BowSeamProps = {
   onChange?: (value: number) => void
   /** Max pixels the seam bows while dragging fast. Default 28; 0 = rigid seam. */
   bow?: number
+  /** Externally driven seam bend in px (e.g. tuning preview sweep); overrides drag bend while set. */
+  previewBend?: number
   label?: string
   disabled?: boolean
   className?: string
@@ -53,7 +55,7 @@ function Scene({ scene, side }: { scene: BowScene; side: "before" | "after" }) {
 
 export function BowSeam({
   before, after, value, defaultValue = 50, onChange,
-  bow = 28, label = "拖动查看前后对比", disabled, className, style,
+  bow = 28, previewBend, label = "拖动查看前后对比", disabled, className, style,
 }: BowSeamProps) {
   const [inner, setInner] = useState(clamp(defaultValue, 0, 100))
   const pos = clamp(value ?? inner, 0, 100)
@@ -131,7 +133,7 @@ export function BowSeam({
 
   // Approximate the quadratic seam as a clip polygon for the `after` scene.
   const width = stage.current?.clientWidth ?? 560
-  const bendPct = (bend / width) * 100
+  const bendPct = ((previewBend ?? bend) / width) * 100
   const points: string[] = []
   for (let i = 0; i <= 16; i++) {
     const t = i / 16

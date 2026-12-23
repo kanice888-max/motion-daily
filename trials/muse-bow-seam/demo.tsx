@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client"
-import { useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { BowSeam, type BowScene, type BowSeamProps } from "./BowSeam"
 
 const SKYLINE = [34, 52, 41, 63, 47, 58, 38, 55, 44, 66, 49, 36]
@@ -28,6 +28,43 @@ function Demo() {
   const [dark, setDark] = useState(false)
   const [pos, setPos] = useState(50)
   const [tuning, setTuning] = useState<Tuning>({})
+  const [previewBend, setPreviewBend] = useState<number | undefined>(undefined)
+  const [highlight, setHighlight] = useState(false)
+  const posRef = useRef(pos); posRef.current = pos
+  const dragging = useRef(false)
+  const seenTuning = useRef(false)
+
+  // Tuning feedback: bow only shows while dragging fast, so a tuning change
+  // (bow amount, rigid/soft preset, line colour) plays one visible sweep —
+  // rigid stays straight, soft bows — instead of looking like nothing changed.
+  useEffect(() => {
+    // The playground's initial sync carries the defaults; skip only that,
+    // so the user's first real change still gets its sweep.
+    if (!seenTuning.current) {
+      seenTuning.current = true
+      if ((tuning.bow === undefined || tuning.bow === 28) && (tuning.tone === undefined || tuning.tone === "paper")) return
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    setHighlight(true)
+    const hl = setTimeout(() => setHighlight(false), 650)
+    if (dragging.current) return () => clearTimeout(hl)
+    const bowAmt = tuning.bow ?? 28
+    const start = posRef.current
+    const DUR = 1100
+    let raf = 0, t0 = 0
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - t0) / DUR)
+      // Right, then left, then settle back at the start position.
+      const phase = Math.sin(t * Math.PI * 2)
+      const envelope = Math.sin(t * Math.PI)
+      setPos(Math.round((start + phase * 24) * 10) / 10)
+      setPreviewBend(-Math.cos(t * Math.PI * 2) * envelope * bowAmt)
+      if (t < 1 && !dragging.current) raf = requestAnimationFrame(tick)
+      else { setPos(start); setPreviewBend(undefined) }
+    }
+    const delay = setTimeout(() => { t0 = performance.now(); raf = requestAnimationFrame(tick) }, 220)
+    return () => { cancelAnimationFrame(raf); clearTimeout(delay); clearTimeout(hl); setPreviewBend(undefined) }
+  }, [tuning.bow, tuning.tone])
 
   if (typeof window !== "undefined" && !(window as any).__bowSeamPreview) {
     ;(window as any).__bowSeamPreview = true
@@ -44,6 +81,7 @@ function Demo() {
   const theme = {
     ...(dark ? { "--md-seam-surface": "#23201c", "--md-seam-fg": "#f2ede4" } : {}),
     ...(tones[tuning.tone ?? ""] ?? {}),
+    ...(highlight ? { "--md-seam-line-width": "5" } : {}),
   } as CSSProperties
 
   const seam = (
@@ -53,13 +91,17 @@ function Demo() {
       value={pos}
       onChange={setPos}
       bow={tuning.bow}
+      previewBend={previewBend}
       label={tuning.label ?? (layout === "wide" ? "拖动对比修图前后" : "拖动对比昼夜")}
       style={theme}
     />
   )
 
   return (
-    <div style={{ fontFamily: "inherit", maxWidth: 580, margin: "0 auto", padding: "8px 4px" }}>
+    <div style={{ fontFamily: "inherit", maxWidth: 580, margin: "0 auto", padding: "8px 4px" }}
+      onPointerDownCapture={() => { dragging.current = true }}
+      onPointerUpCapture={() => { dragging.current = false }}
+      onPointerCancelCapture={() => { dragging.current = false }}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
         <button type="button" onClick={() => { setLayout("wide"); setPos(50) }} aria-pressed={layout === "wide"}>修图对比（宽布局）</button>
         <button type="button" onClick={() => { setLayout("side"); setPos(50) }} aria-pressed={layout === "side"}>昼夜侧栏（窄布局）</button>
