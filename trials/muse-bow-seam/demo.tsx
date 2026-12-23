@@ -90,7 +90,7 @@ function Demo() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     if (dragging.current) return
     const origin = clampPos(posRef.current)
-    const DUR = 1100
+    const DUR = 1500
     const state = { origin, raf: 0, delay: 0, bowAmt }
     sweep.current = state
     let t0 = 0
@@ -98,9 +98,12 @@ function Demo() {
       if (sweep.current !== state) return
       const t = Math.min(1, (now - t0) / DUR)
       const phase = Math.sin(t * Math.PI * 2)
-      const envelope = Math.sin(t * Math.PI)
+      // Preview exaggerates the bend (capped) and holds near the peak
+      // longer, so rigid vs soft reads at a glance; rigid stays 0.
+      const envelope = Math.pow(Math.sin(t * Math.PI), 0.7)
+      const previewAmt = Math.min(state.bowAmt * 1.35, 64)
       setPos(clampPos(origin + phase * 24))
-      setPreviewBend(-Math.cos(t * Math.PI * 2) * envelope * state.bowAmt)
+      setPreviewBend(-Math.cos(t * Math.PI * 2) * envelope * previewAmt)
       if (t < 1) state.raf = requestAnimationFrame(tick)
       else { sweep.current = null; setPos(origin); setPreviewBend(undefined) }
     }
