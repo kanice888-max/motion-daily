@@ -45,7 +45,7 @@ def central(page,w,slug,touch):
  elif slug.endswith('depth-chronicle'):
   e=w.locator('.sr-tabs button').last;click(e);expect(e).to_have_attribute('aria-current','true')
  elif slug.endswith('trace-receipt'):
-  e=w.locator('.trace-name').first;click(e);expect(e).to_have_attribute('aria-expanded','true');assert w.locator('.trace-detail').is_visible()
+  e=w.locator('.trace-name').first;click(e);expect(e).to_have_attribute('aria-expanded','true');expect(e.locator('xpath=../..').locator('.trace-detail').first).to_be_visible()
   buttons=w.locator('.trace-action')
   if buttons.count():click(buttons.first)
  elif slug.endswith('range-echo'):
