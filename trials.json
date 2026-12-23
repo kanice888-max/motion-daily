@@ -81,38 +81,6 @@
     ]
   },
   {
-    "slug": "hinge-nav",
-    "title": "Hinge Nav",
-    "category": "layout",
-    "track": "core",
-    "description": "一条带铰链的导航折页从当前目的地向下打开，选中后合回原处。",
-    "hint": "点击标题打开菜单，选择目的地；Esc 可收起。",
-    "collection": "dot",
-    "date": "2026-12-23",
-    "react": "<HingeNav {...{\"label\": \"帮助文档\", \"items\": [{\"id\": \"intro\", \"label\": \"入门指南\"}, {\"id\": \"api\", \"label\": \"接口与配置说明\"}, {\"id\": \"legacy\", \"label\": \"旧版本（停用）\", \"disabled\": true}], \"defaultValue\": \"api\"}} />",
-    "element": "<md-hinge-nav data-props='{&quot;label&quot;:&quot;Workspace&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;desk&quot;,&quot;label&quot;:&quot;Studio&quot;},{&quot;id&quot;:&quot;work&quot;,&quot;label&quot;:&quot;Projects&quot;},{&quot;id&quot;:&quot; archive&quot;,&quot;label&quot;:&quot;Archive&quot;}],&quot;defaultValue&quot;:&quot;desk&quot;,&quot;defaultOpen&quot;:true}'></md-hinge-nav>",
-    "tags": [
-      "Hinge Nav",
-      "layout"
-    ]
-  },
-  {
-    "slug": "margin-note",
-    "title": "Margin Note",
-    "category": "cards",
-    "track": "original",
-    "description": "卡片正文不消失，边栏像编辑批注一样展开，窄容器则自然下折。",
-    "hint": "点击批注，展开或收起注记。",
-    "collection": "dot",
-    "date": "2026-12-23",
-    "react": "<MarginNote {...{\"title\": \"付款方式更新\", \"text\": \"新银行卡将用于下次自动扣款。\", \"note\": \"当前订单仍保留原支付方式，请在账单页核对。\", \"noteLabel\": \"查看条款\", \"defaultOpen\": true}} />",
-    "element": "<md-margin-note data-props='{&quot;title&quot;:&quot;The quiet hours&quot;,&quot;text&quot;:&quot;A small collection of places to be alone.&quot;,&quot;note&quot;:&quot;Visit just after opening. Bring a book and leave your phone at home.&quot;,&quot;noteLabel&quot;:&quot;Editor&#x27;s note&quot;}'></md-margin-note>",
-    "tags": [
-      "Margin Note",
-      "cards"
-    ]
-  },
-  {
     "slug": "crop-gate",
     "title": "Crop Gate",
     "category": "media",
