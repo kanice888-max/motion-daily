@@ -1,5 +1,98 @@
 [
   {
+    "slug": "tideprint",
+    "collection": "dot",
+    "category": "fx",
+    "title": "Tideprint",
+    "date": "2026-12-23",
+    "track": "original",
+    "description": "像一张被潮汐推挤的套色版画。密集等高线受两股压力拉扯，亮色墨线随形态一起移动。可独立作为背景。",
+    "hint": "调整折叠力度、潮汐周期或墨色；静止模式可保留画面。",
+    "react": "<Tideprint fold={72} period={14} palette=\"midnight\" />",
+    "element": "<md-tideprint data-props='{\"fold\":72,\"period\":14,\"palette\":\"midnight\",\"motion\":\"flow\"}'></md-tideprint>",
+    "tags": [
+      "等高线",
+      "动态背景",
+      "版画",
+      "流动",
+      "contour",
+      "print"
+    ],
+    "playground": {
+      "component": "Tideprint",
+      "tag": "md-tideprint",
+      "files": [
+        "Tideprint.tsx",
+        "tideprint.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "fold",
+          "type": "range",
+          "label": "折叠力度",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 72
+        },
+        {
+          "key": "period",
+          "type": "range",
+          "label": "潮汐周期",
+          "min": 4,
+          "max": 32,
+          "step": 1,
+          "unit": "s",
+          "default": 14
+        },
+        {
+          "key": "palette",
+          "type": "select",
+          "label": "墨色",
+          "options": {
+            "midnight": "深海",
+            "paper": "纸墨",
+            "oxide": "铜红"
+          },
+          "default": "midnight"
+        },
+        {
+          "key": "motion",
+          "type": "select",
+          "label": "状态",
+          "options": {
+            "flow": "流动",
+            "still": "静止"
+          },
+          "default": "flow"
+        }
+      ],
+      "presets": {
+        "深海": {
+          "fold": 72,
+          "period": 14,
+          "palette": "midnight",
+          "motion": "flow"
+        },
+        "静版": {
+          "fold": 45,
+          "period": 24,
+          "palette": "paper",
+          "motion": "still"
+        },
+        "铜潮": {
+          "fold": 95,
+          "period": 9,
+          "palette": "oxide",
+          "motion": "flow"
+        }
+      }
+    }
+  },
+  {
     "slug": "line-reveal",
     "collection": "dot",
     "category": "type",

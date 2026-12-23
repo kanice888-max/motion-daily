@@ -1,0 +1,14 @@
+md-tideprint {display:block; min-width:0; width:100%; pointer-events:none;}
+.md-tideprint {
+  --tide-surface: #102b30;
+  --tide-ink: #8cbdb0;
+  --tide-accent: #eaff93;
+  display:block; width:100%; height:auto; aspect-ratio:8/5;
+  min-width:0; overflow:hidden; background:var(--md-surface,var(--tide-surface));
+  border-radius:var(--md-radius,0px); pointer-events:none; user-select:none;
+}
+.md-tideprint[data-palette=paper]{--tide-surface:#ede6d4;--tide-ink:#625f43;--tide-accent:#b44f29}
+.md-tideprint[data-palette=oxide]{--tide-surface:#3a1c1e;--tide-ink:#d58e75;--tide-accent:#ffcb87}
+.md-tideprint path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.md-tideprint .md-tideprint-ink{stroke:var(--md-tide-ink,var(--tide-ink));stroke-width:.8;opacity:.78}
+.md-tideprint .md-tideprint-accent{stroke:var(--md-accent,var(--tide-accent));stroke-width:1.35;opacity:.95}
