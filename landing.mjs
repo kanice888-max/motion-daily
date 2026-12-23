@@ -1,3 +1,4 @@
+import {icon} from "./icons.mjs"
 // Graphic studies of four published components. No React bundles on the front page.
 const repeat=(n,template)=>Array.from({length:n},(_,i)=>template(i)).join("")
 const dial=`<svg viewBox="-100 -100 200 200" aria-hidden="true">
@@ -11,7 +12,7 @@ const dial=`<svg viewBox="-100 -100 200 200" aria-hidden="true">
 
 const dialog=`<dialog class="cinema" aria-label="Motion Daily 品牌动画" autofocus>
   <video playsinline preload="none" aria-label="品牌动画"></video>
-  <div class="cinema-tools"><button type="button" id="sound">开启声音</button><button type="button" id="leave">跳过 ↗</button></div>
+  <div class="cinema-tools"><button type="button" id="sound">开启声音</button><button type="button" id="leave"><span>跳过</span>${icon("ArrowUpRight",16)}${icon("X",16)}</button></div>
 </dialog>
 <script>
   if(new URLSearchParams(location.search).has("category") || /^#(archive$|work-)/.test(location.hash)){
@@ -32,8 +33,8 @@ const hero=`<main class="showcase">
     <h1>Motion <em>Daily<span class="stop"></span></em></h1>
     <p>每天探索一种有用的交互动效。<br>原创组件，支持 React 和 HTML。</p>
     <div class="actions">
-      <a href="./docs/" class="open-docs">查看 Docs <svg aria-hidden="true" width="21" height="18" viewBox="0 0 21 18"><path d="M1 9h18m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
-      <button type="button" id="watch"><svg aria-hidden="true" width="15" height="16" viewBox="0 0 15 16"><path d="M2 1.5v13L13 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="currentColor"/></svg>品牌短片</button>
+      <a href="./docs/" class="open-docs">查看 Docs ${icon("ArrowRight",21)}</a>
+      <button type="button" id="watch">${icon("Play",16)}品牌短片</button>
     </div>
   </div>
   <a href="./crest/" class="sample wave" aria-label="查看 Crest Slider"><div>
@@ -52,5 +53,5 @@ const hero=`<main class="showcase">
     <div class="poster"><span>Flow</span><em>Follows.</em></div><div class="guide"><i>↔</i></div>
   </div></a>
 </main>
-<footer class="film-footer"><button type="button" id="replay"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/></svg>重播片头</button></footer>`
+<footer class="film-footer"><button type="button" id="replay">${icon("RotateCw",16)}重播片头</button></footer>`
 export const landing={dialog,hero}

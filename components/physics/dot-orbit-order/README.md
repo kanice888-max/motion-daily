@@ -1,5 +1,7 @@
 # Priority List · Dot 010
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 调整任务的处理顺序。拖动时相邻行让位并预览新序号，松手才提交整份排序。
 
 **core** · 项目看板优先级、播客待播队列、商品详情页的图片顺序列表。拖动左侧手柄，或用右侧箭头逐行调整。拖动时按 Esc 取消。

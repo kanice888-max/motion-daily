@@ -29,7 +29,9 @@ for(const path of pending){
     const group=path==="muse/"?"muse":"dot"
     assert.equal((html.match(/class="site-hero gallery-item"/g)||[]).length,catalog.filter(c=>(c.collection??"dot")===group).length)
   }
-  for(const [,url] of html.matchAll(/(?:href|src|data-css|data-js)="([^"]+)"/g)){
+  // Ignore JavaScript template strings while preserving actual script src attributes.
+  const markup=html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,"$1</script>")
+  for(const [,url] of markup.matchAll(/(?:href|src|data-css|data-js)="([^"]+)"/g)){
     if(url.startsWith("data:")||url.startsWith("https:"))continue
     const target=new URL(url,page)
     assert.ok(target.pathname.startsWith(root.pathname),path+" "+url)

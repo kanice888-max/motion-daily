@@ -118,6 +118,7 @@
     "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
     "playground": {
       "component": "LineReveal",
+      "replayOnResize": true,
       "tag": "md-line-reveal",
       "files": [
         "LineReveal.tsx",
@@ -136,6 +137,7 @@
         {
           "key": "direction",
           "type": "select",
+          "remount": true,
           "label": "方向",
           "options": {
             "up": "向上",

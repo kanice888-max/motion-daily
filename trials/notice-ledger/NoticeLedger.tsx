@@ -1,9 +1,10 @@
+import {Info,CircleCheck,TriangleAlert,CircleAlert,ChevronDown,X,type LucideIcon} from "lucide-react"
 import {useId,useLayoutEffect,useRef,useState,type CSSProperties} from "react"
 import "./notice.css"
 export type NoticeTone = "info"|"success"|"warning"|"error"
 export type NoticeItem = {id:string;title:string;description?:string;tone?:NoticeTone;time?:string;dismissible?:boolean}
 export type NoticeLedgerProps = {items:readonly NoticeItem[];label:string;emptyText?:string;expanded?:boolean;defaultExpanded?:boolean;disabled?:boolean;onExpandedChange?:(expanded:boolean)=>void;onDismiss?:(id:string)=>void;className?:string;style?:CSSProperties}
-const icon:Record<NoticeTone,string>={info:"i",success:"✓",warning:"!",error:"×"}
+const icon:Record<NoticeTone,LucideIcon>={info:Info,success:CircleCheck,warning:TriangleAlert,error:CircleAlert}
 const names:Record<NoticeTone,string>={info:"Information",success:"Success",warning:"Warning",error:"Error"}
 export function NoticeLedger({items,label,emptyText="No notifications",expanded,defaultExpanded=false,disabled=false,onExpandedChange,onDismiss,className="",style}:NoticeLedgerProps){
  const [internal,setInternal]=useState(defaultExpanded),open=expanded??internal,root=useRef<HTMLElement>(null),toggle=useRef<HTMLButtonElement>(null),list=useId(),pending=useRef<number|null>(null),positions=useRef(new Map<string,number>()),previousOpen=useRef(open)
@@ -21,14 +22,15 @@ export function NoticeLedger({items,label,emptyText="No notifications",expanded,
  },[items,open])
  const dismiss=(id:string,e:React.MouseEvent<HTMLButtonElement>)=>{if(!onDismiss||disabled)return;if(document.activeElement===e.currentTarget){const controls=Array.from(root.current?.querySelectorAll<HTMLButtonElement>(".nl-slot:not([inert]) .nl-dismiss:not(:disabled)")??[]);pending.current=controls.indexOf(e.currentTarget)}onDismiss(id)}
  return <section ref={root} tabIndex={-1} aria-label={label} className={`md-notice-ledger ${className}`} style={style} data-testid="notice-ledger" data-count={rows.length} data-expanded={open}>
-  <button ref={toggle} className="nl-heading" type="button" onClick={change} aria-expanded={open} aria-controls={list} disabled={disabled||rows.length<2}><span>{label}</span><span className="nl-counter">{rows.length}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button>
+  <button ref={toggle} className="nl-heading" type="button" onClick={change} aria-expanded={open} aria-controls={list} disabled={disabled||rows.length<2}><span>{label}</span><span className="nl-counter">{rows.length}</span><ChevronDown aria-hidden="true"/></button>
   <div className="nl-body" id={list}>
    {rows.length===0?<div className="nl-empty">{emptyText}</div>:<ul className="nl-list" aria-label={label}>{rows.map((item,i)=>{
-    const tone=item.tone&&item.tone in icon?item.tone:"info"
+    const tone=item.tone&&Object.hasOwn(icon,item.tone)?item.tone:"info"
+    const SymbolIcon=icon[tone]
     return <li className="nl-slot" key={item.id} inert={!open&&i>0} data-visible={open||i===0}><div className="nl-row" data-id={item.id} data-tone={tone}>
-     <div className="nl-symbol" aria-label={names[tone]} role="img">{icon[tone]}</div>
+     <div className="nl-symbol" aria-label={names[tone]} role="img"><SymbolIcon size={18} aria-hidden="true"/></div>
      <div className="nl-copy"><div className="nl-title">{item.title}</div>{item.description&&<div className="nl-description">{item.description}</div>}</div>
-     <div className="nl-side">{item.time&&<time>{item.time}</time>}{onDismiss&&item.dismissible!==false&&<button type="button" className="nl-dismiss" aria-label={`Dismiss ${item.title}`} disabled={disabled} onClick={e=>dismiss(item.id,e)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 5 6 6m0-6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>}</div>
+     <div className="nl-side">{item.time&&<time>{item.time}</time>}{onDismiss&&item.dismissible!==false&&<button type="button" className="nl-dismiss" aria-label={`Dismiss ${item.title}`} disabled={disabled} onClick={e=>dismiss(item.id,e)}><X aria-hidden="true"/></button>}</div>
     </div></li>
    })}</ul>}
    {!open&&rows.length>1&&<div className="nl-sheets" aria-hidden="true"><i/><i/></div>}

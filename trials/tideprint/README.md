@@ -15,7 +15,9 @@ import {Tideprint} from "./Tideprint"
 <md-tideprint data-props='{"fold":72,"period":14,"palette":"midnight"}'></md-tideprint>
 ```
 
-公开接口：fold 0–100（默认 72）；period 4–32 秒（默认 14）；palette midnight / paper / oxide；motion flow / still（默认 flow）；restartKey 数值变化时重播首帧。React 可提供 className / style；HTML 更新 data-props。重复同样的 data-props 重播。视觉效果不发出业务事件；宿主负责内容、布局、文本对比和触发。可在大幅品牌入口的底层定位，或作为文章封面缩略图（独立宽度）。用 CSS 变量 --md-surface、--md-tide-ink、--md-accent、--md-radius 覆盖墨色、底色、轮廓，默认全幅无圆角。SVG 不拦截指针或阅读顺序；离屏暂停、页面隐藏暂停、减少动态效果使用确定的首帧。宿主不需覆盖私有规则。
+公开接口：fold 0–100（默认 72）；period 4–32 秒（默认 14）；palette midnight / paper / oxide；motion flow / still（默认 flow）；restartKey 数值变化时重播首帧。React 可提供 className / style；HTML 更新 data-props。调用元素的 replay() 可从当前配置的首帧重播，旧版重复写入同一 data-props 的用法仍兼容。视觉效果不发出业务事件；宿主负责内容、布局、文本对比和触发。可在大幅品牌入口的底层定位，或作为文章封面缩略图（独立宽度）。用 CSS 变量 --md-surface、--md-tide-ink、--md-accent、--md-radius 覆盖墨色、底色、轮廓，默认全幅无圆角。SVG 不拦截指针或阅读顺序；离屏暂停、页面隐藏暂停、减少动态效果使用确定的首帧。宿主不需覆盖私有规则。
+
+相较 7700b32，预览切换宽度时不再重置静止画面的相位。更新力度、周期和墨色保留现有 SVG，重置会同时恢复默认相位与速度。见 [连续性测试](../../tests/continuity.cjs)。
 
 同库查重：两库正式及试验没有同款连续轮廓线视觉循环；原 Light Rake 已替换为 Privacy Veil，Line Reveal 是文字逐行揭示，均不相同。未参考外部设计案例。技术依据：[IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver)、[Page Visibility API](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)。
 

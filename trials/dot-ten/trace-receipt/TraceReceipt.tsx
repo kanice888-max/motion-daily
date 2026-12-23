@@ -1,3 +1,4 @@
+import {Check,CircleAlert} from "lucide-react"
 import {useEffect,useState} from "react"
 import "../base.css"
 import "./trace.css"
@@ -13,7 +14,7 @@ export function TraceReceipt({title="Task progress",steps=[],disabled=false,onSe
  return <section className="ten trace" data-testid="trace" data-phase={phase} data-step={current?steps.indexOf(current):0}>
  <header className="trace-title"><b>{title}</b><span>{steps.filter(s=>s.state==="done").length}/{steps.length}</span></header>
  <div className="trace-line">{steps.map((step,i)=><div className="trace-row" data-state={step.state} key={step.id}>
- <span className="trace-node" aria-label={step.state}>{step.state==="done"?"✓":step.state==="error"?"!":String(i+1).padStart(2,"0")}</span>
+ <span className="trace-node" aria-label={step.state}>{step.state==="done"?<Check size={17} aria-hidden="true"/>:step.state==="error"?<CircleAlert size={17} aria-hidden="true"/>:String(i+1).padStart(2,"0")}</span>
  <div><button type="button" className="trace-name" disabled={disabled} aria-expanded={expanded===step.id} onClick={()=>{setExpanded(v=>v===step.id?null:step.id);onSelect?.(step.id)}}>{step.title}</button><span>{step.detail}</span><div className="trace-progress" role="progressbar" aria-label={step.title} aria-valuenow={progress(step)} aria-valuemin={0} aria-valuemax={100}><i style={{width:progress(step)+"%"}}/></div>{expanded===step.id&&<p className="trace-detail">{step.message??step.state}</p>}</div>
  <small>{step.state==="waiting"?"":progress(step)+"%"}</small>
  </div>)}</div>

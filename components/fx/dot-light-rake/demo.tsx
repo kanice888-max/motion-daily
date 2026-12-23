@@ -1,5 +1,5 @@
 import {PrivacyVeil, type PrivacyVeilProps} from "./PrivacyVeil"
-import {mountExamples} from "../../shared/reuse"
+import {mountExamples} from "../../shared/demo-shell"
 
 const examples=[
   {

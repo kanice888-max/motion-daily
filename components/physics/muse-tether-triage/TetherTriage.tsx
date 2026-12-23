@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowDown, type LucideIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import "./tether-triage.css"
 
@@ -44,11 +45,11 @@ export interface TetherTriageProps {
   onReset?: () => void
 }
 
-const ACTIONS: Record<TetherAction, { name: string; verb: string; hint: string }> = {
-  archive: { name: "归档", verb: "已归档", hint: "←" },
-  snooze: { name: "稍后", verb: "已延后", hint: "→" },
-  pin: { name: "置顶", verb: "已置顶", hint: "↑" },
-  later: { name: "降级", verb: "已降级", hint: "↓" },
+const ACTIONS: Record<TetherAction, { name: string; verb: string; hint: LucideIcon }> = {
+  archive: { name: "归档", verb: "已归档", hint: ArrowLeft },
+  snooze: { name: "稍后", verb: "已延后", hint: ArrowRight },
+  pin: { name: "置顶", verb: "已置顶", hint: ArrowUp },
+  later: { name: "降级", verb: "已降级", hint: ArrowDown },
 }
 
 const PREVIEW_AT = 26
@@ -77,6 +78,10 @@ const DEFAULT_LABELS: Record<TetherAction, [string, string, string]> = {
 interface Sample { x: number; y: number; t: number }
 
 export function TetherTriage({ items, label = "任务分诊", actions, style, onDecision, onComplete, onUndo, onReset }: TetherTriageProps) {
+  const hintIcon = (action:TetherAction) => {
+    const Icon = ACTIONS[action].hint
+    return <Icon aria-hidden="true" size={15} strokeWidth={1.9} />
+  }
   const actionName = (a: TetherAction) => actions?.[a]?.name ?? ACTIONS[a].name
   const decisionLabel = (a: TetherAction, m: 1 | 2 | 3) => actions?.[a]?.labels?.[m - 1] ?? DEFAULT_LABELS[a][m - 1]
   const [index, setIndex] = useState(0)
@@ -297,7 +302,7 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
       <div className="md-tether__stage" ref={stageRef}>
         {(Object.keys(ACTIONS) as TetherAction[]).map(action => (
           <span key={action} aria-hidden="true" className={`md-tether__edge md-tether__edge--${action}${preview === action ? " is-on" : ""}${hint && !preview ? " is-hint" : ""}`}>
-            <i>{ACTIONS[action].hint}</i><em>{actionName(action)}</em>
+            {hintIcon(action)}<em>{actionName(action)}</em>
           </span>
         ))}
         <svg className="md-tether__line" viewBox={`0 0 ${stage.w} ${stage.h}`} aria-hidden="true">
@@ -366,7 +371,7 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
       <div className="md-tether__controls">
         {(Object.keys(ACTIONS) as TetherAction[]).map(action => (
           <button key={action} type="button" disabled={!item || phase === "exit"} onClick={() => commit(action, 1, 0)}>
-            {ACTIONS[action].hint} {actionName(action)}
+            {hintIcon(action)} {actionName(action)}
           </button>
         ))}
         <button type="button" disabled={!history.length || phase === "exit"} onClick={undo}>撤销</button>

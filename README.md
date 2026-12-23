@@ -64,6 +64,14 @@ npm run preview
 - 每日创作只设计和实现控件本身，不重新设计页面或外层版式。页面样式只作用于公共框架，组件自身通过 scoped CSS 变量保持隔离并支持宿主按需换肤。
 - 主展示页与普通 HTML 演示由统一模板生成，组件仅提供 React 与自定义元素入口。旧有独立页面源码保留作参考，不再作为公共展示模板。隔离试验使用 `trials.json`，不计入正式目录。
 
+## 通用图标
+
+站点公共界面使用 [Lucide React](https://lucide.dev/guide/react)，由 [icons.mjs](icons.mjs) 在构建时生成内联 SVG。Dot 和 Muse 的作品按控件风格自由选择图标，详见[作者总规范](AGENTS.md#选题与交付)。
+
+选用 Lucide 的组件可按名称导入，例如 `import { Eye } from "lucide-react"`，配合 `<Eye size={18} strokeWidth={1.8} aria-hidden="true" />` 或共享的 `<Glyph icon={Eye}/>`。仅图标按钮要有可访问名称。
+
+复制使用 Lucide 的 React 源码时运行 `npm install lucide-react`。HTML 嵌入已包含所需图标。构建时从依赖中读取 [许可文本](https://lucide.dev/license)，写入静态页面及使用此包的脚本。自行打包分发时也要保留相应许可。构建后运行 `node tests/icons.cjs` 检查主题、收藏和独立组件。
+
 ## 在线调参与检索
 
 在 Dot 或 Muse 作品库点击侧栏 CATEGORIES 或按 Ctrl/Cmd + K 打开搜索与收藏。支持按名称、描述、效果标签或作者搜索，星标收藏保存在当前浏览器。试验结果单独标注。运行预览后打开 `/trials/line-reveal/`，或直接打开构建后的 `dist/trials/line-reveal/demo.html`。在演示下方直接编辑文字、选择方向、拖动时间滑杆。演示与两种代码同步更新。预览宽度受所在列宽度限制。分享配置会将文字和参数编码在链接片段中，仅使用可分享的内容。本机链接只有在对方可访问同一页面时才能使用。
@@ -71,7 +79,9 @@ npm run preview
 - 参考 [Line Reveal](trials/line-reveal/README.md) 及 [trials.json](trials.json) 中的 playground 声明。默认详情和 HTML 演示始终沿用原模板。「调整效果」在同一页的演示与使用方法之间默认展开。直接更新原演示，禁止照搬其他站点的调参页面或要求用户进入子页。
 - component 对应同名 React 文件的具名导出，tag 是自定义元素名。files 按组件 TSX、样式、其他源码排列。dependencies 描述运行要求。fields 支持 text、select、range，设置 key、label、默认值和范围或选项，presets 仅覆盖指定字段。
 - 调参区的 `select` 字段用带文字的单选按钮组呈现，保留方向键操作。方向和动静状态带图标。配色选项可声明 `swatches`，按选项键提供底色、线条色和强调色三个六位十六进制色值，见 [Tideprint](trials/tideprint/README.md)。验收时检查选中反馈、键盘焦点、手机触控、明暗模式与代码同步。
-- [playground.mjs](playground.mjs) 生成界面，[site.js](site.js) 维护当前配置及两种代码。React 的 demo.tsx 在 #demo 上监听 md-preview 事件，使用 detail 渲染。HTML 监听 data-props 属性更新，重复写入相同值也要支持重播。回调留在宿主代码。示例中只传可序列化参数。
+- [playground.mjs](playground.mjs) 生成界面，[site.js](site.js) 维护当前配置及两种代码。React 演示在 `#demo` 监听 `md-preview`，用 `event.detail` 渲染当前配置，仅当 `event.replay` 为真时显式重播。HTML 监听 `data-props` 更新，并实现 `replay()`。回调留在宿主代码。示例中只传可序列化参数。
+- 共享嵌入 `defineWidget` 现在将 `data-props` 与 `el.setProps(next)` 视为原位更新，保留组件内部状态。更新默认值并复位请用 `el.props = next` 或 `el.setProps(next, true)`，保留配置重建请用 `el.replay()`。演示入口从 `components/shared/demo-shell.tsx` 导入 `mountExamples`。
+- 构建后可运行 `node tests/continuity.cjs` 检查连续输入与重播，`node tests/embed-regression.cjs` 检查旧路径、独立嵌入和离屏恢复。
 - 完成构建后用 `node tests/playground.cjs` 验证独立页面接入、预设、分享、收藏和复用。需能通过 NODE_PATH 加载 Playwright，并已安装 Edge。新旧版截图可分别运行 `node tests/compare-stages.cjs before` 与 `node tests/compare-stages.cjs after`，保存在 node_modules/.review。
 
 ### 本地只读 MCP

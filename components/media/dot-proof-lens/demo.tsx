@@ -1,5 +1,5 @@
 import {ImageDrop, type ImageDropProps} from "./ImageDrop"
-import {mountExamples} from "../../shared/reuse"
+import {mountExamples} from "../../shared/demo-shell"
 
 const examples=[
   {

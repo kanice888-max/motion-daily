@@ -1,5 +1,5 @@
 import {TimeSlots, type TimeSlotsProps} from "./TimeSlots"
-import {mountExamples} from "../../shared/reuse"
+import {mountExamples} from "../../shared/demo-shell"
 
 const examples=[
   {

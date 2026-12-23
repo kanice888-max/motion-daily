@@ -1,3 +1,4 @@
+import {Eye,EyeOff,Check,Copy} from "lucide-react"
 import {useEffect, useEffectEvent, useRef, useState} from "react"
 import {Glyph} from "../../shared/Glyph"
 import "../../shared/controls.css"
@@ -56,10 +57,10 @@ export function PrivacyVeil({label,text="",inline=false,copyable=!inline,disable
     </span>
     <span className="pv-tools">
       <button type="button" disabled={disabled || !text} aria-label={inline ? (visible?"隐藏":"显示")+label : undefined} aria-pressed={visible} onClick={()=>toggle(!visible)}>
-        <Glyph name={visible?"hide":"show"}/>{!inline && (visible?"隐藏":"显示")}
+        <Glyph icon={visible?EyeOff:Eye}/>{!inline && (visible?"隐藏":"显示")}
       </button>
       {copyable && <button type="button" aria-label={visible && result || "复制"} disabled={!visible} aria-busy={result==="复制中"} onClick={copy}>
-        <Glyph name={result==="已复制"?"check":"copy"}/><span role="status">{visible && result || "复制"}</span>
+        <Glyph icon={result==="已复制"?Check:Copy}/><span role="status">{visible && result || "复制"}</span>
       </button>}
     </span>
   </Container>

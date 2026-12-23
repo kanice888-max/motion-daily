@@ -249,7 +249,7 @@ async function run(){
     await page.waitForFunction(()=>document.querySelector(".md-lr-content > span").textContent==="直接打开也能使用")
     assert((await page.locator('[data-code-panel="html"]').textContent()).includes("./embed.js"))
     assert.equal(page.url(),local.href)
-    await page.getByRole("link",{name:"React 演示 ↗"}).click()
+    await page.getByRole("link",{name:"React 演示"}).click()
     await page.locator(source).waitFor()
     await page.getByRole("link",{name:"Docs",exact:true}).click()
     await page.locator("#work-route-fork").waitFor()

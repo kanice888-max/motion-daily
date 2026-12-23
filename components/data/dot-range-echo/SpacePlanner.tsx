@@ -1,3 +1,4 @@
+import {Check} from "lucide-react"
 import {useValue} from "../../shared/reuse"
 import {SegmentedMeter,segmentColor} from "./SegmentedMeter"
 import {Glyph} from "../../shared/Glyph"
@@ -47,7 +48,7 @@ export function SpacePlanner({label,unit,capacity,items=[],value,defaultValue=[]
       return <label key={item.id}>
         <input type="checkbox" checked={checked} disabled={disabled || item.locked || !item.size}
           onChange={()=>update(checked ? selected.filter(x=>x!==item).map(x=>x.id) : [...selected.map(x=>x.id),item.id])}/>
-        <span className="sp-box" style={{color:segmentColor(item,i)}}>{checked && <Glyph name="check" size={15}/>}</span>
+        <span className="sp-box" style={{color:segmentColor(item,i)}}>{checked && <Glyph icon={Check} size={15}/>}</span>
         <span>{item.label}{item.locked && <small> · 保留</small>}</span>
         <b>{format.format(item.size)} {unit}</b>
       </label>

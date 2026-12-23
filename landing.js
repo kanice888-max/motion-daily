@@ -21,7 +21,7 @@
     const token=++run
     const version=clip+(matchMedia("(orientation: portrait)").matches?"-portrait":"")
     const intro=clip==="intro"
-    leave.textContent=intro?"跳过 ↗":"关闭 ×"
+    leave.querySelector("span").textContent=intro?"跳过":"关闭"
     sound.hidden=!intro
     sound.textContent=first?"开启声音":"静音"
     cinema.classList.toggle("feature",!intro)

@@ -1,3 +1,4 @@
+import {Upload,X} from "lucide-react"
 import {useLayoutEffect, useRef, useState} from "react"
 import {Glyph} from "../../shared/Glyph"
 import "../../shared/controls.css"
@@ -67,13 +68,13 @@ export function ImageDrop({label, maxBytes=5242880, disabled, value, defaultValu
     <div className="mc-title">{label}</div>
     <button type="button" ref={trigger} className="id-target" disabled={disabled} onClick={()=>input.current?.click()}>
       {file && preview ? <img src={preview} alt="图片预览"/> :
-        <span className="id-stack" aria-hidden="true"><i/><i/><i><Glyph name="upload" size={28}/></i></span>}
+        <span className="id-stack" aria-hidden="true"><i/><i/><i><Glyph icon={Upload} size={28}/></i></span>}
       <strong>{file ? "更换图片" : over ? "松开以预览" : "选择或拖入图片"}</strong>
       <span className="mc-note">JPG · PNG · WebP　≤ {Number((maxBytes/1048576).toPrecision(3))} MB</span>
     </button>
     {file && <div className="id-file"><span>{file.name}<small> · {Math.ceil(file.size/1024)} KB</small></span>
       <button className="mc-icon" type="button" aria-label="移除图片" disabled={disabled}
-        onClick={()=>{commit(null);trigger.current?.focus()}}><Glyph name="close"/></button></div>}
+        onClick={()=>{commit(null);trigger.current?.focus()}}><Glyph icon={X}/></button></div>}
     {message && <div role="alert">{message}</div>}
   </section>
 }

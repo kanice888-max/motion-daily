@@ -1,3 +1,4 @@
+import {ChevronUp} from "lucide-react"
 import {useEffectEvent, useLayoutEffect, useRef, useState} from "react"
 import {Glyph} from "../../shared/Glyph"
 import "../../shared/controls.css"
@@ -78,7 +79,7 @@ export function SectionReader({label,items=[],disabled,onChange}: SectionReaderP
     <div className="sr-head">
       <span className="mc-title">{label}</span>
       {!!items.length && <button type="button" disabled={disabled || !progress} onClick={()=>jump(0)} aria-label="回到开头">
-        {Math.round(progress*100)}% <Glyph name="up" size={16}/>
+        {Math.round(progress*100)}% <Glyph icon={ChevronUp} size={16}/>
       </button>}
     </div>
     {items.length ? <>

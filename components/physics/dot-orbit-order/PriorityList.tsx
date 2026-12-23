@@ -1,3 +1,4 @@
+import {GripVertical,ChevronUp,ChevronDown} from "lucide-react"
 import {useEffect, useLayoutEffect, useRef, useState, type PointerEvent} from "react"
 import {useValue} from "../../shared/reuse"
 import {Glyph} from "../../shared/Glyph"
@@ -118,13 +119,13 @@ export function PriorityList({label,items=[],value,defaultValue=[],disabled,onCh
           <span className="pl-grip" aria-hidden="true" data-enabled={!disabled && ids.length>1}
             onPointerDown={e=>start(e,i)} onPointerMove={slide} onPointerUp={e=>finish(e,true)}
             onPointerCancel={e=>finish(e,false)} onLostPointerCapture={e=>finish(e,false)}>
-            <Glyph name="grip"/><b>{String(slot+1).padStart(2,"0")}</b>
+            <Glyph icon={GripVertical}/><b>{String(slot+1).padStart(2,"0")}</b>
           </span>
           <div className="pl-text">{item.label}{item.detail && <div className="mc-note">{item.detail}</div>}</div>
           {([-1,1] as const).map(d=><button key={d} type="button" className="mc-icon" disabled={disabled}
             aria-disabled={i+d<0 || i+d>=ids.length || !!drag}
             aria-label={(d<0?"上移 ":"下移 ")+item.label} onClick={()=>step(i,d)}>
-            <Glyph name={d<0?"up":"down"}/>
+            <Glyph icon={d<0?ChevronUp:ChevronDown}/>
           </button>)}
         </li>
       })}

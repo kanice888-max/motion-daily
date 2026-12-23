@@ -80,7 +80,7 @@ with sync_playwright() as p:
   assert not page.locator('#archive-empty').is_visible()
   page.locator('[data-category=""]').click()
   check_gallery(page,'dot')
-  tuck.get_by_role('link',name='查看组件 ↗').click()
+  tuck.get_by_role('link',name='查看组件').click()
   page.wait_for_url('**/tuck-card/')
   assert page.locator('#usage').count()==1
   assert page.locator('.gallery-item,.archive-item').count()==0

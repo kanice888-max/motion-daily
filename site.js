@@ -12,13 +12,11 @@
   const root=document.documentElement
   const toggle=document.getElementById("theme-toggle")
   const themeText=document.getElementById("theme-text")
-  const themeIcon=document.getElementById("theme-icon")
   const applyTheme=(theme,save=false)=>{
     root.dataset.theme=theme
     const dark=theme==="dark"
     toggle.setAttribute("aria-pressed",String(dark))
     themeText.textContent=dark?"浅色模式":"暗黑模式"
-    themeIcon.textContent=dark?"☀":"☾"
     if(save)try{localStorage.setItem("motion-daily-theme",theme)}catch{}
   }
   applyTheme(root.dataset.theme==="dark"?"dark":"light")
@@ -36,12 +34,10 @@
     const refresh=()=>{
       const words=find.value.toLowerCase().trim().split(/\s+/)
       saved.setAttribute("aria-pressed",onlySaved)
-      saved.textContent=onlySaved?"★":"☆"
       let count=0
       for(const row of rows){
         const star=row.querySelector("button")
         const liked=favorites.has(row.dataset.slug)
-        star.textContent=liked?"★":"☆"
         star.setAttribute("aria-pressed",liked)
         row.hidden=(onlySaved&&!liked)||words.some(word=>!row.dataset.match.includes(word))
         if(!row.hidden) count++
@@ -175,17 +171,18 @@
     panels.forEach(p=>p.hidden=p.dataset.codePanel!==b.dataset.code)
   }))
   const copy=document.getElementById("copy")
+  const copyLabel=copy?.querySelector("span")
   if(copy)copy.addEventListener("click",async()=>{
-    try{await navigator.clipboard.writeText(panels.find(p=>!p.hidden).textContent);copy.textContent="已复制"}
+    try{await navigator.clipboard.writeText(panels.find(p=>!p.hidden).textContent);copyLabel.textContent="已复制"}
     catch{
       const selection=window.getSelection()
       const range=document.createRange()
       range.selectNodeContents(panels.find(p=>!p.hidden))
       selection?.removeAllRanges()
       selection?.addRange(range)
-      copy.textContent="请手动复制"
+      copyLabel.textContent="请手动复制"
     }
-    setTimeout(()=>copy.textContent="复制代码",1500)
+    setTimeout(()=>copyLabel.textContent="复制代码",1500)
   })
   const lab=document.querySelector("[data-tuning]")
   if(lab)window.addEventListener("DOMContentLoaded",()=>{
@@ -203,8 +200,11 @@
     const encode=s=>s.replaceAll("&","&amp;").replaceAll("'","&#39;").replaceAll("<","&lt;").replaceAll(">","&gt;")
     const jsx=value=>JSON.stringify(value).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026")
     const base=location.protocol==="file:"?"./":new URL(".",location.href).href
-    let current={}
-    function render(){
+    let current={}, frame=0
+    function render(replay=false){
+      cancelAnimationFrame(frame)
+      frame=0
+      const previous=current
       current={}
       for(const [f,input,number,length] of controls){
         if(length)length.textContent=input.value.length
@@ -221,8 +221,14 @@
         b.setAttribute("aria-pressed",matches)
       }
       const json=JSON.stringify(current)
-      if(widget)widget.setAttribute("data-props",json)
-      else mount.dispatchEvent(new CustomEvent("md-preview",{detail:current}))
+      const changed=json!==JSON.stringify(previous)
+      const restart=replay || spec.fields.some(f=>f.remount && Object.hasOwn(previous,f.key) && previous[f.key]!==current[f.key])
+      if(widget){
+        if(changed)widget.setAttribute("data-props",json)
+        if(restart)widget.replay?.()
+      }else if(changed || restart){
+        mount.dispatchEvent(Object.assign(new CustomEvent("md-preview",{detail:current}),{replay:restart}))
+      }
       const attributes=Object.entries(current).map(([key,v])=>`  ${key}={${jsx(v)}}`).join("\n")
       const react=`import { ${spec.component} } from "./${spec.component}"\n\nexport default function Example() {\n  return (\n    <${spec.component}\n${attributes.replace(/^/gm,"    ")}\n    />\n  )\n}`
       // Keep portable demo scripts safe even when inline.
@@ -230,14 +236,17 @@
       code("react").textContent=react
       code("html").textContent=html
     }
-    function apply(values){
+    // A copy/share action in the same frame must see the latest input.
+    function flush(){if(frame)render()}
+    copy?.addEventListener("click",flush,true)
+    function apply(values,replay=false){
       for(const [f,input] of controls){
         const v=values?.[f.key]
         const valid=f.type==="text"?typeof v==="string"&&v.length<=f.max:
           f.type==="select"?typeof v==="string"&&Object.hasOwn(f.options,v):Number.isFinite(v)
         input.value=valid?v:f.default
       }
-      render()
+      render(replay)
     }
     const readLink=()=>{
       if(!location.hash.startsWith("#config=")&&Object.keys(current).length) return
@@ -284,20 +293,30 @@
       })
     }
     fields.addEventListener("input",e=>{
-      if(!e.isComposing&&e.target.type!=="number")render()
+      if(e.isComposing||e.target.type==="number")return
+      if(e.target.type==="range"){
+        // Mirror the native slider immediately, even before the next paint.
+        const number=e.target.parentElement.querySelector('input[type="number"]')
+        if(number)number.value=e.target.value
+        frame ||= requestAnimationFrame(()=>render())
+      }else render()
     })
-    fields.addEventListener("compositionend",render)
-    byId("lab-replay").onclick=render
+    fields.addEventListener("compositionend",()=>render())
+    byId("lab-replay").onclick=()=>render(true)
     byId("lab-reset").onclick=()=>{
       if(location.hash.startsWith("#config="))try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
-      apply({})
+      apply({},true)
     }
-    for(const b of lab.querySelectorAll("[data-preset]"))b.onclick=()=>apply({...current,...spec.presets[b.dataset.preset]})
+    for(const b of lab.querySelectorAll("[data-preset]"))b.onclick=()=>{
+      flush()
+      apply({...current,...spec.presets[b.dataset.preset]})
+    }
     byId("preview-width").onchange=e=>{
       mount.style.width=e.target.value
-      render()
+      if(spec.replayOnResize)render(true)
     }
     const share=()=>{
+      flush()
       const url=new URL(location.href)
       url.hash=new URLSearchParams({config:JSON.stringify(current)}).toString()
       return url.href
