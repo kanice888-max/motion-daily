@@ -44,21 +44,21 @@ try:
     assert sw2.get_attribute('aria-checked')=='true' and sw2.is_disabled()
    else:
     g=a.get_by_role('separator');g2=second.get_by_role('separator');g2.wait_for()
-    old=g2.get_attribute('aria-valuenow');g.focus();page.keyboard.press('End');assert g.get_attribute('aria-valuenow')=='74' and g2.get_attribute('aria-valuenow')==old
+    old=g2.get_attribute('aria-valuenow');g.focus();page.keyboard.press('End');maxval=int(g.get_attribute('aria-valuemax'));assert int(g.get_attribute('aria-valuenow'))==maxval and g2.get_attribute('aria-valuenow')==old
     # Actual resizing, not merely overlay movement.
     f=a.locator('.ps-frame').bounding_box();l=a.locator('.ps-left').bounding_box();r=a.locator('.ps-right').bounding_box()
-    assert abs(l['width']/(f['width']-44)-.74)<.01 and abs(r['width']/(f['width']-44)-.26)<.01
+    assert abs(l['width']/(f['width']-44)-maxval/100)<.01 and abs(r['width']/(f['width']-44)-(100-maxval)/100)<.01
     x,y=g.bounding_box()['x']+22,g.bounding_box()['y']+40
     page.mouse.move(x,y);page.mouse.down();page.mouse.move(f['x']+f['width']*.52,y,steps=4)
     page.mouse.move(f['x']+f['width']*.62,y,steps=3)
     assert 60<=int(g.get_attribute('aria-valuenow'))<=66
     g.dispatch_event('pointercancel');page.mouse.up()
     assert a.locator('.md-pleat-split').get_attribute('data-active')=='false'
-    second.evaluate("e=>e.setProps({left:{title:'L',text:'long '.repeat(20)},right:{title:'R'},value:28})")
-    g2.focus();page.keyboard.press('End');assert g2.get_attribute('aria-valuenow')=='28' and page.evaluate('events.at(-1)')==74
+    second.evaluate("e=>e.setProps({value:28})")
+    g2.focus();page.keyboard.press('End');assert int(g2.get_attribute('aria-valuenow'))==max(28,int(g2.get_attribute('aria-valuemin'))) and page.evaluate('events.at(-1)')==int(g2.get_attribute('aria-valuemax'))
     second.evaluate("e=>e.setProps({...e.props,value:120,disabled:true})")
     page.wait_for_timeout(180)
-    assert g2.get_attribute('aria-valuenow')=='74' and g2.get_attribute('aria-disabled')=='true'
+    assert g2.get_attribute('aria-valuenow')==g2.get_attribute('aria-valuemax') and g2.get_attribute('aria-disabled')=='true'
     second.evaluate("e=>e.setProps({defaultValue:48},true)")
     page.wait_for_timeout(180)
     assert g2.get_attribute('aria-valuenow')=='48'

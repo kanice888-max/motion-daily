@@ -13,7 +13,7 @@
 
 ## 2. 选题与质量标准
 
-按 [AGENTS.md](AGENTS.md#选题与交付) 独立设计、查重与交付，外部资料仅限解决具体技术问题的技术文档。作品的造型、配色与节奏由 Muse 决定。按 [design.md](design.md) 区分作品、业务案例和测试工具。
+按 [AGENTS.md](AGENTS.md#选题与交付) 独立设计、查重与交付，创作前先浏览 [Godly](https://godly.design/sites/) 与 [It's Nice That](https://www.itsnicethat.com/graphic-design/)，仅提炼视觉方向，不直接复制或引用任何作品。构思后独立制作，其他外部资料仅限解决具体技术问题的技术文档。作品的造型、配色与节奏由 Muse 决定。按 [design.md](design.md) 区分作品、业务案例和测试工具。
 
 ## 3. 代码和目录
 
@@ -65,7 +65,7 @@ slug 全库唯一，使用小写英文、数字和连字符；建议加 muse- �
 ## 5. 每日实际执行流程
 
 1. 读取最新 main 的 AGENTS.md、catalog.json、README.md 和本任务书，确认北京时间当天 Muse 尚无正式作品。如已有则停止，不重复发布。
-2. 核对两库已有作品与在做选题，独立构思，选择轨道（`core` 或 `original`），写最小调用并制作初版。若与两库已有作品高度相似，回到自己的设计意图重新推敲核心表现。
+2. 核对两库已有作品与在做选题，从 Godly 和 It's Nice That 寻找抽象方向后独立构思，选择轨道（`core` 或 `original`），写最小调用并制作初版。若与两库已有作品高度相似，回到自己的设计意图重新推敲核心表现。
 3. 在仓库根目录执行：
 
 ```sh

@@ -1,29 +1,44 @@
 # Pleat Split · original
 
-替换原 Vector Pad（基准 44052b0、历史代码保留在 Git）。旧双轴定位既没有明确被操纵的对象，也没有足够的视觉表现，因此不继续换皮。Pleat Split 将折褶分隔条作为两栏真实布局的物理控制，拖动直接改变两块内容的宽度；不是 Bow Seam 的叠放图片对比。与 Rail Atlas、Sweep Select、Priority List 不重复：没有选项导航或顺序排列。
+可摘取的双栏布局原语，唯一自带视觉是薄折褶分隔条与抓手。左右两列都是真实任意内容槽；拖动直接改变实际宽度。没有默认卡片背景、外层 padding、业务图文、示例比例读数或重置按钮。与 Bow Seam 的重叠图像对比及 Muse Split Bar 的金额分配不同。旧 Vector Pad 已退役，保留原试作 URL 和 Git 历史。
 
-## 接入
+## 最小调用
 
 ```tsx
 import {PleatSplit} from "./PleatSplit"
-<PleatSplit left={{title:"编辑区",text:"正文"}} right={{title:"检查器",text:"设置"}} defaultValue={44} onChange={setRatio}/>
+<PleatSplit
+  leftContent={<textarea />}
+  rightContent={<article>任意应用内容</article>}
+  value={ratio}
+  onChange={setRatio}
+  style={{height:180}}
+/>
 ```
 
 ```html
 <link rel="stylesheet" href="./embed.css">
 <script defer src="./embed.js"></script>
-<md-pleat-split data-props='{"left":{"title":"编辑区","text":"正文"},"right":{"title":"检查器","text":"设置"},"defaultValue":44}'></md-pleat-split>
+<md-pleat-split data-props='{"defaultValue":44,"style":{"height":180}}'>
+  <textarea slot="left">用户输入</textarea>
+  <article slot="right">任意原生 DOM 内容</article>
+</md-pleat-split>
+<script>
+document.querySelector("md-pleat-split").addEventListener("pleat-change", e => {
+  console.log(e.detail.value)
+})
+</script>
 ```
 
-基准是两块内容的可用宽度（不含独立 44px 分隔条）。左右内容接受 title、src/alt 或 text；React 也允许 leftContent/rightContent 自定义内容。value 和 defaultValue 为左栏百分比，onChange 接收更新后的数值；HTML 事件 pleat-change 的 event.detail.value 为新值。支持 disabled、方向键、Home/End、1:1 恢复。窄容器自适应限制最小栏宽，受控值超出时仅显示钳制后的值，不主动提交；正文垂直滚动。CSS 变量 --md-surface、--md-fg、--md-accent、--md-radius、--md-border 可换肤。
-
-本次是用户要求替换的隔离试作，不计入正式目录或当天新增名额。保留旧路径 /trials/vector-pad/；新调用接口不兼容旧 Vector Pad，避免伪装成原组件。
+React leftContent/rightContent 接受任意 ReactNode；HTML 两个命名内容槽接收原生 DOM 节点（保留节点身份、输入状态和事件监听）。不强制内容类型、文字样式或主题。分隔条占独立44px命中列，实际折褶默认14px，拖动展开至25px；ratio 按除去分隔条后的可用宽度计算。min 可调，极窄容器自动约束比例（至42:58），内容独立滚动。宿主任意设定高度与背景；控件本身仅保留必要44px操作最小高度。公开 label、value/defaultValue、disabled、onChange；HTML setProps(next) 更新、pleat-change 回调；方向键、Home/End 可操作。以公开 value 复位，不附带重置按钮。CSS 变量 --md-surface、--md-fg、--md-accent、--md-border 控制分隔条。
 
 ## Design Review · 2026-12-23
 
-- 首轮候选独立视觉审核 REVISE：390px 折褶把手遮住正文。第二版将分隔条分配独立网格列，不再覆盖内容；动态安全宽度与正文纵向滚动保留操作。
-- 技术验收：Chromium/Playwright 1440、390px React/HTML、260px 独立侧栏与1080px主内容宿主的 8 组；公开属性更换两套真实内容、暗色主题、实际左右栏宽、键盘与回调。额外测试多实例和卸载、受控值、禁用、空内容、快速拖动反向、pointercancel、真实触摸拖动、240px 双格式极值下左右栏与44px分隔条完全不重叠。无控制台错误。复现：`npm run build`；`ONLY=vector-pad CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py`；`CHROMIUM_BIN=/tmp/chromium python tests/dec23-three-states.py`。
-- 技术原始分（20项，按 AGENTS.md 序号）：交互 10/10/10/10/10/10 → 30；动效 10/8/10/10/10 → 24；布局 10/10/8/8 → 18；可用性 10/10/10 → 15；工程 10/10 →10。合计 97/100。动效连续反向无明显突跳，但未做独立帧耗时剖析；240px 最窄正文可读且无重叠但需较多纵向滚动，长文本/窄布局各扣1分。未验证真实手机或 Safari/Firefox。该分只反映技术。
-- 四道否决题：①内容和宽度可替换（照片+文章，两栏文字）；②主内容与独立侧栏实际运行；③ React 和普通 HTML 使用公开参数、无内部源码改造；④独立构思、与两库图片对比/导航/reorder机制查重，保留物理折褶和真实布局能力。本作未申请正式入库，仍为试作。
+基准 f2ac2a1，原版绑定图文面板且默认比例栏/重置按钮，被用户指出混淆控件本体与应用示例。现将图文完全移出演示本体；原先的 left/right 业务数据接口属隔离试作历史，改用真正的内容槽。
 
-- 第二轮独立视觉复审：**PASS（试作发布）**。审稿员亲自比较 1440/390/240 三种宽度的 React/HTML 6 组，拖至极值、复位、Home 和中文样例都可操作；240px 文字折行需纵向阅读，实际触屏滚动可读后文。折褶专列与正文无重叠，机械结构与真实双栏响应保留。
+- 技术验收 8 组：1440/390px React/HTML、1080px 独立内容宿主与 260px 侧栏，真实拉宽、极值、键盘、回调、替换数据及主题。额外模拟真实触摸拖动、240px 两种格式极值、快速反向、pointercancel、受控与禁用、空槽、多实例及卸载。
+- 裸控件 4 组：1080/390px 独立 React/HTML，任意输入框、按钮、文章、窄侧栏直接嵌入，实际业务按钮事件与编辑值始终保留。HTML 外部原生节点在公开 setProps 和复位后身份不变，原监听及状态继续有效；无需私有代码/样式。无默认示例按钮或业务场景。
+- 20 项技术原始分：交互 10/10/10/10/10/10→30；动效 10/8/10/10/10→24；布局 10/10/10/8→19；无障碍 10/10/10→15；工程 10/10→10。98/100；未做逐帧性能剖析，最窄240px内容仍需纵向折行或滚动。未实测 Safari、Firefox 或真实手机。此为技术自验，不等于审美评分。
+- 四道否决题：内容与配置可换；两种结构实际嵌入；零改源码，两格式公开内容槽；库内查重，独立制作。此次仍为隔离试作，不进入正式目录。
+- 复现：npm run build；ONLY=vector-pad CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py；CHROMIUM_BIN=/tmp/chromium python tests/dec23-three-states.py；CHROMIUM_BIN=/tmp/chromium python tests/bare-controls.py。
+
+独立审稿员结论：**本体与演示分离 PASS；视觉完成度 PASS。** 独立 1440/390px React/HTML 宿主实际插入后，修复高度继承，四组 240px 高宿主均呈现 238px 内部高度（含边框差）；拖动后真实输入值与原 DOM 节点保留。去掉薄褶纹会失去两块内容的联结表现；去掉把手会弱化操作识别。两者保留，其他应用包装全部移出。极窄栏位由宿主提供可换行/滚动内容。

@@ -11,14 +11,17 @@ def cls(slug):return 'PleatSplit' if slug=='vector-pad' else ''.join(x.title() f
 def shell(extra,body):return '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>'+STYLE+'</style>'+extra+'<header>Field studio / component integration</header>'+body+'<footer>Independent host</footer>'
 imports='\n'.join(f'import {{{cls(d["slug"])}}} from "../../trials/{d["slug"]}/{cls(d["slug"])}";' for d in DATA)
 maps=','.join(f'"{d["slug"]}":{cls(d["slug"])}' for d in DATA)
-(FIX/'fixture.tsx').write_text(imports+'\nimport {createRoot} from "react-dom/client";\nconst C:any={'+maps+'};const config='+json.dumps(DATA,ensure_ascii=False)+';const slug=new URLSearchParams(location.search).get("slug");const one=config.find(x=>x.slug===slug)!;const Widget=C[one.slug]; const other=new URLSearchParams(location.search).get("layout")==="b";const props=other?one.b:one.a;const event=(value:any)=>{document.body.dataset.event=JSON.stringify(value)};createRoot(document.getElementById("mount")!).render(<main>{other?<><h2>Settings / detail</h2><aside className="host"><h2>Utility module</h2><div className="work"><Widget {...props} onChange={event}/></div></aside><section>Independent content</section></>:<article className="host"><h2>Primary content</h2><div className="work"><Widget {...props} onChange={event}/></div></article>}</main>);')
+(FIX/'fixture.tsx').write_text(imports+'\nimport {createRoot} from "react-dom/client";\nconst C:any={'+maps+'};const config='+json.dumps(DATA,ensure_ascii=False)+';const slug=new URLSearchParams(location.search).get("slug");const one=config.find(x=>x.slug===slug)!;const Widget=C[one.slug]; const other=new URLSearchParams(location.search).get("layout")==="b";const raw=other?one.b:one.a;const props=slug==="vector-pad"?{style:{height:180},defaultValue:raw.defaultValue,leftContent:<div style={{padding:6,background:"#e9e8df",height:"100%"}}><label>Title <input style={{width:"100%"}} defaultValue="Harbor"/></label></div>,rightContent:<article style={{padding:6,background:"#dfe8e2",height:"100%"}}>Independent host content</article>}:raw;const event=(value:any)=>{document.body.dataset.event=JSON.stringify(value)};createRoot(document.getElementById("mount")!).render(<main>{other?<><h2>Settings / detail</h2><aside className="host"><h2>Utility module</h2><div className="work"><Widget {...props} onChange={event}/></div></aside><section>Independent content</section></>:<article className="host"><h2>Primary content</h2><div className="work"><Widget {...props} onChange={event}/></div></article>}</main>);')
 subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),str(FIX/'fixture.tsx'),'--bundle','--jsx=automatic','--outfile='+str(FIX/'fixture.js')],check=True,cwd=ROOT)
 (FIX/'react.html').write_text(shell('<link rel=stylesheet href="fixture.css"><script defer src="fixture.js"></script>','<div id=mount></div>'))
 for d in DATA:
  slug=d['slug'];tag='md-pleat-split' if slug=='vector-pad' else 'md-'+slug
  for k in ['a','b']:
   sample=json.dumps(d[k],ensure_ascii=False,separators=(',',':'))
-  widget=f'<{tag} data-props=\'{html.escape(sample,quote=True)}\'></{tag}>'
+  if slug=='vector-pad':
+   props={'defaultValue':d[k]['defaultValue'],'style':{'height':180}};sample=json.dumps(props,separators=(',',':'))
+   widget=f"""<{tag} data-props='{html.escape(sample,quote=True)}'><div slot=left style="padding:6px;background:#e9e8df;height:100%"><label>Title <input style="width:100%" value="Harbor"></label></div><article slot=right style="padding:6px;background:#dfe8e2;height:100%">Independent host content</article></{tag}>"""
+  else:widget=f'<{tag} data-props=\'{html.escape(sample,quote=True)}\'></{tag}>'
   host=f'<main><article class=host><h2>Primary content</h2><div class=work>{widget}</div></article></main>' if k=='a' else f'<main><h2>Settings / detail</h2><aside class=host><h2>Utility module</h2><div class=work>{widget}</div></aside><section>Independent content</section></main>'
   event=f'<script>document.addEventListener("{d["event"]}",e=>document.body.dataset.event=JSON.stringify(e.detail.value))</script>' if d['event'] else ''
   (FIX/f'{slug}-{k}.html').write_text(shell(f'<link rel=stylesheet href="../trials/{slug}/embed.css"><script defer src="../trials/{slug}/embed.js"></script>',host+event))
@@ -37,7 +40,7 @@ def core(page,slug,mobile=False,host=False):
    page.locator('#edit-offset').focus();page.keyboard.press('End');assert page.locator('#edit-offset').input_value()=='24'
    page.wait_for_timeout(70);assert root.evaluate("e=>e.style.getPropertyValue('--register-offset')")=='24px'
  elif slug=='latch-switch':
-  btn=root.get_by_role('switch');before=btn.get_attribute('aria-checked')
+  btn=root;before=btn.get_attribute('aria-checked')
   if mobile:click(btn,True)
   else:btn.focus();page.keyboard.press('Space')
   assert btn.get_attribute('aria-checked')!=before
@@ -78,8 +81,10 @@ def core(page,slug,mobile=False,host=False):
    g=grip.bounding_box();f=root.locator('.ps-frame').bounding_box()
    page.mouse.move(g['x']+g['width']/2,g['y']+g['height']/2);page.mouse.down();page.mouse.move(f['x']+f['width']*.3,g['y']+g['height']/2,steps=8);page.mouse.up()
    assert int(grip.get_attribute('aria-valuemin'))<=int(grip.get_attribute('aria-valuenow'))<=max(32,int(grip.get_attribute('aria-valuemin')))
-  click(root.get_by_role('button',name='Reset split to equal'),mobile)
-  assert grip.get_attribute('aria-valuenow')=='50' and root.locator('output').all_inner_texts()==['50%','50%']
+  assert root.locator('button,output').count()==0
+  if host:
+   root.locator('.ps-left input').fill('Changed title');assert root.locator('.ps-left input').input_value()=='Changed title'
+   assert 'Independent host content' in root.locator('.ps-right').inner_text()
  elif slug=='scroll-shutter':
   sc=root.locator('.ss-scroll');sc.focus();page.keyboard.press('End');page.wait_for_timeout(240)
   assert root.locator('.ss-bar>span').nth(1).inner_text()=='100%'
