@@ -22,9 +22,10 @@ function parseItems(raw: string | null): QuietToastItem[] {
 }
 
 class QuietToastElement extends HTMLElement {
-  static observedAttributes = ["items", "max-visible", "default-duration", "aria-label"]
+  static observedAttributes = ["items", "max-visible", "default-duration", "aria-label", "data-props"]
   private root?: Root
   private customItems?: QuietToastItem[]
+  private resetKey = 0
 
   get items(): QuietToastItem[] {
     return this.customItems ?? parseItems(this.getAttribute("items"))
@@ -34,9 +35,25 @@ class QuietToastElement extends HTMLElement {
     this.renderToasts()
   }
 
+  private observer?: IntersectionObserver
   connectedCallback() {
     if (this.root) return
     this.root = createRoot(this)
+    // Start the sample's countdown only once it is actually on screen,
+    // so a slow scroll down the gallery does not find an empty stage.
+    if (typeof IntersectionObserver === "undefined") { this.renderToasts(); return }
+    this.observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        this.observer?.disconnect(); this.observer = undefined
+        this.renderToasts()
+      }
+    }, { threshold: 0.2 })
+    this.observer.observe(this)
+  }
+  /** Gallery/detail replay: bring the sample notifications back. */
+  replay() {
+    this.customItems = undefined
+    this.resetKey += 1
     this.renderToasts()
   }
   attributeChangedCallback(name: string) {
@@ -45,9 +62,15 @@ class QuietToastElement extends HTMLElement {
   }
   private renderToasts() {
     const maxVisible = Number(this.getAttribute("max-visible") ?? 3)
-    const defaultDuration = Number(this.getAttribute("default-duration") ?? 5200)
+    let tuned: number | undefined
+    try {
+      const parsed = JSON.parse(this.getAttribute("data-props") || "{}")
+      if (typeof parsed?.duration === "number") tuned = parsed.duration
+    } catch { /* keep attribute/default duration */ }
+    const defaultDuration = tuned ?? Number(this.getAttribute("default-duration") ?? 5200)
     this.root?.render(
       <QuietToast
+        key={this.resetKey}
         items={this.items}
         maxVisible={Number.isFinite(maxVisible) ? maxVisible : 3}
         defaultDuration={Number.isFinite(defaultDuration) ? defaultDuration : 5200}
@@ -62,6 +85,7 @@ class QuietToastElement extends HTMLElement {
     )
   }
   disconnectedCallback() {
+    this.observer?.disconnect(); this.observer = undefined
     this.root?.unmount()
     this.root = undefined
   }

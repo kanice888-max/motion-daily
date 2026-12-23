@@ -28,7 +28,7 @@ const SIDE_CONTENT = [
   "一切就绪，进入工作台开始处理第一件事。",
 ]
 
-type Tuning = { value?: number; orientation?: string }
+type Tuning = { step?: number; orientation?: string }
 
 const DEMO_CSS = `
 .step-demo-btn{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid #d8d0bf;background:transparent;color:inherit;cursor:pointer}
@@ -50,7 +50,7 @@ function Demo() {
     ;(window as any).__stepRailPreview = true
     document.getElementById("demo")?.addEventListener("md-preview", e => {
       const d = (e as CustomEvent<Tuning>).detail ?? {}
-      if (typeof d.value === "number") setStep(Math.min(3, Math.max(0, d.value)))
+      if (typeof d.step === "number") setStep(Math.min(3, Math.max(0, d.step - 1)))
       // Orientation tuning only rotates the rail; the scene and its
       // steps stay put so before/after are directly comparable.
       if (d.orientation === "vertical" || d.orientation === "horizontal") setTuneOrient(d.orientation)
