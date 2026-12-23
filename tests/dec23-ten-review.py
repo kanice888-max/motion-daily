@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 D=ROOT/'dist'; FIX=D/'dec23-test'; FIX.mkdir(exist_ok=True); OUT=Path(os.environ.get('REVIEW_DIR','/tmp/md-dec23-review'));OUT.mkdir(exist_ok=True)
 DATA=json.loads((ROOT/'tests/dec23-ten-fixtures.json').read_text()); PORT=8790;BASE=f'http://127.0.0.1:{PORT}'
 STYLE="""body{margin:14px;background:#f8f6f0;color:#20201b;font:16px system-ui}*{box-sizing:border-box}header{font-size:18px;border-bottom:1px solid #ccc;padding:8px 0 14px}main{display:grid;gap:20px;max-width:760px;margin:20px auto}article.host{width:100%;padding:10px 0}aside.host{width:min(260px,100%);padding:10px;background:#ebe9e2;border:1px solid #ccc}h2{font-size:17px;margin:0 0 10px}.work{width:100%;min-width:0;--md-radius:8px}aside .work{--md-radius:0px;--md-surface:#282d35;--md-fg:#f6f1e3;--md-accent:#e9b95b;--md-border:#808184}button{font:inherit}footer{border-top:1px solid #ccc;padding-top:10px}"""
-def cls(slug):return ''.join(x.title() for x in slug.split('-'))
+def cls(slug):return 'PleatSplit' if slug=='vector-pad' else ''.join(x.title() for x in slug.split('-'))
 def shell(extra,body):return '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>'+STYLE+'</style>'+extra+'<header>Field studio / component integration</header>'+body+'<footer>Independent host</footer>'
 imports='\n'.join(f'import {{{cls(d["slug"])}}} from "../../trials/{d["slug"]}/{cls(d["slug"])}";' for d in DATA)
 maps=','.join(f'"{d["slug"]}":{cls(d["slug"])}' for d in DATA)
@@ -15,7 +15,7 @@ maps=','.join(f'"{d["slug"]}":{cls(d["slug"])}' for d in DATA)
 subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),str(FIX/'fixture.tsx'),'--bundle','--jsx=automatic','--outfile='+str(FIX/'fixture.js')],check=True,cwd=ROOT)
 (FIX/'react.html').write_text(shell('<link rel=stylesheet href="fixture.css"><script defer src="fixture.js"></script>','<div id=mount></div>'))
 for d in DATA:
- slug=d['slug'];tag='md-'+slug
+ slug=d['slug'];tag='md-pleat-split' if slug=='vector-pad' else 'md-'+slug
  for k in ['a','b']:
   sample=json.dumps(d[k],ensure_ascii=False,separators=(',',':'))
   widget=f'<{tag} data-props=\'{html.escape(sample,quote=True)}\'></{tag}>'
@@ -32,7 +32,7 @@ def core(page,slug,mobile=False,host=False):
  root=page.locator('.md-'+slug).first;root.wait_for();root.scroll_into_view_if_needed()
  if slug=='ink-register':
   assert root.locator('.ir-top').inner_text()
-  top=root.locator('.ir-top').bounding_box();under=root.locator('.ir-under').bounding_box();assert abs(top['width']-under['width'])<2 and abs(top['height']-under['height'])<2
+  top=root.locator('.ir-top').evaluate('e=>[e.offsetWidth,e.offsetHeight]');under=root.locator('.ir-under').evaluate('e=>[e.offsetWidth,e.offsetHeight]');assert top==under and root.locator('.ir-mark svg').count()==4
   if not host:
    page.locator('#edit-offset').focus();page.keyboard.press('End');assert page.locator('#edit-offset').input_value()=='24'
    page.wait_for_timeout(70);assert root.evaluate("e=>e.style.getPropertyValue('--register-offset')")=='24px'
@@ -68,14 +68,18 @@ def core(page,slug,mobile=False,host=False):
    page.locator('#edit-angle').focus();page.keyboard.press('End');page.wait_for_timeout(80)
    assert root.evaluate("e=>e.style.getPropertyValue('--prism-angle')")=='90deg'
  elif slug=='vector-pad':
-  pad=root.locator('.vp-field');box=pad.bounding_box()
-  if mobile:pad.tap(position={'x':box['width']*.75,'y':box['height']*.25})
+  grip=root.get_by_role('separator');before=int(grip.get_attribute('aria-valuenow'))
+  grip.focus();page.keyboard.press('Home');page.wait_for_timeout(50)
+  a=root.locator('.ps-left').bounding_box()['width']
+  maxval=int(grip.get_attribute('aria-valuemax'));page.keyboard.press('End');assert int(grip.get_attribute('aria-valuenow'))==maxval
+  assert root.locator('.ps-left').bounding_box()['width']>a
+  if mobile:grip.tap()
   else:
-   page.mouse.move(box['x']+box['width']*.5,box['y']+box['height']*.5);page.mouse.down();page.mouse.move(box['x']+box['width']*.75,box['y']+box['height']*.25,steps=4);page.mouse.up()
-  outputs=root.locator('output');x=int(outputs.nth(0).inner_text());y=int(outputs.nth(1).inner_text())
-  assert 40<=x<=60 and 40<=y<=60,(x,y)
-  root.locator('input').first.focus();page.keyboard.press('Home');assert outputs.nth(0).inner_text()=='-100'
-  click(root.get_by_role('button',name='Reset'),mobile);assert outputs.all_inner_texts()==['0','0']
+   g=grip.bounding_box();f=root.locator('.ps-frame').bounding_box()
+   page.mouse.move(g['x']+g['width']/2,g['y']+g['height']/2);page.mouse.down();page.mouse.move(f['x']+f['width']*.3,g['y']+g['height']/2,steps=8);page.mouse.up()
+   assert int(grip.get_attribute('aria-valuemin'))<=int(grip.get_attribute('aria-valuenow'))<=max(32,int(grip.get_attribute('aria-valuemin')))
+  click(root.get_by_role('button',name='Reset split to equal'),mobile)
+  assert grip.get_attribute('aria-valuenow')=='50' and root.locator('output').all_inner_texts()==['50%','50%']
  elif slug=='scroll-shutter':
   sc=root.locator('.ss-scroll');sc.focus();page.keyboard.press('End');page.wait_for_timeout(240)
   assert root.locator('.ss-bar>span').nth(1).inner_text()=='100%'
@@ -124,7 +128,7 @@ try:
       ctx.close()
     results.append([slug,'PASS'])
    except Exception as e:
-    results.append([slug,'FAIL',str(e)]);print(slug,'FAIL',str(e),flush=True)
+    import traceback;traceback.print_exc();results.append([slug,'FAIL',str(e)]);print(slug,'FAIL',str(e),flush=True)
     try:ctx.close()
     except:pass
    print(results[-1],flush=True)
