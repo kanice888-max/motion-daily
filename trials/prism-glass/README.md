@@ -30,3 +30,7 @@ import {PrismGlass} from './PrismGlass'
 - 8 组该作品页面/宿主实测通过，无浏览器错误。复测命令：npm run build 后运行 `ONLY=prism-glass CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py`；另存测试截图，未提交中间图。未实测真实手机、Safari / Firefox 及所有异常业务数据；不宣称正式入库完成。
 
 本次为额外隔离试验，不改变正式作品、名额、公共模板和定时任务。
+
+配色调参采用直接三色方块，显示真实配色，不借用 Tideprint 的波纹缩略图。
+
+独立视觉审核：**PASS**（基准 0476192，候选 playground.mjs SHA-256 a6e1428aafa6d0f1）。审稿员在 1440/390px 的 React 和 HTML 实测三组纯色块及紫光→日出，选态清楚，叠光与选色同步；4 组无浏览器错误。制作人另完成 8 组技术回归，Tideprint 原配色缩略图保持不变。
