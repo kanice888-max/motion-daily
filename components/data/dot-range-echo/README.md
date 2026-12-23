@@ -63,3 +63,19 @@ import {SpacePlanner} from "./SpacePlanner"
 | 工程 | 10 / 10 | 10 |
 
 合计 98/100。分类数量大时重复使用颜色，需配合下方文字核对。释放量的数值即时换算，只有色条会连续过渡。
+
+## 单独使用分段条
+
+原面板仍负责容量计算和选择。只想显示预算或存储占比时，使用 [SegmentedMeter](SegmentedMeter.tsx)，同目录保留 meter.css 和共享样式。宿主传入 label、正数 capacity、含 id 和非负 size 的 items，可选 color 与 previewIds。斜纹表示预览中的分段，宿主在 label 中描述当前结果。没有内置复选框与业务事件。
+
+```tsx
+import { SegmentedMeter } from "./SegmentedMeter"
+
+<SegmentedMeter label="预算已用 35%" capacity={100} items={[{id:"design",size:35}]} />
+```
+
+```html
+<md-segmented-meter data-props='{"capacity":100,"label":"预算已用 35%","items":[{"id":"design","size":35}]}'></md-segmented-meter>
+```
+
+使用原有 embed.js、embed.css。对照 8bdd968，保留原面板的色块、斜纹和重置流程，已用 Edge 在桌面和触屏模拟中验证原有操作和 240px 预算栏的独立使用。

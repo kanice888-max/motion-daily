@@ -61,3 +61,9 @@ import {PrivacyVeil} from "./PrivacyVeil"
 | 工程 | 10 / 10 | 10 |
 
 合计 98/100。斜纹虽明确，首次需要阅读按钮才知道可显示内容。重新显示时遮罩从左缘重新揭开。
+
+## 可选行内模式
+
+表格中可用 `<PrivacyVeil label="电话" text={phone} inline />`，设置页可用 `<PrivacyVeil label="邮箱" text={email} inline copyable />`。HTML 的 data-props 使用相同布尔字段。行内模式保留遮挡纹理、显隐入口、辅助名称和 Esc，省略标题与外框，默认隐藏复制按钮。原卡片默认仍带复制按钮。
+
+对照基准 8bdd968，Edge 桌面与触屏模拟中原卡片的结构、斜纹与操作顺序保留。新模式在表格和设置栏实测显隐、Esc 与复制，补齐了复制操作的无障碍名称。见 [用例](../../../tests/playground.cjs)。

@@ -1,0 +1,43 @@
+# Line Reveal · 逐行文字揭示
+
+Dot · 文字与排版 · core · 隔离试验。把一个标题按浏览器实际断行依次揭开。外部控制排版，不依赖演示页底色、字体或业务数据。预览在本地构建的 `/trials/line-reveal/` 和 `/trials/line-reveal/demo.html`，未占用正式名额。
+
+## 接入
+
+React 18+ 与 React DOM，复制 [LineReveal.tsx](LineReveal.tsx) 和 [line-reveal.css](line-reveal.css) 到同一目录。无需其他运行时依赖。
+
+```tsx
+import { LineReveal } from "./LineReveal"
+
+export function Headline() {
+  return <h1><LineReveal text="沿着海岸线，慢慢走回城市。" delay={85} /></h1>
+}
+```
+
+普通网页只需将生成的两个 embed 文件放在页面旁。这里以窄栏的文章题目为例。
+
+```html
+<link rel="stylesheet" href="./embed.css">
+<script defer src="./embed.js"></script>
+<aside style="max-width: 230px">
+  <h2><md-line-reveal data-props='{"text":"A small guide to the northern coast","direction":"left"}'></md-line-reveal></h2>
+</aside>
+```
+
+| 参数 | 用法 |
+| --- | --- |
+| text | 必填字符串，可含换行。空值不产生动画。 |
+| direction | up（默认）、down、left、right，指文字移动方向。 |
+| delay | 每行间隔，默认 120ms，限制 0–400ms。 |
+| duration | 单行时长，默认 650ms，限制 0–3000ms。0 直接显示。 |
+| 外观 | 默认继承字体和颜色，可覆盖 `--md-reveal-color`。React 可传 className 和 style，HTML 在宿主上设样式。 |
+
+更新 React 参数或 HTML 的 data-props 会触发播放，重播可修改 React key 或调用元素的 replay()。无业务事件。宿主决定标题语义和字号。预览中的蓝色和斜体只属于演示层。长于 2048 个 UTF-16 代码单元或超过 24 行时直接显示，避免为长文创建大量动画层。容器尺寸变化、字体切换完成或打开减少动态效果时结束动画，保持正文可读。再次播放按新的行宽计算。
+
+## Design Review
+
+参考 [React Bits · Split Text](https://www.reactbits.dev/text-animations/split-text) 的试用流程、[Motion-Primitives · Text Effect](https://motion-primitives.com/docs/text-effect) 的逐行分组参数 `per="line"`、[Animate UI](https://animate-ui.com/docs/primitives/animate-ui/splitting-text)、[Fancy Components](https://www.fancycomponents.dev/docs/components/text/vertical-cut-reveal)、[Magic UI](https://magicui.design/docs/components/blur-fade) 与 [Cult UI](https://www.cult-ui.com/docs/components/text-animate) 的入场方式。独立使用 Range 测量浏览器排版，保留单份可读文字，临时动画层对辅助技术隐藏，结束后释放。
+
+[自动化验证](../../tests/playground.cjs) 使用无头 Edge 的 1440px 桌面和 360px 触屏模拟。主标题和 230px 侧栏分别运行复制出的 React 和 HTML 示例，核对引号、换行、中英文、表情、空内容、长标题、方向和时长。测试重播、预设、重置、分享回读、键盘与触控、减少动态效果、主题与多实例。剪贴板使用测试替身。
+
+首次逐行位移时，前一行残影进入下一行。将移动文字和静止窗口分别裁切后复查中间帧，残影消失。默认页在所有尺寸沿用 Crest Slider 的导航顺序与介绍版式。演示下方可编辑文字、切换方向、选择预设。逐行间隔与动画时长可拖动滑杆或直接输入毫秒数，回车或移出焦点时按各自范围和步长校正。预览和两种调用代码同步更新。试验尚未进行跨浏览器、真机或读屏器验收，无正式发布评分。

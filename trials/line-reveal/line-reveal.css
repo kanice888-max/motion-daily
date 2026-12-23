@@ -1,0 +1,16 @@
+.md-line-reveal, .md-lr-content, .md-lr-content > span {
+  display: block;
+  min-width: 0;
+}
+.md-line-reveal { color: var(--md-reveal-color, inherit); }
+.md-lr-content { position: relative; white-space: pre-wrap; overflow-wrap: anywhere; }
+.md-lr-layers, .md-lr-layers > span, .md-lr-layers > span > span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .md-lr-content > span:first-child { opacity: 1 !important; }
+  .md-lr-layers { visibility: hidden; }
+}

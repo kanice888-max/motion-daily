@@ -100,7 +100,7 @@ export function PriorityList({label,items=[],value,defaultValue=[],disabled,onCh
     capture()
     commit(move(ids,i,i+delta))
   }
-  return <section className="md-control md-priority" data-testid="priority-list" data-drag={!!drag}>
+  return <section className="md-control md-panel md-priority" data-testid="priority-list" data-drag={!!drag}>
     <div className="mc-title">{label}</div>
     {!ids.length && <div className="mc-empty">暂无项目</div>}
     <ol ref={list} aria-label={label}>

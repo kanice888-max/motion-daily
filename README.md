@@ -1,6 +1,6 @@
 # Motion Daily
 
-每天探索一种有用的交互动效。每个作品都提供 React + TypeScript 源码和普通网页可直接使用的嵌入包。
+每天探索一种可直接嵌入网页的视觉效果或交互能力。每个作品都提供 React + TypeScript 源码和普通网页可直接使用的嵌入包。
 
 **[品牌首页](https://kanice888-max.github.io/motion-daily/) · [Docs · Dot 作品库](https://kanice888-max.github.io/motion-daily/docs/) · [Muse 作品库](https://kanice888-max.github.io/motion-daily/muse/) · [按类别浏览](https://kanice888-max.github.io/motion-daily/docs/#archive)**
 
@@ -34,7 +34,7 @@
 
 Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。品牌首页的 Docs 进入 `/docs/` 下的 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验默认仍与正式目录分开。2026-12-22 用户特批将当日既有三个试验（Tuck Card、Frame Shift、Gear Dial）补收录进各自作品库，保留真实日期及旧链接；由受限的 `promotedFrom` 标记，不计入新增每日创作数量。同日用户再次特批将十类原创探索全部收录进 Dot 正式实例（仅限 `trials/dot-ten/manifest.json` 的既有十件），同样保存原日期、作者、原链接与独立演示。上述两次补收录例外仅限已批准的这十三件；同日晚用户再次特批将 Muse 的 Split Bar、Bead Count、Seat Ribbon 三件试验补收录进 Muse 正式实例（Echo Gate 保留隔离试验），同样保留原日期与旧链接。未来仍遵循每日一件规则。
 
-Dot、Muse 和其他组件作者在选题前先读 [AGENTS.md](AGENTS.md)。Dot 按 [design.md](design.md) 第 5 节、Muse 按 [MUSE.md](MUSE.md) 第 4 节实测。发布前统一按作者总规范的[综合评分与发布条件](AGENTS.md#综合评分与发布条件)完成量化评分与独立设计评审。已有作品改版前保存原版画面与交互，改后按同一条件对比，结果写入作品 README。
+Dot 与 Muse 均可自由选择全部类别、轨道和视觉风格，共用生成规则与质量标准。原创优先，先独立构思并完成初版，再按需查阅外部同类组件。所有作者选题前先读 [AGENTS.md](AGENTS.md)，核对两库选题，按 [design.md](design.md) 第 5 节实测。发布前统一按作者总规范的[综合评分与发布条件](AGENTS.md#综合评分与发布条件)完成 100 分制技术评分，入库线为 90 分。已有作品改版前保存原版画面与交互，改后按同一条件对比，结果写入作品 README。
 
 ## 品牌首页
 
@@ -54,30 +54,31 @@ npm run preview
 
 ## 创意选题与验收
 
-完整铁律见 [AGENTS.md](AGENTS.md)。
+遵循[创意保护原则](AGENTS.md#创意保护原则)。保留有意的视觉表达，按可复现的技术缺陷扣分和复测。审美评语仅供参考，不计分、不评级，不影响新作入库或改版发布。
 
-- **正式库实行双轨制（均可直接复用，禁止搬运源码）**：
-  - **轨 A · 实用基础款（`core`，约 40%–50%）**：高频通用控件与动效容器（标签页、状态栏、弹窗、开关、按钮、文字/数字原语等），允许采用成熟交互模式，重点打磨细节手感、形态变体、无障碍与 CSS 变量换肤。
-  - **轨 B · 原创机制款（`original`，约 40%–50%）**：落在真实高频槽位上，但用区别于现有主流组件库的原创交互/物理机制解决真实操作痛点（如 Crest Slider、Clasp Confirm、Spine Index）。
-- **数据与 UI 解耦**：禁止 0 Props 组件；示例数据与模拟定时器只放 `demo.tsx`。核心颜色与圆角须通过带默认值的 scoped CSS 变量暴露，方便宿主换肤。
-- **先定槽位，再定向调研**：不强求每天盲搜今日热点。选定槽位与轨道后，定向查 6 大标杆库与成熟产品做 API 校准、查重避坑与痛点定位。纯脑洞玩具仅归入 `trials/`。
-
-## 发布前 Design Review（必做）
-
-发布前必须实际打开构建后的 React 展示页与普通 HTML 演示，以资深 UI/UX 设计师的视角进行一次独立的 Design Review。**程序跑通、构建或自动化测试通过，不代表设计验收通过。**
-
-- **前置否决审查（任一答“否”不得入库）**：① 换一套行业业务数据是否依然成立？ ② 能否列出 3 个真实产品可落地的页面位置？ ③ 不改源码能否只靠 Props 接上真实数据与回调？ ④ `core` 是否独立编写且细节扎实 / `original` 是否与 6 大参考站及仓库历史无同质撞脸并能说清原创机制？
-- 实际操作控件，查看初始、交互过程中、完成和恢复/撤销等关键状态；使用真实截图或录屏检查动效，而不是仅阅读代码、凭描述判断或只检查最终一帧。至少检查桌面和移动尺寸。
-- 检查视觉完成度：构图、比例、尺寸、对齐、文字层级、色彩、间距、材质和细节是否精致统一；是否有突兀留白、文字截断、遮挡、溢出、布局跳动或冗余的演示容器。
-- 检查动效与交互逻辑：运动路径、层级遮挡、物理连续性、节奏、速度和反馈是否符合用户预期；前后状态是否清晰、自然、可逆（如适用）。不得出现无理由缩放、跳位、变形或尺寸漂移。
-- 检查可用性和可访问性：鼠标、键盘、触屏（适用时）、快速连续操作、减少动态效果、CSS 变量换肤及 `demo.tsx` 与 README 使用**两套异构业务数据**的表现。
-- 自评发现问题必须先修改、重新运行并再次 Review。设计不达标就继续迭代或放弃该选题，不得为完成每日数量直接发布。每次在作品 README 中简要记录设计复盘（发现的问题、所做改进、最终验收结果），并在发布后再以公开页面复查。
+按 [AGENTS.md](AGENTS.md) 统一选题与评分，按 [design.md](design.md) 设计和验收。构思后写出最小用法，实测两种不同布局。保留基础款和原创款，纯视觉作品可以正式入库。预览以作品本身为主，案例和调试工具另放。发布后复查公开页面。
 
 ## 统一展示版式
 
 - 全部正式作品及隔离试验统一沿用 Crest Slider 的站点模板（`build.mjs`、`site.css`、`site.js`）。保留左文右演示的版式、字体、按钮和留白；Dot／Muse 作品库按最新顺序连续展示可互动的控件，左侧分类 Tab 直接筛选演示（不另列重复目录），使用方法仅在控件详情页展示。组件按需加载，提供全站统一的明暗模式切换（记住选择）。移动端分类横向滚动。
 - 每日创作只设计和实现控件本身，不重新设计页面或外层版式。页面样式只作用于公共框架，组件自身通过 scoped CSS 变量保持隔离并支持宿主按需换肤。
 - 主展示页与普通 HTML 演示由统一模板生成，组件仅提供 React 与自定义元素入口。旧有独立页面源码保留作参考，不再作为公共展示模板。隔离试验使用 `trials.json`，不计入正式目录。
+
+## 在线调参与检索
+
+在 Dot 或 Muse 作品库点击侧栏 CATEGORIES 或按 Ctrl/Cmd + K 打开搜索与收藏。支持按名称、描述、效果标签或作者搜索，星标收藏保存在当前浏览器。试验结果单独标注。运行预览后打开 `/trials/line-reveal/`，或直接打开构建后的 `dist/trials/line-reveal/demo.html`。在演示下方直接编辑文字、选择方向、拖动时间滑杆。演示与两种代码同步更新。预览宽度受所在列宽度限制。分享配置会将文字和参数编码在链接片段中，仅使用可分享的内容。本机链接只有在对方可访问同一页面时才能使用。
+
+- 参考 [Line Reveal](trials/line-reveal/README.md) 及 [trials.json](trials.json) 中的 playground 声明。默认详情和 HTML 演示始终沿用原模板。「调整效果」在同一页的演示与使用方法之间默认展开。直接更新原演示，禁止照搬其他站点的调参页面或要求用户进入子页。
+- component 对应同名 React 文件的具名导出，tag 是自定义元素名。files 按组件 TSX、样式、其他源码排列。dependencies 描述运行要求。fields 支持 text、select、range，设置 key、label、默认值和范围或选项，presets 仅覆盖指定字段。
+- [playground.mjs](playground.mjs) 生成界面，[site.js](site.js) 维护当前配置及两种代码。React 的 demo.tsx 在 #demo 上监听 md-preview 事件，使用 detail 渲染。HTML 监听 data-props 属性更新，重复写入相同值也要支持重播。回调留在宿主代码。示例中只传可序列化参数。
+- 完成构建后用 `node tests/playground.cjs` 验证独立页面接入、预设、分享、收藏和复用。需能通过 NODE_PATH 加载 Playwright，并已安装 Edge。新旧版截图可分别运行 `node tests/compare-stages.cjs before` 与 `node tests/compare-stages.cjs after`，保存在 node_modules/.review。
+
+### 本地只读 MCP
+
+`npm run build` 输出 dist/components.json。客户端以 node 为命令、仓库中 mcp.mjs 的绝对路径为唯一参数启动 [stdio 服务](mcp.mjs)，无需额外依赖。服务只读取构建索引及对应 README，不修改客户端配置。协议参考 [MCP 工具](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) 和 [stdio 传输](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)。
+
+- `search_components` 接收 query，按关键词查询，空串列出全部，trial 区分试验和正式作品。
+- `get_component` 接收 slug，返回相对路径、接入说明、两种示例及可用参数。目录改动后重新构建索引。
 
 ## 添加组件
 

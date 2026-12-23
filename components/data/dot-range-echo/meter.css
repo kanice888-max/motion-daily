@@ -1,0 +1,5 @@
+.md-control.sp-meter {display:flex;position:relative;height:34px;background:var(--line);border-radius:calc(var(--radius)*.38);overflow:hidden}
+.md-control.sp-meter b {position:absolute;width:2px;background:var(--ink);height:100%}
+.md-control.sp-meter span {background:repeating-linear-gradient(120deg,transparent 0 4px,currentColor 4px 5px,transparent 5px 8px);border-right:2px solid var(--paper);transition:width .24s ease-out}
+.md-control.sp-meter i {display:block;height:100%;background:currentColor;transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.md-control.sp-meter [data-free=true] i {transform:scaleX(0)}

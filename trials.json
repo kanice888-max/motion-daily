@@ -1,5 +1,35 @@
 [
   {
+    "slug": "line-reveal",
+    "collection": "dot",
+    "category": "type",
+    "title": "Line Reveal",
+    "date": "2026-12-23",
+    "track": "core",
+    "description": "让文字按实际换行逐行浮现。换上你的标题，调整方向与节奏，再复制当前效果。",
+    "hint": "重播或调整逐行出现的节奏。",
+    "tags": ["逐行", "文字动画", "标题", "排版", "text", "reveal"],
+    "react": "<LineReveal text={\"Good things\\ntake time.\"} />",
+    "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
+    "playground": {
+      "component": "LineReveal",
+      "tag": "md-line-reveal",
+      "files": ["LineReveal.tsx", "line-reveal.css", "embed.tsx"],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {"key":"text","type":"text","label":"文字","max":180,"default":"Good things\ntake time."},
+        {"key":"direction","type":"select","label":"方向","options":{"up":"向上","down":"向下","left":"向左","right":"向右"},"default":"up"},
+        {"key":"delay","type":"range","label":"逐行间隔","min":0,"max":400,"step":5,"unit":"ms","default":120},
+        {"key":"duration","type":"range","label":"动画时长","min":100,"max":1400,"step":25,"unit":"ms","default":650}
+      ],
+      "presets": {
+        "轻盈":{"direction":"up","delay":120,"duration":650},
+        "利落":{"direction":"left","delay":45,"duration":325},
+        "舒缓":{"direction":"down","delay":215,"duration":1050}
+      }
+    }
+  },
+  {
     "slug": "muse-echo-gate",
     "collection": "muse",
     "category": "feedback",
