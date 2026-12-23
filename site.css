@@ -133,7 +133,7 @@ body{margin:0;background:var(--site-bg);color:var(--site-ink);font:16px/1.65 Ari
 .finder input{flex:1;min-width:0}
 .finder input::placeholder{color:var(--site-muted)}
 .finder button{font-size:18px;line-height:1;cursor:pointer;color:var(--site-accent)}
-.finder input:focus-visible,.tuning :focus-visible,#preview-width:focus-visible,#lab-replay:focus-visible{outline:2px solid var(--site-accent);outline-offset:2px}
+.finder input:focus-visible,.tuning :focus-visible,#lab-replay:focus-visible{outline:2px solid var(--site-accent);outline-offset:2px}
 #find-results{max-height:45vh;overflow:auto;padding:9px 3px;border-bottom:1px solid var(--site-line)}
 #find-results a{flex:1;padding:6px 0}
 #find-results small,#find-results [role=status]{display:block;color:var(--site-muted);font-size:12px}
@@ -141,11 +141,22 @@ body{margin:0;background:var(--site-bg);color:var(--site-ink);font:16px/1.65 Ari
 #demo[data-preview]{max-width:100%;margin-inline:auto}
 #demo[data-preview="line-reveal"]{max-height:clamp(230px,42vh,420px);overflow:auto;align-items:safe center}
 #demo[data-preview="line-reveal"] .md-line-reveal{padding-inline:4%}
-#lab-replay,#preview-width{color:var(--site-muted);font:13px/1.5 "Courier New",monospace;cursor:pointer;background:none;border:0;padding:7px 0}
-#lab-replay span{font:18px/1 Arial;vertical-align:-1px}
-#preview-width{border-left:1px solid var(--site-line);border-radius:0;padding:0 0 0 13px;margin-left:14px}
-#preview-width option,.tune-fields option{background:var(--site-bg);color:var(--site-ink)}
-#lab-replay:hover,#preview-width:hover{color:var(--site-accent)}
+.preview-tools,#lab-replay,#preview-width{display:inline-flex;align-items:center;justify-content:center}
+.preview-tools{gap:12px;font:500 13px/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif;flex-wrap:wrap}
+#lab-replay{gap:5px;padding:8px 4px;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
+#lab-replay:hover{color:var(--site-accent)}
+#preview-width{gap:2px;padding:3px;background:var(--site-soft);border-radius:22px;font-variant-numeric:tabular-nums}
+#preview-width label,.tune-choices label{position:relative;min-width:0;cursor:pointer}
+#preview-width input,.tune-choices input{position:absolute;inset:0;z-index:1;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#preview-width label:not(:first-child) span{font-size:12px}
+#preview-width span{display:block;min-width:46px;line-height:32px;border-radius:18px}
+#preview-width label:first-child span{padding-inline:10px}
+#preview-width label:hover span{color:var(--site-ink)}
+#preview-width input:checked+span{background:var(--site-button);color:var(--site-button-ink)}
+.preview-tools,.tune-choices{-webkit-tap-highlight-color:transparent}
+#preview-width input:active+span,.tune-choices input:active+span{transform:scale(.96)}
+#preview-width input:focus-visible+span,.tune-choices input:focus-visible+span{outline:2px solid var(--site-accent);outline-offset:3px}
+@media(pointer:coarse){#preview-width span{line-height:40px;min-width:42px}}
 .tuning{
   --field:#fff;
   --edge:color-mix(in srgb,var(--site-line) 74%,var(--site-bg));
@@ -175,20 +186,33 @@ body{margin:0;background:var(--site-bg);color:var(--site-ink);font:16px/1.65 Ari
 .tune-caption{justify-content:space-between}
 .tune-caption>span{color:var(--site-muted);font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
 .tune-fields fieldset,.tune-fields legend{padding:0;border:none;margin:0}
-.tune-fields :is(textarea,select),.tune-arrows span,.tune-number,#lab-fallback textarea{
+.tune-fields textarea,.tune-choices span,.tune-number,#lab-fallback textarea{
   box-sizing:border-box;border:1px solid var(--edge);background:var(--field);color:var(--site-ink);
   border-radius:11px;box-shadow:var(--lift)
 }
-.tune-fields :is(textarea,select),#lab-fallback textarea{display:block;width:100%;height:70px;margin-top:10px;padding:11px 15px;resize:none;font:16px/23px "Segoe UI","Microsoft YaHei",sans-serif}
+.tune-fields textarea,#lab-fallback textarea{display:block;width:100%;height:70px;margin-top:10px;padding:11px 15px;resize:none;font:16px/23px "Segoe UI","Microsoft YaHei",sans-serif}
 .tune-fields textarea:focus,.tune-number:focus-within{outline:none;border-color:var(--site-accent);box-shadow:var(--focus)}
-.tune-arrows{display:flex;gap:7px;margin-top:10px}
-.tune-arrows label{position:relative;flex:1;cursor:pointer}
-.tune-arrows input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.tune-arrows span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:70px;font-size:12px;color:var(--site-muted)}
+.tune-choices{display:flex;gap:7px;margin-top:10px}
+.tune-choices label{flex:1}
+.tune-choices span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:70px;font-size:13px;color:var(--site-muted);overflow-wrap:anywhere}
+.tune-choices label:hover span{border-color:var(--site-accent);color:var(--site-accent)}
+.tune-choices input:checked+span{border-color:var(--site-accent);color:var(--site-accent);background:var(--site-active);font-weight:600}
+.tune-arrows span{font-size:12px}
 .tune-arrows svg{width:21px;height:21px;transform:rotate(var(--turn))}
-.tune-arrows label:hover span{border-color:var(--site-accent);color:var(--site-accent)}
 .tune-arrows input:checked+span{border-color:transparent;background:var(--site-accent);color:var(--site-bg)}
-.tune-arrows input:focus-visible+span{outline:2px solid var(--site-accent);outline-offset:3px}
+.tune-options,.tune-palette{flex-wrap:wrap}
+.tune-options label,.tune-palette label{flex:1 1 60px}
+.tune-options span{padding:6px;text-align:center;min-height:44px}
+.tune-palette span{padding:5px;gap:4px}
+.tune-sample{width:100%;height:34px;border-radius:6px;overflow:hidden}
+.tune-palette input:checked+span{box-shadow:inset 0 0 0 1px var(--site-accent)}
+.tune-motion{border-radius:13px;gap:4px;padding:4px;background:var(--site-soft)}
+.tune-motion span{min-height:62px;flex-direction:row;gap:9px;background:none;box-shadow:none;border-color:transparent;border-radius:10px;font-size:14px}
+.tune-motion label:hover span{border-color:transparent}
+.tune-motion input:checked+span{background:var(--field);border-color:var(--edge);box-shadow:0 2px 5px #0001}
+[data-theme=dark] .tune-motion input:checked+span{background:#3a435c;border-color:#536386;color:#ecf1ff}
+.tune-motion svg{width:20px;height:24px;overflow:hidden}
+.tune-fields:has(.tune-timing:nth-child(2)){grid-template-columns:1.18fr 1.7fr}
 .tune-timing{display:grid;gap:17px}
 .tune-scale{display:grid;grid-template-columns:auto minmax(0,1fr) 84px;align-items:center;gap:18px}
 .tune-number{height:38px;justify-content:center;gap:4px;color:var(--site-muted);font-size:13px;border-radius:9px;cursor:text}
@@ -203,12 +227,15 @@ body{margin:0;background:var(--site-bg);color:var(--site-ink);font:16px/1.65 Ari
 .tune-scale input:is(:hover,:active)::-webkit-slider-thumb{box-shadow:var(--focus)}
 .tune-scale input:is(:hover,:active)::-moz-range-thumb{box-shadow:var(--focus)}
 @media(prefers-reduced-motion:no-preference){
+  .tune-motion input[value=flow]:checked+span g{animation:tune-current 1.6s linear 2}
+  @keyframes tune-current{to{transform:translateX(-20px)}}
   .tune-arrows svg{transition:transform .2s ease-out}
   .tune-arrows input:active+span svg{transform:rotate(var(--turn)) translateY(-3px)}
-  .tune-header button,.tune-arrows span,.tune-number,.tune-fields textarea{transition:color .16s,background-color .16s,border-color .16s,box-shadow .16s}
+  .tune-header button,#preview-width span,.tune-choices span,.tune-number,.tune-fields textarea{transition:transform .14s,color .16s,background-color .16s,border-color .16s,box-shadow .16s}
 }
 @container(max-width:890px){
   .tune-fields{grid-template-columns:1fr 1fr;gap:22px 30px}
+  .tune-fields:has(.tune-timing:nth-child(2)){grid-template-columns:1fr}
   .tune-timing{grid-column:1/-1;gap:10px}
 }
 @container(max-width:565px){
@@ -220,13 +247,14 @@ body{margin:0;background:var(--site-bg);color:var(--site-ink);font:16px/1.65 Ari
   .tune-presets{order:1;flex:1 0 95%}
   .tune-presets button{flex:1;min-height:35px}
   .tune-fields{grid-template-columns:1fr;gap:18px;margin-top:18px}
-  .tune-arrows span{flex-direction:row;gap:4px;height:46px}
+  .tune-arrows span{flex-direction:row;gap:4px;min-height:46px}
+  .tune-motion span{min-height:44px}
   .tune-arrows svg{width:17px;height:17px}
   .tune-scale{gap:12px;grid-template-columns:auto minmax(0,1fr) 78px}
   .tune-number input{font-size:16px}
   .tune-timing{gap:6px}
 }
-@media(forced-colors:active){.tune-scale input[type=range]{appearance:auto}.tune-arrows input:checked+span,.tune-presets button[aria-pressed=true]{outline:2px solid Highlight}}
+@media(forced-colors:active){.tune-scale input[type=range]{appearance:auto}.tune-choices input:checked+span,#preview-width input:checked+span,.tune-presets button[aria-pressed=true]{outline:2px solid Highlight}}
 .tuning+#usage pre{max-height:420px;overflow:auto;tab-size:2}
 .tuning+#usage .site-muted{font-size:14px}
 #lab-fallback{color:var(--site-ink);background:var(--site-bg);border:1px solid var(--site-line);border-radius:12px;width:min(520px,75vw)}

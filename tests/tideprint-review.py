@@ -76,7 +76,7 @@ try:
     first=path(page);assert not changed(page)
     assert 'fold={100}' in page.locator('[data-code-panel="react"]').text_content()
     assert '"fold":100' in page.locator('[data-code-panel="html"]').text_content()
-    page.locator("#preview-width").select_option("240px");wait(page)
+    page.locator('#preview-width input[value="240px"]').check();wait(page)
     assert svg.bounding_box()["width"]<=241
     page.locator("#theme-toggle").click();wait(page,100)
     svg.screenshot(path=str(OUT/f'{route or "react"}-{width}-paper.png'))

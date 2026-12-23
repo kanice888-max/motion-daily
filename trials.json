@@ -57,6 +57,11 @@
             "paper": "纸墨",
             "oxide": "铜红"
           },
+          "swatches": {
+            "midnight": ["#102b30", "#8cbdb0", "#eaff93"],
+            "paper": ["#ede6d4", "#625f43", "#b44f29"],
+            "oxide": ["#3a1c1e", "#d58e75", "#ffcb87"]
+          },
           "default": "midnight"
         },
         {
