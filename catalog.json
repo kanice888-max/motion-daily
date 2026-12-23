@@ -344,5 +344,23 @@
       "切换"
     ],
     "track": "core"
+  },
+  {
+    "slug": "muse-settle-button",
+    "collection": "muse",
+    "category": "feedback",
+    "title": "Settle Button",
+    "date": "2026-12-23",
+    "description": "异步提交按钮：就绪点、进度弧、对勾与感叹号是同一枚圆环字形，四态文案同列滚动、宽度预留最宽态，结果在按钮原地落定，不用去别处找 toast。",
+    "hint": "点击发布或支付；开启「模拟失败」看原地重试，切换场景与品牌换肤验证复用。",
+    "react": "<SettleButton labels={{ idle: '发布更新', loading: '发布中…', success: '已发布', error: '发布失败，点击重试' }} status={status} progress={progress} onAction={publish} />",
+    "element": "<md-muse-settle-button size=\"lg\" label=\"发布更新\" loading-label=\"发布中…\" success-label=\"已发布\" error-label=\"发布失败，点击重试\"></md-muse-settle-button>",
+    "tags": [
+      "异步提交",
+      "进度",
+      "成功失败",
+      "防重复点击"
+    ],
+    "track": "core"
   }
 ]
