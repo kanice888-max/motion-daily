@@ -264,8 +264,8 @@
     "title": "Trace Receipt",
     "titleZh": "流程回执",
     "date": "2026-12-22",
-    "description": "真实任务步骤、错误和进度由宿主传入；点击步骤查看详情，操作回调交由业务处理。",
-    "hint": "点击步骤查看状态详情；重试、暂停等按钮派发事件，不伪造任务完成。",
+    "description": "将完成、进行中与中断节点串成可追溯的流程；重试、暂停与恢复直接归属发生问题的步骤。",
+    "hint": "点击步骤展开详情；重试、暂停或恢复可直接体验（本地示例，不执行真实任务）。",
     "react": "<TraceReceipt title={\"Delivery\"} steps={[{\"id\": \"prepare\", \"title\": \"Prepare\", \"detail\": \"12 assets\", \"state\": \"done\"}, {\"id\": \"transfer\", \"title\": \"Transfer\", \"detail\": \"64 MB\", \"state\": \"error\", \"progress\": 64, \"message\": \"Connection interrupted. Prepared assets retained.\"}, {\"id\": \"verify\", \"title\": \"Verify\", \"detail\": \"Checksum\", \"state\": \"waiting\"}, {\"id\": \"publish\", \"title\": \"Publish\", \"detail\": \"Preview\", \"state\": \"waiting\"}]} onSelect={handleChange} />",
     "element": "<md-dot-trace-receipt data-props=\"{&quot;title&quot;:&quot;Delivery&quot;,&quot;steps&quot;:[{&quot;id&quot;:&quot;prepare&quot;,&quot;title&quot;:&quot;Prepare&quot;,&quot;detail&quot;:&quot;12 assets&quot;,&quot;state&quot;:&quot;done&quot;},{&quot;id&quot;:&quot;transfer&quot;,&quot;title&quot;:&quot;Transfer&quot;,&quot;detail&quot;:&quot;64 MB&quot;,&quot;state&quot;:&quot;error&quot;,&quot;progress&quot;:64,&quot;message&quot;:&quot;Connection interrupted. Prepared assets retained.&quot;},{&quot;id&quot;:&quot;verify&quot;,&quot;title&quot;:&quot;Verify&quot;,&quot;detail&quot;:&quot;Checksum&quot;,&quot;state&quot;:&quot;waiting&quot;},{&quot;id&quot;:&quot;publish&quot;,&quot;title&quot;:&quot;Publish&quot;,&quot;detail&quot;:&quot;Preview&quot;,&quot;state&quot;:&quot;waiting&quot;}]}\"></md-dot-trace-receipt>",
     "batch": "dot-ten",
@@ -275,7 +275,8 @@
       "进度"
     ],
     "promotedFrom": "dot-trace-receipt",
-    "track": "core"
+    "track": "core",
+    "previewElement": "<div class=\"trace-showcase\" data-trace-preview><md-dot-trace-receipt data-props=\"{&quot;title&quot;:&quot;Delivery&quot;,&quot;steps&quot;:[{&quot;id&quot;:&quot;prepare&quot;,&quot;title&quot;:&quot;Prepare&quot;,&quot;detail&quot;:&quot;12 assets&quot;,&quot;state&quot;:&quot;done&quot;},{&quot;id&quot;:&quot;transfer&quot;,&quot;title&quot;:&quot;Transfer&quot;,&quot;detail&quot;:&quot;64 MB&quot;,&quot;state&quot;:&quot;error&quot;,&quot;progress&quot;:64,&quot;message&quot;:&quot;Connection interrupted. Prepared assets retained.&quot;},{&quot;id&quot;:&quot;verify&quot;,&quot;title&quot;:&quot;Verify&quot;,&quot;detail&quot;:&quot;Checksum&quot;,&quot;state&quot;:&quot;waiting&quot;},{&quot;id&quot;:&quot;publish&quot;,&quot;title&quot;:&quot;Publish&quot;,&quot;detail&quot;:&quot;Preview&quot;,&quot;state&quot;:&quot;waiting&quot;}]}\"></md-dot-trace-receipt></div>"
   },
   {
     "slug": "dot-range-echo",
@@ -410,6 +411,7 @@
       "type"
     ],
     "playground": {
+      "gallery": {"fields":["offset"]},
       "component": "InkRegister",
       "tag": "md-ink-register",
       "files": [
@@ -496,6 +498,7 @@
       "feedback"
     ],
     "playground": {
+      "gallery": {"fields":["status","progress"],"when":{"progress":{"status":"working"}}},
       "component": "PulseStamp",
       "tag": "md-pulse-stamp",
       "files": [
@@ -570,6 +573,7 @@
     "react": "<LineReveal text={\"Good things\\ntake time.\"} />",
     "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
     "playground": {
+      "gallery": {"replay":true},
       "component": "LineReveal",
       "replayOnResize": true,
       "tag": "md-line-reveal",

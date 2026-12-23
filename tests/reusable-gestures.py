@@ -39,7 +39,7 @@ with sync_playwright() as p:
   page.evaluate("""()=>{window.retry=[];let w=document.querySelector('md-dot-trace-receipt');w.addEventListener('trace-retry',e=>window.retry.push(e.detail.value))}""")
   page.get_by_role('button',name='Retry Transfer').click()
   assert page.evaluate('window.retry')==['transfer']
-  expect(page.locator('.trace')).to_have_attribute('data-phase','error')
+  expect(page.locator('.trace')).to_have_attribute('data-phase','running') # marked preview host accepts the retry; bare host remains controlled
   page.locator('md-dot-trace-receipt').evaluate("""e=>e.setProps({title:'Order workflow',steps:[{id:'pack',title:'Pack',state:'running',progress:40}]})""")
   expect(page.locator('.trace')).to_have_attribute('data-phase','running')
   expect(page.get_by_role('progressbar',name='Pack')).to_have_attribute('aria-valuenow','40')
