@@ -101,4 +101,4 @@ npm run preview
 
 在 `components/<category>/<slug>/` 下维护组件、样式、README、`demo.tsx` 和 `embed.tsx`（统一使用 `#demo` 作为 React 挂载点）。两个入口复用同一组件，分别输出 demo 和 embed 的 JS 与 CSS。构建会自动生成独立 HTML，使用相对路径引用嵌入包；无需手写展示页面。新增类别标识请参考 `build.mjs` 的 categories 表。
 
-追加一条 `catalog.json` 记录，沿用既有字段，使用全库唯一的英文短名、对应的 collection 及北京时间发布日期。`react` 字段须体现关键 Props（不要写 0 Props 用法）。每件正式作品须标注 `"track": "core"`（基础款）或 `"track": "original"`（原创款）。Dot 和 Muse 作品库分别按此字段生成「全部 / 基础款 / 原创款」标签及数量，选定后可按 `category` 进一步筛选。构建时生成首页、分类筛选、固定详情页和独立 HTML 预览。为保持链接有效，请保留已发布的短名。检查 React 和普通网页两种用法，再提交到 main。GitHub Actions 将构建并发布 dist 到 Pages。
+追加一条 `catalog.json` 记录，沿用既有字段，使用全库唯一的英文短名 `slug`、对应的 collection 及北京时间发布日期。每件正式/试作必须提供自然准确的中文作品名 `titleZh` 与稳定英文名 `title`；共享模板和搜索统一中文为主、英文为辅，不改变原有 URL 和程序标识。`react` 字段须体现关键 Props（不要写 0 Props 用法）。每件正式作品须标注 `"track": "core"`（基础款）或 `"track": "original"`（原创款）。Dot 和 Muse 作品库分别按此字段生成「全部 / 基础款 / 原创款」标签及数量，选定后可按 `category` 进一步筛选。构建时生成首页、分类筛选、固定详情页和独立 HTML 预览。为保持链接有效，请保留已发布的短名。检查 React 和普通网页两种用法，再提交到 main。GitHub Actions 将构建并发布 dist 到 Pages。

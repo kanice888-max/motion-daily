@@ -21,9 +21,9 @@ async function call({name,arguments:args}) {
   if(name==="search_components"){
     const words=args.query.trim().toLowerCase().split(/\s+/)
     return content(entries.filter(c=>{
-      const text=[c.title,c.slug,c.author,c.category,c.description,...(c.tags??[])].join(" ").toLowerCase()
+      const text=[c.titleZh,c.title,c.slug,c.author,c.category,c.description,...(c.tags??[])].join(" ").toLowerCase()
       return words.every(w=>text.includes(w))
-    }).map(({slug,title,author,trial,description})=>({slug,title,author,trial,description})))
+    }).map(({slug,title,titleZh,author,trial,description})=>({slug,title,titleZh,author,trial,description})))
   }
   const item=entries.find(c=>c.slug===args.slug)
   if(!item) return content("Unknown component slug.",true)
