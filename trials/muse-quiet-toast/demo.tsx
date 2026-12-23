@@ -35,6 +35,15 @@ function Demo() {
   itemsRef.current = items
   const [light, setLight] = useState(false)
   const [log, setLog] = useState("")
+  const [duration, setDuration] = useState(5200)
+
+  if (typeof window !== "undefined" && !(window as any).__quietToastPreview) {
+    ;(window as any).__quietToastPreview = true
+    document.getElementById("demo")?.addEventListener("md-preview", e => {
+      const d = (e as CustomEvent<{ duration?: number }>).detail ?? {}
+      if (typeof d.duration === "number") setDuration(d.duration)
+    })
+  }
 
   const push = (item: Omit<QuietToastItem, "id">) => {
     seq.current += 1
@@ -88,6 +97,7 @@ function Demo() {
       <QuietToast
         style={light ? LIGHT : undefined}
         items={items}
+        defaultDuration={duration}
         onDismiss={(id, reason) => {
           const title = titleOf(id)
           setItems(prev => prev.filter(item => item.id !== id))

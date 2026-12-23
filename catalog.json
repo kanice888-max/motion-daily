@@ -718,10 +718,43 @@
     "date": "2026-12-22",
     "track": "core",
     "description": "安静的操作反馈通知：悬停或聚焦暂停倒计时，向右滑关闭，撤销与重试一键处理，超出上限折叠计数。",
-    "hint": "点上方按钮触发通知；悬停暂停倒计时，向右滑或点 × 关闭。",
+    "hint": "悬停暂停倒计时，向右滑或点 × 关闭；点重播再来一次。",
     "react": "<QuietToast items={items} onDismiss={dismiss} onAction={act} />",
     "element": "<md-muse-quiet-toast></md-muse-quiet-toast>",
-    "promotedFrom": "muse-quiet-toast"
+    "promotedFrom": "muse-quiet-toast",
+    "playground": {
+      "component": "QuietToast",
+      "tag": "md-muse-quiet-toast",
+      "files": [
+        "QuietToast.tsx",
+        "quiet-toast.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "停留时长",
+          "min": 2000,
+          "max": 10000,
+          "step": 200,
+          "unit": "ms",
+          "default": 5200
+        }
+      ],
+      "presets": {
+        "短暂": {
+          "duration": 3000
+        },
+        "从容": {
+          "duration": 8000
+        }
+      },
+      "gallery": {
+        "replay": true
+      }
+    }
   },
   {
     "slug": "muse-step-rail",
@@ -732,7 +765,7 @@
     "date": "2026-12-23",
     "track": "core",
     "description": "结账与开通向导的步骤条：连接线填充到当前步，完成节点画勾，当前步才展开说明，可点已完成步骤返回。",
-    "hint": "点下一步推进，或点已完成的圆点返回；方向键也可回退。",
+    "hint": "拖动滑杆推进步骤，或点已完成的圆点返回。",
     "tags": [
       "步骤条",
       "结账",
@@ -753,14 +786,14 @@
       "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
       "fields": [
         {
-          "key": "value",
+          "key": "step",
           "type": "range",
           "label": "当前步骤",
-          "min": 0,
-          "max": 3,
+          "min": 1,
+          "max": 4,
           "step": 1,
           "unit": "步",
-          "default": 1
+          "default": 2
         },
         {
           "key": "orientation",
@@ -775,20 +808,26 @@
       ],
       "presets": {
         "第一步": {
-          "value": 0,
+          "step": 1,
           "orientation": "horizontal"
         },
         "最后一步": {
-          "value": 3,
+          "step": 4,
           "orientation": "horizontal"
         },
         "纵向侧栏": {
-          "value": 2,
+          "step": 3,
           "orientation": "vertical"
         }
+      },
+      "gallery": {
+        "fields": [
+          "step"
+        ]
       }
     },
-    "promotedFrom": "muse-step-rail"
+    "promotedFrom": "muse-step-rail",
+    "previewElement": "<div style=\"background:#fffdf8;border-radius:18px;padding:22px 18px\"><md-muse-step-rail data-props=\"{&quot;steps&quot;: [{&quot;id&quot;: &quot;cart&quot;, &quot;label&quot;: &quot;购物车&quot;, &quot;description&quot;: &quot;确认 3 件商品&quot;}, {&quot;id&quot;: &quot;address&quot;, &quot;label&quot;: &quot;收货地址&quot;, &quot;description&quot;: &quot;选择或新增地址&quot;}, {&quot;id&quot;: &quot;pay&quot;, &quot;label&quot;: &quot;支付&quot;, &quot;description&quot;: &quot;微信 / 支付宝 / 银行卡&quot;}, {&quot;id&quot;: &quot;done&quot;, &quot;label&quot;: &quot;完成&quot;, &quot;description&quot;: &quot;订单已生成&quot;}], &quot;step&quot;: 2, &quot;label&quot;: &quot;结账进度&quot;}\"></md-muse-step-rail></div>"
   },
   {
     "slug": "muse-tag-spring",

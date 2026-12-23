@@ -14,6 +14,8 @@ export interface StepRailProps {
   steps?: StepItem[]
   /** Controlled current step index (0-based). */
   value?: number
+  /** 1-based alias for value (step={2} is the second step); wins when both set. */
+  step?: number
   defaultValue?: number
   onChange?: (index: number, step: StepItem) => void
   orientation?: "horizontal" | "vertical"
@@ -41,6 +43,7 @@ const DEFAULT_STEPS: StepItem[] = [
 export function StepRail({
   steps = DEFAULT_STEPS,
   value,
+  step,
   defaultValue = 0,
   onChange,
   orientation = "horizontal",
@@ -53,7 +56,8 @@ export function StepRail({
   const [inner, setInner] = useState(defaultValue)
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([])
   const pendingFocus = useRef(false)
-  const current = Math.min(Math.max(value ?? inner, 0), Math.max(steps.length - 1, 0))
+  const controlled = step !== undefined ? step - 1 : value
+  const current = Math.min(Math.max(controlled ?? inner, 0), Math.max(steps.length - 1, 0))
   // After a keyboard back-step the activated node becomes the current
   // (non-clickable) one; keep focus on the rail instead of dropping it.
   useEffect(() => {
@@ -70,7 +74,7 @@ export function StepRail({
       // If a controlled host ignores onChange, don't steal focus later.
       setTimeout(() => { pendingFocus.current = false }, 400)
     }
-    if (value === undefined) setInner(i)
+    if (controlled === undefined) setInner(i)
     onChange?.(i, steps[i])
   }
 
