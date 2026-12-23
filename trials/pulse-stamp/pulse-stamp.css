@@ -5,6 +5,6 @@
 .md-pulse-stamp .ps-notches{position:absolute;inset:0}.md-pulse-stamp .ps-notches i{position:absolute;inset:5%;transform:rotate(var(--r))}
 .md-pulse-stamp .ps-notches i:before{content:"";display:block;position:absolute;width:2px;height:12%;top:0;left:calc(50% - 1px);background:currentColor;opacity:.2;transition:opacity .15s,transform .2s}
 .md-pulse-stamp .ps-notches i[data-lit=true]:before{opacity:1;transform:scaleY(1.4)}
-.md-pulse-stamp .ps-center{display:grid;place-items:center;width:64%;height:64%;border-radius:50%;border:1px solid currentColor;font-size:clamp(11px,calc(var(--md-stamp-size,112px)*.26),38px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
+.md-pulse-stamp .ps-center{display:grid;place-items:center;width:64%;height:64%;border-radius:50%;border:1px solid currentColor;font-size:clamp(11px,calc(var(--md-stamp-size,112px)*.26),42px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
 .md-pulse-stamp[data-status=success] .ps-seal{transform:rotate(-9deg)}.md-pulse-stamp[data-status=error] .ps-seal{transform:rotate(9deg)}
 @media(prefers-reduced-motion:reduce){.md-pulse-stamp *{transition:none!important}}

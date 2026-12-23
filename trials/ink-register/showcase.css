@@ -1,0 +1,7 @@
+/* Optional gallery/editor presentation, not the exported text effect. */
+.ir-showcase{container-type:inline-size;width:100%;box-sizing:border-box;background:#eee5c9;background-image:radial-gradient(#20395715 .5px,transparent .65px);background-size:5px 5px;color:#203957;overflow:hidden}
+.ir-showcase md-ink-register{display:block}
+.ir-showcase .md-ink-register{display:grid;width:100%;box-sizing:border-box;padding:clamp(32px,9cqi,54px) clamp(24px,8cqi,48px);font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(23px,13.3cqi,88px);letter-spacing:-.065em;line-height:1.02}
+.ir-showcase .ir-mark{width:22px;height:22px}
+.ir-showcase .ir-mark-one{top:11px;left:11px}.ir-showcase .ir-mark-two{bottom:11px;right:11px}
+.ir-showcase .ir-mark svg{display:block}

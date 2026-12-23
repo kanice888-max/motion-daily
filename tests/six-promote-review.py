@@ -51,7 +51,7 @@ def run(page,slug,host,mobile):
  w=page.locator(sels[slug]).first;w.wait_for();w.scroll_into_view_if_needed()
  if slug=='ink-register':
   assert w.locator('.ir-under').inner_text()==w.locator('.ir-top').inner_text()
-  assert w.locator('.ir-mark').count()==0
+  assert w.locator('.ir-mark').count()==(0 if host else 2)
   if host:click(page.locator('#change'),mobile)
   else:page.locator('#edit-offset').focus();page.keyboard.press('End')
   page.wait_for_timeout(400)
@@ -62,7 +62,7 @@ def run(page,slug,host,mobile):
   assert w.locator('article').count()==0
   sc=page.locator('.body-scroll' if host else '.ss-scroll');sc.focus();page.keyboard.press('End');page.wait_for_timeout(200);assert w.get_attribute('aria-valuenow')=='100'
   page.keyboard.press('Home');page.wait_for_timeout(200);assert w.get_attribute('aria-valuenow')=='0'
-  assert w.locator('i').first.evaluate("e=>e.style.getPropertyValue('--angle')")=='-79deg'
+  page.wait_for_function("()=>new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.md-scroll-shutter i b')).transform).m22<.01",timeout=2500)
   sc.evaluate('(e)=>e.scrollTop=(e.scrollHeight-e.clientHeight)*.55');page.wait_for_timeout(200);assert 52<=int(w.get_attribute('aria-valuenow'))<=58
  elif slug=='pulse-stamp':
   assert w.locator('.ps-label').count()==0 and w.locator('.ps-notches i').count()==24
