@@ -1,0 +1,306 @@
+[
+  {
+    "slug": "ink-register",
+    "title": "Ink Register",
+    "a": {
+      "text": "OFF\nREGISTER",
+      "offset": 12,
+      "align": "left"
+    },
+    "b": {
+      "text": "印刷与空间\n一张海报的标题",
+      "offset": 5,
+      "align": "center"
+    },
+    "layouts": "品牌标题 / 窄文章标题",
+    "event": null
+  },
+  {
+    "slug": "latch-switch",
+    "title": "Latch Switch",
+    "a": {
+      "label": "Ambient lighting",
+      "onLabel": "On",
+      "offLabel": "Off"
+    },
+    "b": {
+      "label": "加入作品收藏",
+      "onLabel": "已收藏",
+      "offLabel": "未收藏",
+      "defaultValue": true
+    },
+    "layouts": "设备控制面板 / 文章收藏设置",
+    "event": "latch-change"
+  },
+  {
+    "slug": "hinge-nav",
+    "title": "Hinge Nav",
+    "a": {
+      "label": "Workspace",
+      "items": [
+        {
+          "id": "desk",
+          "label": "Studio"
+        },
+        {
+          "id": "work",
+          "label": "Projects"
+        },
+        {
+          "id": " archive",
+          "label": "Archive"
+        }
+      ],
+      "defaultValue": "desk",
+      "defaultOpen": true
+    },
+    "b": {
+      "label": "帮助文档",
+      "items": [
+        {
+          "id": "intro",
+          "label": "入门指南"
+        },
+        {
+          "id": "api",
+          "label": "接口与配置说明"
+        },
+        {
+          "id": "legacy",
+          "label": "旧版本（停用）",
+          "disabled": true
+        }
+      ],
+      "defaultValue": "api"
+    },
+    "layouts": "工作区切换 / 文档导航",
+    "event": "hinge-change"
+  },
+  {
+    "slug": "margin-note",
+    "title": "Margin Note",
+    "a": {
+      "title": "The quiet hours",
+      "text": "A small collection of places to be alone.",
+      "note": "Visit just after opening. Bring a book and leave your phone at home.",
+      "noteLabel": "Editor's note"
+    },
+    "b": {
+      "title": "付款方式更新",
+      "text": "新银行卡将用于下次自动扣款。",
+      "note": "当前订单仍保留原支付方式，请在账单页核对。",
+      "noteLabel": "查看条款",
+      "defaultOpen": true
+    },
+    "layouts": "长文编辑引述 / 账单提示卡",
+    "event": "margin-change"
+  },
+  {
+    "slug": "crop-gate",
+    "title": "Crop Gate",
+    "a": {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22600%22%20height%3D%22450%22%20fill%3D%22%23f3c49b%22%2F%3E%3Ccircle%20cx%3D%22415%22%20cy%3D%22115%22%20r%3D%2266%22%20fill%3D%22%23fff3ba%22%2F%3E%3Cpath%20d%3D%22M0%20310%20145%20134%20300%20330%20438%20215%20600%20340V450H0Z%22%20fill%3D%22%23a65e58%22%2F%3E%3Cpath%20d%3D%22M0%20357%20169%20270%20248%20350%20380%20295%20600%20366V450H0Z%22%20fill%3D%22%235d485c%22%2F%3E%3Cpath%20d%3D%22M0%20391Q150%20364%20330%20401T600%20390%22%20fill%3D%22none%22%20stroke%3D%22%23dd8d78%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%20419Q210%20391%20380%20425T600%20415%22%20fill%3D%22none%22%20stroke%3D%22%23dd8d78%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Mountain poster crop",
+      "ratios": [
+        {
+          "id": "square",
+          "label": "1:1",
+          "ratio": 1
+        },
+        {
+          "id": "portrait",
+          "label": "4:5",
+          "ratio": 0.8
+        },
+        {
+          "id": "wide",
+          "label": "16:9",
+          "ratio": 1.7777777777777777
+        }
+      ],
+      "defaultValue": "portrait"
+    },
+    "b": {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22600%22%20height%3D%22450%22%20fill%3D%22%2343384f%22%2F%3E%3Ccircle%20cx%3D%22415%22%20cy%3D%22115%22%20r%3D%2266%22%20fill%3D%22%239a8ca3%22%2F%3E%3Cpath%20d%3D%22M0%20310%20145%20134%20300%20330%20438%20215%20600%20340V450H0Z%22%20fill%3D%22%235e577c%22%2F%3E%3Cpath%20d%3D%22M0%20357%20169%20270%20248%20350%20380%20295%20600%20366V450H0Z%22%20fill%3D%22%23242437%22%2F%3E%3Cpath%20d%3D%22M0%20391Q150%20364%20330%20401T600%20390%22%20fill%3D%22none%22%20stroke%3D%22%23786d97%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%20419Q210%20391%20380%20425T600%20415%22%20fill%3D%22none%22%20stroke%3D%22%23786d97%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "山脉封面构图",
+      "ratios": [
+        {
+          "id": "square",
+          "label": "方形",
+          "ratio": 1
+        },
+        {
+          "id": "tall",
+          "label": "竖版",
+          "ratio": 0.6
+        },
+        {
+          "id": "landscape",
+          "label": "横版",
+          "ratio": 1.5
+        }
+      ],
+      "defaultValue": "square"
+    },
+    "layouts": "海报预览 / 窄侧边栏封面选择",
+    "event": "crop-change"
+  },
+  {
+    "slug": "prism-glass",
+    "title": "Prism Glass",
+    "a": {
+      "angle": 35,
+      "spread": 55,
+      "palette": "violet"
+    },
+    "b": {
+      "angle": -24,
+      "spread": 80,
+      "palette": "sunrise"
+    },
+    "layouts": "品牌 Hero 背景 / 小尺寸封面",
+    "event": null
+  },
+  {
+    "slug": "vector-pad",
+    "title": "Vector Pad",
+    "a": {
+      "label": "Light direction",
+      "xLabel": "Horizontal",
+      "yLabel": "Vertical",
+      "defaultValue": {
+        "x": 45,
+        "y": 30
+      }
+    },
+    "b": {
+      "label": "音场平衡",
+      "xLabel": "左右",
+      "yLabel": "前后",
+      "defaultValue": {
+        "x": -60,
+        "y": 25
+      }
+    },
+    "layouts": "灯光调节器 / 音场校准",
+    "event": "vector-change"
+  },
+  {
+    "slug": "scroll-shutter",
+    "title": "Scroll Shutter",
+    "a": {
+      "label": "Field notes",
+      "sections": [
+        {
+          "title": "01 / Approaching the shore",
+          "body": "The coastline changes shape with the outgoing tide. A narrow channel appears beside the rocks."
+        },
+        {
+          "title": "02 / The first light",
+          "body": "At first light, the salt flats reflect the sky. Small ripples become visible where the wind crosses the pools."
+        },
+        {
+          "title": "03 / Departure",
+          "body": "The path is clear again. We leave the surface undisturbed."
+        }
+      ],
+      "height": 280
+    },
+    "b": {
+      "label": "使用指南",
+      "sections": [
+        {
+          "title": "连接设备",
+          "body": "接通电源并打开设备设置。请确认可用网络。"
+        },
+        {
+          "title": "选择工作区",
+          "body": "从列表选择一个已有工作区或新建空白工作区。"
+        },
+        {
+          "title": "完成配置",
+          "body": "确认各项参数后，返回主界面检查连接状态。"
+        },
+        {
+          "title": "故障排查",
+          "body": "如连接失败，请重新选择网络并重试。"
+        }
+      ],
+      "height": 210
+    },
+    "layouts": "现场记录阅读 / 紧凑帮助面板",
+    "event": null
+  },
+  {
+    "slug": "pulse-stamp",
+    "title": "Pulse Stamp",
+    "a": {
+      "label": "Publishing",
+      "status": "working",
+      "progress": 63
+    },
+    "b": {
+      "label": "同步照片",
+      "status": "error",
+      "progress": 12
+    },
+    "layouts": "部署状态卡 / 窄侧栏同步状态",
+    "event": null
+  },
+  {
+    "slug": "slope-ledger",
+    "title": "Slope Ledger",
+    "a": {
+      "beforeLabel": "Last month",
+      "afterLabel": "This month",
+      "unit": "%",
+      "items": [
+        {
+          "id": "read",
+          "label": "Read rate",
+          "before": 42,
+          "after": 63
+        },
+        {
+          "id": "click",
+          "label": "Conversion",
+          "before": 37,
+          "after": 30
+        },
+        {
+          "id": "save",
+          "label": "Bookmarks",
+          "before": 18,
+          "after": 45
+        }
+      ]
+    },
+    "b": {
+      "beforeLabel": "上一季度",
+      "afterLabel": "当前季度",
+      "unit": "万",
+      "items": [
+        {
+          "id": "a",
+          "label": "净收入",
+          "before": -12,
+          "after": 20
+        },
+        {
+          "id": "b",
+          "label": "运营成本变化",
+          "before": 13,
+          "after": -4
+        },
+        {
+          "id": "c",
+          "label": "退款差额",
+          "before": 0,
+          "after": 0
+        }
+      ]
+    },
+    "layouts": "数据仪表面板 / 财务摘要",
+    "event": null
+  }
+]

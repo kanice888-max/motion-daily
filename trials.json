@@ -1,5 +1,351 @@
 [
   {
+    "slug": "ink-register",
+    "title": "Ink Register",
+    "category": "type",
+    "track": "original",
+    "description": "双层油墨错版，让标题像套色印刷尚未完全对齐。字仍由真实排版决定，调整错位即可改变印刷感。",
+    "hint": "拖动错版距离，换文字或回到精确套印。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<InkRegister {...{\"text\": \"印刷与空间\\n一张海报的标题\", \"offset\": 5, \"align\": \"center\"}} />",
+    "element": "<md-ink-register data-props='{&quot;text&quot;:&quot;OFF\\nREGISTER&quot;,&quot;offset&quot;:12,&quot;align&quot;:&quot;left&quot;}'></md-ink-register>",
+    "tags": [
+      "Ink Register",
+      "type"
+    ],
+    "playground": {
+      "component": "InkRegister",
+      "tag": "md-ink-register",
+      "files": [
+        "InkRegister.tsx",
+        "ink-register.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "default": "OFF\nREGISTER",
+          "max": 80
+        },
+        {
+          "key": "offset",
+          "type": "range",
+          "label": "错位距离",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "key": "align",
+          "type": "select",
+          "label": "对齐",
+          "options": {
+            "left": "左对齐",
+            "center": "居中"
+          },
+          "default": "left"
+        }
+      ],
+      "presets": {
+        "精确套印": {
+          "offset": 0
+        },
+        "轻微错版": {
+          "offset": 5
+        },
+        "大胆错版": {
+          "offset": 20
+        }
+      }
+    }
+  },
+  {
+    "slug": "latch-switch",
+    "title": "Latch Switch",
+    "category": "inputs",
+    "track": "original",
+    "description": "模拟小型金属拨片的支点和落槽，开关状态由拨片真实位置决定。",
+    "hint": "点击或空格切换；支持禁用和宿主受控值。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<LatchSwitch {...{\"label\": \"加入作品收藏\", \"onLabel\": \"已收藏\", \"offLabel\": \"未收藏\", \"defaultValue\": true}} />",
+    "element": "<md-latch-switch data-props='{&quot;label&quot;:&quot;Ambient lighting&quot;,&quot;onLabel&quot;:&quot;On&quot;,&quot;offLabel&quot;:&quot;Off&quot;}'></md-latch-switch>",
+    "tags": [
+      "Latch Switch",
+      "inputs"
+    ]
+  },
+  {
+    "slug": "hinge-nav",
+    "title": "Hinge Nav",
+    "category": "layout",
+    "track": "core",
+    "description": "一条带铰链的导航折页从当前目的地向下打开，选中后合回原处。",
+    "hint": "点击标题打开菜单，选择目的地；Esc 可收起。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<HingeNav {...{\"label\": \"帮助文档\", \"items\": [{\"id\": \"intro\", \"label\": \"入门指南\"}, {\"id\": \"api\", \"label\": \"接口与配置说明\"}, {\"id\": \"legacy\", \"label\": \"旧版本（停用）\", \"disabled\": true}], \"defaultValue\": \"api\"}} />",
+    "element": "<md-hinge-nav data-props='{&quot;label&quot;:&quot;Workspace&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;desk&quot;,&quot;label&quot;:&quot;Studio&quot;},{&quot;id&quot;:&quot;work&quot;,&quot;label&quot;:&quot;Projects&quot;},{&quot;id&quot;:&quot; archive&quot;,&quot;label&quot;:&quot;Archive&quot;}],&quot;defaultValue&quot;:&quot;desk&quot;,&quot;defaultOpen&quot;:true}'></md-hinge-nav>",
+    "tags": [
+      "Hinge Nav",
+      "layout"
+    ]
+  },
+  {
+    "slug": "margin-note",
+    "title": "Margin Note",
+    "category": "cards",
+    "track": "original",
+    "description": "卡片正文不消失，边栏像编辑批注一样展开，窄容器则自然下折。",
+    "hint": "点击批注，展开或收起注记。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<MarginNote {...{\"title\": \"付款方式更新\", \"text\": \"新银行卡将用于下次自动扣款。\", \"note\": \"当前订单仍保留原支付方式，请在账单页核对。\", \"noteLabel\": \"查看条款\", \"defaultOpen\": true}} />",
+    "element": "<md-margin-note data-props='{&quot;title&quot;:&quot;The quiet hours&quot;,&quot;text&quot;:&quot;A small collection of places to be alone.&quot;,&quot;note&quot;:&quot;Visit just after opening. Bring a book and leave your phone at home.&quot;,&quot;noteLabel&quot;:&quot;Editor&#x27;s note&quot;}'></md-margin-note>",
+    "tags": [
+      "Margin Note",
+      "cards"
+    ]
+  },
+  {
+    "slug": "crop-gate",
+    "title": "Crop Gate",
+    "category": "media",
+    "track": "original",
+    "description": "像摄影取景器的遮幅，比例按钮推动四角对齐，预览真实居中裁切范围。",
+    "hint": "选择不同宽高比，观察遮幅及实际可见区域。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<CropGate {...{\"src\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22600%22%20height%3D%22450%22%20fill%3D%22%2343384f%22%2F%3E%3Ccircle%20cx%3D%22415%22%20cy%3D%22115%22%20r%3D%2266%22%20fill%3D%22%239a8ca3%22%2F%3E%3Cpath%20d%3D%22M0%20310%20145%20134%20300%20330%20438%20215%20600%20340V450H0Z%22%20fill%3D%22%235e577c%22%2F%3E%3Cpath%20d%3D%22M0%20357%20169%20270%20248%20350%20380%20295%20600%20366V450H0Z%22%20fill%3D%22%23242437%22%2F%3E%3Cpath%20d%3D%22M0%20391Q150%20364%20330%20401T600%20390%22%20fill%3D%22none%22%20stroke%3D%22%23786d97%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%20419Q210%20391%20380%20425T600%20415%22%20fill%3D%22none%22%20stroke%3D%22%23786d97%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E\", \"alt\": \"山脉封面构图\", \"ratios\": [{\"id\": \"square\", \"label\": \"方形\", \"ratio\": 1}, {\"id\": \"tall\", \"label\": \"竖版\", \"ratio\": 0.6}, {\"id\": \"landscape\", \"label\": \"横版\", \"ratio\": 1.5}], \"defaultValue\": \"square\"}} />",
+    "element": "<md-crop-gate data-props='{&quot;src&quot;:&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22600%22%20height%3D%22450%22%20fill%3D%22%23f3c49b%22%2F%3E%3Ccircle%20cx%3D%22415%22%20cy%3D%22115%22%20r%3D%2266%22%20fill%3D%22%23fff3ba%22%2F%3E%3Cpath%20d%3D%22M0%20310%20145%20134%20300%20330%20438%20215%20600%20340V450H0Z%22%20fill%3D%22%23a65e58%22%2F%3E%3Cpath%20d%3D%22M0%20357%20169%20270%20248%20350%20380%20295%20600%20366V450H0Z%22%20fill%3D%22%235d485c%22%2F%3E%3Cpath%20d%3D%22M0%20391Q150%20364%20330%20401T600%20390%22%20fill%3D%22none%22%20stroke%3D%22%23dd8d78%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%20419Q210%20391%20380%20425T600%20415%22%20fill%3D%22none%22%20stroke%3D%22%23dd8d78%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E&quot;,&quot;alt&quot;:&quot;Mountain poster crop&quot;,&quot;ratios&quot;:[{&quot;id&quot;:&quot;square&quot;,&quot;label&quot;:&quot;1:1&quot;,&quot;ratio&quot;:1},{&quot;id&quot;:&quot;portrait&quot;,&quot;label&quot;:&quot;4:5&quot;,&quot;ratio&quot;:0.8},{&quot;id&quot;:&quot;wide&quot;,&quot;label&quot;:&quot;16:9&quot;,&quot;ratio&quot;:1.7777777777777777}],&quot;defaultValue&quot;:&quot;portrait&quot;}'></md-crop-gate>",
+    "tags": [
+      "crop",
+      "摄影取景",
+      "宽高比"
+    ]
+  },
+  {
+    "slug": "prism-glass",
+    "title": "Prism Glass",
+    "category": "fx",
+    "track": "original",
+    "description": "半透明彩色光片像通过旋转棱镜，改变角度和间距时叠色形成新的折射带。",
+    "hint": "调整角度、光片间距和配色。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<PrismGlass {...{\"angle\": -24, \"spread\": 80, \"palette\": \"sunrise\"}} />",
+    "element": "<md-prism-glass data-props='{&quot;angle&quot;:35,&quot;spread&quot;:55,&quot;palette&quot;:&quot;violet&quot;}'></md-prism-glass>",
+    "tags": [
+      "Prism Glass",
+      "fx"
+    ],
+    "playground": {
+      "component": "PrismGlass",
+      "tag": "md-prism-glass",
+      "files": [
+        "PrismGlass.tsx",
+        "prism-glass.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "angle",
+          "type": "range",
+          "label": "棱镜角度",
+          "min": -90,
+          "max": 90,
+          "step": 1,
+          "unit": "°",
+          "default": 35
+        },
+        {
+          "key": "spread",
+          "type": "range",
+          "label": "光片间距",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 55
+        },
+        {
+          "key": "palette",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "violet": "紫光",
+            "sunrise": "日出",
+            "arctic": "冰蓝"
+          },
+          "default": "violet",
+          "swatches": {
+            "violet": [
+              "#221848",
+              "#ff8ed6",
+              "#9af9fe"
+            ],
+            "sunrise": [
+              "#542d25",
+              "#ffb86c",
+              "#fdf1ad"
+            ],
+            "arctic": [
+              "#132f49",
+              "#b5d5fb",
+              "#90fadb"
+            ]
+          }
+        }
+      ],
+      "presets": {
+        "聚光": {
+          "spread": 20,
+          "angle": 55
+        },
+        "日出": {
+          "spread": 80,
+          "angle": -24,
+          "palette": "sunrise"
+        },
+        "冰蓝": {
+          "spread": 55,
+          "angle": 18,
+          "palette": "arctic"
+        }
+      }
+    }
+  },
+  {
+    "slug": "vector-pad",
+    "title": "Vector Pad",
+    "category": "physics",
+    "track": "original",
+    "description": "在网格上直接改变两个独立方向的量，细线连接原点与当前坐标；也可单轴微调。",
+    "hint": "拖动网格定位；下面两条原生滑杆可键盘精调，Reset 归零。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<VectorPad {...{\"label\": \"音场平衡\", \"xLabel\": \"左右\", \"yLabel\": \"前后\", \"defaultValue\": {\"x\": -60, \"y\": 25}}} />",
+    "element": "<md-vector-pad data-props='{&quot;label&quot;:&quot;Light direction&quot;,&quot;xLabel&quot;:&quot;Horizontal&quot;,&quot;yLabel&quot;:&quot;Vertical&quot;,&quot;defaultValue&quot;:{&quot;x&quot;:45,&quot;y&quot;:30}}'></md-vector-pad>",
+    "tags": [
+      "Vector Pad",
+      "physics"
+    ]
+  },
+  {
+    "slug": "scroll-shutter",
+    "title": "Scroll Shutter",
+    "category": "scroll",
+    "track": "original",
+    "description": "真实滚动比例推动十二片蓝色快门逐格落下，快门和内容滚动实时对应。",
+    "hint": "滚动阅读正文或聚焦正文按方向键，观察快门。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<ScrollShutter {...{\"label\": \"使用指南\", \"sections\": [{\"title\": \"连接设备\", \"body\": \"接通电源并打开设备设置。请确认可用网络。\"}, {\"title\": \"选择工作区\", \"body\": \"从列表选择一个已有工作区或新建空白工作区。\"}, {\"title\": \"完成配置\", \"body\": \"确认各项参数后，返回主界面检查连接状态。\"}, {\"title\": \"故障排查\", \"body\": \"如连接失败，请重新选择网络并重试。\"}], \"height\": 210}} />",
+    "element": "<md-scroll-shutter data-props='{&quot;label&quot;:&quot;Field notes&quot;,&quot;sections&quot;:[{&quot;title&quot;:&quot;01 / Approaching the shore&quot;,&quot;body&quot;:&quot;The coastline changes shape with the outgoing tide. A narrow channel appears beside the rocks.&quot;},{&quot;title&quot;:&quot;02 / The first light&quot;,&quot;body&quot;:&quot;At first light, the salt flats reflect the sky. Small ripples become visible where the wind crosses the pools.&quot;},{&quot;title&quot;:&quot;03 / Departure&quot;,&quot;body&quot;:&quot;The path is clear again. We leave the surface undisturbed.&quot;}],&quot;height&quot;:280}'></md-scroll-shutter>",
+    "tags": [
+      "Scroll Shutter",
+      "scroll"
+    ]
+  },
+  {
+    "slug": "pulse-stamp",
+    "title": "Pulse Stamp",
+    "category": "feedback",
+    "track": "original",
+    "description": "进度像印章外圈的刻纹逐段着色，成功或失败时改变中心符号与印面倾斜。",
+    "hint": "切换宿主状态，进度数值由参数提供，不模拟任务。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<PulseStamp {...{\"label\": \"同步照片\", \"status\": \"error\", \"progress\": 12}} />",
+    "element": "<md-pulse-stamp data-props='{&quot;label&quot;:&quot;Publishing&quot;,&quot;status&quot;:&quot;working&quot;,&quot;progress&quot;:63}'></md-pulse-stamp>",
+    "tags": [
+      "Pulse Stamp",
+      "feedback"
+    ],
+    "playground": {
+      "component": "PulseStamp",
+      "tag": "md-pulse-stamp",
+      "files": [
+        "PulseStamp.tsx",
+        "pulse-stamp.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "状态名称",
+          "default": "Publishing",
+          "max": 80
+        },
+        {
+          "key": "status",
+          "type": "select",
+          "label": "状态",
+          "options": {
+            "waiting": "等待",
+            "working": "进行中",
+            "success": "成功",
+            "error": "失败"
+          },
+          "default": "working"
+        },
+        {
+          "key": "progress",
+          "type": "range",
+          "label": "进度",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 63
+        }
+      ],
+      "presets": {
+        "等待": {
+          "status": "waiting",
+          "progress": 0
+        },
+        "进行中": {
+          "status": "working",
+          "progress": 63
+        },
+        "完成": {
+          "status": "success",
+          "progress": 100
+        },
+        "失败": {
+          "status": "error",
+          "progress": 0
+        }
+      }
+    }
+  },
+  {
+    "slug": "slope-ledger",
+    "title": "Slope Ledger",
+    "category": "data",
+    "track": "original",
+    "description": "每个真实指标用连接斜线显示比较方向，原值与新值分居两端，支持正负数。",
+    "hint": "切换不同数据集比较真实数值的变化。",
+    "collection": "dot",
+    "date": "2026-12-23",
+    "react": "<SlopeLedger {...{\"beforeLabel\": \"上一季度\", \"afterLabel\": \"当前季度\", \"unit\": \"万\", \"items\": [{\"id\": \"a\", \"label\": \"净收入\", \"before\": -12, \"after\": 20}, {\"id\": \"b\", \"label\": \"运营成本变化\", \"before\": 13, \"after\": -4}, {\"id\": \"c\", \"label\": \"退款差额\", \"before\": 0, \"after\": 0}]}} />",
+    "element": "<md-slope-ledger data-props='{&quot;beforeLabel&quot;:&quot;Last month&quot;,&quot;afterLabel&quot;:&quot;This month&quot;,&quot;unit&quot;:&quot;%&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;read&quot;,&quot;label&quot;:&quot;Read rate&quot;,&quot;before&quot;:42,&quot;after&quot;:63},{&quot;id&quot;:&quot;click&quot;,&quot;label&quot;:&quot;Conversion&quot;,&quot;before&quot;:37,&quot;after&quot;:30},{&quot;id&quot;:&quot;save&quot;,&quot;label&quot;:&quot;Bookmarks&quot;,&quot;before&quot;:18,&quot;after&quot;:45}]}'></md-slope-ledger>",
+    "tags": [
+      "Slope Ledger",
+      "data"
+    ]
+  },
+  {
     "slug": "tideprint",
     "collection": "dot",
     "category": "fx",
@@ -334,6 +680,73 @@
         "展开": {
           "spread": 14,
           "lift": 34
+        }
+      }
+    }
+  },
+  {
+    "slug": "muse-bow-seam",
+    "collection": "muse",
+    "category": "media",
+    "title": "Bow Seam",
+    "date": "2026-12-23",
+    "track": "original",
+    "description": "前后对比的分隔线会随拖动速度弯曲、松手弹直；拖动或方向键在一幅画面里对照两种状态。",
+    "hint": "拖动分隔线，快速拖看线弯曲；方向键也可移动。",
+    "tags": [
+      "前后对比",
+      "分隔线",
+      "弯曲",
+      "修图",
+      "昼夜"
+    ],
+    "react": "<BowSeam before={before} after={after} value={pos} onChange={setPos} />",
+    "element": "<md-muse-bow-seam></md-muse-bow-seam>",
+    "playground": {
+      "component": "BowSeam",
+      "tag": "md-muse-bow-seam",
+      "files": [
+        "BowSeam.tsx",
+        "bow-seam.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "无障碍名称",
+          "max": 40,
+          "default": "拖动对比修图前后"
+        },
+        {
+          "key": "bow",
+          "type": "range",
+          "label": "弯曲幅度",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "unit": "px",
+          "default": 28
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "分隔线颜色",
+          "options": {
+            "paper": "陶红",
+            "brand": "墨绿",
+            "ink": "墨黑"
+          },
+          "default": "paper"
+        }
+      ],
+      "presets": {
+        "刚性线": {
+          "bow": 0
+        },
+        "柔线": {
+          "bow": 48
         }
       }
     }
