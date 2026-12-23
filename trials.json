@@ -122,8 +122,8 @@
     "hint": "选择不同宽高比，观察遮幅及实际可见区域。",
     "collection": "dot",
     "date": "2026-12-23",
-    "react": "<CropGate {...{\"src\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22600%22%20height%3D%22450%22%20fill%3D%22%2343384f%22%2F%3E%3Ccircle%20cx%3D%22415%22%20cy%3D%22115%22%20r%3D%2266%22%20fill%3D%22%239a8ca3%22%2F%3E%3Cpath%20d%3D%22M0%20310%20145%20134%20300%20330%20438%20215%20600%20340V450H0Z%22%20fill%3D%22%235e577c%22%2F%3E%3Cpath%20d%3D%22M0%20357%20169%20270%20248%20350%20380%20295%20600%20366V450H0Z%22%20fill%3D%22%23242437%22%2F%3E%3Cpath%20d%3D%22M0%20391Q150%20364%20330%20401T600%20390%22%20fill%3D%22none%22%20stroke%3D%22%23786d97%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%20419Q210%20391%20380%20425T600%20415%22%20fill%3D%22none%22%20stroke%3D%22%23786d97%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E\", \"alt\": \"山脉封面构图\", \"ratios\": [{\"id\": \"square\", \"label\": \"方形\", \"ratio\": 1}, {\"id\": \"tall\", \"label\": \"竖版\", \"ratio\": 0.6}, {\"id\": \"landscape\", \"label\": \"横版\", \"ratio\": 1.5}], \"defaultValue\": \"square\"}} />",
-    "element": "<md-crop-gate data-props='{&quot;src&quot;:&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22600%22%20height%3D%22450%22%20fill%3D%22%23f3c49b%22%2F%3E%3Ccircle%20cx%3D%22415%22%20cy%3D%22115%22%20r%3D%2266%22%20fill%3D%22%23fff3ba%22%2F%3E%3Cpath%20d%3D%22M0%20310%20145%20134%20300%20330%20438%20215%20600%20340V450H0Z%22%20fill%3D%22%23a65e58%22%2F%3E%3Cpath%20d%3D%22M0%20357%20169%20270%20248%20350%20380%20295%20600%20366V450H0Z%22%20fill%3D%22%235d485c%22%2F%3E%3Cpath%20d%3D%22M0%20391Q150%20364%20330%20401T600%20390%22%20fill%3D%22none%22%20stroke%3D%22%23dd8d78%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%20419Q210%20391%20380%20425T600%20415%22%20fill%3D%22none%22%20stroke%3D%22%23dd8d78%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E&quot;,&quot;alt&quot;:&quot;Mountain poster crop&quot;,&quot;ratios&quot;:[{&quot;id&quot;:&quot;square&quot;,&quot;label&quot;:&quot;1:1&quot;,&quot;ratio&quot;:1},{&quot;id&quot;:&quot;portrait&quot;,&quot;label&quot;:&quot;4:5&quot;,&quot;ratio&quot;:0.8},{&quot;id&quot;:&quot;wide&quot;,&quot;label&quot;:&quot;16:9&quot;,&quot;ratio&quot;:1.7777777777777777}],&quot;defaultValue&quot;:&quot;portrait&quot;}'></md-crop-gate>",
+    "react": "<CropGate {...{\"src\": \"https://kanice888-max.github.io/motion-daily/assets/photos/surf.webp\", \"alt\": \"航拍青绿色海面上的冲浪者\", \"ratios\": [{\"id\": \"square\", \"label\": \"方形\", \"ratio\": 1}, {\"id\": \"tall\", \"label\": \"竖版\", \"ratio\": 0.6}, {\"id\": \"landscape\", \"label\": \"横版\", \"ratio\": 1.5}], \"defaultValue\": \"square\"}} />",
+    "element": "<md-crop-gate data-props='{&quot;src&quot;:&quot;https://kanice888-max.github.io/motion-daily/assets/photos/harbor.webp&quot;,&quot;alt&quot;:&quot;A coral fishing boat in blue harbor water&quot;,&quot;ratios&quot;:[{&quot;id&quot;:&quot;square&quot;,&quot;label&quot;:&quot;1:1&quot;,&quot;ratio&quot;:1},{&quot;id&quot;:&quot;portrait&quot;,&quot;label&quot;:&quot;4:5&quot;,&quot;ratio&quot;:0.8},{&quot;id&quot;:&quot;wide&quot;,&quot;label&quot;:&quot;16:9&quot;,&quot;ratio&quot;:1.7777777777777777}],&quot;defaultValue&quot;:&quot;portrait&quot;}'></md-crop-gate>",
     "tags": [
       "crop",
       "摄影取景",
@@ -185,6 +185,7 @@
             "arctic": "冰蓝"
           },
           "default": "violet",
+          "swatchStyle": "blocks",
           "swatches": {
             "violet": [
               "#221848",

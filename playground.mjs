@@ -10,6 +10,8 @@ export function inlineControls(c, esc) {
       `<path d="M-3 ${i*4-13}C25 ${i*2+8} 39 ${i*5-40} 83 ${i*3+4}" stroke="${i===6?accent:ink}" stroke-width="${i===6?2:1}"/>`)
     return `<svg class="tune-sample" aria-hidden="true" viewBox="0 0 80 34" preserveAspectRatio="none" fill="none"><rect width="80" height="34" fill="${surface}"/>${lines.join("")}</svg>`
   }
+  const blocks=colors=>
+    `<svg class="tune-sample" aria-hidden="true" viewBox="0 0 80 34" preserveAspectRatio="none">${colors.map((color,i)=>`<rect x="${i*80/3}" width="${80/3+.2}" height="34" fill="${color}"/>`).join("")}</svg>`
   const waves=key=>{
     const d=key==="flow"?"M0 7q5 -6 10 0t10 0t10 0t10 0t10 0":"M0 7h50"
     return `<svg aria-hidden="true" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6"><g><path d="${d}"/><path d="${d}" transform="translate(0 6)"/><path d="${d}" transform="translate(0 12)"/></g></svg>`
@@ -28,7 +30,7 @@ export function inlineControls(c, esc) {
       })
       const kind=direction?"arrows":motion?"motion":palette?"palette":"options"
       const choices=entries.map(([key,name])=>{
-        const glyph=direction?icon("ArrowUp"):motion?waves(key):palette?sample(f.swatches[key]):""
+        const glyph=direction?icon("ArrowUp"):motion?waves(key):palette?(f.swatchStyle==="blocks"?blocks(f.swatches[key]):sample(f.swatches[key])):""
         return `<label><input type="radio" name="${f.key}" value="${esc(key)}" aria-label="${esc(name)}"${key===f.default?" checked":""}><span aria-hidden="true"${direction?` style="--turn:${arrows[key]}deg"`:""}>${glyph}${esc(name)}</span></label>`
       })
       return `<fieldset id="${id}"><legend>${esc(f.label)}</legend><div class="tune-choices tune-${kind}">${choices.join("")}</div></fieldset>`
