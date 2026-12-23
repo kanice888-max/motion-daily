@@ -12,14 +12,15 @@ const LIGHT = {
   "--md-qt-error": "#c93a3a",
 } as CSSProperties
 
-const btn = (active = false): CSSProperties => ({
+const btn = (): CSSProperties => ({
   appearance: "none",
   border: "1px solid rgba(127,127,127,0.35)",
-  background: active ? "#1c1e24" : "transparent",
-  color: active ? "#fff" : "inherit",
+  background: "transparent",
+  color: "inherit",
   borderRadius: 999,
   padding: "7px 14px",
   fontSize: 13,
+  fontFamily: "inherit",
   cursor: "pointer",
 })
 
@@ -29,35 +30,75 @@ function Demo() {
     { id: "deploy", title: "v2.4.1 已发布到生产", description: "构建 38 秒 · 全部检查通过", tone: "success", actionLabel: "查看" },
     { id: "delete", title: "已删除「Q3 预算草稿」", tone: "info", actionLabel: "撤销", duration: 8000 },
   ])
+  const itemsRef = useRef(items)
+  itemsRef.current = items
   const [light, setLight] = useState(false)
-  const [log, setLog] = useState("悬停或聚焦会暂停倒计时；向右滑可关闭。")
+  const [log, setLog] = useState("悬停或聚焦会暂停倒计时；向右滑可关闭，相同通知会自动合并计数。")
 
   const push = (item: Omit<QuietToastItem, "id">) => {
     seq.current += 1
     setItems(prev => [{ ...item, id: `t${seq.current}` }, ...prev])
   }
 
+  const titleOf = (id: string) => itemsRef.current.find(item => item.id === id)?.title ?? "通知"
+
   return (
     <div style={{ width: "100%", maxWidth: 460, display: "grid", gap: 16, justifyItems: "center" }}>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", alignItems: "center" }}>
         <button type="button" style={btn()} onClick={() => push({ title: "已保存到云端", description: "刚刚 · 自动保存已开启", tone: "success" })}>
           保存成功
         </button>
         <button type="button" style={btn()} onClick={() => push({ title: "同步失败", description: "网络中断，修改保留在本地", tone: "error", actionLabel: "重试", duration: 0 })}>
           同步失败
         </button>
-        <button type="button" style={btn(light)} onClick={() => setLight(v => !v)}>
-          {light ? "浅色变量" : "深色默认"}
-        </button>
+        <div
+          role="group"
+          aria-label="通知配色"
+          style={{ display: "inline-flex", padding: 3, borderRadius: 999, background: "rgba(127,127,127,0.16)" }}
+        >
+          {([
+            { label: "深色", value: false },
+            { label: "浅色", value: true },
+          ] as const).map(option => (
+            <button
+              key={option.label}
+              type="button"
+              aria-pressed={light === option.value}
+              onClick={() => setLight(option.value)}
+              style={{
+                appearance: "none",
+                border: 0,
+                borderRadius: 999,
+                padding: "5px 16px",
+                fontSize: 13,
+                fontFamily: "inherit",
+                cursor: "pointer",
+                background: light === option.value ? "var(--site-soft, #ffffff)" : "transparent",
+                color: "inherit",
+                fontWeight: light === option.value ? 650 : 400,
+                boxShadow: light === option.value ? "0 1px 4px rgba(0,0,0,0.16)" : "none",
+              }}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
       </div>
       <QuietToast
         style={light ? LIGHT : undefined}
         items={items}
         onDismiss={(id, reason) => {
+          const title = titleOf(id)
           setItems(prev => prev.filter(item => item.id !== id))
-          setLog(`onDismiss(${id}, "${reason}")`)
+          if (reason === "timeout") setLog(`「${title}」已自动关闭。`)
+          else if (reason === "swipe") setLog(`已划掉「${title}」。`)
+          else if (reason === "close") setLog(`已关闭「${title}」。`)
+          // "action" already reported a friendlier line via onAction.
         }}
-        onAction={id => setLog(`onAction(${id})`)}
+        onAction={id => {
+          const item = itemsRef.current.find(entry => entry.id === id)
+          setLog(item ? `已点击「${item.actionLabel}」：${item.title}。` : "已处理这条通知。")
+        }}
       />
       <p style={{ margin: 0, fontSize: 13, opacity: 0.65, textAlign: "center" }} aria-live="polite">{log}</p>
     </div>

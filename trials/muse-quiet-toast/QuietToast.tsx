@@ -1,5 +1,5 @@
 import {X} from "lucide-react"
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react"
 import "./quiet-toast.css"
 
 export type QuietToastTone = "success" | "info" | "warning" | "error"
@@ -39,6 +39,13 @@ interface TimerState {
   handle?: number
 }
 
+/** Identical notifications collapse into one row with a ×N count. */
+interface ToastGroup {
+  key: string
+  item: QuietToastItem
+  ids: string[]
+}
+
 export function QuietToast({
   items,
   maxVisible = 3,
@@ -51,33 +58,57 @@ export function QuietToast({
   const [leaving, setLeaving] = useState<ReadonlySet<string>>(new Set())
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
   const [paused, setPaused] = useState(false)
+  const [heldId, setHeldId] = useState<string | null>(null)
+  const [expanded, setExpanded] = useState(false)
   const [drag, setDrag] = useState<{ id: string; dx: number } | null>(null)
   const timers = useRef(new Map<string, TimerState>())
   const dragStart = useRef<{ id: string; x: number; t: number } | null>(null)
   const callbacks = useRef({ onDismiss, onAction })
   callbacks.current = { onDismiss, onAction }
 
-  const dismiss = useCallback((id: string, reason: QuietToastDismissReason) => {
+  const dismissIds = useCallback((ids: string[], reason: QuietToastDismissReason) => {
     setLeaving(prev => {
-      if (prev.has(id)) return prev
       const next = new Set(prev)
-      next.add(id)
+      ids.forEach(id => next.add(id))
       return next
     })
-    const timer = timers.current.get(id)
-    if (timer?.handle) window.clearTimeout(timer.handle)
-    timers.current.delete(id)
+    for (const id of ids) {
+      const timer = timers.current.get(id)
+      if (timer?.handle) window.clearTimeout(timer.handle)
+      timers.current.delete(id)
+    }
     window.setTimeout(() => {
-      setHidden(prev => new Set(prev).add(id))
-      callbacks.current.onDismiss?.(id, reason)
+      setHidden(prev => {
+        const next = new Set(prev)
+        ids.forEach(id => next.add(id))
+        return next
+      })
+      ids.forEach(id => callbacks.current.onDismiss?.(id, reason))
     }, 220)
   }, [])
 
-  const visible = items.filter(item => !hidden.has(item.id)).slice(0, Math.max(1, maxVisible))
-  const overflow = items.filter(item => !hidden.has(item.id)).length - visible.length
+  const groups = useMemo<ToastGroup[]>(() => {
+    const byKey = new Map<string, ToastGroup>()
+    for (const item of items) {
+      if (hidden.has(item.id)) continue
+      const key = [item.tone ?? "info", item.title, item.description ?? "", item.actionLabel ?? ""].join("\u0000")
+      const group = byKey.get(key)
+      if (group) group.ids.push(item.id)
+      else byKey.set(key, { key, item, ids: [item.id] })
+    }
+    return [...byKey.values()]
+  }, [items, hidden])
+
+  const limit = expanded ? groups.length : Math.max(1, maxVisible)
+  const visible = groups.slice(0, limit)
+  const overflow = groups.length - visible.length
 
   useEffect(() => {
-    const live = new Set(visible.map(item => item.id))
+    if (overflow === 0 && expanded && groups.length <= Math.max(1, maxVisible)) setExpanded(false)
+  }, [overflow, expanded, groups.length, maxVisible])
+
+  useEffect(() => {
+    const live = new Set(visible.map(group => group.item.id))
     for (const [id, timer] of timers.current) {
       if (!live.has(id)) {
         if (timer.handle) window.clearTimeout(timer.handle)
@@ -94,7 +125,8 @@ export function QuietToast({
       }
       return
     }
-    for (const item of visible) {
+    for (const group of visible) {
+      const item = group.item
       const duration = item.duration ?? defaultDuration
       if (duration <= 0 || leaving.has(item.id)) continue
       let timer = timers.current.get(item.id)
@@ -104,10 +136,11 @@ export function QuietToast({
       }
       if (!timer.handle) {
         timer.startedAt = performance.now()
-        timer.handle = window.setTimeout(() => dismiss(item.id, "timeout"), timer.remaining)
+        const ids = group.ids
+        timer.handle = window.setTimeout(() => dismissIds(ids, "timeout"), timer.remaining)
       }
     }
-  }, [visible, paused, leaving, defaultDuration, dismiss])
+  }, [visible, paused, leaving, defaultDuration, dismissIds])
 
   const onPointerDown = (event: ReactPointerEvent, id: string) => {
     if ((event.target as HTMLElement).closest("button")) return
@@ -119,14 +152,14 @@ export function QuietToast({
     if (!start) return
     setDrag({ id: start.id, dx: event.clientX - start.x })
   }
-  const endDrag = (event: ReactPointerEvent) => {
+  const endDrag = (event: ReactPointerEvent, group: ToastGroup) => {
     const start = dragStart.current
     dragStart.current = null
     if (!start) return
     const dx = event.clientX - start.x
     const velocity = dx / Math.max(1, performance.now() - start.t)
     setDrag(null)
-    if (dx > 72 || velocity > 0.55) dismiss(start.id, "swipe")
+    if (dx > 72 || velocity > 0.55) dismissIds(group.ids, "swipe")
   }
 
   if (visible.length === 0) return null
@@ -137,20 +170,23 @@ export function QuietToast({
       style={style}
       role="region"
       aria-label={ariaLabel}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      onMouseLeave={() => { setPaused(false); setHeldId(null) }}
       onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node)) setPaused(false)
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+          setPaused(false)
+          setHeldId(null)
+        }
       }}
     >
-      {visible.map(item => {
+      {visible.map(group => {
+        const item = group.item
         const tone = item.tone ?? "info"
         const duration = item.duration ?? defaultDuration
         const dx = drag?.id === item.id ? drag.dx : 0
+        const held = paused && heldId === item.id
         return (
           <div
-            key={item.id}
+            key={group.key}
             className={`md-qt__item${leaving.has(item.id) ? " is-leaving" : ""}`}
             role={tone === "error" || tone === "warning" ? "alert" : "status"}
             style={{
@@ -158,9 +194,11 @@ export function QuietToast({
               opacity: dx > 0 ? Math.max(0.35, 1 - dx / 180) : undefined,
               transition: drag?.id === item.id ? "none" : undefined,
             }}
+            onMouseEnter={() => { setPaused(true); setHeldId(item.id) }}
+            onFocus={() => { setPaused(true); setHeldId(item.id) }}
             onPointerDown={event => onPointerDown(event, item.id)}
             onPointerMove={onPointerMove}
-            onPointerUp={endDrag}
+            onPointerUp={event => endDrag(event, group)}
             onPointerCancel={() => {
               dragStart.current = null
               setDrag(null)
@@ -170,9 +208,16 @@ export function QuietToast({
             <span className="md-qt__body">
               <span className="md-qt__meta">
                 <em className={`md-qt__word md-qt__word--${tone}`}>{TONE_WORD[tone]}</em>
-                {paused && duration > 0 ? <em className="md-qt__held">已暂停</em> : null}
+                {held && duration > 0 ? <em className="md-qt__held">已暂停</em> : null}
               </span>
-              <strong>{item.title}</strong>
+              <strong>
+                {item.title}
+                {group.ids.length > 1 ? (
+                  <span className="md-qt__count" aria-label={`共 ${group.ids.length} 条相同通知`}>
+                    ×{group.ids.length}
+                  </span>
+                ) : null}
+              </strong>
               {item.description ? <small>{item.description}</small> : null}
             </span>
             {item.actionLabel ? (
@@ -181,7 +226,7 @@ export function QuietToast({
                 className="md-qt__action"
                 onClick={() => {
                   callbacks.current.onAction?.(item.id)
-                  dismiss(item.id, "action")
+                  dismissIds(group.ids, "action")
                 }}
               >
                 {item.actionLabel}
@@ -191,13 +236,13 @@ export function QuietToast({
               type="button"
               className="md-qt__close"
               aria-label={`关闭通知：${item.title}`}
-              onClick={() => dismiss(item.id, "close")}
+              onClick={() => dismissIds(group.ids, "close")}
             >
               <X size={17} aria-hidden="true" />
             </button>
             {duration > 0 ? (
               <span
-                className="md-qt__life"
+                className={`md-qt__life md-qt__life--${tone}`}
                 style={{
                   animationDuration: `${duration}ms`,
                   animationPlayState: paused ? "paused" : "running",
@@ -208,7 +253,25 @@ export function QuietToast({
           </div>
         )
       })}
-      {overflow > 0 ? <div className="md-qt__more">还有 {overflow} 条</div> : null}
+      {overflow > 0 ? (
+        <button
+          type="button"
+          className="md-qt__more"
+          aria-expanded={false}
+          onClick={() => setExpanded(true)}
+        >
+          还有 {overflow} 条通知，点击展开
+        </button>
+      ) : expanded && groups.length > Math.max(1, maxVisible) ? (
+        <button
+          type="button"
+          className="md-qt__more"
+          aria-expanded={true}
+          onClick={() => setExpanded(false)}
+        >
+          收起通知
+        </button>
+      ) : null}
     </div>
   )
 }

@@ -20,7 +20,7 @@ const PLAYLISTS: FanDeckItem[] = [
 function Demo() {
   const [layout, setLayout] = useState<"wide" | "side">("wide")
   const [dark, setDark] = useState(false)
-  const [picked, setPicked] = useState("launch")
+  const [picked, setPicked] = useState("retro")
   const [tuning, setTuning] = useState<Partial<FanDeckProps>>({})
   const items = layout === "wide" ? TEMPLATES : PLAYLISTS
   const current = items.find(i => i.id === picked) ?? items[0]
@@ -39,8 +39,8 @@ function Demo() {
   return (
     <div style={{ fontFamily: "inherit", maxWidth: layout === "wide" ? 560 : 340, margin: "0 auto", padding: "8px 4px" }}>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 4 }}>
-        <button type="button" onClick={() => { setLayout("wide"); setPicked("launch") }} aria-pressed={layout === "wide"}>模板库（宽布局）</button>
-        <button type="button" onClick={() => { setLayout("side"); setPicked("focus") }} aria-pressed={layout === "side"}>歌单侧栏（窄布局）</button>
+        <button type="button" onClick={() => { setLayout("wide"); setPicked("retro") }} aria-pressed={layout === "wide"}>模板库（宽布局）</button>
+        <button type="button" onClick={() => { setLayout("side"); setPicked("night") }} aria-pressed={layout === "side"}>歌单侧栏（窄布局）</button>
         <button type="button" onClick={() => setDark(d => !d)} aria-pressed={dark}>{dark ? "浅色" : "深色换肤"}</button>
       </div>
       <FanDeck
@@ -54,6 +54,9 @@ function Demo() {
       />
       <p aria-live="polite" style={{ textAlign: "center", margin: "2px 0 0", fontSize: 14 }}>
         已选：<strong>{current.title}</strong>{current.subtitle ? ` · ${current.subtitle}` : ""}（点选、左右拖动或方向键切换）
+      </p>
+      <p style={{ textAlign: "right", margin: "4px 0 0", fontSize: 11, opacity: 0.55 }}>
+        无障碍名称：{tuning.label ?? (layout === "wide" ? "选择演示模板" : "选择歌单")}
       </p>
     </div>
   )

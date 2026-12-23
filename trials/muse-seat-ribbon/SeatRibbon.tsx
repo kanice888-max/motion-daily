@@ -187,8 +187,11 @@ function findBlock(rows: NormRow[], anchorRow: number, anchorSeat: number, party
         const center = start + (party - 1) / 2
         const containsAnchor = r === anchorRow && anchorSeat >= start && anchorSeat < start + party
         const score =
-          (containsAnchor ? 0 : 5000) +
-          orphans.length * 1000 +
+          // Same row first: a block in the tapped row (even one stranding an
+          // orphan, which is warned about) beats silently jumping rows.
+          // Only when the anchor row cannot fit the party does the ribbon move.
+          (containsAnchor ? 0 : r === anchorRow ? 300 : 5000) +
+          orphans.length * 100 + // below row tiers: containing the tapped seat wins, orphan is warned not dodged by jumping
           Math.abs(r - anchorRow) * 6 +
           Math.abs(center - anchorSeat) * 2 +
           Math.abs(center - rowCenter) * 0.7 +
@@ -261,6 +264,12 @@ export function SeatRibbon(props: SeatRibbonProps) {
   const [expired, setExpired] = useState(false)
   const [holdLeft, setHoldLeft] = useState(holdSeconds)
   const armedRef = useRef(false)
+  // Touch two-step: first tap only previews (orphan warning included),
+  // a second tap on the same block — or the CTA — locks it.
+  const [touchPreviewKey, setTouchPreviewKey] = useState<string | null>(null)
+  const [interacted, setInteracted] = useState(false)
+  const lastPointerRef = useRef<{type: string; at: number}>({type: "", at: 0})
+  const mapWrapRef = useRef<HTMLDivElement>(null)
   const seatRefs = useRef(new Map<string, HTMLButtonElement>())
   const onChangeRef = useRef(onChange)
   onChangeRef.current = onChange
@@ -322,13 +331,22 @@ export function SeatRibbon(props: SeatRibbonProps) {
     setConfirmed(false)
     setExpired(true)
     armedRef.current = false
+    setTouchPreviewKey(null)
     emitRef.current(false, stateRef.current.block, stateRef.current.party)
   }, [confirmed, holdSeconds, holdLeft])
 
-  const previewAt = (row: number, seat: number) => {
+  const blockKey = (b: Block | null) => (b ? `${b.rowIdx}:${b.start}:${party}` : null)
+
+  const previewAt = (row: number, seat: number, source: "mouse" | "focus" = "mouse") => {
     if (confirmed || soldOut || rows[row].taken.has(seat)) return
+    // Compatibility mouse events after a touch tap must not clear the
+    // touch preview or re-arm a one-tap lock.
+    const last = lastPointerRef.current
+    if (source === "mouse" && (last.type === "touch" || last.type === "pen") && Date.now() - last.at < 800) return
     armedRef.current = true
+    if (source === "mouse") setTouchPreviewKey(null)
     setExpired(false)
+    setInteracted(true)
     setAnchor({row, seat})
   }
 
@@ -337,7 +355,23 @@ export function SeatRibbon(props: SeatRibbonProps) {
     const next = findBlock(rows, row, seat, party)
     setAnchor({row, seat})
     setExpired(false)
-    if (!next) return
+    setInteracted(true)
+    if (!next) { setTouchPreviewKey(null); return }
+    const inNext = next.rowIdx === row && seat >= next.start && seat < next.start + party
+    const pointer = lastPointerRef.current.type
+    if (pointer === "touch" || pointer === "pen") {
+      if (touchPreviewKey === blockKey(next) && inNext) {
+        setTouchPreviewKey(null)
+        setConfirmed(true)
+        emit(true, next, party)
+      } else {
+        // First tap: preview only, so the orphan warning is seen before locking.
+        armedRef.current = true
+        setTouchPreviewKey(blockKey(next))
+        emit(false, next, party)
+      }
+      return
+    }
     const sameBlock = block !== null && next.rowIdx === block.rowIdx && next.start === block.start
     if (sameBlock && armedRef.current && pickIds.has(idOf(rows[row], seat))) {
       setConfirmed(true)
@@ -354,11 +388,14 @@ export function SeatRibbon(props: SeatRibbonProps) {
     setConfirmed(false)
     setExpired(false)
     armedRef.current = false
+    setTouchPreviewKey(null)
+    setInteracted(true)
     emit(false, soldOut ? null : findBlock(rows, anchorRow, anchorSeat, next), next)
   }
 
   const confirm = () => {
     if (!available) return
+    setTouchPreviewKey(null)
     setConfirmed(true)
     setExpired(false)
     emit(true, block, party)
@@ -367,6 +404,7 @@ export function SeatRibbon(props: SeatRibbonProps) {
   const unlock = () => {
     setConfirmed(false)
     armedRef.current = false
+    setTouchPreviewKey(null)
     emit(false, block, party)
   }
 
@@ -397,12 +435,23 @@ export function SeatRibbon(props: SeatRibbonProps) {
     if (!rows[r].taken.has(s)) seatRefs.current.get(idOf(rows[r], s))?.focus()
   }
 
+  useEffect(() => {
+    const wrap = mapWrapRef.current
+    if (wrap && wrap.scrollWidth > wrap.clientWidth) {
+      wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2
+    }
+  }, [])
+
   const holdText = `${String(Math.floor(holdLeft / 60)).padStart(2, "0")}:${String(holdLeft % 60).padStart(2, "0")}`
   const meta = [showtime, venue].filter(Boolean).join(" · ")
+  const movedRow = Boolean(block && interacted && !confirmed && block.rowIdx !== anchorRow)
+  const hasOrphan = Boolean(block && block.orphans.length > 0 && !confirmed)
   const summaryTitle = soldOut
     ? "本场已售罄"
     : block
-      ? picks.map(p => `${p.row}${rowUnit}${p.seat}${seatUnit}`).join(" · ")
+      ? party > 1
+        ? `${picks[0].row}${rowUnit} ${picks[0].seat}–${picks[picks.length - 1].seat} ${seatUnit}`
+        : `${picks[0].row}${rowUnit} ${picks[0].seat} ${seatUnit}`
       : `暂无 ${party} 人连座`
   const summaryText = soldOut
     ? soldOutText
@@ -414,9 +463,13 @@ export function SeatRibbon(props: SeatRibbonProps) {
           : "已锁定"
         : expired
           ? "锁定已过期，座位已释放，请重新确认选座"
-          : block.orphans.length > 0
-            ? `注意：这样选会留下一个孤座（${block.orphans.join("、")}），难以售出`
-            : `已为你连好 ${party} 个座位 · 不留孤座`
+          : hasOrphan
+            ? `⚠ 这样选会留下一个孤座（${block.orphans.join("、")}），难以售出${touchPreviewKey ? "；再点同一组或按「仍要选座」锁定" : ""}`
+            : movedRow
+              ? `${rows[anchorRow].label}${rowUnit}无 ${party} 人连座，已移到 ${rows[block.rowIdx].label}${rowUnit}（原位虚线标记）${touchPreviewKey ? "；再点同一组或按确认选座锁定" : ""}`
+              : touchPreviewKey
+                ? `已预览 ${party} 个连座 · 不留孤座；再点同一组或按确认选座锁定`
+                : `已为你连好 ${party} 个座位 · 不留孤座`
 
   return (
     <section
@@ -452,6 +505,7 @@ export function SeatRibbon(props: SeatRibbonProps) {
 
       <div className="sr-screen" aria-hidden="true"><span>{screenLabel}</span></div>
 
+      <div className="sr-map-wrap" ref={mapWrapRef}>
       <div className="sr-map" role="group" aria-label="座位图，点选任意座位预览连座">
         {rows.map((row, r) => (
           <div className="sr-row" key={`${row.label}-${r}`}>
@@ -469,6 +523,7 @@ export function SeatRibbon(props: SeatRibbonProps) {
                 inBlock && blockIndex === 0 ? "is-first" : "",
                 inBlock && blockIndex === party - 1 ? "is-last" : "",
                 orphanIds.has(id) && !confirmed ? "is-orphan" : "",
+                movedRow && r === anchorRow && seat === anchorSeat ? "is-anchor-ghost" : "",
               ].join(" ")
               return (
                 <Fragment key={id}>
@@ -483,12 +538,13 @@ export function SeatRibbon(props: SeatRibbonProps) {
                     disabled={taken || soldOut}
                     aria-pressed={inBlock}
                     aria-label={`${row.label}${rowUnit}${seat}${seatUnit} ${taken ? "已售" : hasPrice ? `${currency}${row.price}` : "可选"}${inBlock ? (confirmed ? " 已锁定" : " 连座预览中") : ""}`}
-                    onMouseEnter={() => previewAt(r, seat)}
-                    onFocus={() => previewAt(r, seat)}
+                    onPointerDown={e => { lastPointerRef.current = {type: e.pointerType, at: Date.now()} }}
+                    onMouseEnter={() => previewAt(r, seat, "mouse")}
+                    onFocus={() => previewAt(r, seat, "focus")}
                     onClick={() => clickSeat(r, seat)}
                     onKeyDown={e => onSeatKeyDown(e, r, seat)}
                   >
-                    {inBlock ? seat : ""}
+                    {inBlock ? seat : orphanIds.has(id) && !confirmed ? "!" : ""}
                   </button>
                 </span>
                 {aisleAfterSeat && <span className="sr-aisle" aria-hidden="true" />}
@@ -499,17 +555,21 @@ export function SeatRibbon(props: SeatRibbonProps) {
           </div>
         ))}
       </div>
+      </div>
+      <p className="sr-scroll-hint" aria-hidden="true">座位图可左右滑动查看</p>
 
       <div className="sr-legend" aria-hidden="true">
         <span><i className="sr-dot is-free" />可选</span>
         <span><i className="sr-dot is-taken" />已售</span>
-        <span><i className="sr-dot is-selected" />已选连座</span>
+        <span><i className="sr-dot is-preview" />预览连座</span>
+        <span><i className="sr-dot is-locked" />已锁定</span>
+        <span><i className="sr-dot is-orphan" />孤座警告</span>
       </div>
 
       <footer className="sr-summary">
         <div className="sr-summary-text" aria-live="polite">
           <strong>{summaryTitle}</strong>
-          <span>{summaryText}</span>
+          <span className={hasOrphan ? "is-warning-text" : undefined}>{summaryText}</span>
         </div>
         {hasPrice && <div className="sr-total">{available ? `${currency}${total}` : "—"}</div>}
         {soldOut ? (
@@ -517,8 +577,8 @@ export function SeatRibbon(props: SeatRibbonProps) {
         ) : confirmed && block ? (
           <button type="button" className="sr-cta is-ghost" onClick={unlock}>修改选座</button>
         ) : (
-          <button type="button" className="sr-cta" disabled={!available} onClick={confirm}>
-            {available ? "确认选座" : "无连座"}
+          <button type="button" className={`sr-cta${hasOrphan ? " is-warning" : ""}`} disabled={!available} onClick={confirm}>
+            {available ? (hasOrphan ? "仍要选座" : "确认选座") : "无连座"}
           </button>
         )}
       </footer>

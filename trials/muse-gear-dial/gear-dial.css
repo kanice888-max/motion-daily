@@ -18,7 +18,34 @@
   color: var(--md-gear-text);
   font-family: ui-rounded, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   box-shadow: var(--md-gear-shadow);
+  position: relative;
+  overflow: hidden;
 }
+/* Brightness demo: panel shade + a soft indicative glow follow the value,
+   so 0% reads dim and 100% reads lit. Other labels keep a flat panel. */
+.md-gear.is-brightness {
+  background: color-mix(
+    in srgb,
+    var(--md-gear-bg),
+    #26301f calc((1 - var(--md-gear-level, 0.5)) * 42%)
+  );
+  transition: background-color 0.18s ease;
+}
+.md-gear.is-brightness::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto;
+  height: 75%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    color-mix(in srgb, #fff8d6 calc(var(--md-gear-level, 0.5) * 85%), transparent),
+    transparent 68%
+  );
+  opacity: calc(0.15 + var(--md-gear-level, 0.5) * 0.85);
+  transition: opacity 0.18s ease;
+}
+.md-gear__head, .md-gear__dial { position: relative; }
 .md-gear * { box-sizing: border-box; }
 .md-gear.is-disabled { opacity: 0.55; }
 
@@ -47,6 +74,10 @@
   font-size: 13px;
   font-weight: 600;
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.md-gear__gear.is-hover {
+  background: color-mix(in srgb, var(--md-gear-accent) 22%, transparent);
+  color: var(--md-gear-text);
 }
 .md-gear__gear.is-live {
   background: var(--md-gear-accent);
@@ -82,15 +113,15 @@
 .md-gear__rings { position: absolute; inset: 0; width: 100%; height: 100%; }
 .md-gear__zone { fill: none; transition: stroke 0.18s ease, fill 0.18s ease; }
 .md-gear__zone--fine {
-  stroke: color-mix(in srgb, var(--md-gear-text) 7%, var(--md-gear-surface));
+  stroke: color-mix(in srgb, var(--md-gear-text) 4%, var(--md-gear-surface));
   stroke-width: 11;
 }
 .md-gear__zone--standard {
-  stroke: color-mix(in srgb, var(--md-gear-text) 16%, var(--md-gear-surface));
+  stroke: color-mix(in srgb, var(--md-gear-text) 19%, var(--md-gear-surface));
   stroke-width: 14;
 }
 .md-gear__zone--coarse {
-  fill: color-mix(in srgb, var(--md-gear-text) 26%, var(--md-gear-surface));
+  fill: color-mix(in srgb, var(--md-gear-text) 30%, var(--md-gear-surface));
   stroke: none;
 }
 .md-gear__dial--fine.is-live .md-gear__zone--fine {
@@ -101,6 +132,23 @@
 }
 .md-gear__dial--coarse.is-live .md-gear__zone--coarse {
   fill: color-mix(in srgb, var(--md-gear-accent) 38%, var(--md-gear-surface));
+}
+.md-gear__bound {
+  fill: none;
+  stroke: color-mix(in srgb, var(--md-gear-text) 30%, transparent);
+  stroke-width: 0.45;
+  stroke-dasharray: 1.6 1.6;
+}
+.md-gear__bound + .md-gear__bound { stroke-dasharray: 3.2 3.2; }
+.md-gear__dot { fill: color-mix(in srgb, var(--md-gear-text) 34%, transparent); }
+.md-gear__dial--fine.is-hover .md-gear__zone--fine {
+  stroke: color-mix(in srgb, var(--md-gear-accent) 16%, var(--md-gear-surface));
+}
+.md-gear__dial--standard.is-hover .md-gear__zone--standard {
+  stroke: color-mix(in srgb, var(--md-gear-accent) 18%, var(--md-gear-surface));
+}
+.md-gear__dial--coarse.is-hover .md-gear__zone--coarse {
+  fill: color-mix(in srgb, var(--md-gear-accent) 24%, var(--md-gear-surface));
 }
 .md-gear__arc {
   fill: none;
@@ -116,6 +164,7 @@
 .md-gear__tick.is-major { stroke-width: 0.95; }
 .md-gear__tick.is-on { stroke: var(--md-gear-accent); }
 .md-gear__pointer { stroke: var(--md-gear-text); stroke-width: 2; stroke-linecap: round; }
+.md-gear__tip.is-zero { fill: color-mix(in srgb, var(--md-gear-text) 45%, var(--md-gear-surface)); }
 .md-gear__tip {
   fill: var(--md-gear-accent);
   stroke: var(--md-gear-surface);

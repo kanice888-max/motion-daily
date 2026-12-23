@@ -29,8 +29,8 @@
 .md-ls__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .md-ls__sun { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 244, 214, 0.9); box-shadow: 0 0 34px 12px rgba(255, 214, 140, 0.35); transform: translate(-50%, -50%); transition: left 120ms linear, top 120ms linear; pointer-events: none; }
 .md-ls__ridge { position: absolute; left: -5%; right: -5%; bottom: -18%; height: 52%; background: rgba(6, 8, 12, 0.55); clip-path: polygon(0 62%, 18% 34%, 38% 55%, 58% 22%, 78% 48%, 100% 30%, 100% 100%, 0 100%); pointer-events: none; }
-.md-ls__chapter { position: absolute; left: 16px; bottom: 12px; max-width: 62%; font-size: clamp(17px, 3.4vw, 21px); font-weight: 650; letter-spacing: 0.02em; color: rgba(255,255,255,0.82); text-shadow: 0 1px 10px rgba(0,0,0,0.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-.md-ls__lanes { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(4, 1fr); pointer-events: none; opacity: 0.55; transition: opacity 160ms ease; }
+.md-ls__chapter { position: absolute; left: 16px; bottom: 24px; max-width: 62%; font-size: clamp(17px, 3.4vw, 21px); font-weight: 650; letter-spacing: 0.02em; color: rgba(255,255,255,0.82); text-shadow: 0 1px 10px rgba(0,0,0,0.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.md-ls__lanes { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(4, 1fr); pointer-events: none; opacity: .25; transition: opacity 150ms ease; }
 .md-ls__stage.is-scrubbing .md-ls__lanes { opacity: 1; }
 .md-ls__lane { position: relative; display: grid; grid-template-columns: 1fr 96px; align-items: center; background: var(--md-ls-lane); border-bottom: 1px solid rgba(255,255,255,0.14); transition: background 120ms ease; }
 .md-ls__lane:last-child { border-bottom: 0; }
@@ -42,19 +42,30 @@
 .md-ls__hud strong { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 .md-ls__hud span { font-size: 13px; opacity: 0.75; font-variant-numeric: tabular-nums; }
 .md-ls__hud em { font-style: normal; font-size: 12px; font-weight: 700; color: #14171d; background: var(--md-ls-accent); border-radius: 999px; padding: 2px 9px; }
-.md-ls__strip { position: relative; height: 44px; border-radius: 8px; border: 1px solid var(--md-ls-border); background: #0c0e12; overflow: hidden; touch-action: none; cursor: ew-resize; }
-.md-ls__strip::before, .md-ls__strip::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background-image: radial-gradient(circle, rgba(255,255,255,0.5) 2px, transparent 2.4px); background-size: 16px 6px; background-repeat: repeat-x; pointer-events: none; z-index: 2; }
-.md-ls__strip::before { top: 2px; }
-.md-ls__strip::after { bottom: 2px; }
-.md-ls__strip:focus-visible { outline: 2px solid var(--md-ls-accent); outline-offset: 2px; }
-.md-ls__seg { position: absolute; top: 9px; bottom: 9px; appearance: none; border: 0; border-right: 2px solid #0c0e12; padding: 0; cursor: pointer; transition: filter 160ms ease; overflow: hidden; }
-.md-ls__seg::after { content: attr(data-label); position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.88); white-space: nowrap; }
+.md-ls__strip { position: relative; height: 38px; border-radius: 8px; border: 1px solid var(--md-ls-border); background: #191d24; overflow: hidden; touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.md-ls__stage:focus-visible { outline: 2px solid var(--md-ls-accent); outline-offset: 2px; }
+.md-ls__seg { position: absolute; top: 0; bottom: 0; appearance: none; border: 0; border-right: 2px solid #191d24; padding: 0; cursor: pointer; background: #2b3038; transition: background 160ms ease, filter 160ms ease; overflow: hidden; }
+.md-ls__seg:nth-child(even) { background: #242932; }
+.md-ls__seg.is-current { background: #363d47; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22); }
+.md-ls__seg-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--md-ls-accent); transition: width 100ms linear; }
+.md-ls__seg-label { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); z-index: 2; padding: 2px 7px; border-radius: 999px; background: rgba(10,12,16,0.42); font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.92); white-space: nowrap; }
+.md-ls__seg.is-current .md-ls__seg-label { font-weight: 700; color: #fff; }
 .md-ls__seg:hover { filter: brightness(1.15); }
 .md-ls__seg:focus-visible { outline: 2px solid var(--md-ls-accent); outline-offset: -2px; }
-.md-ls__playhead { position: absolute; top: 0; bottom: 0; width: 2.5px; margin-left: -1.25px; background: var(--md-ls-accent); pointer-events: none; z-index: 3; }
+.md-ls__playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--md-ls-accent); pointer-events: none; z-index: 3; }
 .md-ls__playhead::after { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--md-ls-accent); border: 2.5px solid #14171d; transform: translate(-50%, -50%); }
+/* At rest the stage reads as a video player: centre play button and
+   a bottom progress bar; both yield to the lanes while scrubbing. */
+.md-ls__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(10,12,16,0.52); color: #fff; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(2px); transition: background 160ms ease, opacity 160ms ease, transform 160ms ease; }
+.md-ls__play svg { width: 26px; height: 26px; fill: currentColor; margin-left: 2px; }
+.md-ls__play.is-playing { opacity: 0.55; }
+.md-ls__play.is-playing svg { margin-left: 0; }
+.md-ls__play:hover { background: var(--md-ls-accent); color: #14171d; opacity: 1; }
+.md-ls__play:focus-visible { outline: 2px solid var(--md-ls-accent); outline-offset: 3px; opacity: 1; }
+.md-ls__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,0.22); pointer-events: none; }
+.md-ls__progress i { display: block; height: 100%; background: var(--md-ls-accent); transition: width 100ms linear; }
 .md-ls__hint {
-  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
   padding: 7px 14px; border-radius: 999px; white-space: nowrap;
   background: rgba(10, 12, 16, 0.72); color: rgba(255,255,255,0.92);
   border: 1px solid var(--md-ls-border);
@@ -72,8 +83,18 @@
   .md-ls__hud strong { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .md-ls__stage, .md-ls__sun, .md-ls__lane, .md-ls__seg, .md-ls__lanes { transition: none; }
-  .md-ls__hint { animation: none; }
+  .md-ls__stage, .md-ls__sun, .md-ls__lane, .md-ls__seg, .md-ls__lanes, .md-ls__play, .md-ls__progress i { transition: none; }
+  /* At rest the stage reads as a video player: centre play button and
+   a bottom progress bar; both yield to the lanes while scrubbing. */
+.md-ls__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(10,12,16,0.52); color: #fff; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(2px); transition: background 160ms ease, opacity 160ms ease, transform 160ms ease; }
+.md-ls__play svg { width: 26px; height: 26px; fill: currentColor; margin-left: 2px; }
+.md-ls__play.is-playing { opacity: 0.55; }
+.md-ls__play.is-playing svg { margin-left: 0; }
+.md-ls__play:hover { background: var(--md-ls-accent); color: #14171d; opacity: 1; }
+.md-ls__play:focus-visible { outline: 2px solid var(--md-ls-accent); outline-offset: 3px; opacity: 1; }
+.md-ls__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,0.22); pointer-events: none; }
+.md-ls__progress i { display: block; height: 100%; background: var(--md-ls-accent); transition: width 100ms linear; }
+.md-ls__hint { animation: none; }
 }
 
 .md-ls__shade {
@@ -82,7 +103,9 @@
     linear-gradient(180deg,#071116ab,transparent 36%,transparent 60%,#071116b0),
     linear-gradient(270deg,#07111699,transparent 36%);
 }
-.md-ls__shade ~ .md-ls__lanes {opacity:.88}
+/* Rest state stays dim over photos too (was .88, which defeated
+   the idle video look); scrubbing still brings lanes to full. */
+.md-ls__shade ~ .md-ls__lanes {opacity:.25}
 .md-ls__shade ~ .md-ls__lanes .md-ls__lane:first-child .md-ls__ticks {
   mask-image:linear-gradient(90deg,transparent 154px,#000 194px);
 }

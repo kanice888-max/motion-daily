@@ -90,14 +90,32 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
   const [status, setStatus] = useState("")
   const [history, setHistory] = useState<TetherDecision[]>([])
   const [stage, setStage] = useState({ w: 480, h: 260 })
-  const [hint, setHint] = useState(true)
-  useEffect(() => { const t = setTimeout(() => setHint(false), 2600); return () => clearTimeout(t) }, [])
+  // Direction labels stay expanded; after learning they dim (below).
+  const [focused, setFocused] = useState(false)
+  // Direction pills teach at full strength, then dim to ~35% once the
+  // user has made one decision or ~4s have passed, whichever is first.
+  // The previewed direction always lights back up while dragging.
+  const [learned, setLearned] = useState(false)
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLearned(true), 4000)
+    return () => window.clearTimeout(timer)
+  }, [])
+  const [cardH, setCardH] = useState(150)
+  const cardRef = useRef<HTMLDivElement>(null)
+  // Raw pull distance drives preview/magnitude; the card's visual travel
+  // is capped (see capAxis) so a hard pull keeps gaining force without
+  // the card leaving the stage or hiding under the action pill.
+  const [rawPos, setRawPos] = useState({ x: 0, y: 0 })
   const stageRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = stageRef.current
     if (!el || typeof ResizeObserver === "undefined") return
-    const ro = new ResizeObserver(() => setStage({ w: el.clientWidth, h: el.clientHeight }))
+    const ro = new ResizeObserver(() => {
+      setStage({ w: el.clientWidth, h: el.clientHeight })
+      if (cardRef.current) setCardH(cardRef.current.offsetHeight)
+    })
     ro.observe(el)
+    if (cardRef.current) ro.observe(cardRef.current)
     return () => ro.disconnect()
   }, [])
   const drag = useRef<{ pointerId: number; startX: number; startY: number; baseX: number; baseY: number; samples: Sample[] } | null>(null)
@@ -119,8 +137,11 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
   }, [items.length, index, history.length])
 
   const item = items[index]
-  const preview = phase === "drag" || phase === "return" ? actionFor(pos.x, pos.y) : null
-  const distance = Math.max(Math.abs(pos.x), Math.abs(pos.y))
+  const hint = !learned
+  const done = !item && items.length > 0
+  const pull = phase === "drag" ? rawPos : pos
+  const preview = phase === "drag" || phase === "return" ? actionFor(pull.x, pull.y) : null
+  const distance = Math.max(Math.abs(pull.x), Math.abs(pull.y))
   const tension = Math.min(1, distance / 180)
   const previewMagnitude = magnitudeFor(distance, 0)
 
@@ -128,7 +149,7 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
   useEffect(() => stopFrame, [stopFrame])
 
   const springBack = useCallback((from: { x: number; y: number }, velocity = { x: 0, y: 0 }) => {
-    if (reduced) { setPos({ x: 0, y: 0 }); setPhase("idle"); return }
+    if (reduced) { setPos({ x: 0, y: 0 }); setRawPos({ x: 0, y: 0 }); setPhase("idle"); setStatus(""); return }
     setPhase("return")
     let p = { ...from }
     let v = { ...velocity }
@@ -146,7 +167,11 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
       setPos(p)
       if (Math.hypot(p.x, p.y) < 0.6 && Math.hypot(v.x, v.y) < 14) {
         setPos({ x: 0, y: 0 })
+        setRawPos({ x: 0, y: 0 })
         setPhase("idle")
+        // Settled: the transient cancel / below-the-line note clears
+        // instead of lingering in the readout.
+        setStatus("")
         return
       }
       frame.current = requestAnimationFrame(tick)
@@ -156,6 +181,7 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
 
   const commit = useCallback((action: TetherAction, magnitude: 1 | 2 | 3, velocity: number) => {
     if (!item || phase === "exit") return
+    setLearned(true)
     const decision: TetherDecision = {
       item, action, magnitude, velocity,
       label: decisionLabel(action, magnitude),
@@ -165,6 +191,7 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
       setHistory(nextHistory)
       setIndex(i => i + 1)
       setPos({ x: 0, y: 0 })
+      setRawPos({ x: 0, y: 0 })
       setPhase("idle")
       setStatus(`${item.title}：${decision.label}。`)
       onDecision?.(decision)
@@ -209,9 +236,18 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
     if (!d || d.pointerId !== e.pointerId) return
     const rawX = d.baseX + e.clientX - d.startX
     const rawY = d.baseY + e.clientY - d.startY
-    // Soft resistance past the useful range keeps the card reachable.
-    const soften = (v: number) => Math.sign(v) * (Math.abs(v) <= 190 ? Math.abs(v) : 190 + (Math.abs(v) - 190) * 0.32)
-    setPos({ x: soften(rawX), y: soften(rawY) })
+    setRawPos({ x: rawX, y: rawY })
+    // Visual travel caps with a soft approach; raw distance (above) keeps
+    // counting, so magnitude/meter keep rising on a hard pull.
+    const capAxis = (v: number, cap: number) =>
+      Math.sign(v) * (Math.abs(v) <= cap ? Math.abs(v) : cap + 6 * (1 - Math.exp(-(Math.abs(v) - cap) / 70)))
+    // Hard cap: the card edge (plus a small rotation allowance) never
+    // crosses the stage's inner edge, so the title is never clipped
+    // by the panel on a strong pull. Raw distance still drives force.
+    const halfW = Math.min(320, stage.w * 0.72) / 2
+    const capX = Math.max(32, stage.w / 2 - halfW - 12)
+    const capY = Math.max(28, stage.h / 2 - cardH / 2 - 12)
+    setPos({ x: capAxis(rawX, capX), y: capAxis(rawY, capY) })
     d.samples.push({ x: e.clientX, y: e.clientY, t: e.timeStamp })
     d.samples = d.samples.filter(s => e.timeStamp - s.t <= 110)
   }
@@ -227,9 +263,10 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
       y: ((e.clientY - first.y) / span) * 1000,
     }
     const p = posRef.current
-    const action = actionFor(p.x, p.y)
+    const raw = rawPos
+    const action = actionFor(raw.x, raw.y)
     if (!cancelled && action) {
-      const axisDistance = action === "archive" || action === "snooze" ? Math.abs(p.x) : Math.abs(p.y)
+      const axisDistance = action === "archive" || action === "snooze" ? Math.abs(raw.x) : Math.abs(raw.y)
       const axisVelocity = action === "archive" ? -velocity.x / 1000
         : action === "snooze" ? velocity.x / 1000
         : action === "pin" ? -velocity.y / 1000 : velocity.y / 1000
@@ -259,6 +296,7 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
     setHistory(h => h.slice(0, -1))
     setIndex(i => Math.max(0, i - 1))
     setPos({ x: 0, y: 0 })
+    setRawPos({ x: 0, y: 0 })
     setPhase("idle")
     setStatus("已撤销上一项决定。")
     onUndo?.(undone)
@@ -269,15 +307,23 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
     setHistory([])
     setIndex(0)
     setPos({ x: 0, y: 0 })
+    setRawPos({ x: 0, y: 0 })
     setPhase("idle")
     setStatus(items.length ? "队列已重置。" : "")
     onReset?.()
   }
 
-  const rotate = Math.max(-9, Math.min(9, pos.x * 0.045))
+  const rotate = Math.max(-9, Math.min(9, (phase === "drag" ? rawPos.x : pos.x) * 0.045))
+  // Over-pull shrinks the card a touch (max 5%) instead of letting it
+  // slide under the panel edge; the shrink also absorbs the soft
+  // overshoot above so the edge stays inside at any pull strength.
+  const overPull = phase === "drag"
+    ? Math.max(0, Math.max(Math.abs(rawPos.x), Math.abs(rawPos.y)) - 90)
+    : 0
+  const cardScale = 1 - Math.min(0.05, overPull / 2400)
   // Dual elastic bands from the stage's side anchors to the card's edges:
   // the trailing band stretches taut, the leading band sags slack.
-  const cardHalf = Math.min(320, stage.w * 0.72) / 2
+  const cardHalf = (Math.min(320, stage.w * 0.72) / 2) * cardScale
   const cy = stage.h / 2 + pos.y
   const leftEdge = stage.w / 2 + pos.x - cardHalf
   const rightEdge = stage.w / 2 + pos.x + cardHalf
@@ -294,17 +340,19 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
   const rightBand = band(stage.w - 14, rightEdge)
 
   return (
-    <section className="md-tether" aria-label={label} data-preview={preview ?? "none"} style={style}>
+    <section className={`md-tether${focused ? " is-focused" : ""}${done ? " is-done" : ""}`} aria-label={label} data-preview={preview ?? "none"} style={style}>
       <div className="md-tether__head">
-        <span aria-label={items.length ? `第 ${Math.min(index + 1, items.length)} 项，共 ${items.length} 项` : "队列为空"}>{items.length ? `${Math.min(index + 1, items.length)} / ${items.length}` : "0 / 0"}</span>
+        <span aria-label={done ? `已完成，共 ${items.length} 项` : items.length ? `第 ${Math.min(index + 1, items.length)} 项，共 ${items.length} 项` : "队列为空"}>{done ? "已完成" : items.length ? `${Math.min(index + 1, items.length)} / ${items.length}` : "0 / 0"}</span>
       </div>
 
       <div className="md-tether__stage" ref={stageRef}>
-        {(Object.keys(ACTIONS) as TetherAction[]).map(action => (
-          <span key={action} aria-hidden="true" className={`md-tether__edge md-tether__edge--${action}${preview === action ? " is-on" : ""}${hint && !preview ? " is-hint" : ""}`}>
-            {hintIcon(action)}<em>{actionName(action)}</em>
-          </span>
-        ))}
+        {item &&
+          (Object.keys(ACTIONS) as TetherAction[]).map(action => (
+            <span key={action} aria-hidden="true" className={`md-tether__edge md-tether__edge--${action}${preview === action ? " is-on" : ""}${hint && !preview ? " is-hint" : ""}${learned && preview !== action ? " is-dim" : ""}`}>
+              {hintIcon(action)}<em>{actionName(action)}</em>
+            </span>
+          ))}
+        {item && (
         <svg className="md-tether__line" viewBox={`0 0 ${stage.w} ${stage.h}`} aria-hidden="true">
           {[leftBand, rightBand].map((b, i) => (
             <path key={i} d={b.d} style={{ strokeWidth: b.width, opacity: b.opacity }} />
@@ -314,21 +362,25 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
           <circle className="md-tether__knot" cx={leftEdge} cy={cy} r="4.5" />
           <circle className="md-tether__knot" cx={rightEdge} cy={cy} r="4.5" />
         </svg>
+        )}
 
         {item ? (
           <div
+            ref={cardRef}
             className={`md-tether__card${phase === "drag" ? " is-dragging" : ""}`}
             role="button"
             tabIndex={0}
             aria-label={`${item.title}。拖动或用方向键分诊，按住 Shift 加方向键为强力度。`}
             style={{
-              transform: `translate(-50%, -50%) translate(${pos.x}px, ${pos.y}px) rotate(${rotate}deg)`,
+              transform: `translate(-50%, -50%) translate(${pos.x}px, ${pos.y}px) rotate(${rotate}deg) scale(${phase === "exit" ? 1 : cardScale})`,
               opacity: phase === "exit" ? Math.max(0, 1 - distance / 520) : 1,
             }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={e => endDrag(e)}
             onPointerCancel={e => endDrag(e, true)}
+            onFocus={e => setFocused(e.currentTarget.matches(":focus-visible"))}
+            onBlur={() => setFocused(false)}
             onKeyDown={onKeyDown}
           >
             <span className="md-tether__tag">{item.tag}</span>
@@ -340,19 +392,18 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
           <div className="md-tether__done" role="status">
             <strong>队列为空</strong>
             <small>暂无待分诊项</small>
-            {onReset ? <button type="button" onClick={reset}>重新加载队列</button> : null}
           </div>
         ) : (
           <div className="md-tether__done" role="status">
             <strong>队列清空</strong>
             <small>{history.length} 项决定已记录</small>
-            <button type="button" onClick={reset}>再来一轮</button>
+            {status ? <small className="md-tether__done-note">{status}</small> : null}
           </div>
         )}
       </div>
 
-      <div className="md-tether__readout" aria-live="polite">
-        {preview || status ? (
+      <div className={`md-tether__readout${item ? "" : " is-done"}`} aria-live="polite">
+        {item && (preview || status) ? (
           <>
             <span className="md-tether__meter" aria-hidden="true">
               <i style={{ transform: `scaleX(${preview ? Math.max(0.12, tension) : 0})` }} />
@@ -368,13 +419,28 @@ export function TetherTriage({ items, label = "任务分诊", actions, style, on
         ) : null}
       </div>
 
-      <div className="md-tether__controls">
-        {(Object.keys(ACTIONS) as TetherAction[]).map(action => (
-          <button key={action} type="button" disabled={!item || phase === "exit"} onClick={() => commit(action, 1, 0)}>
-            {hintIcon(action)} {actionName(action)}
-          </button>
-        ))}
-        <button type="button" disabled={!history.length || phase === "exit"} onClick={undo}>撤销</button>
+      <div className={`md-tether__controls${item ? "" : " is-done"}`}>
+        {item ? (
+          <>
+            {(Object.keys(ACTIONS) as TetherAction[]).map(action => (
+              <button key={action} type="button" disabled={phase === "exit"} onClick={() => commit(action, 1, 0)}>
+                {hintIcon(action)} {actionName(action)}
+              </button>
+            ))}
+            <button type="button" disabled={!history.length || phase === "exit"} onClick={undo}>撤销</button>
+          </>
+        ) : (
+          <>
+            {done ? (
+              <button type="button" onClick={reset}>再来一轮</button>
+            ) : onReset ? (
+              <button type="button" onClick={reset}>重新加载队列</button>
+            ) : null}
+            {history.length ? (
+              <button type="button" disabled={phase === "exit"} onClick={undo}>撤销</button>
+            ) : null}
+          </>
+        )}
       </div>
     </section>
   )
