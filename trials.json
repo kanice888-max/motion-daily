@@ -548,17 +548,6 @@
     }
   },
   {
-    "slug": "muse-echo-gate",
-    "collection": "muse",
-    "category": "feedback",
-    "title": "Echo Gate",
-    "date": "2026-12-22",
-    "description": "不可逆操作不点「确定」，而是回敲系统给出的一段节奏：节奏对了才放行，误触和肌肉记忆都过不了。",
-    "hint": "点「播放节奏」听四拍，再在敲击区原样敲回来；也可以聚焦敲击区用空格键，或长按底部按钮确认。",
-    "react": "<EchoGate actionLabel=\"永久删除相册\" onConfirm={r => console.log(r)} />",
-    "element": "<md-muse-echo-gate action-label=\"永久删除相册\"></md-muse-echo-gate>"
-  },
-  {
     "slug": "clasp-confirm",
     "collection": "dot",
     "category": "inputs",

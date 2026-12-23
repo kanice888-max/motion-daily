@@ -30,7 +30,7 @@ const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-chec
  "dot-orbit-order":["dot","dot-orbit-order"],
  "dot-depth-chronicle":["dot","dot-depth-chronicle"],
  "dot-trace-receipt":["dot","dot-trace-receipt"],
- "dot-range-echo":["dot","dot-range-echo"],"muse-split-bar":["muse","muse-split-bar"],"muse-bead-count":["muse","muse-bead-count"],"muse-seat-ribbon":["muse","muse-seat-ribbon"]}
+ "dot-range-echo":["dot","dot-range-echo"],"muse-split-bar":["muse","muse-split-bar"],"muse-seat-ribbon":["muse","muse-seat-ribbon"]}
 function sourcePath(c){
   // Replacements keep the published slug and promotion history, with new source under components/.
   if(c.replaces || (!c.trial && !c.promotedFrom))return "components/"+c.category+"/"+c.slug
