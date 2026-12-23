@@ -1,5 +1,7 @@
 # Privacy Veil · Dot 009
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 用斜纹遮住联系方式。需要核对时展开全文并复制，切换窗口或按 Esc 立即收起。
 
 **core** · 订单详情中的联系电话、工单的联系邮箱、会员中心的取件码。点击显示后可复制。仅遮挡画面，使用示例数据。

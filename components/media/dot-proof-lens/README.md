@@ -1,5 +1,7 @@
 # Image Drop · Dot 008
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 选取单张图片，在本地检查格式、体积和解码结果。可预览、替换或移除，校验失败时保留原图。
 
 **core** · 文章编辑器的封面字段、售后工单的凭证附件、账号设置的头像选择。拖入图片或点击选择文件。演示只在本机预览，不上传。

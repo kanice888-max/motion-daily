@@ -1,4 +1,4 @@
 import {DepthChronicle} from "./DepthChronicle"
-import {mountExamples} from "../../../components/shared/reuse"
+import {mountExamples} from "../../../components/shared/demo-shell"
 const examples=[{"label": "Project timeline", "unit": "days", "items": [{"id": "0", "title": "Define", "description": "Align scope and acceptance criteria.", "metric": 0, "symbol": "01"}, {"id": "1", "title": "Design", "description": "Review the first interactive prototype.", "metric": 3, "symbol": "02"}, {"id": "2", "title": "Build", "description": "Implement and verify the chosen flow.", "metric": 10, "symbol": "03"}, {"id": "3", "title": "Release", "description": "Ship the approved version.", "metric": 14, "symbol": "04"}]}, {"label": "订单进度", "unit": "h", "items": [{"id": "a", "title": "已确认", "description": "订单进入仓库流程。", "metric": 0, "symbol": "✓"}, {"id": "b", "title": "已发货", "description": "包裹交给配送员。", "metric": 12, "symbol": "→"}, {"id": "c", "title": "已送达", "description": "完成配送。", "metric": 36, "symbol": "✓"}]}] as Parameters<typeof DepthChronicle>[0][]
 mountExamples(DepthChronicle,examples)

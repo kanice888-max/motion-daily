@@ -1,5 +1,7 @@
 # Echo Gate
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 不可逆操作不点「确定」，而是回敲系统给出的一段节奏：节奏对了才放行。
 
 ## 创意与交互

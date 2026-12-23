@@ -1,5 +1,5 @@
 import {SectionReader, type SectionReaderProps} from "./SectionReader"
-import {mountExamples} from "../../shared/reuse"
+import {mountExamples} from "../../shared/demo-shell"
 
 const examples=[
   {

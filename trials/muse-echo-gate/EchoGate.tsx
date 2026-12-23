@@ -1,3 +1,4 @@
+import {Check} from "lucide-react"
 import {useCallback, useEffect, useRef, useState} from "react"
 import "./echo-gate.css"
 
@@ -271,7 +272,7 @@ export function EchoGate({
         {phase === "passed" && (
           <div className="eg-done">
             <span className="eg-check" aria-hidden="true">
-              ✓
+              <Check size="1em" aria-hidden="true" />
             </span>
             <button type="button" className="eg-reset" onClick={reset}>
               再试一次

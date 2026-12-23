@@ -1,5 +1,5 @@
 import {SpacePlanner, type SpacePlannerProps} from "./SpacePlanner"
-import {mountExamples} from "../../shared/reuse"
+import {mountExamples} from "../../shared/demo-shell"
 
 const examples=[
   {

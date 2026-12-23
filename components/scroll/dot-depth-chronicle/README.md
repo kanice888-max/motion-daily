@@ -1,5 +1,7 @@
 # Section Reader · Dot 011
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 长说明放在有限高度内，滚动时同步章节与阅读进度。直接点章节跳读，无需来回翻找。
 
 **core** · 展览购票须知、购物订单退换说明、软件更新记录。点章节标题或在正文内滚动。点击右上角百分比回到开头。

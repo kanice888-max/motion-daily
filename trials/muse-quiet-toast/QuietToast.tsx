@@ -1,3 +1,4 @@
+import {X} from "lucide-react"
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react"
 import "./quiet-toast.css"
 
@@ -192,7 +193,7 @@ export function QuietToast({
               aria-label={`关闭通知：${item.title}`}
               onClick={() => dismiss(item.id, "close")}
             >
-              ×
+              <X size={17} aria-hidden="true" />
             </button>
             {duration > 0 ? (
               <span

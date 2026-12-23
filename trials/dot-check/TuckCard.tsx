@@ -1,3 +1,4 @@
+import {ArrowUp,ArrowDown} from "lucide-react"
 import {useState,useId,useRef,type CSSProperties,type PointerEvent,type KeyboardEvent} from "react"
 import "./tuck.css"
 import {useValue} from "../../components/shared/reuse"
@@ -75,7 +76,7 @@ export function TuckCard({title="",description="",initialArchived=false,archived
         onPointerDown={e=>{if(e.pointerType==="touch")buttonTouch.current={id:e.pointerId,x:e.clientX,y:e.clientY}}}
         onPointerUp={e=>{const p=buttonTouch.current;buttonTouch.current=null;if(e.pointerType==="touch"&&p?.id===e.pointerId&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<10){touchStamp.current=performance.now();change(!archived)}}}
         onPointerCancel={()=>{buttonTouch.current=null}} onClick={e=>{if(e.detail&&performance.now()-touchStamp.current<450)return;change(!archived)}}>
-        <span className="md-tuck-pocket-label"><span className="md-tuck-foldericon" aria-hidden="true">{archived?"↑":"↓"}</span><strong>{archived?"Restore":"Archive"}</strong></span>
+        <span className="md-tuck-pocket-label"><span className="md-tuck-foldericon" aria-hidden="true">{archived?<ArrowUp size={18}/>:<ArrowDown size={18}/>}</span><strong>{archived?"Restore":"Archive"}</strong></span>
         <span className="md-tuck-pocket-count" aria-hidden="true">{archived?"01":"00"}</span>
       </button>
       {dragging&&<div className="md-tuck-drop" aria-hidden="true">{archived?(position<=travel*.42?"RELEASE TO RESTORE":"PULL UP"):(ready?"RELEASE TO FILE":"DRAG DOWN")}</div>}

@@ -1,5 +1,7 @@
 # Space Planner · Dot 013
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 勾选可清理项，色条原位露出斜纹，同时显示预计释放量和剩余空间。保留项始终计入用量。
 
 **original** · 云盘空间管理、持续集成的缓存清理、多媒体编辑器的草稿存储管理。勾选或取消任意类别，点击重置还原预估。不会删除数据。

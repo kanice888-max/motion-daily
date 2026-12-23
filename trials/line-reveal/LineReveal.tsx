@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type CSSProperties } from "react"
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import "./line-reveal.css"
 
 export type LineRevealProps = {
@@ -7,6 +7,7 @@ export type LineRevealProps = {
   /** Interval between lines, in milliseconds. */
   delay?: number
   duration?: number
+  restartKey?: number
   className?: string
   style?: CSSProperties
 }
@@ -14,19 +15,24 @@ export type LineRevealProps = {
 const offsets = {up:"0, 1.05em",down:"0, -1.05em",left:"1.25em, 0",right:"-1.25em, 0"}
 const clamp = (n:number, max:number) => Number.isFinite(n) ? Math.max(0, Math.min(max,n)) : 0
 
-export function LineReveal({text, direction="up", delay=120, duration=650, className="", style}:LineRevealProps) {
+export function LineReveal({text, direction="up", delay=120, duration=650, restartKey=0, className="", style}:LineRevealProps) {
   const source = useRef<HTMLSpanElement>(null)
   const layers = useRef<HTMLSpanElement>(null)
+
+  const playing = useRef<Animation[]>([])
+  const [preview, setPreview] = useState(0)
+  const enabled = clamp(duration,3000)>0
 
   useLayoutEffect(() => {
     const el=source.current!, overlay=layers.current!
     const media=matchMedia("(prefers-reduced-motion: reduce)")
-    if (!text || text.length>2048 || !text.trim() || !duration || media.matches || !el.animate) return
+    if (!text || text.length>2048 || !text.trim() || !enabled || media.matches || !el.animate) return
     let alive=true
     const motion: Animation[]=[]
     const finish=()=>{
       if (!alive) return
       alive=false
+      playing.current=[]
       motion.forEach(a=>a.cancel())
       overlay.replaceChildren()
       el.style.opacity=""
@@ -76,6 +82,7 @@ export function LineReveal({text, direction="up", delay=120, duration=650, class
         {transform:"translate(0,0)",opacity:1}
       ],{duration:clamp(duration,3000),delay:i*clamp(delay,400),fill:"both",easing:"cubic-bezier(.2,.78,.18,1)"}))
     })
+    playing.current=motion
     el.style.opacity="0"
     resize.observe(el)
     visibility?.observe(el)
@@ -83,7 +90,39 @@ export function LineReveal({text, direction="up", delay=120, duration=650, class
     document.fonts?.addEventListener("loadingdone",finish)
     Promise.all(motion.map(a=>a.finished)).then(finish,finish)
     return finish
-  },[text, direction, delay, duration])
+  },[text, direction, restartKey, enabled, preview])
+
+  // Change time scales in place. Keep each moving line at its current
+  // fraction and only change the scheduled start of lines still waiting.
+  const timing = useRef({delay,duration})
+  useLayoutEffect(()=>{
+    const previous=timing.current
+    timing.current={delay,duration}
+    if(!enabled || (previous.delay===delay && previous.duration===duration))return
+    const motion=playing.current
+    if(!motion.length){
+      // A completed reveal has no live layers. Preview once when input settles.
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
+      const timer=window.setTimeout(()=>setPreview(n=>n+1),180)
+      return ()=>window.clearTimeout(timer)
+    }
+    motion.forEach((animation,i)=>{
+      const effect=animation.effect
+      if(!effect || animation.playState==="finished")return
+      const {delay:oldDelay=0,duration:oldDuration}=effect.getTiming()
+      const time=Number(animation.currentTime)
+      const start=i*clamp(delay,400)
+      const length=clamp(duration,3000)
+      if(oldDelay===start && oldDuration===length)return
+      effect.updateTiming({delay:start,duration:length})
+      if(time>=oldDelay){
+        animation.currentTime=start+(time-oldDelay)*length/Number(oldDuration)
+      }else if(time>start){
+        // A shorter delay can make a waiting line due now. Start it visibly.
+        animation.currentTime=start
+      }
+    })
+  },[delay,duration,enabled,text,direction,restartKey])
 
   return <span className={("md-line-reveal "+className).trim()} style={style}>
     <span className="md-lr-content">

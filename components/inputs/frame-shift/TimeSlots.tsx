@@ -1,3 +1,4 @@
+import {Clock,Check} from "lucide-react"
 import {useId, useState} from "react"
 import {useValue} from "../../shared/reuse"
 import {Glyph} from "../../shared/Glyph"
@@ -28,7 +29,7 @@ export function TimeSlots({label, items=[], value, defaultValue="", onChange, di
   const [view, browse] = useState<{day: string; forValue: string}>()
   const day = (view?.forValue === chosen && items.find(d => d.id === view.day)) || selectedDay || items[0]
   return <section className="md-control md-panel md-slots" data-testid="time-slots" aria-label={label}>
-    <div className="mc-title"><Glyph name="time"/>{label}</div>
+    <div className="mc-title"><Glyph icon={Clock}/>{label}</div>
     <div className="ts-days">
       {items.map(d => <button key={d.id} type="button" disabled={disabled} aria-pressed={d === day}
         onClick={() => browse({day:d.id, forValue:chosen})}>
@@ -43,7 +44,7 @@ export function TimeSlots({label, items=[], value, defaultValue="", onChange, di
       </label>)}
     </div> : <div className="mc-empty">暂无可选时段</div>}
     <div role="status" className="ts-summary">
-      {selected && !selected.disabled ? <><Glyph name="check"/>已选 {selectedDay?.label}　{selected.label}</>
+      {selected && !selected.disabled ? <><Glyph icon={Check}/>已选 {selectedDay?.label}　{selected.label}</>
         : chosen ? "原时段已不可用，请重新选择" : "请选择时段"}
     </div>
   </section>

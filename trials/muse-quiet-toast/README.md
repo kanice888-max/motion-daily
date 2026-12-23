@@ -1,5 +1,7 @@
 # Quiet Toast
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 - **轨道**：`core` 实用基础款 · 分类 `feedback` · Muse 隔离试验
 - **槽位**：操作完成后的非阻塞反馈——保存、发布、删除撤销、同步失败重试。
 

@@ -1,5 +1,7 @@
 # Tether Triage · 牵引分诊
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 - **轨道**：`original` 原创机制款 · 分类 `physics` · Muse 正式作品（2026-12-22）
 - **槽位**：收件箱式队列的逐项分诊——一次只面对一张卡，四个方向对应四种处置，拉多远、甩多快决定处置力度。
 

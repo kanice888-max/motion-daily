@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type CSSProperties } from "react"
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import "./tideprint.css"
 
 export type TideprintProps = {
@@ -43,7 +43,7 @@ export function Tideprint({fold=72,period=14,palette="midnight",motion="flow",re
   const target=useRef({fold:initialFold,period:clamp(period,4,32,14),flow:motion!=="still",restartKey})
   const controller=useRef<(()=>void)|null>(null)
   const first=useRef(initialFold)
-  const paths=useRef(Array.from({length:COUNT},(_,i)=>contour(i,0,initialFold)))
+  const [paths]=useState(()=>Array.from({length:COUNT},(_,i)=>contour(i,0,initialFold)))
   useLayoutEffect(()=>{
     target.current={fold:clamp(fold,0,100,72),period:clamp(period,4,32,14),flow:motion!=="still",restartKey}
     controller.current?.()
@@ -57,7 +57,8 @@ export function Tideprint({fold=72,period=14,palette="midnight",motion="flow",re
     function stop(){cancelAnimationFrame(frame);frame=0;last=0}
     function tick(now:number){
       frame=0
-      if(!alive||!visible||document.hidden||reduced.matches)return
+      // The preference may change before the media query event is delivered.
+      if(!alive||!visible||document.hidden||reduced.matches){sync();return}
       const dt=last?Math.min((now-last)/1000,.05):0
       last=now
       const ease=1-Math.exp(-dt*11)
@@ -71,8 +72,15 @@ export function Tideprint({fold=72,period=14,palette="midnight",motion="flow",re
     }
     function sync(){
       if(!alive)return
-      if(key!==target.current.restartKey){key=target.current.restartKey;phase=0;pressure=target.current.fold;draw()}
-      if(reduced.matches){stop();phase=0;pressure=target.current.fold;draw();return}
+      if(key!==target.current.restartKey || reduced.matches){
+        stop()
+        key=target.current.restartKey
+        phase=0
+        pressure=target.current.fold
+        speed=1/target.current.period
+        draw()
+        if(reduced.matches)return
+      }
       if(!visible||document.hidden){stop();return}
       if(!target.current.flow&&pressure===target.current.fold){stop();draw();return}
       if(!frame)frame=requestAnimationFrame(tick)
@@ -86,6 +94,6 @@ export function Tideprint({fold=72,period=14,palette="midnight",motion="flow",re
     return ()=>{alive=false;stop();observer.disconnect();reduced.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);controller.current=null}
   },[])
   return <svg ref={svg} className={("md-tideprint "+className).trim()} style={style} data-palette={palette==="paper"||palette==="oxide"?palette:"midnight"} viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    {paths.current.map((d,i)=><path key={i} ref={el=>{lines.current[i]=el}} d={d} className={i%6===2?"md-tideprint-accent":"md-tideprint-ink"} vectorEffect="non-scaling-stroke" />)}
+    {paths.map((d,i)=><path key={i} ref={el=>{lines.current[i]=el}} d={d} className={i%6===2?"md-tideprint-accent":"md-tideprint-ink"} vectorEffect="non-scaling-stroke" />)}
   </svg>
 }

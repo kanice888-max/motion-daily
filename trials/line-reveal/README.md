@@ -30,11 +30,14 @@ export function Headline() {
 | direction | up（默认）、down、left、right，指文字移动方向。 |
 | delay | 每行间隔，默认 120ms，限制 0–400ms。 |
 | duration | 单行时长，默认 650ms，限制 0–3000ms。0 直接显示。 |
+| restartKey | React 数值变化时从头播放，不替换正文节点。HTML 调用元素的 `replay()`。 |
 | 外观 | 默认继承字体和颜色，可覆盖 `--md-reveal-color`。React 可传 className 和 style，HTML 在宿主上设样式。 |
 
-更新 React 参数或 HTML 的 data-props 会触发播放，重播可修改 React key 或调用元素的 replay()。无业务事件。宿主决定标题语义和字号。预览中的蓝色和斜体只属于演示层。长于 2048 个 UTF-16 代码单元或超过 24 行时直接显示，避免为长文创建大量动画层。容器尺寸变化、字体切换完成或打开减少动态效果时结束动画，保持正文可读。再次播放按新的行宽计算。
+更换文字或方向时重新分行播放。修改间隔或时长时，正在显示的行保持进度，等待中的行采用新时序。已播完时，停止调参 180ms 后预演一次。预览页切换宽度时重新播放。无业务事件。宿主决定标题语义和字号。预览中的蓝色和斜体只属于演示层。长于 2048 个 UTF-16 代码单元或超过 24 行时直接显示，避免为长文创建大量动画层。容器尺寸变化、字体切换完成或打开减少动态效果时结束动画，保持正文可读。再次播放按新的行宽计算。
 
 ## Design Review
+
+相较 7700b32，[连续性测试](../../tests/continuity.cjs) 中同帧 11 次输入从 11 次更新降为 1 次。React 与 HTML 的首行动画在 650ms 中播放至 280ms 时改为 1300ms，保留同一动画并接续到 560ms。两次的相对进度相同。
 
 参考 [React Bits · Split Text](https://www.reactbits.dev/text-animations/split-text) 的试用流程、[Motion-Primitives · Text Effect](https://motion-primitives.com/docs/text-effect) 的逐行分组参数 `per="line"`、[Animate UI](https://animate-ui.com/docs/primitives/animate-ui/splitting-text)、[Fancy Components](https://www.fancycomponents.dev/docs/components/text/vertical-cut-reveal)、[Magic UI](https://magicui.design/docs/components/blur-fade) 与 [Cult UI](https://www.cult-ui.com/docs/components/text-animate) 的入场方式。独立使用 Range 测量浏览器排版，保留单份可读文字，临时动画层对辅助技术隐藏，结束后释放。
 

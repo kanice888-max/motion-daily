@@ -1,5 +1,7 @@
 # Time Slots · Dot 003
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 按日期挑选可预约的时段。切换日期查看余量时保留已选时间，售罄的时段自动跳过。
 
 **core** · 设计咨询的预约页、配送结算页的送达时段、门店自提时间表。先选日期，再点可用时间。键盘可用 Tab 和方向键。

@@ -1,5 +1,7 @@
 # Notice Ledger · Core
 
+React 源码使用 [Lucide](https://lucide.dev/guide/react) 图标，接入时运行 `npm install lucide-react`。HTML 嵌入包已包含所需图标。
+
 高频业务消息的紧凑通知栈。折叠显示最新一条，后面的薄层暗示还有内容；展开才显示全部，宿主决定增加、清除和更新通知。不做虚假通知流。
 
 **三个产品插槽**：Linear 项目详情侧栏的任务更新、Vercel 部署页的状态提醒、Shopify 商家后台的订单及库存通知（用途建议，非这些产品现有实现）。

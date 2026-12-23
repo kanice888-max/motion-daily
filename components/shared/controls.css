@@ -26,8 +26,6 @@
   font-variant-numeric: tabular-nums;
   container-type: inline-size;
 }
-/* The gallery shell keeps the demo canvas light even on dark pages. */
-.md-control + button[data-example] { color:var(--site-ink,inherit) !important }
 .md-control, .md-control * { box-sizing: border-box }
 .md-control :where(button,input,select) { font: inherit; color: inherit; min-width: 0 }
 .md-control :where(button) {

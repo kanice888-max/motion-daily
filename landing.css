@@ -66,6 +66,7 @@
 .cinema video{object-fit:contain;width:100%;height:100%;display:block}
 .cinema-tools{position:absolute;display:flex;right:4%;top:max(24px,env(safe-area-inset-top));gap:10px}
 .cinema-tools button{color:#18191d;border:1px solid #18191d33;border-radius:99px;padding:8px 17px;background:#f7f7f1d9}
+.cinema:not(.feature) #leave .lucide-x,.cinema.feature #leave .lucide-arrow-up-right{display:none}
 .cinema-tools button[hidden]{display:none}
 .cinema.feature,.cinema.feature::backdrop{background:#0d0d0e}
 html:has(.cinema[open]){overflow:hidden}

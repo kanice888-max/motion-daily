@@ -7,18 +7,19 @@ class RevealElement extends HTMLElement {
   private revision=0
   connectedCallback(){
     this.root ??= createRoot(this)
-    this.replay()
+    this.draw()
   }
   disconnectedCallback(){
     this.root?.unmount()
     this.root=undefined
   }
-  attributeChangedCallback(){ this.replay() }
-  replay(){
+  attributeChangedCallback(){ this.draw() }
+  replay(){ this.revision++; this.draw() }
+  private draw(){
     if(!this.root) return
     let p: Partial<LineRevealProps>
     try { p=JSON.parse(this.getAttribute("data-props") || "{}") } catch { p={} }
-    this.root.render(<LineReveal key={++this.revision} text={typeof p?.text==="string"?p.text:""}
+    this.root.render(<LineReveal restartKey={this.revision} text={typeof p?.text==="string"?p.text:""}
       direction={p?.direction} delay={p?.delay} duration={p?.duration}/>)
   }
 }

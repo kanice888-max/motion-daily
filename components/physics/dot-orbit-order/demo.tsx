@@ -1,5 +1,5 @@
 import {PriorityList, type PriorityListProps} from "./PriorityList"
-import {mountExamples} from "../../shared/reuse"
+import {mountExamples} from "../../shared/demo-shell"
 
 const examples=[
   {
