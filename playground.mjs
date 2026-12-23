@@ -67,3 +67,29 @@ export function inlineControls(c, esc) {
       `<p class="site-muted">${esc(spec.dependencies)}。React 组件与样式放在同一目录。离线使用 HTML 时，请把 JS 和 CSS 下载到页面所在目录。</p>`
   }
 }
+
+// Compact, opt-in controls for passive/host-driven gallery previews.
+// Use the same public props as the detail lab; keep the full editor on the detail page.
+export function galleryControls(c,esc){
+  const spec=c.playground, config=spec?.gallery
+  if(!config)return ""
+  const keys=config.fields??[]
+  if(!Array.isArray(keys)||new Set(keys).size!==keys.length||
+     !keys.every(key=>spec.fields.some(f=>f.key===key&&["select","range"].includes(f.type)))||
+     (!keys.length&&!config.replay))throw Error("Invalid gallery controls "+c.slug)
+  const selected=keys.map(key=>spec.fields.find(f=>f.key===key))
+  for(const [key,condition] of Object.entries(config.when??{})){
+    if(!keys.includes(key)||!Object.keys(condition).length||Object.entries(condition).some(([driver,value])=>
+      driver===key||!selected.some(f=>f.key===driver&&f.type==="select"&&Object.hasOwn(f.options,value))))
+      throw Error("Invalid gallery condition "+c.slug)
+  }
+  const controls=selected.map(f=>{
+    const id="quick-"+c.slug+"-"+f.key
+    if(f.type==="select")return `<fieldset class="quick-options" data-quick-field="${esc(f.key)}"><legend class="visually-hidden">${esc(f.label)}</legend>${Object.entries(f.options).map(([value,label])=>
+      `<label><input type="radio" name="${esc(f.key)}" value="${esc(value)}"${value===f.default?" checked":""}><span>${esc(label)}</span></label>`).join("")}</fieldset>`
+    return `<div class="quick-range" data-quick-field="${esc(f.key)}"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${esc(f.key)}" type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.default}"><output for="${id}">${f.default}${esc(f.unit)}</output></div>`
+  }).join("")
+  const replay=config.replay?`<button type="button" data-quick-replay>${icon("RotateCw",16)}重播</button>`:""
+  const data=esc(JSON.stringify({tag:spec.tag,fields:selected,when:config.when??{}}))
+  return `<form class="gallery-quick" data-gallery-controls="${data}" aria-label="${esc(c.titleZh)} · 预览操作"><fieldset class="quick-group" disabled><legend class="visually-hidden">预览操作</legend>${controls}${replay}</fieldset></form>`
+}

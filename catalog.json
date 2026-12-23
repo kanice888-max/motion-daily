@@ -410,6 +410,7 @@
       "type"
     ],
     "playground": {
+      "gallery": {"fields":["offset"]},
       "component": "InkRegister",
       "tag": "md-ink-register",
       "files": [
@@ -496,6 +497,7 @@
       "feedback"
     ],
     "playground": {
+      "gallery": {"fields":["status","progress"],"when":{"progress":{"status":"working"}}},
       "component": "PulseStamp",
       "tag": "md-pulse-stamp",
       "files": [
@@ -570,6 +572,7 @@
     "react": "<LineReveal text={\"Good things\\ntake time.\"} />",
     "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
     "playground": {
+      "gallery": {"replay":true},
       "component": "LineReveal",
       "replayOnResize": true,
       "tag": "md-line-reveal",
