@@ -82,7 +82,7 @@ npm run preview
 
 - 参考 [Line Reveal](trials/line-reveal/README.md) 及 [trials.json](trials.json) 中的 playground 声明。默认详情和 HTML 演示始终沿用原模板。「调整效果」在同一页的演示与使用方法之间默认展开。直接更新原演示，禁止照搬其他站点的调参页面或要求用户进入子页。
 - component 对应同名 React 文件的具名导出，tag 是自定义元素名。files 按组件 TSX、样式、其他源码排列。dependencies 描述运行要求。fields 支持 text、select、range，设置 key、label、默认值和范围或选项，presets 仅覆盖指定字段。
-- 调参区的 `select` 字段用带文字的单选按钮组呈现，保留方向键操作。方向和动静状态带图标。配色选项可声明 `swatches`，按选项键提供底色、线条色和强调色三个六位十六进制色值，见 [Tideprint](trials/tideprint/README.md)。验收时检查选中反馈、键盘焦点、手机触控、明暗模式与代码同步。
+- 调参区的 `select` 字段用带文字的单选按钮组呈现，保留方向键操作。方向和动静状态带图标。配色选项可声明 `swatches`，按选项键提供底色、线条色和强调色三个六位十六进制色值，见 [Tideprint](trials/tideprint/README.md)；使用 `swatchStyle: "blocks"` 直接显示色块，避免借用不相关的效果图案（如 Prism Glass）。验收时检查选中反馈、键盘焦点、手机触控、明暗模式与代码同步。
 - [playground.mjs](playground.mjs) 生成界面，[site.js](site.js) 维护当前配置及两种代码。React 演示在 `#demo` 监听 `md-preview`，用 `event.detail` 渲染当前配置，仅当 `event.replay` 为真时显式重播。HTML 监听 `data-props` 更新，并实现 `replay()`。回调留在宿主代码。示例中只传可序列化参数。
 - 共享嵌入 `defineWidget` 现在将 `data-props` 与 `el.setProps(next)` 视为原位更新，保留组件内部状态。更新默认值并复位请用 `el.props = next` 或 `el.setProps(next, true)`，保留配置重建请用 `el.replay()`。演示入口从 `components/shared/demo-shell.tsx` 导入 `mountExamples`。
 - 构建后可运行 `node tests/continuity.cjs` 检查连续输入与重播，`node tests/embed-regression.cjs` 检查旧路径、独立嵌入和离屏恢复。

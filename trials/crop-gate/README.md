@@ -26,3 +26,9 @@ import {CropGate} from "./CropGate"
 - 8 组该作品页面/宿主实测通过，无浏览器错误。复测命令：npm run build 后运行 `ONLY=crop-gate CHROMIUM_BIN=/tmp/chromium python tests/dec23-ten-review.py`；另存测试截图，未提交中间图。未实测真实手机、Safari / Firefox 及所有异常业务数据；不宣称正式入库完成。
 
 本次为额外隔离试验，不改变正式作品、名额、公共模板和定时任务。
+
+## 共享图片修订 · 2026-12-23
+
+默认示例使用用户共享图库的 harbor.webp 和 surf.webp（写实风格生成图），以真实构图细节展示不同宽高比的可见范围。React 演示使用站点 photoBase，HTML 使用共享资源 URL 并由构建转换为本地相对路径。组件仍仅接收 src / alt，不绑定共享图库。
+
+独立视觉审核：**PASS**（基准 0476192，候选 demo.tsx SHA-256 b6e4813cd0d597b9）。审稿员在 1440/390px 的 React 和 HTML 实测 harbor.webp，4:5 到 16:9 时主体与遮幅边角清楚、选中态同步；React 第二例 surf.webp 1:1 裁切可读。4 组无浏览器错误。制作人另完成 8 组技术回归（含两布局与独立接入）。
