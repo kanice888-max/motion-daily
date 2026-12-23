@@ -1,0 +1,6 @@
+/* The display context belongs to the host; the reusable seal remains standalone. */
+.ps-showcase{container-type:inline-size;box-sizing:border-box;width:100%;display:flex!important;gap:clamp(14px,3.8cqi,27px);align-items:center;padding:clamp(16px,4.6cqi,27px);background:#eeece4;color:#222923;--md-surface:#eeece4;--md-fg:#222923;--md-stamp-size:148px;--md-accent:#356e46;--md-error:#a83e32;min-height:190px}
+.ps-showcase md-pulse-stamp{display:inline-flex;flex:0 1 148px;min-width:76px}
+.ps-showcase .md-pulse-stamp{flex:none;max-width:100%}
+.ps-showcase strong{font:700 clamp(18px,4.25cqi,26px)/1.12 Arial,Helvetica,sans-serif;letter-spacing:-.045em;overflow-wrap:anywhere;min-width:0}
+@container(max-width:245px){.ps-showcase strong{font-size:16px}.ps-showcase .md-pulse-stamp{--md-stamp-size:100px}}

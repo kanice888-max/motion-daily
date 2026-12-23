@@ -383,7 +383,7 @@
     "collection": "dot",
     "date": "2026-12-23",
     "react": "<InkRegister {...{\"text\": \"印刷与空间\\n一张海报的标题\", \"offset\": 5, \"align\": \"center\"}} />",
-    "element": "<md-ink-register style=\"display:block;box-sizing:border-box;padding:34px 27px;background:#eee5c9;color:#203957;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(32px,7vw,88px);line-height:1.02;letter-spacing:-.06em;overflow:hidden\" data-props='{&quot;text&quot;:&quot;OFF\\nREGISTER&quot;,&quot;offset&quot;:12,&quot;align&quot;:&quot;left&quot;}'></md-ink-register>",
+    "element": "<div class=\"ir-showcase\"><md-ink-register data-show-marks data-props='{\"text\":\"OFF\\nREGISTER\",\"offset\":12,\"align\":\"left\",\"marks\":true}'></md-ink-register></div>",
     "tags": [
       "Ink Register",
       "type"
@@ -445,7 +445,7 @@
     "title": "Scroll Shutter",
     "category": "scroll",
     "track": "original",
-    "description": "十二片微型快门由真实滚动进度顺次翻下；逐片闭合的光口与片缘表达进度。裸指示器只接收进度，阅读示例由宿主组合。",
+    "description": "十二格快门由真实滚动进度逐片向下闭合，未读与已读清晰分层。独立指示器接收真实进度，阅读示例由宿主组合。",
     "hint": "滚动阅读正文或聚焦正文按方向键，观察快门。",
     "collection": "dot",
     "date": "2026-12-23",
@@ -467,7 +467,7 @@
     "collection": "dot",
     "date": "2026-12-23",
     "react": "<PulseStamp {...{\"label\": \"同步照片\", \"status\": \"error\", \"progress\": 12}} />",
-    "element": "<md-pulse-stamp style=\"display:flex;justify-content:center;padding:25px 0;--md-fg:var(--site-ink,#232723);--md-surface:var(--site-bg,#f5f5f0)\" data-props='{&quot;label&quot;:&quot;Publishing&quot;,&quot;status&quot;:&quot;working&quot;,&quot;progress&quot;:63}'></md-pulse-stamp>",
+    "element": "<div class=\"ps-showcase\"><md-pulse-stamp data-props='{\"label\":\"Publishing\",\"status\":\"working\",\"progress\":63}'></md-pulse-stamp><strong>Publishing</strong></div>",
     "tags": [
       "Pulse Stamp",
       "feedback"
