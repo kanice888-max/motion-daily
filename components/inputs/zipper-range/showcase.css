@@ -1,0 +1,2 @@
+.zr-showcase{box-sizing:border-box;width:min(100%,520px);margin:auto;padding:28px clamp(14px,5%,32px);background:#eeeae0;color:#28302d;border:1px solid #dbd5c8;border-radius:3px;--md-fg:#28302d;--md-accent:#bd4526;--md-muted:#5e6259;--md-surface:#eeeae0;--md-border:#a8a598;--md-on-accent:#fff}
+.zr-showcase md-zipper-range{display:block}
