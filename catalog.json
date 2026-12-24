@@ -923,23 +923,89 @@
     "promotedFrom": "muse-tag-spring"
   },
   {
-    "slug": "zipper-range",
-    "collection": "dot",
-    "category": "inputs",
-    "title": "Zipper Range",
-    "titleZh": "咬合区间",
+    "slug": "muse-wave-trim",
+    "collection": "muse",
+    "category": "media",
+    "title": "Wave Trim",
+    "titleZh": "波形裁剪",
     "date": "2026-12-24",
     "track": "original",
-    "description": "像拉链一样咬合被选区间：双端可独立拖动，也可以整体平移选段，运动直接对应真实上下限。",
-    "hint": "拖动上下两端调整区间，按住中段可整体平移；方向键微调，Shift 大步，Esc 取消。",
-    "react": "<ZipperRange min={0} max={120} defaultValue={[32,86]} unit=\"s\" label=\"Clip range\" onChange={setRange} />",
-    "element": "<md-zipper-range data-props=\"{&quot;label&quot;:&quot;Clip range&quot;,&quot;min&quot;:0,&quot;max&quot;:120,&quot;step&quot;:1,&quot;defaultValue&quot;:[32,86],&quot;unit&quot;:&quot;s&quot;}\"></md-zipper-range>",
-    "previewElement": "<div class=\"zr-showcase\"><md-zipper-range data-props=\"{&quot;label&quot;:&quot;Clip range&quot;,&quot;min&quot;:0,&quot;max&quot;:120,&quot;step&quot;:1,&quot;defaultValue&quot;:[32,86],&quot;unit&quot;:&quot;s&quot;}\"></md-zipper-range></div>",
+    "description": "拖选音频片段，边缘自动吸附静音低谷，剪切点落在停顿处而不是词中间。",
+    "hint": "拖动两端或在波形上划选一段。",
     "tags": [
-      "区间选择",
-      "双端",
-      "拉链",
-      "拖动"
-    ]
+      "音频",
+      "裁剪",
+      "波形",
+      "播客",
+      "选段"
+    ],
+    "react": "<WaveTrim peaks={peaks} value={range} onChange={setRange} />",
+    "element": "<md-muse-wave-trim></md-muse-wave-trim>",
+    "playground": {
+      "component": "WaveTrim",
+      "tag": "md-muse-wave-trim",
+      "files": [
+        "WaveTrim.tsx",
+        "wave-trim.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "span",
+          "type": "range",
+          "label": "选段长度",
+          "min": 12,
+          "max": 88,
+          "step": 2,
+          "unit": "%",
+          "default": 46
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "强调色",
+          "options": {
+            "clay": "陶红",
+            "pine": "松绿",
+            "ink": "墨黑"
+          },
+          "default": "clay",
+          "swatchStyle": "blocks",
+          "swatches": {
+            "clay": [
+              "#fff8f2",
+              "#f0e9da",
+              "#c8502e"
+            ],
+            "pine": [
+              "#f2f7f3",
+              "#e2efe8",
+              "#1f6f5c"
+            ],
+            "ink": [
+              "#f4f0e6",
+              "#e8e2d4",
+              "#2b2620"
+            ]
+          }
+        }
+      ],
+      "presets": {
+        "短片段": {
+          "span": 24,
+          "tone": "clay"
+        },
+        "长片段": {
+          "span": 72,
+          "tone": "clay"
+        },
+        "松绿": {
+          "span": 46,
+          "tone": "pine"
+        }
+      }
+    },
+    "previewElement": "<div style=\"background:#fffdf8;border-radius:18px;padding:18px\"><md-muse-wave-trim data-props='{\"peaks\":[0.22, 0.8, 0.86, 0.97, 0.81, 0.41, 0.11, 0.71, 1, 0.78, 0.58, 0.62, 0.76, 1, 0.71, 0.71, 0.46, 0.81, 0.99, 0.12, 0.79, 0.27, 0.81, 0.89, 0.95, 0.82, 0.37, 0.76, 0.75, 1, 0.79, 0.55, 0.1, 0.75, 1, 0.73, 0.69, 0.5, 0.8, 1, 0.79, 0.78, 0.31, 0.81, 0.92, 0.14, 0.82, 0.32, 0.78, 0.78, 1, 0.8, 0.51, 0.68, 0.73, 1],\"value\":[0.22,0.68],\"label\":\"选择音频片段\"}'></md-muse-wave-trim></div>"
   }
 ]

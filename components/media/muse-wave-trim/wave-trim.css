@@ -1,0 +1,65 @@
+.md-wave{
+  --md-wave-accent:#c8502e;
+  --md-wave-soft:#f3ddd2;
+  --md-wave-bar:rgba(90,82,70,.38);
+  --md-wave-head:#2b2620;
+  --md-wave-radius:14px;
+  position:relative;
+  height:104px;
+  min-width:0;
+  border-radius:var(--md-wave-radius);
+  touch-action:none;
+  cursor:crosshair;
+  user-select:none;
+  -webkit-user-select:none;
+  font-family:inherit;
+}
+.md-wave-soft{
+  position:absolute;top:6px;bottom:6px;
+  background:var(--md-wave-soft);
+  border-radius:10px;
+  transition:left 90ms ease-out,width 90ms ease-out;
+}
+.md-wave.is-dragging .md-wave-soft{transition:none}
+.md-wave-bars{
+  position:absolute;inset:10px 4px;
+  display:flex;align-items:center;gap:1px;
+}
+.md-wave-bars span{
+  flex:1 1 0;min-width:0;
+  border-radius:2px;
+  background:var(--md-wave-bar);
+  transition:background 140ms ease,transform 180ms cubic-bezier(.22,1,.36,1);
+}
+.md-wave-bars span.is-in{background:var(--md-wave-accent);transform:scaleY(1.04)}
+.md-wave-head{
+  position:absolute;top:2px;bottom:2px;width:2px;margin-left:-1px;
+  background:var(--md-wave-head);border-radius:2px;pointer-events:none;
+}
+.md-wave-handle{
+  position:absolute;top:0;bottom:0;width:14px;margin-left:-7px;
+  cursor:ew-resize;outline:none;z-index:2;
+}
+.md-wave-handle::before{
+  content:"";position:absolute;top:8px;bottom:8px;left:5px;width:4px;
+  border-radius:3px;background:var(--md-wave-accent);
+  box-shadow:0 1px 4px rgba(43,38,32,.28);
+  transition:transform 140ms cubic-bezier(.22,1,.36,1),box-shadow 140ms ease;
+}
+.md-wave-handle::after{
+  content:"";position:absolute;left:50%;top:50%;width:3px;height:22px;
+  transform:translate(-50%,-50%);
+  border-left:1px solid rgba(255,255,255,.85);
+  border-right:1px solid rgba(255,255,255,.85);
+  opacity:.9;
+}
+.md-wave-handle:hover::before,.md-wave-handle:focus-visible::before{transform:scaleX(1.5)}
+.md-wave-handle:focus-visible{outline:2px solid var(--md-wave-accent);outline-offset:2px;border-radius:6px}
+.md-wave-handle.is-snapped::before{transform:scaleX(2);box-shadow:0 0 0 4px var(--md-wave-soft)}
+.md-wave.is-disabled{opacity:.45;cursor:default}
+.md-wave.is-disabled .md-wave-handle{cursor:default}
+.md-wave-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .md-wave-soft,.md-wave-bars span,.md-wave-handle::before{transition:none}
+  .md-wave-bars span.is-in{transform:none}
+}
