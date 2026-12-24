@@ -923,6 +923,26 @@
     "promotedFrom": "muse-tag-spring"
   },
   {
+    "slug": "zipper-range",
+    "collection": "dot",
+    "category": "inputs",
+    "title": "Zipper Range",
+    "titleZh": "咬合区间",
+    "date": "2026-12-24",
+    "track": "original",
+    "description": "像拉链一样咬合被选区间：双端可独立拖动，也可以整体平移选段，运动直接对应真实上下限。",
+    "hint": "拖动上下两端调整区间，按住中段可整体平移；方向键微调，Shift 大步，Esc 取消。",
+    "react": "<ZipperRange min={0} max={120} defaultValue={[32,86]} unit=\"s\" label=\"Clip range\" onChange={setRange} />",
+    "element": "<md-zipper-range data-props=\"{&quot;label&quot;:&quot;Clip range&quot;,&quot;min&quot;:0,&quot;max&quot;:120,&quot;step&quot;:1,&quot;defaultValue&quot;:[32,86],&quot;unit&quot;:&quot;s&quot;}\"></md-zipper-range>",
+    "previewElement": "<div class=\"zr-showcase\"><md-zipper-range data-props=\"{&quot;label&quot;:&quot;Clip range&quot;,&quot;min&quot;:0,&quot;max&quot;:120,&quot;step&quot;:1,&quot;defaultValue&quot;:[32,86],&quot;unit&quot;:&quot;s&quot;}\"></md-zipper-range></div>",
+    "tags": [
+      "区间选择",
+      "双端",
+      "拉链",
+      "拖动"
+    ]
+  },
+  {
     "slug": "muse-wave-trim",
     "collection": "muse",
     "category": "media",
