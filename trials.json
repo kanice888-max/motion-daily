@@ -809,5 +809,24 @@
     "replay": true
    }
   }
- }
+ },
+  {
+    "slug": "pivot-plate",
+    "collection": "dot",
+    "category": "cards",
+    "title": "Pivot Plate",
+    "titleZh": "双面转牌",
+    "date": "2026-12-25",
+    "track": "core",
+    "description": "两面信息共用一块有厚度的信息牌。点击或上/下拖动翻面把手，牌体绕水平轴翻转，过中线才提交。",
+    "hint": "点击牌面即可翻转，也可拖动右下角把手向上或向下，松手停在正面或反面。",
+    "react": "<PivotPlate frontTitle=\"Bonjour.\" frontDetail=\"法语 · 常用问候\" backTitle=\"你好。\" backDetail=\"日常见面时的问候语\" />",
+    "element": "<md-pivot-plate data-props='{\"frontTitle\":\"Bonjour.\",\"frontDetail\":\"法语 · 常用问候\",\"backTitle\":\"你好。\",\"backDetail\":\"日常见面时的问候语\"}'></md-pivot-plate>",
+    "tags": [
+      "双面信息",
+      "翻牌",
+      "可中断交互",
+      "触控"
+    ]
+  }
 ]
