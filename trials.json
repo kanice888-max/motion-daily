@@ -515,5 +515,95 @@
         }
       }
     }
+  },
+  {
+    "slug": "polar-scales",
+    "collection": "dot",
+    "category": "fx",
+    "title": "Polar Scales",
+    "titleZh": "偏光鳞阵",
+    "date": "2026-12-25",
+    "track": "original",
+    "description": "相反方向的双极旋转场驱动每片光学鳞片的转向、开合与双面反光，形成连续变化的金属织纹。",
+    "hint": "调节相位、鳞片尺寸或流动周期，切换静止可观察瞬间排列。",
+    "react": "<PolarScales phase={16} density={82} period={16} motion=\"flow\" />",
+    "element": "<md-polar-scales data-props='{\"phase\":16,\"density\":82,\"period\":16,\"motion\":\"flow\"}'></md-polar-scales>",
+    "tags": [
+      "动态背景",
+      "偏光",
+      "场",
+      "光学纹理"
+    ],
+    "playground": {
+      "component": "PolarScales",
+      "tag": "md-polar-scales",
+      "files": [
+        "PolarScales.tsx",
+        "polar-scales.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM · 无外部动效依赖",
+      "fields": [
+        {
+          "key": "phase",
+          "type": "range",
+          "label": "相位",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 16,
+          "unit": "%"
+        },
+        {
+          "key": "density",
+          "type": "range",
+          "label": "鳞片尺寸",
+          "min": 20,
+          "max": 100,
+          "step": 1,
+          "default": 82,
+          "unit": "%"
+        },
+        {
+          "key": "period",
+          "type": "range",
+          "label": "循环周期",
+          "min": 6,
+          "max": 36,
+          "step": 1,
+          "default": 16,
+          "unit": "s"
+        },
+        {
+          "key": "motion",
+          "type": "select",
+          "label": "状态",
+          "options": {
+            "flow": "流动",
+            "still": "静止"
+          },
+          "default": "flow"
+        }
+      ],
+      "presets": {
+        "交错": {
+          "phase": 16,
+          "density": 82,
+          "period": 16,
+          "motion": "flow"
+        },
+        "密织": {
+          "phase": 48,
+          "density": 100,
+          "period": 10,
+          "motion": "flow"
+        },
+        "静帧": {
+          "phase": 72,
+          "density": 64,
+          "motion": "still"
+        }
+      }
+    }
   }
 ]

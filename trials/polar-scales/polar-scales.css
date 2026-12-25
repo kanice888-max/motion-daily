@@ -1,0 +1,10 @@
+.polar-scales {
+  display:block;
+  width:100%;
+  aspect-ratio:var(--polar-aspect, 1.62);
+  height:auto;
+  min-width:0;
+  border-radius:var(--polar-radius,0px);
+  background:var(--polar-surface,#151e2b);
+  pointer-events:none;
+}
