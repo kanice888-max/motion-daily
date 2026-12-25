@@ -411,7 +411,11 @@
       "type"
     ],
     "playground": {
-      "gallery": {"fields":["offset"]},
+      "gallery": {
+        "fields": [
+          "offset"
+        ]
+      },
       "component": "InkRegister",
       "tag": "md-ink-register",
       "files": [
@@ -498,7 +502,17 @@
       "feedback"
     ],
     "playground": {
-      "gallery": {"fields":["status","progress"],"when":{"progress":{"status":"working"}}},
+      "gallery": {
+        "fields": [
+          "status",
+          "progress"
+        ],
+        "when": {
+          "progress": {
+            "status": "working"
+          }
+        }
+      },
       "component": "PulseStamp",
       "tag": "md-pulse-stamp",
       "files": [
@@ -573,7 +587,9 @@
     "react": "<LineReveal text={\"Good things\\ntake time.\"} />",
     "element": "<md-line-reveal data-props='{\"text\":\"Good things\\ntake time.\"}'></md-line-reveal>",
     "playground": {
-      "gallery": {"replay":true},
+      "gallery": {
+        "replay": true
+      },
       "component": "LineReveal",
       "replayOnResize": true,
       "tag": "md-line-reveal",
@@ -1047,5 +1063,104 @@
     "react": "<MosaicDive data={tree} unit=\"MB\" onNavigate={setPath} />",
     "element": "<md-mosaic-dive data-props=\"{&quot;data&quot;:{&quot;id&quot;:&quot;assets&quot;,&quot;label&quot;:&quot;Studio assets&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;photo&quot;,&quot;label&quot;:&quot;Photography&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;raw&quot;,&quot;label&quot;:&quot;RAW archive&quot;,&quot;value&quot;:250},{&quot;id&quot;:&quot;selects&quot;,&quot;label&quot;:&quot;Selects&quot;,&quot;value&quot;:120},{&quot;id&quot;:&quot;exports&quot;,&quot;label&quot;:&quot;Exports&quot;,&quot;value&quot;:90}]},{&quot;id&quot;:&quot;motion&quot;,&quot;label&quot;:&quot;Motion&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;renders&quot;,&quot;label&quot;:&quot;Renders&quot;,&quot;value&quot;:170},{&quot;id&quot;:&quot;clips&quot;,&quot;label&quot;:&quot;Clips&quot;,&quot;value&quot;:120}]},{&quot;id&quot;:&quot;type&quot;,&quot;label&quot;:&quot;Type&quot;,&quot;value&quot;:140},{&quot;id&quot;:&quot;other&quot;,&quot;label&quot;:&quot;Other&quot;,&quot;value&quot;:110}]},&quot;unit&quot;:&quot;MB&quot;}\"></md-mosaic-dive>",
     "previewElement": "<div class=\"md-mosaic-showcase\"><md-mosaic-dive data-props=\"{&quot;data&quot;:{&quot;id&quot;:&quot;assets&quot;,&quot;label&quot;:&quot;Studio assets&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;photo&quot;,&quot;label&quot;:&quot;Photography&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;raw&quot;,&quot;label&quot;:&quot;RAW archive&quot;,&quot;value&quot;:250},{&quot;id&quot;:&quot;selects&quot;,&quot;label&quot;:&quot;Selects&quot;,&quot;value&quot;:120},{&quot;id&quot;:&quot;exports&quot;,&quot;label&quot;:&quot;Exports&quot;,&quot;value&quot;:90}]},{&quot;id&quot;:&quot;motion&quot;,&quot;label&quot;:&quot;Motion&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;renders&quot;,&quot;label&quot;:&quot;Renders&quot;,&quot;value&quot;:170},{&quot;id&quot;:&quot;clips&quot;,&quot;label&quot;:&quot;Clips&quot;,&quot;value&quot;:120}]},{&quot;id&quot;:&quot;type&quot;,&quot;label&quot;:&quot;Type&quot;,&quot;value&quot;:140},{&quot;id&quot;:&quot;other&quot;,&quot;label&quot;:&quot;Other&quot;,&quot;value&quot;:110}]},&quot;unit&quot;:&quot;MB&quot;}\"></md-mosaic-dive></div>"
+  },
+  {
+    "category": "inputs",
+    "collection": "muse",
+    "date": "2026-12-25",
+    "description": "一位一格的验证码输入：打字跳格、粘贴分发、退格回退，填满时整排依次落入强调色底。",
+    "element": "<md-muse-code-entry data-props='{\"length\":6,\"value\":\"248\",\"label\":\"验证码\"}'></md-muse-code-entry>",
+    "hint": "直接打字或整段粘贴验证码；退格逐格回退。",
+    "playground": {
+      "component": "CodeEntry",
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "default": 6,
+          "key": "length",
+          "label": "位数",
+          "max": 8,
+          "min": 4,
+          "step": 1,
+          "type": "range",
+          "unit": "位"
+        },
+        {
+          "default": "clay",
+          "key": "tone",
+          "label": "强调色",
+          "options": {
+            "clay": "陶红",
+            "ink": "墨黑",
+            "pine": "松绿"
+          },
+          "swatchStyle": "blocks",
+          "swatches": {
+            "clay": [
+              "#fff8f2",
+              "#f0e9da",
+              "#c8502e"
+            ],
+            "ink": [
+              "#f4f0e6",
+              "#e8e2d4",
+              "#2b2620"
+            ],
+            "pine": [
+              "#f2f7f3",
+              "#e2efe8",
+              "#1f6f5c"
+            ]
+          },
+          "type": "select"
+        },
+        {
+          "default": "show",
+          "key": "masked",
+          "label": "输入显示",
+          "options": {
+            "masked": "隐藏为圆点",
+            "show": "显示字符"
+          },
+          "type": "select"
+        }
+      ],
+      "files": [
+        "CodeEntry.tsx",
+        "code-entry.css",
+        "embed.tsx"
+      ],
+      "presets": {
+        "六位登录": {
+          "length": 6,
+          "masked": "show",
+          "tone": "clay"
+        },
+        "四位配对": {
+          "length": 4,
+          "masked": "show",
+          "tone": "pine"
+        },
+        "隐藏输入": {
+          "length": 6,
+          "masked": "masked",
+          "tone": "ink"
+        }
+      },
+      "tag": "md-muse-code-entry"
+    },
+    "previewElement": "<div style=\"background:#fffdf8;border-radius:18px;padding:20px 18px\"><md-muse-code-entry data-props='{\"length\":6,\"value\":\"248\",\"label\":\"验证码\"}'></md-muse-code-entry></div>",
+    "react": "<CodeEntry value={code} onChange={setCode} onComplete={verify} />",
+    "slug": "muse-code-entry",
+    "tags": [
+      "验证码",
+      "分格输入",
+      "粘贴分发",
+      "登录",
+      "支付"
+    ],
+    "title": "Code Entry",
+    "titleZh": "验证码输入",
+    "track": "core"
   }
 ]
