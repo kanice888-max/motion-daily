@@ -1027,5 +1027,25 @@
       }
     },
     "previewElement": "<div style=\"background:#fffdf8;border-radius:18px;padding:18px\"><md-muse-wave-trim data-props='{\"peaks\":[0.22, 0.8, 0.86, 0.97, 0.81, 0.41, 0.11, 0.71, 1, 0.78, 0.58, 0.62, 0.76, 1, 0.71, 0.71, 0.46, 0.81, 0.99, 0.12, 0.79, 0.27, 0.81, 0.89, 0.95, 0.82, 0.37, 0.76, 0.75, 1, 0.79, 0.55, 0.1, 0.75, 1, 0.73, 0.69, 0.5, 0.8, 1, 0.79, 0.78, 0.31, 0.81, 0.92, 0.14, 0.82, 0.32, 0.78, 0.78, 1, 0.8, 0.51, 0.68, 0.73, 1],\"value\":[0.22,0.68],\"label\":\"选择音频片段\"}'></md-muse-wave-trim></div>"
+  },
+  {
+    "slug": "mosaic-dive",
+    "collection": "dot",
+    "category": "data",
+    "title": "Mosaic Dive",
+    "titleZh": "层级透窗",
+    "date": "2026-12-25",
+    "track": "original",
+    "description": "把层级数据映射为比例拼块；点击一块，沿它的实际边界放大到下一层，保留数据之间的面积关系。",
+    "hint": "点击带细分线的拼块进入下一层，点击末级查看占比，左上角返回。",
+    "tags": [
+      "层级数据",
+      "面积映射",
+      "空间缩放",
+      "钻取"
+    ],
+    "react": "<MosaicDive data={tree} unit=\"MB\" onNavigate={setPath} />",
+    "element": "<md-mosaic-dive data-props=\"{&quot;data&quot;:{&quot;id&quot;:&quot;assets&quot;,&quot;label&quot;:&quot;Studio assets&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;photo&quot;,&quot;label&quot;:&quot;Photography&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;raw&quot;,&quot;label&quot;:&quot;RAW archive&quot;,&quot;value&quot;:250},{&quot;id&quot;:&quot;selects&quot;,&quot;label&quot;:&quot;Selects&quot;,&quot;value&quot;:120},{&quot;id&quot;:&quot;exports&quot;,&quot;label&quot;:&quot;Exports&quot;,&quot;value&quot;:90}]},{&quot;id&quot;:&quot;motion&quot;,&quot;label&quot;:&quot;Motion&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;renders&quot;,&quot;label&quot;:&quot;Renders&quot;,&quot;value&quot;:170},{&quot;id&quot;:&quot;clips&quot;,&quot;label&quot;:&quot;Clips&quot;,&quot;value&quot;:120}]},{&quot;id&quot;:&quot;type&quot;,&quot;label&quot;:&quot;Type&quot;,&quot;value&quot;:140},{&quot;id&quot;:&quot;other&quot;,&quot;label&quot;:&quot;Other&quot;,&quot;value&quot;:110}]},&quot;unit&quot;:&quot;MB&quot;}\"></md-mosaic-dive>",
+    "previewElement": "<div class=\"md-mosaic-showcase\"><md-mosaic-dive data-props=\"{&quot;data&quot;:{&quot;id&quot;:&quot;assets&quot;,&quot;label&quot;:&quot;Studio assets&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;photo&quot;,&quot;label&quot;:&quot;Photography&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;raw&quot;,&quot;label&quot;:&quot;RAW archive&quot;,&quot;value&quot;:250},{&quot;id&quot;:&quot;selects&quot;,&quot;label&quot;:&quot;Selects&quot;,&quot;value&quot;:120},{&quot;id&quot;:&quot;exports&quot;,&quot;label&quot;:&quot;Exports&quot;,&quot;value&quot;:90}]},{&quot;id&quot;:&quot;motion&quot;,&quot;label&quot;:&quot;Motion&quot;,&quot;children&quot;:[{&quot;id&quot;:&quot;renders&quot;,&quot;label&quot;:&quot;Renders&quot;,&quot;value&quot;:170},{&quot;id&quot;:&quot;clips&quot;,&quot;label&quot;:&quot;Clips&quot;,&quot;value&quot;:120}]},{&quot;id&quot;:&quot;type&quot;,&quot;label&quot;:&quot;Type&quot;,&quot;value&quot;:140},{&quot;id&quot;:&quot;other&quot;,&quot;label&quot;:&quot;Other&quot;,&quot;value&quot;:110}]},&quot;unit&quot;:&quot;MB&quot;}\"></md-mosaic-dive></div>"
   }
 ]
