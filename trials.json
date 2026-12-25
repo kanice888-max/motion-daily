@@ -605,5 +605,87 @@
         }
       }
     }
+  },
+  {
+    "slug": "muse-avatar-stack",
+    "collection": "muse",
+    "category": "cards",
+    "title": "Avatar Stack",
+    "titleZh": "叠层头像",
+    "date": "2026-12-25",
+    "track": "core",
+    "description": "协作者头像叠放占一小块地方，悬停或聚焦时错峰展开，点 +N 钉住全员。",
+    "hint": "悬停或 Tab 聚焦展开，点 +N 钉住。",
+    "tags": [
+      "头像",
+      "协作者",
+      "成员",
+      "展开"
+    ],
+    "react": "<AvatarStack items={team} max={5} onSelect={openProfile} />",
+    "element": "<md-muse-avatar-stack></md-muse-avatar-stack>",
+    "playground": {
+      "component": "AvatarStack",
+      "tag": "md-muse-avatar-stack",
+      "files": [
+        "AvatarStack.tsx",
+        "avatar-stack.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "overlap",
+          "type": "range",
+          "label": "叠压程度",
+          "min": 4,
+          "max": 18,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "key": "size",
+          "type": "range",
+          "label": "头像大小",
+          "min": 30,
+          "max": 54,
+          "step": 2,
+          "unit": "px",
+          "default": 40
+        },
+        {
+          "key": "max",
+          "type": "range",
+          "label": "显示人数",
+          "min": 3,
+          "max": 8,
+          "step": 1,
+          "unit": "人",
+          "default": 5
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "warm": "暖陶",
+            "cool": "青绿",
+            "ink": "墨色"
+          },
+          "default": "warm"
+        }
+      ],
+      "presets": {
+        "紧凑": {
+          "overlap": 12,
+          "size": 36
+        },
+        "舒展": {
+          "overlap": 5,
+          "size": 46
+        }
+      }
+    }
   }
 ]
