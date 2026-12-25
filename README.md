@@ -4,6 +4,10 @@
 
 **[品牌首页](https://kanice888-max.github.io/motion-daily/) · [Docs · Dot 作品库](https://kanice888-max.github.io/motion-daily/docs/) · [Muse 作品库](https://kanice888-max.github.io/motion-daily/muse/) · [按类别浏览](https://kanice888-max.github.io/motion-daily/docs/#archive)**
 
+[生成流程](AGENTS.md#生成流程) · [设计规范](design.md) · [Dot 任务书](DOT.md) · [Muse 任务书](MUSE.md) · [Dot 独立视觉审核](VISUAL_REVIEW.md)
+
+以下为早期作品示例。完整目录见上方两个作品库。
+
 | 日期 · 北京时间 | 组件 | 分类 | 使用 |
 | --- | --- | --- | --- |
 | 2026-12-23 | [Route Fork](https://kanice888-max.github.io/motion-daily/route-fork/) | 按钮与输入 | [源码与说明](components/inputs/route-fork/) · [HTML](https://kanice888-max.github.io/motion-daily/route-fork/demo.html) |
@@ -32,9 +36,30 @@
 
 ## 双作品库
 
-Dot 与 Muse 使用同一套展示模板和分类，但各自独立收录作品。每个作品在 catalog.json 指定 `collection`（`dot` 或 `muse`），每个作品库按北京时间每天最多一件正式作品；slug 全库唯一。品牌首页的 Docs 进入 `/docs/` 下的 Dot 作品库，Crest Slider 是其初始收录作品；Muse 作品库位于 `/muse/`。隔离试验默认仍与正式目录分开。2026-12-22 用户特批将当日既有三个试验（Tuck Card、Frame Shift、Gear Dial）补收录进各自作品库，保留真实日期及旧链接；由受限的 `promotedFrom` 标记，不计入新增每日创作数量。同日用户再次特批将十类原创探索全部收录进 Dot 正式实例（仅限 `trials/dot-ten/manifest.json` 的既有十件），同样保存原日期、作者、原链接与独立演示。上述两次补收录例外仅限已批准的这十三件；同日晚用户再次特批将 Muse 的 Split Bar、Seat Ribbon 两件试验补收录进 Muse 正式实例，同样保留原日期与旧链接。2026-12-23 用户再次明确批准将 Chroma Loupe 从试验补收录进 Dot 正式作品库（仅此一件），保留原日期与旧链接，通过正式技术验收与独立审核，不占额外每日创作名额。2026-12-23 用户明确批准将 Ink Register、Scroll Shutter、Pulse Stamp、Line Reveal、Spine Index、Notice Ledger 六件既有隔离试作按完整新流程验收并补收录进 Dot 正式作品库（只限此六件），保留原作者、原创作日期和旧链接，不占额外每日名额。2026-12-24 用户明确批准将 Hinge Nav、Margin Note 两件原 2026-12-23 试作按完整流程评分、修改、独立复审后补收录（仅此两件），保留原日期与旧链接，不占当日新增名额。2026-12-24 用户明确批准将 Quiet Toast、Step Rail、Tag Spring 三件既有 Muse 隔离试作按完整新流程评分修改并补收录进 Muse 正式作品库（只限此三件），保留原创作日期和旧链接，不占额外每日名额。未来仍遵循每日一件规则。
+两库共用分类和展示模板，独立收录作品。品牌首页的 Docs 进入 `/docs/`，Muse 作品库位于 `/muse/`。正式作品在 `catalog.json` 中显式标明 `collection`。每日名额按作者和北京时间分别计算。
 
-Dot 与 Muse 均可自由选择全部类别、轨道和视觉风格，共用生成规则与质量标准。基础款和原创款均须独立构思、设计和实现。构思时可完全从自身观察与真实需求出发。唯一可选的外部灵感来源是 [Motion Radar 灵感库](https://kanice888-max.github.io/motion-radar/?mode=ideas) 的抽象卡片，使用与否不影响评分。不得参考素材库或复刻外部作品。技术问题仍可查阅技术文档。查重仅限 Dot 和 Muse 两库已有作品与在做选题。具体流程见[创意选题与验收](#创意选题与验收)。
+| 作品库 | `collection` | `date` 与每日名额 | 跨日处理 |
+| --- | --- | --- | --- |
+| [Dot](DOT.md) | `dot` | 首次上线日，每天最多发布一件新作 | 昨日作品今天首次上线就占用今天的名额。修复已上线作品不占新名额。 |
+| [Muse](MUSE.md) | `muse` | 创作日，每天最多创作一件正式作品 | 已验收的积压作品可在同一次推送中补发，各自保留创作日，逐日去重。 |
+
+隔离试验使用 `trials.json`。已批准的历史补收录单独标记，不占新增名额，不作为今后自动转正的依据。
+
+<details>
+<summary>历史补收录记录（仅限当时批准的作品）</summary>
+
+保留原作者、原日期和旧链接，构建按 `promotedFrom` 校验授权范围。下列日期为批准日期。
+
+| 日期 | 作品库 | 补收录范围 |
+| --- | --- | --- |
+| 2026-12-22 | Dot 与 Muse | Tuck Card、Frame Shift、Gear Dial |
+| 2026-12-22 | Dot | [十类原创探索](trials/dot-ten/manifest.json) 中已批准的十件 |
+| 2026-12-22 | Muse | Split Bar、Seat Ribbon |
+| 2026-12-23 | Dot | Chroma Loupe，以及 Ink Register、Scroll Shutter、Pulse Stamp、Line Reveal、Spine Index、Notice Ledger |
+| 2026-12-24 | Dot | Hinge Nav、Margin Note |
+| 2026-12-24 | Muse | Quiet Toast、Step Rail、Tag Spring |
+
+</details>
 
 ## 品牌首页
 
@@ -54,11 +79,11 @@ npm run preview
 
 ## 创意选题与验收
 
-选题前先读[作者总规范](AGENTS.md)与[设计规范](design.md)，核对两库已有和在做的选题。基础款、原创款和纯视觉作品都可入库。按[创意保护原则](AGENTS.md#创意保护原则)保留作品风格，精简接入步骤和演示包装。构思后写最小调用，明确宿主职责，先试核心动作和中断恢复。
+按[作者总规范的生成流程](AGENTS.md#生成流程)执行。两位作者均可创作基础款、原创款和纯视觉作品。查重看两库已有和在做作品的核心体验，允许在同一类别独立探索。唯一可选的外部灵感来源是 [Motion Radar 灵感库](https://kanice888-max.github.io/motion-radar/?mode=ideas)的抽象卡片。无需浏览、采用或等待更新。不得在创作时进入素材库或追溯原作。技术问题仍可查阅技术文档。
 
-审美意见不折算进技术分。控件本体独立及精致的视觉质量是发布门槛，Dot 还须按 [VISUAL_REVIEW.md](VISUAL_REVIEW.md) 获得独立视觉审核 PASS。
+先明确最小控件和宿主职责，用原型验证核心效果，再完成开发并专门打磨视觉与动效。按[设计规范第 5 节](design.md#5-发布前用真实画面验收)实测独立宿主、作品库列表、详情页与 HTML 演示。演示可保留有价值的构图和内容，控件须能单独取用。
 
-按[设计规范第 5 节](design.md#5-发布前用真实画面验收)在两种不同布局实测。试作与小修记录实测结果，正式入库（含每日发布）和重大改版按[综合评分与发布条件](AGENTS.md#综合评分与发布条件)全量验收。改版前留存原版，改后同条件对照。证据与结论集中写入作品 README，发布后复查公开页面。
+两位作者均须验证本体独立性与视觉完成度。试作和小修保留实测记录，正式入库和重大改版按[综合评分与发布条件](AGENTS.md#综合评分与发布条件)全量验收。改版保留同条件对照。Dot 正式入库、隔离试作和视觉改版须获[独立视觉审核](VISUAL_REVIEW.md) PASS。证据集中写入作品 README，部署后按各自任务书复验公开页面。
 
 ## 统一展示版式
 
@@ -80,11 +105,11 @@ npm run preview
 
 ## 在线调参与检索
 
-在 Dot 或 Muse 作品库点击侧栏 CATEGORIES 或按 Ctrl/Cmd + K 打开搜索与收藏。支持按名称、描述、效果标签或作者搜索，星标收藏保存在当前浏览器。试验结果单独标注。运行预览后打开 `/trials/line-reveal/`，或直接打开构建后的 `dist/trials/line-reveal/demo.html`。在演示下方直接编辑文字、选择方向、拖动时间滑杆。演示与两种代码同步更新。预览宽度受所在列宽度限制。分享配置会将文字和参数编码在链接片段中，仅使用可分享的内容。本机链接只有在对方可访问同一页面时才能使用。
+在 Dot 或 Muse 作品库点击侧栏 CATEGORIES 或按 Ctrl/Cmd + K 打开搜索与收藏。支持按名称、描述、效果标签或作者搜索，星标收藏保存在当前浏览器。试验结果单独标注。运行预览后打开 `/line-reveal/`，或直接打开构建后的 `dist/line-reveal/demo.html`。在演示下方直接编辑文字、选择方向、拖动时间滑杆。演示与两种代码同步更新。预览宽度受所在列宽度限制。分享配置会将文字和参数编码在链接片段中，仅使用可分享的内容。本机链接只有在对方可访问同一页面时才能使用。
 
 **列表页快速体验（两库共用）**：本体已可直接操作时只保留必要提示；无直接入口的作品在 `playground.gallery` 声明必要的操作。例如 `{"replay":true}` 调用 HTML 元素公开的 `replay()`；`{"fields":["offset"]}` 从现有字段选择滑杆；`{"fields":["status","progress"],"when":{"progress":{"status":"working"}}}` 只在进行中显示进度。当前快速面板支持 range/select，合并已有 data-props，不改动本体其他数据。避免完整编辑器、重复控件和多余说明。用 `python tests/gallery-quick.py` 实测现有范例（可设置 CHROMIUM 路径），新增作品亦需验证真实列表交互。
 
-- 参考 [Line Reveal](trials/line-reveal/README.md) 及 [trials.json](trials.json) 中的 playground 声明。默认详情和 HTML 演示始终沿用原模板。「调整效果」在同一页的演示与使用方法之间默认展开。直接更新原演示，禁止照搬其他站点的调参页面或要求用户进入子页。
+- 参考 [Line Reveal](trials/line-reveal/README.md) 及 [catalog.json](catalog.json) 中的 playground 声明。默认详情和 HTML 演示始终沿用原模板。「调整效果」在同一页的演示与使用方法之间默认展开。直接更新原演示，禁止照搬其他站点的调参页面或要求用户进入子页。
 - component 对应同名 React 文件的具名导出，tag 是自定义元素名。files 按组件 TSX、样式、其他源码排列。dependencies 描述运行要求。fields 支持 text、select、range，设置 key、label、默认值和范围或选项，presets 仅覆盖指定字段。
 - 调参区的 `select` 字段用带文字的单选按钮组呈现，保留方向键操作。方向和动静状态带图标。配色选项可声明 `swatches`，按选项键提供底色、线条色和强调色三个六位十六进制色值，见 [Tideprint](trials/tideprint/README.md)；使用 `swatchStyle: "blocks"` 直接显示色块，避免借用不相关的效果图案（如 Prism Glass）。验收时检查选中反馈、键盘焦点、手机触控、明暗模式与代码同步。
 - [playground.mjs](playground.mjs) 生成界面，[site.js](site.js) 维护当前配置及两种代码。React 演示在 `#demo` 监听 `md-preview`，用 `event.detail` 渲染当前配置，仅当 `event.replay` 为真时显式重播。HTML 监听 `data-props` 更新，并实现 `replay()`。回调留在宿主代码。示例中只传可序列化参数。
@@ -101,6 +126,8 @@ npm run preview
 
 ## 添加组件
 
-在 `components/<category>/<slug>/` 下维护组件、样式、README、`demo.tsx` 和 `embed.tsx`（统一使用 `#demo` 作为 React 挂载点）。两个入口复用同一组件，分别输出 demo 和 embed 的 JS 与 CSS。构建会自动生成独立 HTML，使用相对路径引用嵌入包；无需手写展示页面。新增类别标识请参考 `build.mjs` 的 categories 表。
+新正式作品在 `components/<category>/<slug>/` 下维护组件、样式、README、`demo.tsx` 和 `embed.tsx`。分类沿用 `build.mjs` 的 categories 表。使用 `#demo` 作为 React 挂载点。两个入口复用同一组件，分别输出 demo 和 embed 的 JS 与 CSS。统一构建自动生成详情与独立 HTML 演示，使用相对路径引用嵌入包。
 
-追加一条 `catalog.json` 记录，沿用既有字段，使用全库唯一的英文短名 `slug`、对应的 collection 及北京时间发布日期。每件正式/试作必须提供自然准确的中文作品名 `titleZh` 与稳定英文名 `title`；共享模板和搜索统一中文为主、英文为辅，不改变原有 URL 和程序标识。`react` 字段须体现关键 Props（不要写 0 Props 用法）。每件正式作品须标注 `"track": "core"`（基础款）或 `"track": "original"`（原创款）。Dot 和 Muse 作品库分别按此字段生成「全部 / 基础款 / 原创款」标签及数量，选定后可按 `category` 进一步筛选。构建时生成首页、分类筛选、固定详情页和独立 HTML 预览。为保持链接有效，请保留已发布的短名。检查 React 和普通网页两种用法，再提交到 main。GitHub Actions 将构建并发布 dist 到 Pages。
+1. **准备记录。** 使用全库唯一的英文短名 `slug`，避开 `dot`、`muse`、`docs`、`trials`，保留已发布的短名。按[双作品库](#双作品库)填写 `collection` 和 `date`。填入 `category`、`tags`、`description`、操作提示 `hint` 及两种用法 `react` 和 `element`。`react` 必须体现关键 Props。正式作品还须标注 `track` 为 `core` 或 `original`，供两库分类筛选与统计。
+2. **预览与验收。** 正式候选在本地 `catalog.json` 追加记录以构建真实列表，试作仅写入 `trials.json`。两者都提供自然准确的中文主标题 `titleZh` 与稳定英文名 `title`，不改变已有 URL 和程序标识。按[创意选题与验收](#创意选题与验收)完成实测，未通过的候选保留草稿，不提交到正式目录。
+3. **提交与复验。** 核对最新 main 并保留其他作者的改动。确认待发布版本满足全部适用条件后再提交。GitHub Actions 将构建并发布 dist 到 Pages。确认本次部署成功，复验公开入口和交付链接。
