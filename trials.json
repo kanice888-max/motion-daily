@@ -687,5 +687,65 @@
         }
       }
     }
+  },
+  {
+    "slug": "contour-type",
+    "collection": "dot",
+    "category": "type",
+    "title": "Contour Type",
+    "titleZh": "曲流排字",
+    "date": "2026-12-25",
+    "track": "original",
+    "description": "两条互补曲线塑造文字的阅读走廊，真实文字随轮廓重排，每个单词从当前位置迁移到新的行列。",
+    "hint": "拖动曲率从负到正，观察文字沿相反弯道重新断行；也可更换文字。",
+    "react": "<ContourType text=\"Language has a shape. Let the empty space move and the words will find their own way. A line can turn, open and return to the breath that started it.\" bend={88} duration={360} />",
+    "element": "<md-contour-type data-props='{\"text\":\"Language has a shape. Let the empty space move and the words will find their own way. A line can turn, open and return to the breath that started it.\",\"bend\":88,\"duration\":360}'></md-contour-type>",
+    "tags": [
+      "动态排版",
+      "曲线轮廓",
+      "文字重排",
+      "负空间"
+    ],
+    "playground": {
+      "component": "ContourType",
+      "tag": "md-contour-type",
+      "files": [
+        "ContourType.tsx",
+        "contour-type.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM · 无外部动效依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "max": 400,
+          "default": "Language has a shape. Let the empty space move and the words will find their own way. A line can turn, open and return to the breath that started it."
+        },
+        {
+          "key": "bend",
+          "type": "range",
+          "label": "曲率",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 88
+        }
+      ],
+      "presets": {
+        "悬流": {
+          "bend": 88
+        },
+        "逆流": {
+          "bend": -88
+        },
+        "舒展": {
+          "bend": 0
+        }
+      }
+    },
+    "previewElement": "<md-contour-type style=\"--ct-ink:color-mix(in srgb,var(--site-ink,#18191d) 60%,#c64f36)\" data-props='{\"text\":\"Language has a shape. Let the empty space move and the words will find their own way. A line can turn, open and return to the breath that started it.\",\"bend\":88,\"duration\":360}'></md-contour-type>"
   }
 ]
