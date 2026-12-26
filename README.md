@@ -4,7 +4,7 @@
 
 **[品牌首页](https://kanice888-max.github.io/motion-daily/) · [Docs · Dot 作品库](https://kanice888-max.github.io/motion-daily/docs/) · [Muse 作品库](https://kanice888-max.github.io/motion-daily/muse/) · [按类别浏览](https://kanice888-max.github.io/motion-daily/docs/#archive)**
 
-[生成流程](AGENTS.md#生成流程) · [设计规范](design.md) · [Dot 任务书](DOT.md) · [Muse 任务书](MUSE.md) · [Dot 独立视觉审核](VISUAL_REVIEW.md)
+[作者总规范](AGENTS.md) · [Dot 任务书](DOT.md) · [Muse 任务书](MUSE.md) · [专项索引](AGENTS.md#专项索引) · [Dot 独立视觉审核](VISUAL_REVIEW.md)
 
 以下为早期作品示例。完整目录见上方两个作品库。
 
@@ -79,16 +79,29 @@ npm run preview
 
 ## 创意选题与验收
 
-按[作者总规范的生成流程](AGENTS.md#生成流程)执行。两位作者均可创作基础款、原创款和纯视觉作品。查重看两库已有和在做作品的核心体验，允许在同一类别独立探索。唯一可选的外部灵感来源是 [Motion Radar 灵感库](https://kanice888-max.github.io/motion-radar/?mode=ideas)的抽象卡片。无需浏览、采用或等待更新。不得在创作时进入素材库或追溯原作。技术问题仍可查阅技术文档。
+每天开工只需读最新 main 上的 [AGENTS.md](AGENTS.md) 和自己的任务书。先按[生成流程](AGENTS.md#生成流程)构思，五份专项按[章节索引](AGENTS.md#专项索引)选查，工程问题查本页相关段落。验收直接看[三处实测](AGENTS.md#三处实测)与[评分和发布条件](AGENTS.md#综合评分与发布条件)。仅 Dot 在送审时用[独立视觉审核](VISUAL_REVIEW.md)。
 
-先明确最小控件和宿主职责，用原型验证核心效果，再完成开发并专门打磨视觉与动效。按[设计规范第 5 节](design.md#5-发布前用真实画面验收)实测独立宿主、作品库列表、详情页与 HTML 演示。演示可保留有价值的构图和内容，控件须能单独取用。
+### 按需读取灵感
 
-两位作者均须验证本体独立性与视觉完成度。试作和小修保留实测记录，正式入库和重大改版按[综合评分与发布条件](AGENTS.md#综合评分与发布条件)全量验收。改版保留同条件对照。Dot 正式入库、隔离试作和视觉改版须获[独立视觉审核](VISUAL_REVIEW.md) PASS。证据集中写入作品 README，部署后按各自任务书复验公开页面。
+在仓库根目录用 Node.js 24 运行 [radar.mjs](scripts/radar.mjs)。脚本用 Motion Radar 的公开发布密钥直读 Supabase，仅请求编号、日期、类别和三项抽象内容。无须安装依赖、构建网站或打开浏览器。
+
+```sh
+node scripts/radar.mjs --author dot
+node scripts/radar.mjs --author muse
+node scripts/radar.mjs --author dot --category 微动效 --random 2
+node scripts/radar.mjs --author muse --days 7 --limit 1
+```
+
+新卡以 `value`（设计价值）、`principle`（核心规律）、`question`（开放命题）为主，可另有 `interaction`、`variables`、`tradeoff` 和 `extension`。旧卡合并视觉与运动描述，缺失价值不补写，过滤旧演示步骤和技术线索。脚本不请求原作信息或素材清单。[解析器](scripts/idea.mjs)与 Motion Radar 同格式，两个项目可独立运行。
+
+必须指定本人 `--author`。脚本按运行时的北京日期和卡片 ID 将全库划分为两个互斥的池，每天零点重新分组。同日新增卡片、改变筛选条件或返回顺序不影响原有归属。默认在本人池内随机取 3 张，不足时只返回可用卡片。单次不重复，不保存抽取历史，同一作者另一次抽取可能再次遇到相同卡片。不同编号仍可能主题相近，继续按[来源与查重](AGENTS.md#来源与查重)检查两库。
+
+可指定 `--today`、`--date YYYY-MM-DD` 或 `--days N`（含今天），并叠加 `--category`。用 `--random N` 或 `--limit N` 设定随机抽取数量（1–3），用 `--help` 查类别。标准输出为 JSON 数组。无匹配返回 `[]`，接口异常或超时也返回 `[]` 并在标准错误提示。参数错误退出码为 2。离线测试运行 `node --test tests/radar.test.mjs`。
 
 ## 统一展示版式
 
-- 全部正式作品及隔离试验统一沿用 Crest Slider 的站点模板（`build.mjs`、`site.css`、`site.js`）。保留左文右演示的版式、字体、按钮和留白；Dot／Muse 作品库按最新顺序连续展示可互动的控件，左侧分类 Tab 直接筛选演示（不另列重复目录），使用方法仅在控件详情页展示。组件按需加载，提供全站统一的明暗模式切换（记住选择）。移动端分类横向滚动。
-- 每日创作只设计和实现控件本身，不重新设计页面或外层版式。页面样式只作用于公共框架，组件自身通过 scoped CSS 变量保持隔离并支持宿主按需换肤。
+- 全部正式作品及隔离试验统一沿用 Crest Slider 的站点模板（`build.mjs`、`site.css`、`site.js`）。保留左文右演示的版式、字体、按钮和留白。Dot／Muse 作品库按最新顺序连续展示可互动的控件，左侧分类 Tab 直接筛选演示（不另列重复目录），使用方法仅在控件详情页展示。组件按需加载，提供全站统一的明暗模式切换（记住选择）。移动端分类横向滚动。
+- 维护公共导航、搜索、收藏、弹窗、调参及代码区时，沿用现有编辑风格、字体层级、间距、分隔线、品牌蓝与明暗变量。同类操作的悬停、聚焦、选中和展开反馈一致，过渡轻盈。公共样式只作用于本站框架，作品独立决定造型、字体、颜色和动作。
 - 主展示页与普通 HTML 演示由统一模板生成，组件仅提供 React 与自定义元素入口。旧有独立页面源码保留作参考，不再作为公共展示模板。隔离试验使用 `trials.json`，不计入正式目录。
 
 ## 共享图片
@@ -97,7 +110,7 @@ npm run preview
 
 ## 通用图标
 
-站点公共界面使用 [Lucide React](https://lucide.dev/guide/react)，由 [icons.mjs](icons.mjs) 在构建时生成内联 SVG。Dot 和 Muse 的作品按控件风格自由选择图标，详见[作者总规范](AGENTS.md#选题与交付)。
+站点公共界面使用 [Lucide React](https://lucide.dev/guide/react)，由 [icons.mjs](icons.mjs) 在构建时生成内联 SVG，颜色跟随文字。站点链接图标可用 15–16px，独立操作可用 18–20px，默认描边 1.8。Dot 和 Muse 的作品按控件风格自由选择图标，详见[作者总规范](AGENTS.md#选题与交付)。
 
 选用 Lucide 的组件可按名称导入，例如 `import { Eye } from "lucide-react"`，配合 `<Eye size={18} strokeWidth={1.8} aria-hidden="true" />` 或共享的 `<Glyph icon={Eye}/>`。仅图标按钮要有可访问名称。
 
@@ -107,12 +120,13 @@ npm run preview
 
 在 Dot 或 Muse 作品库点击侧栏 CATEGORIES 或按 Ctrl/Cmd + K 打开搜索与收藏。支持按名称、描述、效果标签或作者搜索，星标收藏保存在当前浏览器。试验结果单独标注。运行预览后打开 `/line-reveal/`，或直接打开构建后的 `dist/line-reveal/demo.html`。在演示下方直接编辑文字、选择方向、拖动时间滑杆。演示与两种代码同步更新。预览宽度受所在列宽度限制。分享配置会将文字和参数编码在链接片段中，仅使用可分享的内容。本机链接只有在对方可访问同一页面时才能使用。
 
-**列表页快速体验（两库共用）**：本体已可直接操作时只保留必要提示；无直接入口的作品在 `playground.gallery` 声明必要的操作。例如 `{"replay":true}` 调用 HTML 元素公开的 `replay()`；`{"fields":["offset"]}` 从现有字段选择滑杆；`{"fields":["status","progress"],"when":{"progress":{"status":"working"}}}` 只在进行中显示进度。当前快速面板支持 range/select，合并已有 data-props，不改动本体其他数据。避免完整编辑器、重复控件和多余说明。用 `python tests/gallery-quick.py` 实测现有范例（可设置 CHROMIUM 路径），新增作品亦需验证真实列表交互。
+**列表页快速体验（两库共用）**　可直接操作时只保留必要提示。无直接入口的作品在 `playground.gallery` 声明必要的操作。例如 `{"replay":true}` 调用 HTML 元素公开的 `replay()`。`{"fields":["offset"]}` 从现有字段选择滑杆。`{"fields":["status","progress"],"when":{"progress":{"status":"working"}}}` 只在进行中显示进度。当前快速面板支持 range/select，合并已有 data-props，不改动本体其他数据。避免完整编辑器、重复控件和多余说明。用 `python tests/gallery-quick.py` 实测现有范例（可设置 CHROMIUM 路径），新增作品亦需验证真实列表交互。
 
 - 参考 [Line Reveal](trials/line-reveal/README.md) 及 [catalog.json](catalog.json) 中的 playground 声明。默认详情和 HTML 演示始终沿用原模板。「调整效果」在同一页的演示与使用方法之间默认展开。直接更新原演示，禁止照搬其他站点的调参页面或要求用户进入子页。
-- component 对应同名 React 文件的具名导出，tag 是自定义元素名。files 按组件 TSX、样式、其他源码排列。dependencies 描述运行要求。fields 支持 text、select、range，设置 key、label、默认值和范围或选项，presets 仅覆盖指定字段。
-- 调参区的 `select` 字段用带文字的单选按钮组呈现，保留方向键操作。方向和动静状态带图标。配色选项可声明 `swatches`，按选项键提供底色、线条色和强调色三个六位十六进制色值，见 [Tideprint](trials/tideprint/README.md)；使用 `swatchStyle: "blocks"` 直接显示色块，避免借用不相关的效果图案（如 Prism Glass）。验收时检查选中反馈、键盘焦点、手机触控、明暗模式与代码同步。
-- [playground.mjs](playground.mjs) 生成界面，[site.js](site.js) 维护当前配置及两种代码。React 演示在 `#demo` 监听 `md-preview`，用 `event.detail` 渲染当前配置，仅当 `event.replay` 为真时显式重播。HTML 监听 `data-props` 更新，并实现 `replay()`。回调留在宿主代码。示例中只传可序列化参数。
+- component 对应同名 React 文件的具名导出，tag 是自定义元素名。files 按组件 TSX、样式、其他源码排列。dependencies 描述运行要求。fields 支持 text、select、range，设置 key、label、默认值和范围或选项，presets 仅覆盖指定字段。新增字段类型要同时打通构建校验、渲染、代码生成和测试。
+- 连续调节默认原位更新。仅结构变化确需重播时为字段标记 `remount: true`，仅预览宽度改变需要重播时启用 `replayOnResize`。分享链接与代码只传可序列化参数，文本转义和两种独立片段的实测要求见[三处实测](AGENTS.md#三处实测)。
+- 调参区的 `select` 字段用带文字的单选按钮组呈现，保留方向键操作。方向和动静状态带图标。配色选项可声明 `swatches`，按选项键提供底色、线条色和强调色三个六位十六进制色值，见 [Tideprint](trials/tideprint/README.md)。使用 `swatchStyle: "blocks"` 直接显示色块，避免借用不相关的效果图案（如 Prism Glass）。验收时检查选中反馈、键盘焦点、手机触控、明暗模式与代码同步。
+- [playground.mjs](playground.mjs) 生成界面，[site.js](site.js) 维护当前配置及两种代码。React 演示在 `#demo` 监听 `md-preview`，用 `event.detail` 渲染当前配置，仅当 `event.replay` 为真时显式重播。HTML 监听 `data-props` 更新，并实现 `replay()`。回调留在宿主代码。
 - 共享嵌入 `defineWidget` 现在将 `data-props` 与 `el.setProps(next)` 视为原位更新，保留组件内部状态。更新默认值并复位请用 `el.props = next` 或 `el.setProps(next, true)`，保留配置重建请用 `el.replay()`。演示入口从 `components/shared/demo-shell.tsx` 导入 `mountExamples`。
 - 构建后可运行 `node tests/continuity.cjs` 检查连续输入与重播，`node tests/embed-regression.cjs` 检查旧路径、独立嵌入和离屏恢复。
 - 完成构建后用 `node tests/playground.cjs` 验证独立页面接入、预设、分享、收藏和复用。需能通过 NODE_PATH 加载 Playwright，并已安装 Edge。新旧版截图可分别运行 `node tests/compare-stages.cjs before` 与 `node tests/compare-stages.cjs after`，保存在 node_modules/.review。
@@ -126,8 +140,14 @@ npm run preview
 
 ## 添加组件
 
-新正式作品在 `components/<category>/<slug>/` 下维护组件、样式、README、`demo.tsx` 和 `embed.tsx`。分类沿用 `build.mjs` 的 categories 表。使用 `#demo` 作为 React 挂载点。两个入口复用同一组件，分别输出 demo 和 embed 的 JS 与 CSS。统一构建自动生成详情与独立 HTML 演示，使用相对路径引用嵌入包。
+按[同源交付](AGENTS.md#同源交付)准备组件和目录记录。`react` 示例体现关键 Props。分类沿用 [build.mjs](build.mjs) 的 `categories`，每件作品按主要用途选一个，其他特征用标签补充。
 
-1. **准备记录。** 使用全库唯一的英文短名 `slug`，避开 `dot`、`muse`、`docs`、`trials`，保留已发布的短名。按[双作品库](#双作品库)填写 `collection` 和 `date`。填入 `category`、`tags`、`description`、操作提示 `hint` 及两种用法 `react` 和 `element`。`react` 必须体现关键 Props。正式作品还须标注 `track` 为 `core` 或 `original`，供两库分类筛选与统计。
-2. **预览与验收。** 正式候选在本地 `catalog.json` 追加记录以构建真实列表，试作仅写入 `trials.json`。两者都提供自然准确的中文主标题 `titleZh` 与稳定英文名 `title`，不改变已有 URL 和程序标识。按[创意选题与验收](#创意选题与验收)完成实测，未通过的候选保留草稿，不提交到正式目录。
-3. **提交与复验。** 核对最新 main 并保留其他作者的改动。确认待发布版本满足全部适用条件后再提交。GitHub Actions 将构建并发布 dist 到 Pages。确认本次部署成功，复验公开入口和交付链接。
+| ID | 分类 | ID | 分类 |
+| --- | --- | --- | --- |
+| `type` | 文字与排版 | `fx` | 背景与视觉特效 |
+| `inputs` | 按钮与输入 | `physics` | 手势与交互操作 |
+| `layout` | 导航与布局 | `scroll` | 滚动与动效容器 |
+| `cards` | 卡片与内容展示 | `feedback` | 状态与反馈 |
+| `media` | 图片与媒体 | `data` | 数据与可视化 |
+
+构建后，正式作品在 `dist/<slug>/`，隔离试验在 `dist/trials/<slug>/`。核对 `index.html`、`demo.html` 及 demo/embed 的 JS 与 CSS。按[创意选题与验收](#创意选题与验收)验证，提交后由 GitHub Actions 构建并发布 `dist` 到 Pages。
