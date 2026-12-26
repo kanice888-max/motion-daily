@@ -1,0 +1,126 @@
+.md-caption {
+  --md-caption-bg: #f6f1e8;
+  --md-caption-fg: #2b2620;
+  --md-caption-muted: rgba(43, 38, 32, .55);
+  --md-caption-line: rgba(128, 120, 108, .28);
+  --md-caption-active: #fffdf8;
+  --md-caption-accent: #c8502e;
+  --md-caption-radius: 20px;
+  container-type: inline-size;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--md-caption-radius);
+  background: var(--md-caption-bg);
+  color: var(--md-caption-fg);
+  font: inherit;
+  overflow: hidden;
+}
+.md-caption--ink {
+  --md-caption-bg: #211d18;
+  --md-caption-fg: #f2ede4;
+  --md-caption-muted: rgba(242, 237, 228, .55);
+  --md-caption-line: rgba(242, 237, 228, .18);
+  --md-caption-active: #322b23;
+  --md-caption-accent: #e8845f;
+}
+.md-caption__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+.md-caption__play {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--md-caption-accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.md-caption__play:hover { filter: brightness(1.07); }
+.md-caption__play:focus-visible,
+.md-caption__line:focus-visible,
+.md-caption__range:focus-visible {
+  outline: 2px solid var(--md-caption-accent);
+  outline-offset: 2px;
+}
+.md-caption__time {
+  flex: none;
+  font-size: 13px;
+  color: var(--md-caption-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 76px;
+}
+.md-caption__range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--md-caption-accent);
+  cursor: pointer;
+}
+.md-caption__list {
+  position: relative;
+  max-height: 232px;
+  overflow-y: auto;
+  padding: 4px 10px;
+  scrollbar-width: thin;
+}
+.md-caption__line {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--md-caption-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+.md-caption__line:hover { color: var(--md-caption-fg); }
+.md-caption__line.is-active {
+  background: var(--md-caption-active);
+  color: var(--md-caption-fg);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--md-caption-accent);
+}
+.md-caption__stamp {
+  flex: none;
+  font-size: 12px;
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+}
+.md-caption__speaker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--md-caption-accent);
+  margin-right: 8px;
+}
+.md-caption__empty { padding: 22px 12px; color: var(--md-caption-muted); font-size: 14px; }
+.md-caption__now {
+  padding: 11px 16px 15px;
+  border-top: 1px solid var(--md-caption-line);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 20px;
+}
+/* Narrow container: drop the timestamp column, keep the words and the play control. */
+@container (max-width: 340px) {
+  .md-caption__stamp { display: none; }
+  .md-caption__time { min-width: 0; }
+  .md-caption__line { font-size: 14px; padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-caption__line { transition: none; }
+}

@@ -1125,5 +1125,68 @@
         }
       }
     }
+  },
+  {
+    "slug": "muse-caption-track",
+    "collection": "muse",
+    "category": "media",
+    "title": "Caption Track",
+    "titleZh": "字幕同步轨",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "播放时当前字幕行高亮并自动居中，点任意一行跳到那一刻，窄容器收起时间戳列。",
+    "hint": "点播放，或点任意一行跳转。",
+    "tags": [
+      "字幕",
+      "逐字稿",
+      "同步",
+      "课程",
+      "播客"
+    ],
+    "react": "<CaptionTrack lines={lines} speed={1} onSeek={s => player.seekTo(s)} />",
+    "element": "<md-muse-caption-track speed=\"1\"></md-muse-caption-track>",
+    "playground": {
+      "component": "CaptionTrack",
+      "tag": "md-muse-caption-track",
+      "files": [
+        "CaptionTrack.tsx",
+        "caption-track.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "speed",
+          "type": "range",
+          "label": "倍速",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25,
+          "unit": "×",
+          "default": 1
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "paper": "暖纸",
+            "ink": "墨色"
+          },
+          "default": "paper"
+        }
+      ],
+      "presets": {
+        "慢放": {
+          "speed": 0.5
+        },
+        "原速": {
+          "speed": 1
+        },
+        "倍速": {
+          "speed": 2
+        }
+      }
+    }
   }
 ]
