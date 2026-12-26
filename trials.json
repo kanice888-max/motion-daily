@@ -890,5 +890,103 @@
     }
    }
   }
- }
+ },
+  {
+    "slug": "aperture-type",
+    "collection": "dot",
+    "category": "type",
+    "title": "Aperture Type",
+    "titleZh": "光缝展字",
+    "date": "2026-12-26",
+    "track": "original",
+    "description": "沿斜向光缝从中心向两侧揭示整段真实文字，暖色前沿随开口推进，最终收为完整墨色标题。",
+    "hint": "点击重播观察光缝打开；切换静帧后拖动进度，查看每一刻的文字轮廓。",
+    "react": "<ApertureType text={\"Form follows\\nfeeling.\"} />",
+    "element": "<md-aperture-type data-props='{\"text\":\"Form follows\\nfeeling.\",\"phase\":0,\"duration\":1350,\"motion\":\"flow\",\"angle\":105}'></md-aperture-type>",
+    "tags": [
+      "文字揭示",
+      "光缝",
+      "中心扩张",
+      "可控进度"
+    ],
+    "playground": {
+      "component": "ApertureType",
+      "tag": "md-aperture-type",
+      "files": [
+        "ApertureType.tsx",
+        "aperture-type.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM · 无外部动画依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "max": 100,
+          "default": "Form follows\nfeeling.",
+          "remount": true
+        },
+        {
+          "key": "motion",
+          "type": "select",
+          "label": "播放方式",
+          "options": {
+            "flow": "自动播放",
+            "still": "静帧"
+          },
+          "default": "flow"
+        },
+        {
+          "key": "phase",
+          "type": "range",
+          "label": "静帧 / 起播进度",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0,
+          "unit": "%"
+        },
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "播放时长",
+          "min": 300,
+          "max": 3000,
+          "step": 50,
+          "default": 1350,
+          "unit": "ms"
+        },
+        {
+          "key": "angle",
+          "type": "range",
+          "label": "光缝角度",
+          "min": 45,
+          "max": 135,
+          "step": 1,
+          "default": 105,
+          "unit": "°"
+        }
+      ],
+      "presets": {
+        "起播": {
+          "motion": "flow",
+          "phase": 0
+        },
+        "初启": {
+          "motion": "still",
+          "phase": 16
+        },
+        "半开": {
+          "motion": "still",
+          "phase": 36
+        },
+        "落定": {
+          "motion": "still",
+          "phase": 100
+        }
+      }
+    },
+    "previewElement": "<md-aperture-type style=\"--at-ink:var(--site-ink,currentColor)\" data-props='{\"text\":\"Form follows\\nfeeling.\",\"phase\":0,\"duration\":1350,\"motion\":\"flow\",\"angle\":105}'></md-aperture-type>"
+  }
 ]
