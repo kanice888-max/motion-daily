@@ -1312,5 +1312,79 @@
       "拖动",
       "像素距离"
     ]
+  },
+ {
+  "slug": "muse-fold-tide",
+  "collection": "muse",
+  "category": "layout",
+  "title": "Fold Tide",
+  "titleZh": "潮汐折叠",
+  "date": "2026-12-26",
+  "track": "core",
+  "description": "手风琴展开时下方条目被轻轻推开又落稳，像潮水退去；单开/多开、键盘上下键齐全。",
+  "hint": "点任意一条展开或收起。",
+  "tags": [
+   "折叠面板",
+   "手风琴",
+   "FAQ",
+   "帮助中心",
+   "设置"
+  ],
+  "react": "<FoldTide items={items} exclusive onOpenChange={setOpenIds} />",
+  "element": "<md-muse-fold-tide duration=\"420\"></md-muse-fold-tide>",
+  "playground": {
+   "component": "FoldTide",
+   "tag": "md-muse-fold-tide",
+   "files": [
+    "FoldTide.tsx",
+    "fold-tide.css",
+    "embed.tsx"
+   ],
+   "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+   "fields": [
+    {
+     "key": "duration",
+     "type": "range",
+     "label": "展开时长",
+     "min": 150,
+     "max": 900,
+     "step": 10,
+     "unit": "ms",
+     "default": 420
+    },
+    {
+     "key": "exclusive",
+     "type": "select",
+     "label": "展开方式",
+     "options": {
+      "true": "单开",
+      "false": "多开"
+     },
+     "default": "true"
+    },
+    {
+     "key": "tone",
+     "type": "select",
+     "label": "配色",
+     "options": {
+      "mist": "雾青",
+      "ink": "墨蓝"
+     },
+     "default": "mist"
+    }
+   ],
+   "presets": {
+    "利落": {
+     "duration": 200
+    },
+    "从容": {
+     "duration": 700
+    },
+    "多开对照": {
+     "exclusive": "false",
+     "duration": 420
+    }
+   }
   }
+ }
 ]
