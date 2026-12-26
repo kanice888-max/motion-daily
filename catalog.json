@@ -1181,5 +1181,105 @@
     ],
     "react": "<FocusBand src=\"https://kanice888-max.github.io/motion-daily/assets/photos/surf.webp\" alt=\"海面与冲浪板\" defaultValue={47} band={24} blur={8} />",
     "element": "<md-focus-band data-props=\"{&quot;src&quot;:&quot;https://kanice888-max.github.io/motion-daily/assets/photos/surf.webp&quot;,&quot;alt&quot;:&quot;青绿色海面与黄色冲浪板&quot;,&quot;defaultValue&quot;:47,&quot;band&quot;:24,&quot;blur&quot;:8}\"></md-focus-band>"
+  },
+  {
+    "slug": "muse-elastic-tabs",
+    "collection": "muse",
+    "category": "layout",
+    "title": "Elastic Tabs",
+    "titleZh": "弹性页签",
+    "date": "2026-12-26",
+    "description": "设置页与详情页的高频页签：指示胶囊先朝目标拉伸、再收拢落稳，面板按切换方向滑入，高度平滑过渡不跳版。",
+    "hint": "点击页签切换，或聚焦后用左右方向键。",
+    "track": "core",
+    "react": "<ElasticTabs items={items} value={tab} onChange={setTab} />",
+    "element": "<md-muse-elastic-tabs data-props='{\"label\":\"工作区设置\",\"items\":[{\"id\":\"overview\",\"label\":\"概览\",\"content\":\"本月活跃成员 128 人\"},{\"id\":\"members\",\"label\":\"成员\",\"badge\":12,\"content\":\"共 12 位成员\"},{\"id\":\"billing\",\"label\":\"账单\",\"content\":\"团队版 · 年付\"}]}'></md-muse-elastic-tabs>",
+    "tags": [
+      "页签",
+      "标签页",
+      "导航",
+      "设置页",
+      "指示器",
+      "tabs"
+    ],
+    "previewElement": "<div style=\"background:#fffdf8;border-radius:18px;padding:20px 18px\"><md-muse-elastic-tabs data-props='{\"label\":\"工作区设置\",\"items\":[{\"id\":\"overview\",\"label\":\"概览\",\"content\":\"本月活跃成员 128 人 · 已用存储 18.4 GB\"},{\"id\":\"members\",\"label\":\"成员\",\"badge\":12,\"content\":\"共 12 位成员，2 个邀请待接受\"},{\"id\":\"billing\",\"label\":\"账单\",\"content\":\"团队版 · 年付，下次续费 2027-01-15\"}]}'></md-muse-elastic-tabs></div>",
+    "playground": {
+      "component": "ElasticTabs",
+      "tag": "md-muse-elastic-tabs",
+      "files": [
+        "ElasticTabs.tsx",
+        "elastic-tabs.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "variant",
+          "type": "select",
+          "label": "形态",
+          "default": "pill",
+          "options": {
+            "pill": "胶囊",
+            "underline": "下划线"
+          }
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "强调色",
+          "default": "clay",
+          "options": {
+            "clay": "陶红",
+            "pine": "松绿",
+            "ink": "墨黑"
+          },
+          "swatchStyle": "blocks",
+          "swatches": {
+            "clay": [
+              "#fff8f2",
+              "#f0e9da",
+              "#c8502e"
+            ],
+            "pine": [
+              "#f2f7f3",
+              "#e2efe8",
+              "#1f6f5c"
+            ],
+            "ink": [
+              "#f4f0e6",
+              "#e8e2d4",
+              "#2b2620"
+            ]
+          }
+        },
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "切换时长",
+          "min": 160,
+          "max": 700,
+          "step": 20,
+          "unit": "ms",
+          "default": 340
+        }
+      ],
+      "presets": {
+        "胶囊陶红": {
+          "variant": "pill",
+          "tone": "clay",
+          "duration": 340
+        },
+        "下划线松绿": {
+          "variant": "underline",
+          "tone": "pine",
+          "duration": 300
+        },
+        "墨黑舒缓": {
+          "variant": "pill",
+          "tone": "ink",
+          "duration": 520
+        }
+      }
+    }
   }
 ]
