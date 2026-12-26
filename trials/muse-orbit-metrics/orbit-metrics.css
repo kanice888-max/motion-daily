@@ -1,0 +1,63 @@
+.md-orbit {
+  --md-orbit-bg: #f6f1e8;
+  --md-orbit-fg: #2b2620;
+  --md-orbit-chip: #fffdf8;
+  --md-orbit-line: rgba(128, 120, 108, .45);
+  --md-orbit-accent: #c8502e;
+  --md-orbit-radius: 20px;
+  position: relative;
+  width: 100%;
+  height: 300px;
+  border-radius: var(--md-orbit-radius);
+  background: var(--md-orbit-bg);
+  color: var(--md-orbit-fg);
+  overflow: hidden;
+  font-family: inherit;
+}
+.md-orbit--ink {
+  --md-orbit-bg: #211d18;
+  --md-orbit-fg: #f2ede4;
+  --md-orbit-chip: #322b23;
+  --md-orbit-line: rgba(242, 237, 228, .35);
+  --md-orbit-accent: #e8845f;
+}
+.md-orbit__ring {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.md-orbit__ring ellipse { stroke: var(--md-orbit-line); stroke-width: .5; }
+.md-orbit__center {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  text-align: center; pointer-events: none; z-index: 10; max-width: 44%;
+}
+.md-orbit__center-label { font-size: 12px; opacity: .65; letter-spacing: .08em; }
+.md-orbit__center-value { font-size: 34px; line-height: 1.1; font-weight: 700; }
+.md-orbit__center-detail { font-size: 12px; opacity: .65; }
+.md-orbit__chip {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  padding: 7px 13px; min-width: 54px; min-height: 50px; justify-content: center; border-radius: 999px;
+  border: 1px solid var(--md-orbit-line);
+  background: var(--md-orbit-chip); color: inherit;
+  cursor: pointer; font: inherit; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(43, 38, 32, .12);
+  transition: background .2s, border-color .2s, color .2s;
+  will-change: left, top, transform;
+}
+.md-orbit__chip:hover { border-color: var(--md-orbit-accent); }
+.md-orbit__chip:focus-visible { outline: 2px solid var(--md-orbit-accent); outline-offset: 2px; }
+.md-orbit__chip.is-active {
+  background: var(--md-orbit-accent); border-color: var(--md-orbit-accent); color: #fff;
+}
+.md-orbit__chip-label { font-size: 11px; opacity: .7; }
+.md-orbit__chip-value { font-size: 15px; line-height: 1.15; }
+@media (max-width: 480px) {
+  .md-orbit { height: 260px; }
+  .md-orbit__center-value { font-size: 27px; }
+  .md-orbit__chip { padding: 5px 10px; }
+  .md-orbit__chip-value { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-orbit__chip { transition: none; }
+}
