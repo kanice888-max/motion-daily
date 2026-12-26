@@ -23,7 +23,7 @@ export function FoldPath({items,value,defaultValue,maxVisible=6,disabled=false,l
   const available=width-rootWidth-currentWidth-30
   const cost=(x:PathItem)=>Math.max(44,measure(x.label)+31)
   if(path.length<=max&&middle.reduce((total,x)=>total+cost(x),0)<=available)return middle.length
-  let budget=available-78,n=0
+  let budget=available-(width<=400?78:91),n=0
   for(let i=middle.length-1;i>=0&&n<max-3;i--){const c=cost(middle[i]);if(c>budget)break;budget-=c;n++}
   return n
  },[width,font,maxVisible,current?.label,JSON.stringify(path)])
@@ -67,11 +67,11 @@ export function FoldPath({items,value,defaultValue,maxVisible=6,disabled=false,l
   const props={className:"md-fp-link md-fp-"+kind,title:item.label,"aria-label":item.label,onClick:(e:ME<HTMLElement>)=>activate(item,e)}
   return item.href&&!disabled&&!item.disabled?<a {...props} href={item.href}>{body}</a>:<button {...props} type="button" disabled={disabled||item.disabled}>{body}</button>
  }
- return <nav ref={root} aria-label={label} className={["md-fold-path",className].filter(Boolean).join(" ")} style={{"--fp-anchor":anchor+"px","--fp-panel-height":placement.height+"px",...style} as CSSProperties} data-above={placement.above?"true":"false"} data-open={open?"true":"false"} data-current={current?.id??""} onKeyDown={keys} onBlur={e=>{if(open&&!e.currentTarget.contains(e.relatedTarget as Node|null))close()}}>
+ return <nav ref={root} aria-label={label} className={["md-fold-path",className].filter(Boolean).join(" ")} style={{"--fp-anchor":anchor+"px","--fp-panel-height":placement.height+"px",...style} as CSSProperties} data-above={placement.above?"true":"false"} data-open={open?"true":"false"} data-current={current?.id??""} data-short={path.length<=3?"true":"false"} onKeyDown={keys} onBlur={e=>{if(open&&!e.currentTarget.contains(e.relatedTarget as Node|null))close()}}>
   {!current?<span className="md-fp-empty">暂无路径</span>:<>
    <ol className="md-fp-trail">
     {path.length>1&&<li className="md-fp-root-item">{link(path[0],"root")}<span className="md-fp-sep" aria-hidden="true">/</span></li>}
-    {hasHidden&&<li className="md-fp-fold-item"><button ref={trigger} type="button" className="md-fp-fold" aria-label={`隐藏的 ${hidden.length} 层路径`} aria-expanded={open} aria-controls={id} disabled={disabled} onClick={()=>setOpen(v=>!v)}><span className="md-fp-poly" aria-hidden="true"><i/><i/><i/></span><b>{hidden.length}</b><svg viewBox="0 0 16 16" className="md-fp-caret" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button><span className="md-fp-sep" aria-hidden="true">/</span></li>}
+    {hasHidden&&<li className="md-fp-fold-item"><button ref={trigger} type="button" className="md-fp-fold" aria-label={`${open?"收起":"展开"} ${hidden.length} 层隐藏路径`} aria-expanded={open} aria-controls={id} disabled={disabled} onClick={()=>setOpen(v=>!v)}><span className="md-fp-ellipsis" aria-hidden="true">···</span><b>{hidden.length}<span className="md-fp-unit"> 层</span></b><svg viewBox="0 0 16 16" className="md-fp-caret" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button><span className="md-fp-sep" aria-hidden="true">/</span></li>}
     {shown.map(item=><li className="md-fp-near-item" key={item.id}>{link(item,"near")}<span className="md-fp-sep" aria-hidden="true">/</span></li>)}
     <li className="md-fp-current-item"><span tabIndex={-1} ref={currentRef} aria-current="page" title={current.label} className="md-fp-current"><span>{current.label}</span></span></li>
    </ol>
