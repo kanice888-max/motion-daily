@@ -1,0 +1,85 @@
+import {useEffect,useLayoutEffect,useId,useMemo,useRef,useState,type CSSProperties,type KeyboardEvent as KE,type MouseEvent as ME} from "react"
+import {useValue} from "../../components/shared/reuse"
+import "./fold-path.css"
+export type PathItem={id:string;label:string;href?:string;disabled?:boolean}
+export interface FoldPathProps{items:PathItem[];value?:string;defaultValue?:string;maxVisible?:number;disabled?:boolean;label?:string;className?:string;style?:CSSProperties;onChange?:(id:string)=>void}
+const safe=(items:PathItem[])=>Array.isArray(items)?items.filter((x,i,a)=>x&&typeof x.id==="string"&&typeof x.label==="string"&&a.findIndex(v=>v?.id===x.id)===i):[]
+export function FoldPath({items,value,defaultValue,maxVisible=6,disabled=false,label="当前位置",className,style,onChange}:FoldPathProps){
+ const data=safe(items),[raw,set]=useValue(value,defaultValue??data.at(-1)?.id??"",onChange)
+ const ix=Math.max(0,data.findIndex(x=>x.id===raw)),at=data.some(x=>x.id===raw)?ix:data.length-1
+ const path=data.slice(0,at+1),current=path.at(-1),middle=path.slice(1,-1)
+ const [width,setWidth]=useState(480),[font,setFont]=useState("500 13px system-ui"),[anchor,setAnchor]=useState(0),[open,setOpen]=useState(false),[placement,setPlacement]=useState({above:false,height:320})
+ const root=useRef<HTMLElement>(null),trigger=useRef<HTMLButtonElement>(null),currentRef=useRef<HTMLSpanElement>(null),panel=useRef<HTMLDivElement>(null),pendingFocus=useRef<string|null>(null)
+ const id="md-fp-"+useId().replace(/[^a-z0-9_-]/gi,"")
+ // Measure actual labels rather than assuming each ancestor takes equal space.
+ const count=useMemo(()=>{
+  if(middle.length===0)return 0
+  const ctx=typeof document==="undefined"?null:document.createElement("canvas").getContext("2d")
+  if(ctx)ctx.font=font
+  const measure=(s:string)=>Math.ceil(ctx?.measureText(s).width??s.length*7)
+  const max=Math.max(3,Math.min(12,Math.round(Number.isFinite(maxVisible)?maxVisible:6)))
+  const rootWidth=width<=400?44:Math.min(width*.32,measure(path[0]?.label??"")+41)
+  const currentWidth=Math.max(40,Math.min(width*.45,measure(current?.label??"")+(width<=220?12:24)))
+  const available=width-rootWidth-currentWidth-30
+  const cost=(x:PathItem)=>Math.max(44,measure(x.label)+31)
+  if(path.length<=max&&middle.reduce((total,x)=>total+cost(x),0)<=available)return middle.length
+  let budget=available-78,n=0
+  for(let i=middle.length-1;i>=0&&n<max-3;i--){const c=cost(middle[i]);if(c>budget)break;budget-=c;n++}
+  return n
+ },[width,font,maxVisible,current?.label,JSON.stringify(path)])
+ const hidden=middle.slice(0,middle.length-count),shown=middle.slice(middle.length-count)
+ const hasHidden=hidden.length>0
+ useEffect(()=>{const n=root.current;if(!n)return;const read=()=>{setWidth(n.clientWidth);const f=getComputedStyle(n);setFont(f.fontWeight+" "+f.fontSize+" "+f.fontFamily);const t=trigger.current;if(t){const x=t.getBoundingClientRect().left-n.getBoundingClientRect().left;setAnchor(Math.max(0,Math.min(x,n.clientWidth-250)))}else setAnchor(0)};read();const ro=new ResizeObserver(read);ro.observe(n);if(trigger.current)ro.observe(trigger.current);return()=>ro.disconnect()},[hasHidden,shown.length,current?.id])
+ useEffect(()=>{setOpen(false);if(pendingFocus.current===current?.id)currentRef.current?.focus({preventScroll:true});pendingFocus.current=null},[current?.id])
+ useEffect(()=>{if(!hasHidden||disabled)setOpen(false)},[hasHidden,disabled])
+ useLayoutEffect(()=>{
+  if(!open)return
+  const update=()=>{const r=root.current?.getBoundingClientRect();if(!r)return
+   const bottom=window.visualViewport?.height??window.innerHeight,above=r.top-12,below=bottom-r.bottom-12
+   const content=panel.current?.querySelector<HTMLOListElement>(".md-fp-ancestors");const desired=Math.min(430,Math.max(hidden.length*44+20,(content?.scrollHeight??0)+8)),up=below<desired&&above>below
+   setPlacement({above:up,height:Math.max(52,Math.min(430,up?above:below))})
+  };update();window.addEventListener("resize",update);window.addEventListener("scroll",update,true);window.visualViewport?.addEventListener("resize",update)
+  return()=>{window.removeEventListener("resize",update);window.removeEventListener("scroll",update,true);window.visualViewport?.removeEventListener("resize",update)}
+ },[open,hidden.length,width])
+ useEffect(()=>{if(!open)return;const outside=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setOpen(false)};document.addEventListener("pointerdown",outside);return()=>document.removeEventListener("pointerdown",outside)},[open])
+ function close(restore=false){setOpen(false);if(restore)trigger.current?.focus({preventScroll:true})}
+ function activate(item:PathItem,e:ME<HTMLElement>){
+  if(disabled||item.disabled){e.preventDefault();return}
+  if(item.id===current?.id||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
+  // Native links retain standard navigation; the callback also reports the selected path.
+  if(!item.href)pendingFocus.current=item.id
+  close(open);set(item.id)
+ }
+ function keys(e:KE<HTMLElement>){
+  if(e.key==="Escape"&&open){e.preventDefault();close(true);return}
+  if((e.key==="ArrowDown"||e.key==="ArrowUp"||e.key==="Home"||e.key==="End")&&open){
+   const list=Array.from(panel.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a:not([aria-disabled="true"])')??[])
+   if(!list.length)return
+   const index=list.indexOf(document.activeElement as HTMLElement)
+   if(index<0&&document.activeElement!==trigger.current)return
+   e.preventDefault()
+   const next=e.key==="Home"?0:e.key==="End"?list.length-1:e.key==="ArrowDown"?Math.min(list.length-1,index+1):Math.max(0,index-1)
+   list[next]?.focus()
+  }
+ }
+ function link(item:PathItem,kind:"root"|"near"|"hidden"){
+  const body=<>{kind==="root"&&<svg className="md-fp-home" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 7.5 9 2l6.5 5.5V15h-4.3v-5H6.8v5H2.5Z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round"/></svg>}<span className="md-fp-label">{item.label}</span></>
+  const props={className:"md-fp-link md-fp-"+kind,title:item.label,"aria-label":item.label,onClick:(e:ME<HTMLElement>)=>activate(item,e)}
+  return item.href&&!disabled&&!item.disabled?<a {...props} href={item.href}>{body}</a>:<button {...props} type="button" disabled={disabled||item.disabled}>{body}</button>
+ }
+ return <nav ref={root} aria-label={label} className={["md-fold-path",className].filter(Boolean).join(" ")} style={{"--fp-anchor":anchor+"px","--fp-panel-height":placement.height+"px",...style} as CSSProperties} data-above={placement.above?"true":"false"} data-open={open?"true":"false"} data-current={current?.id??""} onKeyDown={keys} onBlur={e=>{if(open&&!e.currentTarget.contains(e.relatedTarget as Node|null))close()}}>
+  {!current?<span className="md-fp-empty">暂无路径</span>:<>
+   <ol className="md-fp-trail">
+    {path.length>1&&<li className="md-fp-root-item">{link(path[0],"root")}<span className="md-fp-sep" aria-hidden="true">/</span></li>}
+    {hasHidden&&<li className="md-fp-fold-item"><button ref={trigger} type="button" className="md-fp-fold" aria-label={`隐藏的 ${hidden.length} 层路径`} aria-expanded={open} aria-controls={id} disabled={disabled} onClick={()=>setOpen(v=>!v)}><span className="md-fp-poly" aria-hidden="true"><i/><i/><i/></span><b>{hidden.length}</b><svg viewBox="0 0 16 16" className="md-fp-caret" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg></button><span className="md-fp-sep" aria-hidden="true">/</span></li>}
+    {shown.map(item=><li className="md-fp-near-item" key={item.id}>{link(item,"near")}<span className="md-fp-sep" aria-hidden="true">/</span></li>)}
+    <li className="md-fp-current-item"><span tabIndex={-1} ref={currentRef} aria-current="page" title={current.label} className="md-fp-current"><span>{current.label}</span></span></li>
+   </ol>
+   {hasHidden&&<div id={id} ref={panel} className="md-fp-reveal" inert={!open} aria-hidden={!open}>
+    <div className="md-fp-inner"><ol className="md-fp-ancestors">
+     {hidden.map((item,i)=><li key={item.id} style={{"--fp-depth":String(i)} as CSSProperties}><span className="md-fp-node" aria-hidden="true"/>{link(item,"hidden")}</li>)}
+    </ol></div>
+   </div>}
+  </>}
+ </nav>
+}

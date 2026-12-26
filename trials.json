@@ -1387,5 +1387,24 @@
     }
    }
   }
- }
+ },
+  {
+    "slug": "fold-path",
+    "collection": "dot",
+    "category": "layout",
+    "title": "Fold Path",
+    "titleZh": "折叠路径",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "深层导航路径保留起点、当前位置和可显示的近邻，将中间祖先折叠为可展开的路径段；展开时主路径不移动，可直接返回任一上级。",
+    "hint": "点击带数字的折叠段查看隐藏的上级路径，再点任一项返回；Esc 收起。",
+    "react": "<FoldPath items={[{\"id\":\"home\",\"label\":\"Workspace\"},{\"id\":\"studio\",\"label\":\"Studio\"},{\"id\":\"library\",\"label\":\"Design library\"},{\"id\":\"foundations\",\"label\":\"Foundations\"},{\"id\":\"type\",\"label\":\"Typography\"},{\"id\":\"scale\",\"label\":\"Type scale\"}]} />",
+    "element": "<md-fold-path data-props='{\"items\":[{\"id\":\"home\",\"label\":\"Workspace\"},{\"id\":\"studio\",\"label\":\"Studio\"},{\"id\":\"library\",\"label\":\"Design library\"},{\"id\":\"foundations\",\"label\":\"Foundations\"},{\"id\":\"type\",\"label\":\"Typography\"},{\"id\":\"scale\",\"label\":\"Type scale\"}]}'></md-fold-path>",
+    "tags": [
+      "面包屑",
+      "层级导航",
+      "折叠",
+      "响应式"
+    ]
+  }
 ]
