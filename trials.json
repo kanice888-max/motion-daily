@@ -988,5 +988,67 @@
       }
     },
     "previewElement": "<md-aperture-type style=\"--at-ink:var(--site-ink,currentColor)\" data-props='{\"text\":\"Form follows\\nfeeling.\",\"phase\":0,\"duration\":1350,\"motion\":\"flow\",\"angle\":105}'></md-aperture-type>"
+  },
+  {
+    "slug": "muse-magnet-button",
+    "collection": "muse",
+    "category": "inputs",
+    "title": "Magnet Button",
+    "titleZh": "迎客按钮",
+    "date": "2026-12-26",
+    "track": "original",
+    "description": "指针靠近时按钮表面朝指针轻迎一步、文字多走一点，命中区不动，离开弹性回位。",
+    "hint": "把指针慢慢靠近按钮，再移开。",
+    "tags": [
+      "按钮",
+      "趋近",
+      "主行动",
+      "悬停"
+    ],
+    "react": "<MagnetButton strength={6} onClick={go}>预订首采茶</MagnetButton>",
+    "element": "<md-muse-magnet-button strength=\"6\"></md-muse-magnet-button>",
+    "playground": {
+      "component": "MagnetButton",
+      "tag": "md-muse-magnet-button",
+      "files": [
+        "MagnetButton.tsx",
+        "magnet-button.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "strength",
+          "type": "range",
+          "label": "迎向幅度",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "paper": "朱红",
+            "ink": "墨色"
+          },
+          "default": "paper"
+        }
+      ],
+      "presets": {
+        "静止": {
+          "strength": 0
+        },
+        "轻迎": {
+          "strength": 6
+        },
+        "热情": {
+          "strength": 12
+        }
+      }
+    }
   }
 ]
