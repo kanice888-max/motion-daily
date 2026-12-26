@@ -4,7 +4,7 @@ import { AvatarStack, type AvatarPerson, type AvatarStackProps } from "./AvatarS
 const FALLBACK: AvatarPerson[] = [
   { id: "lin", name: "林小满", presence: "online" },
   { id: "zhou", name: "周亦舟", presence: "online" },
-  { id: "chen", name: "沈亦安", presence: "busy" },
+  { id: "shen", name: "沈亦安", presence: "busy" },
   { id: "wu", name: "吴桐", presence: "away" },
   { id: "he", name: "何青禾", presence: "online" },
   { id: "su", name: "苏蔓" },
