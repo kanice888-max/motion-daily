@@ -1,0 +1,8 @@
+.md-loom-surface{position:relative;width:100%;aspect-ratio:var(--ls-aspect,5/3);overflow:hidden;border-radius:var(--ls-radius,12px);background:var(--ls-bg,#1e292b);pointer-events:none}
+.md-loom-surface svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.md-loom-surface .md-ls-shadow{stroke:var(--ls-shadow,#172023)}
+.md-loom-surface .md-ls-h .md-ls-thread{stroke:var(--ls-h,#c99d6d)}
+.md-loom-surface .md-ls-v .md-ls-thread{stroke:var(--ls-v,#517a78)}
+.md-loom-surface .md-ls-h .md-ls-satin{stroke:color-mix(in srgb,var(--ls-h,#c99d6d) 62%,var(--ls-h-light,#ead5ae))}
+.md-loom-surface .md-ls-v .md-ls-satin{stroke:color-mix(in srgb,var(--ls-v,#517a78) 66%,var(--ls-v-light,#85aaa4))}
+.md-loom-surface .md-ls-h .md-ls-glint{stroke:color-mix(in srgb,var(--ls-h,#c99d6d) 56%,var(--ls-h-light,#ead5ae))}.md-loom-surface .md-ls-v .md-ls-glint{stroke:color-mix(in srgb,var(--ls-v,#517a78) 57%,var(--ls-v-light,#85aaa4))}

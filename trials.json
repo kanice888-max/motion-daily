@@ -1188,5 +1188,129 @@
         }
       }
     }
+  },
+  {
+    "slug": "tap-tempo",
+    "collection": "dot",
+    "category": "inputs",
+    "title": "Tap Tempo",
+    "titleZh": "节拍采样",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "把连续点按的真实时间间隔转换为 BPM，采样次数随按压更新；停止太久后重新计数。",
+    "hint": "跟着自己的节奏连续点击 TAP，至少两次即可得到 BPM。",
+    "react": "<TapTempo windowSize={5} />",
+    "element": "<md-tap-tempo data-props='{}'></md-tap-tempo>",
+    "tags": [
+      "节拍",
+      "实时采样",
+      "按压反馈"
+    ]
+  },
+  {
+    "slug": "loom-surface",
+    "collection": "dot",
+    "category": "fx",
+    "title": "Loom Surface",
+    "titleZh": "经纬织面",
+    "date": "2026-12-26",
+    "track": "original",
+    "description": "两束经纬带共享同一组真实交叉节点，交替穿过彼此；缓慢形变保持织物的交错结构。",
+    "hint": "调节织带粗细、相位与循环周期；静帧可观察交错穿插。",
+    "react": "<LoomSurface phase={18} period={18} ribbon={32} motion=\"flow\" />",
+    "element": "<md-loom-surface data-props='{\"phase\":18,\"period\":18,\"ribbon\":32,\"motion\":\"flow\"}'></md-loom-surface>",
+    "tags": [
+      "织纹",
+      "动态背景",
+      "周期形变",
+      "光影"
+    ],
+    "playground": {
+      "component": "LoomSurface",
+      "tag": "md-loom-surface",
+      "files": [
+        "LoomSurface.tsx",
+        "loom-surface.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM · 无额外依赖",
+      "fields": [
+        {
+          "key": "phase",
+          "type": "range",
+          "label": "相位",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 18,
+          "unit": "%"
+        },
+        {
+          "key": "period",
+          "type": "range",
+          "label": "循环周期",
+          "min": 6,
+          "max": 60,
+          "step": 1,
+          "default": 18,
+          "unit": "s"
+        },
+        {
+          "key": "ribbon",
+          "type": "range",
+          "label": "织带粗细",
+          "min": 16,
+          "max": 42,
+          "step": 1,
+          "default": 32,
+          "unit": "px"
+        },
+        {
+          "key": "motion",
+          "type": "select",
+          "label": "状态",
+          "options": {
+            "flow": "流动",
+            "still": "静帧"
+          },
+          "default": "flow"
+        }
+      ],
+      "presets": {
+        "细织": {
+          "ribbon": 18,
+          "phase": 18,
+          "motion": "flow"
+        },
+        "厚织": {
+          "ribbon": 40,
+          "phase": 36,
+          "motion": "flow"
+        },
+        "静帧": {
+          "motion": "still",
+          "phase": 58
+        }
+      }
+    }
+  },
+  {
+    "slug": "image-measure",
+    "collection": "dot",
+    "category": "media",
+    "title": "Image Measure",
+    "titleZh": "图像测距",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "在同一张照片上移动两个端点，线段与读数实时反映图像原始像素距离；缩放后坐标保持一致。",
+    "hint": "拖动 A、B 端点，或在下方选定端点后点照片；方向键可微调。",
+    "react": "<ImageMeasure src=\"https://kanice888-max.github.io/motion-daily/assets/photos/terrace.webp\" defaultValue={[{x:.29,y:.30},{x:.72,y:.78}]} />",
+    "element": "<md-image-measure data-props='{\"src\":\"https://kanice888-max.github.io/motion-daily/assets/photos/terrace.webp\",\"alt\":\"阳光下的海边拱廊\",\"defaultValue\":[{\"x\":0.29,\"y\":0.3},{\"x\":0.72,\"y\":0.78}]}'></md-image-measure>",
+    "tags": [
+      "图片测量",
+      "坐标",
+      "拖动",
+      "像素距离"
+    ]
   }
 ]
