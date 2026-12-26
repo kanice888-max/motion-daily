@@ -1,34 +1,32 @@
-# 节拍采样 · Tap Tempo
+# 节奏曲线 · Tempo Curve
 
-隔离试作 / 按钮与输入 / core。真实连续点按间隔的中位数换算 BPM，不播放或生成音乐；短于 200 ms 的误触不计，间隔超过阈值后重新采样。短刻度只表示有效间隔和样本容量，不是装饰。独立构思；比对 catalog.json 与 trials.json 的中英文名称、功能和交互机制，未见同类节拍采样。未取用 Motion Radar。
+隔离试作 / 按钮与输入 / core。原节拍采样的通用 BPM 需求偏窄，已在保留试作 URL 的前提下整体替换为缓动曲线编辑器。用户直接拖动两个真实 cubic-bezier 控制点，图上显示曲线、切线和线性参照；播放时实际进度点对应求解后的缓动值，下方两个圆点分别呈现线性（空心）与当前缓动（实心）。曲线所对应的 CSS 参数实时同步，不是静态视觉。用途：动画编辑、设计系统 easing 参数选择与核对。与两库滑杆/波形裁剪/曲流排字不同，核心是二维时间—进度曲线和真实缓动求解，未取用 Radar。
 
 ## 接入
-React 19.3.1 / React DOM 19.3.1，无额外依赖。导入同目录 `TapTempo.tsx`（同时导入局部 CSS）。
+React 19.3.1 / React DOM 19.3.1，无额外依赖：
 ```tsx
-<TapTempo windowSize={3} gap={1200} label="节拍" onTempo={bpm => console.log(bpm)} />
+import {TempoCurve} from "./TempoCurve"
+<TempoCurve defaultValue={[{x:.15,y:.9},{x:.75,y:.9}]} duration={600} onChange={points=>console.log(points)} />
 ```
-普通 HTML，浏览器直接加载已构建的同源 JS/CSS：
+普通 HTML：加载本站 trials/tap-tempo/embed.js 与 embed.css（原试作路径保留，程序接口为新控件）。
 ```html
 <link rel="stylesheet" href="./embed.css">
-<script type="module" src="./embed.js"></script>
-<md-tap-tempo data-props='{"windowSize":3,"gap":1200,"label":"节拍"}'></md-tap-tempo>
+<script defer src="./embed.js"></script>
+<md-tempo-curve data-props='{"defaultValue":[{"x":0.15,"y":0.9},{"x":0.75,"y":0.9}],"duration":600}'></md-tempo-curve>
 ```
-事件 `tap-tempo-change` 的 detail.value 为 number|null。初次点按与停顿后返回 null；至少两个有效点按得到 BPM。编程修改 `element.props` 或 data-props；resetKey 变化清空内部状态。
+value 为受控二维数组；defaultValue 默认 [{x:.25,y:.10},{x:.25,y:1}]。x 范围0–1、y 范围-.25–1.25（支持过冲）。duration 默认1000ms，250–3000。disabled 默认false；className/style按需。HTML tempo-curve-change 的 detail.value 是两点；onChange连续更新。点与拖、方向键（Shift加大步长）；重合点点击可切换层级。播放为同源演示运动，不改变点值。CSS 变量 --tc-bg:#192522、--tc-ink:#e8e9db、--tc-line:#b9e782、--tc-grid:#c4d3be28、--tc-muted:#9eae9e、--tc-radius:20px。源码 TempoCurve.tsx 与 tempo-curve.css，demo.tsx/embed.tsx。构建 npm ci && npm run build。原试作的 API 不再使用；旧记录见下及基准提交。
 
-| 参数 | 默认 |
-|---|---|
-| label | TAP |
-| windowSize | 5，2–8 |
-| gap | 2200 ms，800–4000 |
-| disabled | false |
-| resetKey | undefined |
-| onTempo | undefined |
-| className / style | undefined |
-
-颜色和圆角：`--tt-surface:#242b29`、`--tt-ink:#e9ece3`、`--tt-accent:#dbed9a`、`--tt-radius:22px`，在 style 内覆盖或给局部实例设置。入口 demo.tsx / embed.tsx；源码 TapTempo.tsx / tap-tempo.css；仓库根目录 npm ci、npm run build，产物 dist/trials/tap-tempo。
-
+## 历史记录（原版，保留旧评分与审核结论）
 ## Design Review · 2026-12-26
 候选源码 SHA256 a0266c32555e31ba6c2e4070a8d5346fcd590875abc08c868a2596d070429105；CSS bc741c6fcd4d9ecfb47b5662b257e61f5391c1fdb31a2b6bd3690227d681cd0d。
 - **本体独立可用：通过。** 独立最小与文章工具栏式真实宿主，React/普通 HTML ×1440/390/240px×明暗；公开 props 换标签、样本窗口、重启、换肤，测回调一致、双实例隔离、禁用、卸载。详情及试作入口共8组，复制两种用法均运行；实际点击、键盘空格和模拟触屏均按真实间隔计算，首拍为 —，超时重启。触屏两格式最后测得113/109 BPM；均非真机。
 - **视觉完整精致：通过。** 暗色底、数字与圆形按压区明确对应；采样刻度保留可见数量反馈，按压脉冲克制。修复手机原生点击高亮覆盖，焦点仍可见。减少动态保留状态。
 - **内部独立视觉复审 PASS**：当前源码、两项质量均通过；8入口及独立双布局明暗桌面/手机复验，实测首次、连续采样、间隔重置、键盘焦点。取舍对照：删除样本短条会失去有效样本数量提示，保留。构建与试作验收通过。
+
+## 2026-12-26 新版设计自审与验收（重做）
+基准 `b5abfe5844029f7b26a4decfc2ef8ea0c72d0b15`，原节拍采样的首帧与真实点按结果保留对照。原型定位过于狭窄、普通BPM读数并不足以支撑设计价值，主动重做，而非叠装饰。新控件的两可拖动点操作的是曲线本身、实时求解 x→y，下面对照线性位置，用户不必只凭数值想象缓动。拖动精调、点击和键盘三种方式并存；保留曲线参数及播放按钮，两者有直接用途。两点可重叠；轻点重叠点切换层级，键盘分别聚焦。
+- **本体独立可用：通过。** 裸工具和真实图文排列两结构，React/HTML 各1440/390/240、明暗；独立换肤、不同点位和时长、受控外部值、禁用、另一实例与卸载、窄宽容器。两格式详情8组，实拖、键盘、播放进度落点、可复用 CSS 参数、复制片段验证。CDP模拟触控实拖和取消恢复，减少动态直接落定；非真机。
+- **视觉完整精致：通过。** 暗绿工作面、青柠曲线、细灰线性参照、切线与实际控制点，底部实时对比反馈。首次独审发现外部系统字体把播放符号渲染为橙色 emoji，改为纯CSS几何，保证跨宿主一致。非必要业务卡片未加入。
+- 自审设计通过；创新主要体现为同时可视化真实曲线和运动结果，重做不增加试作名额。旧版与新版用途不同不做技术分横比；按试作规则不进行全量技术评分。
+
+**最终内部独立视觉审核 PASS（新版）**：本体独立和视觉完整两项均 PASS；最终构建32站点组、独立双布局两种格式两尺寸明暗/窄容器均通过。控制点改变真实曲线，下方实际线性35.3%与曲线52.7%对照，拖、点、键盘和播放通过；CSS三角在各宿主正常。成熟编辑机制以直接反馈改善体验。 独审创新建议 3/5，仅记录创意取舍，试作不计算全量总分。审核版本 SHA256：TempoCurve.tsx `12ffb81fc626b24ae453b0af7a44dd87c356c57c0e297b94b3b0c8383c9b7ada`；tempo-curve.css `f4a2a404ad46b0584bac8307505e01254dfad312094eb7f1f17a9d61868fb88c`；demo.tsx `1af7a2d3bc9d42671417b147c1c00010081df0668c3a0be25e20a46693850774`；embed.tsx `91b622adb029160d41a40f45ebb62fd75e35a26e6a432c70fc5e8180fc720fda`。

@@ -30,9 +30,9 @@ export function ApertureType({text,phase=0,duration=1350,motion="flow",angle=105
  },[start,motion])
  const p=motion==="still"?start:played
  // Two ink fronts retreat symmetrically; the warm leading edge is the only region not yet set in final ink.
- const t=p/100,extent=1+62*(t*t*(3-2*t)),lead=Math.min(extent*.82,4.2*(1-Math.pow(t,2)))
+ const t=p/100,extent=.8+62.2*(t*t*(3-2*t)),lead=Math.min(extent*.86,6.4*(1-Math.pow(t,2)))
  const lo=50-extent,hi=50+extent
- const vars={"--at-angle":num(angle,105,45,135)+"deg","--at-ghost":Math.min(.36,Math.max(0,(100-p)/20*.36)),"--at-lo":lo+"%","--at-hi":hi+"%","--at-ilo":(lo+lead)+"%","--at-ihi":(hi-lead)+"%",...style} as CSSProperties
+ const vars={"--at-angle":num(angle,105,45,135)+"deg","--at-ghost":Math.min(.62,Math.max(0,(100-p)/20*.62)),"--at-lo":lo+"%","--at-hi":hi+"%","--at-ilo":(lo+lead)+"%","--at-ihi":(hi-lead)+"%",...style} as CSSProperties
  return <span ref={root} className={["md-aperture-type",className].filter(Boolean).join(" ")} style={vars} data-phase={p.toFixed(2)} data-motion={motion}>
   <span className="md-at-letters"><span className="md-at-outline">{typeof text==="string"?text:""}</span><span className="md-at-accent" aria-hidden="true">{typeof text==="string"?text:""}</span><span className="md-at-ink" aria-hidden="true">{typeof text==="string"?text:""}</span></span>
  </span>

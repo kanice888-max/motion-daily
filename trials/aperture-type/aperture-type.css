@@ -1,9 +1,9 @@
 .md-aperture-type{display:block;container-type:inline-size;color:inherit;max-width:100%;min-width:0}
 .md-aperture-type .md-at-letters{display:inline-block;max-width:100%;position:relative;isolation:isolate;color:var(--at-ink,currentColor);font-family:var(--at-font,Georgia,"Times New Roman",serif);font-size:var(--at-size,clamp(1.75rem,15cqi,6.3rem));font-weight:var(--at-weight,400);line-height:var(--at-leading,1.02);letter-spacing:var(--at-tracking,-.055em);white-space:pre-wrap;overflow-wrap:anywhere}
 .md-aperture-type .md-at-outline,.md-aperture-type .md-at-accent,.md-aperture-type .md-at-ink{display:block;padding:.075em .02em .10em;box-sizing:border-box;white-space:inherit;overflow-wrap:inherit;font:inherit;letter-spacing:inherit}
-.md-aperture-type .md-at-outline{color:var(--at-ink,currentColor);-webkit-text-fill-color:transparent;-webkit-text-stroke:1px currentColor;opacity:var(--at-ghost,.36)}
+.md-aperture-type .md-at-outline{color:var(--at-ink,currentColor);-webkit-text-fill-color:transparent;-webkit-text-stroke:clamp(.75px,.14cqi,1.35px) currentColor;opacity:var(--at-ghost,.62)}
 .md-aperture-type .md-at-accent,.md-aperture-type .md-at-ink{position:absolute;inset:0;user-select:none;pointer-events:none}
-.md-aperture-type .md-at-accent{color:var(--at-accent,color-mix(in srgb,var(--at-ink,currentColor) 25%,#eb613e));mask-image:linear-gradient(var(--at-angle),transparent calc(var(--at-lo) - .35%),#000 var(--at-lo),#000 var(--at-hi),transparent calc(var(--at-hi) + .35%))}
+.md-aperture-type .md-at-accent{color:var(--at-accent,color-mix(in srgb,var(--at-ink,currentColor) 18%,#dc6947));background:linear-gradient(var(--at-angle),var(--at-accent,#c66a4a),var(--at-light,#e4a366) 50%,var(--at-accent,#c66a4a));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;mask-image:linear-gradient(var(--at-angle),transparent calc(var(--at-lo) - .35%),#000 var(--at-lo),#000 var(--at-hi),transparent calc(var(--at-hi) + .35%))}
 .md-aperture-type .md-at-ink{color:var(--at-ink,currentColor);mask-image:linear-gradient(var(--at-angle),transparent calc(var(--at-ilo) - .2%),#000 var(--at-ilo),#000 var(--at-ihi),transparent calc(var(--at-ihi) + .2%))}
 .md-aperture-type[data-phase="100.00"] .md-at-outline{opacity:0}
 .md-aperture-type[data-phase="100.00"] .md-at-accent{opacity:0}

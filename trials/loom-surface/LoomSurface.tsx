@@ -28,20 +28,35 @@ export function LoomSurface({phase=18,period=18,ribbon=32,motion="flow",classNam
  },[start,motion])
  const actual=motion==="still"?start:current,theta=2*Math.PI*actual/100
  // Both axes share a vertex lattice. Mask only an underlying strand at alternating crossings.
- const grid=Array.from({length:9},(_,r)=>Array.from({length:13},(_,c):Point=>[-48+c*58+9*Math.sin(theta+c*.67+r*.8),-48+r*58+8*Math.cos(theta-c*.68+r*.66)]))
+ const grid=Array.from({length:9},(_,r)=>Array.from({length:13},(_,c):Point=>{
+  const x=-48+c*58,y=-48+r*58
+  return [x+21*Math.sin(theta+y*.022+x*.005)+5*Math.sin(theta*2+x*.013),y+18*Math.cos(theta+x*.022-y*.004)+4*Math.cos(theta*2+y*.015)]
+ }))
  const h=grid.map(curves),v=grid[0].map((_,c)=>curves(grid.map(row=>row[c])))
  const strands=[...v.map((d,i)=>({d:path(d),axis:"v" as const,key:"v"+i})),...h.map((d,i)=>({d:path(d),axis:"h" as const,key:"h"+i}))]
+ const sheen=theta, lightX=250+180*Math.cos(theta),lightY=180+95*Math.sin(theta)
+ function gradient(axis:"h"|"v",kind:"base"|"highlight"){
+  const main=axis==="h"?"var(--ls-h,#bca78b)":"var(--ls-v,#4b6269)",light=axis==="h"?"var(--ls-h-light,#fff2d2)":"var(--ls-v-light,#dae9e9)"
+  const dx=340*Math.cos(sheen),dy=195*Math.sin(sheen)
+  return <linearGradient key={axis+kind} id={prefix+"-"+axis+"-"+kind} gradientUnits="userSpaceOnUse" x1={lightX-dx} y1={lightY-dy} x2={lightX+dx} y2={lightY+dy}>
+   {kind==="base"?<><stop offset="0%" stopColor={`color-mix(in srgb,${main} 52%,#132021)`}/><stop offset="33%" stopColor={main}/><stop offset="50%" stopColor={`color-mix(in srgb,${main} 50%,${light})`}/><stop offset="69%" stopColor={main}/><stop offset="100%" stopColor={`color-mix(in srgb,${main} 65%,#172023)`}/></>:<><stop offset="0%" stopColor={main} stopOpacity=".22"/><stop offset="35%" stopColor={light} stopOpacity=".65"/><stop offset="50%" stopColor={light}/><stop offset="72%" stopColor={light} stopOpacity=".33"/><stop offset="100%" stopColor={main} stopOpacity=".18"/></>}
+  </linearGradient>
+ }
  function strand(d:string,axis:"h"|"v",key:string){
-  const main=axis==="h"?"var(--ls-h,#c99d6d)":"var(--ls-v,#517a78)",light=axis==="h"?"var(--ls-h-light,#ead5ae)":"var(--ls-v-light,#85aaa4)"
+  const main="url(#"+prefix+"-"+axis+"-base)",light="url(#"+prefix+"-"+axis+"-highlight)"
   return <g key={key} id={prefix+"-"+key} className={`md-ls-${axis}`} strokeLinejoin="round" strokeLinecap="butt" fill="none">
-   <path d={d} className="md-ls-shadow" style={{stroke:"var(--ls-shadow,#172023)"}} strokeWidth={width+4}/><path d={d} className="md-ls-thread" style={{stroke:main}} strokeWidth={width}/><path d={d} className="md-ls-satin" style={{stroke:`color-mix(in srgb,${main} 62%,${light})`}} strokeWidth={width*.72}/><path d={d} className="md-ls-glint" style={{stroke:`color-mix(in srgb,${main} 56%,${light})`}} strokeWidth={width*.25}/>
+   <path d={d} className="md-ls-shadow" style={{stroke:"var(--ls-shadow,#132021)"}} strokeWidth={width+4}/><path d={d} className="md-ls-thread" style={{stroke:main}} strokeWidth={width}/>
+   {Array.from({length:1},(_,i)=><path key={"dark"+i} d={d} style={{stroke:"#101c20",opacity:.13}} strokeWidth={width*.36} transform={axis==="h"?`translate(0 ${width*.25})`:`translate(${width*.25} 0)`}/>)}
+   {Array.from({length:2},(_,i)=><path key={"light"+i} d={d} style={{stroke:light,opacity:.19+i*.12}} strokeWidth={width*(.51-i*.25)} transform={axis==="h"?`translate(0 ${-width*.16})`:`translate(${-width*.16} 0)`}/>)}
+   <path d={d} style={{stroke:light,opacity:.58}} strokeWidth={Math.max(.8,width*.035)} transform={axis==="h"?`translate(0 ${-width*.21})`:`translate(${-width*.21} 0)`}/>
   </g>
  }
  return <div ref={root} className={["md-loom-surface",className].filter(Boolean).join(" ")} data-phase={actual.toFixed(4)} style={style} aria-hidden="true">
   <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" focusable="false">
     <defs>
-      {h.map((_,r)=><mask key={r} id={prefix+"-weave-"+r} maskUnits="userSpaceOnUse" x={-100} y={-88+r*58} width={850} height={80}>
-        <rect x={-100} y={-88+r*58} width={850} height={80} fill="white"/>
+      {(["h","v"] as const).flatMap(axis=>(["base","highlight"] as const).map(kind=>gradient(axis,kind)))}
+      {h.map((_,r)=><mask key={r} id={prefix+"-weave-"+r} maskUnits="userSpaceOnUse" x={-100} y={-100+r*58} width={850} height={106}>
+        <rect x={-100} y={-100+r*58} width={850} height={106} fill="white"/>
         <path d={strands.filter((s,c)=>s.axis==="v"&&(r+c)%2!==0).map(s=>s.d).join(" ")} stroke="black" strokeWidth={width+3.5} fill="none"/>
       </mask>)}
     </defs>
