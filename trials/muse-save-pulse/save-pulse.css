@@ -1,0 +1,87 @@
+.md-save {
+  --md-save-fg: #6d6455;
+  --md-save-ok: #2e7d4f;
+  --md-save-warn: #b7791f;
+  --md-save-bad: #c0392b;
+  --md-save-accent: #c8502e;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--md-save-fg);
+  /* Reserve width so the time appearing never shifts neighbours. */
+  min-width: 128px;
+  font-variant-numeric: tabular-nums;
+}
+.md-save--ink {
+  --md-save-fg: #b8ad9c;
+  --md-save-ok: #6fce97;
+  --md-save-warn: #e8b34b;
+  --md-save-bad: #ff8a7a;
+  --md-save-accent: #e8845f;
+}
+.md-save__dot {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid currentColor;
+  opacity: .55;
+  transition: opacity .18s ease;
+}
+.md-save.is-dirty .md-save__dot {
+  color: var(--md-save-warn);
+  opacity: 1;
+  background: radial-gradient(circle, currentColor 0 3px, transparent 3.5px);
+}
+.md-save.is-saving .md-save__dot {
+  color: var(--md-save-accent);
+  opacity: 1;
+  border-top-color: transparent;
+  animation: md-save-spin .8s linear infinite;
+}
+.md-save.is-saved .md-save__dot {
+  color: #fff;
+  background: var(--md-save-ok);
+  border-color: var(--md-save-ok);
+  opacity: 1;
+  animation: md-save-pop .32s cubic-bezier(.2, 1.55, .36, 1);
+}
+.md-save.is-error .md-save__dot {
+  color: #fff;
+  background: var(--md-save-bad);
+  border-color: var(--md-save-bad);
+  opacity: 1;
+}
+.md-save__bang { font-size: 12px; font-weight: 800; line-height: 1; }
+.md-save__text { white-space: nowrap; }
+.md-save.is-error .md-save__text { color: var(--md-save-bad); font-weight: 600; }
+.md-save__retry {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--md-save-accent);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 12px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.md-save__retry:hover { background: var(--md-save-accent); color: #fff; }
+.md-save__retry:focus-visible { outline: 2px solid var(--md-save-accent); outline-offset: 2px; }
+@keyframes md-save-spin { to { transform: rotate(360deg); } }
+@keyframes md-save-pop {
+  0% { transform: scale(.6); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-save__dot { transition: none; animation: none !important; }
+  .md-save.is-saving .md-save__dot { border-top-color: currentColor; opacity: .7; }
+}

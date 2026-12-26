@@ -1050,5 +1050,80 @@
         }
       }
     }
+  },
+  {
+    "slug": "muse-save-pulse",
+    "collection": "muse",
+    "category": "feedback",
+    "title": "Save Pulse",
+    "titleZh": "保存状态",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "自动保存五态指示：未保存、保存中、已保存时刻、失败重试，旧请求不覆盖新结果。",
+    "hint": "改几个字，看状态走完一圈。",
+    "tags": [
+      "自动保存",
+      "状态",
+      "重试",
+      "编辑器"
+    ],
+    "react": "<SavePulse value={note} onSave={v => api.save(v)} />",
+    "element": "<md-muse-save-pulse latency=\"900\"></md-muse-save-pulse>",
+    "playground": {
+      "component": "SavePulse",
+      "tag": "md-muse-save-pulse",
+      "files": [
+        "SavePulse.tsx",
+        "save-pulse.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "latency",
+          "type": "range",
+          "label": "保存延迟",
+          "min": 200,
+          "max": 2400,
+          "step": 200,
+          "unit": "ms",
+          "default": 900
+        },
+        {
+          "key": "outcome",
+          "type": "select",
+          "label": "保存结果",
+          "options": {
+            "ok": "成功",
+            "fail": "失败"
+          },
+          "default": "ok"
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "paper": "暖纸",
+            "ink": "墨色"
+          },
+          "default": "paper"
+        }
+      ],
+      "presets": {
+        "顺畅": {
+          "latency": 400,
+          "outcome": "ok"
+        },
+        "迟缓": {
+          "latency": 2000,
+          "outcome": "ok"
+        },
+        "失败": {
+          "latency": 700,
+          "outcome": "fail"
+        }
+      }
+    }
   }
 ]
