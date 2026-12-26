@@ -828,5 +828,67 @@
       "可中断交互",
       "触控"
     ]
+  },
+ {
+  "slug": "muse-orbit-metrics",
+  "collection": "muse",
+  "category": "data",
+  "title": "Orbit Metrics",
+  "titleZh": "环绕指标",
+  "date": "2026-12-26",
+  "track": "original",
+  "description": "主体居中、指标胶囊沿轨道环绕，点一枚钉为中心读数。",
+  "hint": "悬停暂停，点胶囊看中心读数。",
+  "tags": [
+   "指标",
+   "环绕",
+   "体征",
+   "状态卡"
+  ],
+  "react": "<OrbitMetrics items={metrics} speed={7} onActiveChange={setId} />",
+  "element": "<md-muse-orbit-metrics></md-muse-orbit-metrics>",
+  "playground": {
+   "component": "OrbitMetrics",
+   "tag": "md-muse-orbit-metrics",
+   "files": [
+    "OrbitMetrics.tsx",
+    "orbit-metrics.css",
+    "embed.tsx"
+   ],
+   "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+   "fields": [
+    {
+     "key": "speed",
+     "type": "range",
+     "label": "环绕速度",
+     "min": 0,
+     "max": 20,
+     "step": 1,
+     "unit": "°/s",
+     "default": 7
+    },
+    {
+     "key": "tone",
+     "type": "select",
+     "label": "配色",
+     "options": {
+      "paper": "暖纸",
+      "ink": "墨色"
+     },
+     "default": "paper"
+    }
+   ],
+   "presets": {
+    "静止": {
+     "speed": 0
+    },
+    "缓行": {
+     "speed": 7
+    },
+    "疾行": {
+     "speed": 16
+    }
+   }
   }
+ }
 ]
