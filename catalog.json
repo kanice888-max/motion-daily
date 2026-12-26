@@ -1162,5 +1162,24 @@
     "title": "Code Entry",
     "titleZh": "验证码输入",
     "track": "core"
+  },
+  {
+    "slug": "focus-band",
+    "collection": "dot",
+    "category": "media",
+    "title": "Focus Band",
+    "titleZh": "焦域光阑",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "沿照片边缘的对焦刻度移动清晰带，带外平滑过渡到柔焦；焦域宽度与模糊程度可调，不改变原图。",
+    "hint": "上下拖动右侧 FOCUS 刻度的黄色滑块，移动画面清晰带。",
+    "tags": [
+      "选择性模糊",
+      "图像",
+      "对焦",
+      "直接操作"
+    ],
+    "react": "<FocusBand src=\"https://kanice888-max.github.io/motion-daily/assets/photos/surf.webp\" alt=\"海面与冲浪板\" defaultValue={47} band={24} blur={8} />",
+    "element": "<md-focus-band data-props=\"{&quot;src&quot;:&quot;https://kanice888-max.github.io/motion-daily/assets/photos/surf.webp&quot;,&quot;alt&quot;:&quot;青绿色海面与黄色冲浪板&quot;,&quot;defaultValue&quot;:47,&quot;band&quot;:24,&quot;blur&quot;:8}\"></md-focus-band>"
   }
 ]
