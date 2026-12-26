@@ -79,7 +79,7 @@ npm run preview
 
 ## 创意选题与验收
 
-每天开工只需读最新 main 上的 [AGENTS.md](AGENTS.md) 和自己的任务书。先按[生成流程](AGENTS.md#生成流程)构思，五份专项按[章节索引](AGENTS.md#专项索引)选查，工程问题查本页相关段落。验收直接看[三处实测](AGENTS.md#三处实测)与[评分和发布条件](AGENTS.md#综合评分与发布条件)。仅 Dot 在送审时用[独立视觉审核](VISUAL_REVIEW.md)。
+每天开工只需读最新 main 上的 [AGENTS.md](AGENTS.md) 和自己的任务书。先按[生成流程](AGENTS.md#生成流程)构思，五份专项按[章节索引](AGENTS.md#专项索引)选查，工程问题查本页相关段落。两位作者结合[三处实测](AGENTS.md#三处实测)做[设计自审与返工](AGENTS.md#设计自审与返工)，仅 Dot 另走[独立视觉审核](VISUAL_REVIEW.md)。未满足[发布条件](AGENTS.md#综合评分与发布条件)就保留草稿。
 
 ### 按需读取灵感
 
