@@ -1,0 +1,204 @@
+/* Anchor Scrub — scoped styles. Hosts retheme via the --md-scrub-* vars. */
+.md-scrub {
+  --md-scrub-surface: #f2f6f6;
+  --md-scrub-fg: #16303a;
+  --md-scrub-muted: #6b828c;
+  --md-scrub-border: #d8e4e6;
+  --md-scrub-accent: #0e7c86;
+  --md-scrub-up: #178a50;
+  --md-scrub-down: #c6453c;
+  --md-scrub-radius: 18px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--md-scrub-border);
+  border-radius: var(--md-scrub-radius);
+  background: var(--md-scrub-surface);
+  color: var(--md-scrub-fg);
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.md-scrub[data-tone="iris"] { --md-scrub-accent: #5b5bd6; }
+.md-scrub[data-tone="amber"] { --md-scrub-accent: #b97a12; }
+.md-scrub *, .md-scrub *::before, .md-scrub *::after { box-sizing: border-box; }
+
+.md-scrub-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+.md-scrub-title {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--md-scrub-muted);
+  letter-spacing: .02em;
+}
+.md-scrub-value {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.md-scrub-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  text-align: right;
+  white-space: nowrap;
+}
+.md-scrub-when {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--md-scrub-fg);
+}
+.md-scrub-delta {
+  font-size: 12.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-scrub-muted);
+}
+.md-scrub-delta[data-dir="up"] { color: var(--md-scrub-up); }
+.md-scrub-delta[data-dir="down"] { color: var(--md-scrub-down); }
+.md-scrub-delta-ref { color: var(--md-scrub-muted); font-weight: 500; }
+
+.md-scrub-plot {
+  position: relative;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  border-radius: 10px;
+  outline: none;
+}
+.md-scrub-plot:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--md-scrub-accent);
+}
+.md-scrub-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.md-scrub-baseline {
+  stroke: var(--md-scrub-border);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  vector-effect: non-scaling-stroke;
+}
+.md-scrub-line {
+  fill: none;
+  stroke: var(--md-scrub-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.md-scrub-stop-a { stop-color: var(--md-scrub-accent); stop-opacity: .26; }
+.md-scrub-stop-b { stop-color: var(--md-scrub-accent); stop-opacity: .015; }
+.md-scrub-future { opacity: .28; }
+.md-scrub-node {
+  fill: var(--md-scrub-surface);
+  stroke: var(--md-scrub-accent);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  opacity: .55;
+}
+.md-scrub-guide {
+  stroke: var(--md-scrub-accent);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0;
+  transition: opacity .18s ease;
+  vector-effect: non-scaling-stroke;
+}
+.md-scrub[data-scrubbing] .md-scrub-guide { opacity: .45; }
+.md-scrub[data-pinned] .md-scrub-guide {
+  opacity: .65;
+  stroke-dasharray: none;
+}
+.md-scrub-anchor { fill: var(--md-scrub-accent); }
+
+.md-scrub-dot {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--md-scrub-accent);
+  border: 2.5px solid var(--md-scrub-surface);
+  box-shadow: 0 1px 5px rgba(10, 40, 48, .28);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: width .16s ease, height .16s ease;
+}
+.md-scrub[data-scrubbing] .md-scrub-dot { width: 17px; height: 17px; }
+.md-scrub[data-pinned] .md-scrub-dot::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--md-scrub-accent);
+  opacity: .55;
+}
+
+.md-scrub-labels {
+  position: relative;
+  height: 18px;
+  margin-top: 2px;
+}
+.md-scrub-label {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 11.5px;
+  color: var(--md-scrub-muted);
+  white-space: nowrap;
+  transition: color .15s ease;
+}
+.md-scrub-label[data-on] {
+  color: var(--md-scrub-accent);
+  font-weight: 700;
+}
+.md-scrub-label:first-child { transform: translateX(-2px); }
+.md-scrub-label:last-child { transform: translateX(calc(-100% + 2px)); }
+
+.md-scrub-empty {
+  margin: 10px 0 14px;
+  font-size: 14px;
+  color: var(--md-scrub-muted);
+}
+.md-scrub-live {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-scrub-guide, .md-scrub-dot, .md-scrub-label { transition: none; }
+}
+
+/* Resting affordance: a slow ring on the latest point says "drag me"
+   without any teaching text. Stops once scrubbing or pinned. */
+.md-scrub:not([data-scrubbing]):not([data-pinned]) .md-scrub-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--md-scrub-accent);
+  animation: md-scrub-breathe 2.6s ease-in-out infinite;
+}
+@keyframes md-scrub-breathe {
+  0%, 100% { opacity: .12; transform: scale(.82); }
+  50% { opacity: .5; transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-scrub:not([data-scrubbing]):not([data-pinned]) .md-scrub-dot::after {
+    animation: none;
+    opacity: .35;
+  }
+}

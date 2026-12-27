@@ -1281,5 +1281,87 @@
         }
       }
     }
+  },
+  {
+    "slug": "muse-anchor-scrub",
+    "collection": "muse",
+    "category": "data",
+    "title": "Anchor Scrub",
+    "titleZh": "回望曲线",
+    "date": "2026-12-27",
+    "description": "仪表盘指标卡的回望曲线：沿曲线拖动回到任意一天，之后的走势变淡、读数与今日的差值实时呈现，松手弹回今日，轻点可钉住某一天对照。",
+    "hint": "沿曲线拖动回望，松手回到今日；轻点一天可钉住。",
+    "track": "original",
+    "react": "<AnchorScrub points={points} title=\"本周步数\" unit=\"步\" onScrub={(i,p)=>setDay(p)} />",
+    "element": "<md-muse-anchor-scrub data-props='{\"title\":\"本周订单\",\"unit\":\"单\",\"points\":[{\"label\":\"周一\",\"value\":186},{\"label\":\"周二\",\"value\":204},{\"label\":\"周三\",\"value\":171},{\"label\":\"周四\",\"value\":229},{\"label\":\"周五\",\"value\":312},{\"label\":\"周六\",\"value\":428},{\"label\":\"今日\",\"value\":365}]}'></md-muse-anchor-scrub>",
+    "tags": [
+      "指标卡",
+      "曲线",
+      "拖动回望",
+      "仪表盘",
+      "趋势",
+      "sparkline"
+    ],
+    "previewElement": "<div style=\"max-width:420px;margin:0 auto\"><md-muse-anchor-scrub data-props='{\"title\":\"本周步数\",\"unit\":\"步\",\"points\":[{\"label\":\"周一\",\"value\":6420},{\"label\":\"周二\",\"value\":7180},{\"label\":\"周三\",\"value\":5940},{\"label\":\"周四\",\"value\":8260},{\"label\":\"周五\",\"value\":9015},{\"label\":\"周六\",\"value\":12480},{\"label\":\"今日\",\"value\":10860}]}'></md-muse-anchor-scrub></div>",
+    "playground": {
+      "component": "AnchorScrub",
+      "tag": "md-muse-anchor-scrub",
+      "files": [
+        "AnchorScrub.tsx",
+        "anchor-scrub.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "强调色",
+          "default": "teal",
+          "options": {
+            "teal": "深青",
+            "iris": "鸢尾紫",
+            "amber": "琥珀"
+          }
+        },
+        {
+          "key": "curve",
+          "type": "select",
+          "label": "曲线",
+          "default": "smooth",
+          "options": {
+            "smooth": "平滑",
+            "linear": "折线"
+          }
+        },
+        {
+          "key": "fill",
+          "type": "select",
+          "label": "面积填充",
+          "default": "on",
+          "options": {
+            "on": "开",
+            "off": "关"
+          }
+        }
+      ],
+      "presets": {
+        "深青平滑": {
+          "tone": "teal",
+          "curve": "smooth",
+          "fill": "on"
+        },
+        "鸢尾折线": {
+          "tone": "iris",
+          "curve": "linear",
+          "fill": "off"
+        },
+        "琥珀平滑": {
+          "tone": "amber",
+          "curve": "smooth",
+          "fill": "on"
+        }
+      }
+    }
   }
 ]
