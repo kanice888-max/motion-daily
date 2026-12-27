@@ -730,131 +730,131 @@
    }
   }
  },
-  {
-    "slug": "tap-tempo",
-    "collection": "dot",
-    "category": "inputs",
-    "title": "Tempo Curve",
-    "titleZh": "节奏曲线",
-    "date": "2026-12-26",
-    "track": "core",
-    "description": "直接拖动两个贝塞尔控制点，输入曲线决定运动进度；播放时与线性参考同步对照，并实时显示可复制的 CSS 缓动参数。",
-    "hint": "拖两个编号控制点，或先选点再点击网格；按播放键比较缓动与线性参考。方向键可精调。",
-    "react": "<TempoCurve defaultValue={[{x:.25,y:.1},{x:.25,y:1}]} />",
-    "element": "<md-tempo-curve data-props='{}'></md-tempo-curve>",
-    "tags": [
-      "缓动编辑",
-      "直接操作",
-      "真实曲线",
-      "动画参数"
-    ]
-  },
-  {
-    "slug": "loom-surface",
-    "collection": "dot",
-    "category": "fx",
-    "title": "Loom Surface",
-    "titleZh": "经纬织面",
-    "date": "2026-12-26",
-    "track": "original",
-    "description": "动态经纬织带共享格点，以同一移动光源塑造弯曲金属织纹；交错结构在波形与反射变化中保持连续。",
-    "hint": "调节织带粗细、相位与循环周期；静帧可观察交错穿插。",
-    "react": "<LoomSurface phase={18} period={18} ribbon={32} motion=\"flow\" />",
-    "element": "<md-loom-surface data-props='{\"phase\":18,\"period\":18,\"ribbon\":32,\"motion\":\"flow\"}'></md-loom-surface>",
-    "tags": [
-      "织纹",
-      "动态背景",
-      "周期形变",
-      "光影"
-    ],
-    "playground": {
-      "component": "LoomSurface",
-      "tag": "md-loom-surface",
-      "files": [
-        "LoomSurface.tsx",
-        "loom-surface.css",
-        "embed.tsx"
-      ],
-      "dependencies": "React / React DOM · 无额外依赖",
-      "fields": [
-        {
-          "key": "phase",
-          "type": "range",
-          "label": "相位",
-          "min": 0,
-          "max": 100,
-          "step": 1,
-          "default": 18,
-          "unit": "%"
-        },
-        {
-          "key": "period",
-          "type": "range",
-          "label": "循环周期",
-          "min": 6,
-          "max": 60,
-          "step": 1,
-          "default": 18,
-          "unit": "s"
-        },
-        {
-          "key": "ribbon",
-          "type": "range",
-          "label": "织带粗细",
-          "min": 16,
-          "max": 42,
-          "step": 1,
-          "default": 32,
-          "unit": "px"
-        },
-        {
-          "key": "motion",
-          "type": "select",
-          "label": "状态",
-          "options": {
-            "flow": "流动",
-            "still": "静帧"
-          },
-          "default": "flow"
-        }
-      ],
-      "presets": {
-        "细织": {
-          "ribbon": 18,
-          "phase": 18,
-          "motion": "flow"
-        },
-        "厚织": {
-          "ribbon": 40,
-          "phase": 36,
-          "motion": "flow"
-        },
-        "静帧": {
-          "motion": "still",
-          "phase": 58
-        }
-      }
+ {
+  "slug": "tap-tempo",
+  "collection": "dot",
+  "category": "inputs",
+  "title": "Tempo Curve",
+  "titleZh": "节奏曲线",
+  "date": "2026-12-26",
+  "track": "core",
+  "description": "直接拖动两个贝塞尔控制点，输入曲线决定运动进度；播放时与线性参考同步对照，并实时显示可复制的 CSS 缓动参数。",
+  "hint": "拖两个编号控制点，或先选点再点击网格；按播放键比较缓动与线性参考。方向键可精调。",
+  "react": "<TempoCurve defaultValue={[{x:.25,y:.1},{x:.25,y:1}]} />",
+  "element": "<md-tempo-curve data-props='{}'></md-tempo-curve>",
+  "tags": [
+   "缓动编辑",
+   "直接操作",
+   "真实曲线",
+   "动画参数"
+  ]
+ },
+ {
+  "slug": "loom-surface",
+  "collection": "dot",
+  "category": "fx",
+  "title": "Loom Surface",
+  "titleZh": "经纬织面",
+  "date": "2026-12-26",
+  "track": "original",
+  "description": "动态经纬织带共享格点，以同一移动光源塑造弯曲金属织纹；交错结构在波形与反射变化中保持连续。",
+  "hint": "调节织带粗细、相位与循环周期；静帧可观察交错穿插。",
+  "react": "<LoomSurface phase={18} period={18} ribbon={32} motion=\"flow\" />",
+  "element": "<md-loom-surface data-props='{\"phase\":18,\"period\":18,\"ribbon\":32,\"motion\":\"flow\"}'></md-loom-surface>",
+  "tags": [
+   "织纹",
+   "动态背景",
+   "周期形变",
+   "光影"
+  ],
+  "playground": {
+   "component": "LoomSurface",
+   "tag": "md-loom-surface",
+   "files": [
+    "LoomSurface.tsx",
+    "loom-surface.css",
+    "embed.tsx"
+   ],
+   "dependencies": "React / React DOM · 无额外依赖",
+   "fields": [
+    {
+     "key": "phase",
+     "type": "range",
+     "label": "相位",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "default": 18,
+     "unit": "%"
+    },
+    {
+     "key": "period",
+     "type": "range",
+     "label": "循环周期",
+     "min": 6,
+     "max": 60,
+     "step": 1,
+     "default": 18,
+     "unit": "s"
+    },
+    {
+     "key": "ribbon",
+     "type": "range",
+     "label": "织带粗细",
+     "min": 16,
+     "max": 42,
+     "step": 1,
+     "default": 32,
+     "unit": "px"
+    },
+    {
+     "key": "motion",
+     "type": "select",
+     "label": "状态",
+     "options": {
+      "flow": "流动",
+      "still": "静帧"
+     },
+     "default": "flow"
     }
-  },
-  {
-    "slug": "image-measure",
-    "collection": "dot",
-    "category": "media",
-    "title": "Contrast Probe",
-    "titleZh": "对比探针",
-    "date": "2026-12-26",
-    "track": "core",
-    "description": "将文字样本直接放在照片上移动，对探针区域的实际图像亮度取样，比较黑白文字的最低采样对比度。适合图片文字叠放前的可读性检查。",
-    "hint": "拖动文字探针或点照片定位，切换黑白色块，观察区域采样对比度；4.5 为普通文字参考线。",
-    "react": "<ContrastProbe src=\"https://kanice888-max.github.io/motion-daily/assets/photos/terrace.webp\" text=\"Aa\" defaultValue={{x:.32,y:.35}} />",
-    "element": "<md-contrast-probe data-props='{\"src\":\"https://kanice888-max.github.io/motion-daily/assets/photos/terrace.webp\",\"alt\":\"海边拱廊\",\"text\":\"Aa\",\"defaultValue\":{\"x\":0.32,\"y\":0.35}}'></md-contrast-probe>",
-    "tags": [
-      "图像文字",
-      "对比度",
-      "区域采样",
-      "可读性"
-    ]
-  },
+   ],
+   "presets": {
+    "细织": {
+     "ribbon": 18,
+     "phase": 18,
+     "motion": "flow"
+    },
+    "厚织": {
+     "ribbon": 40,
+     "phase": 36,
+     "motion": "flow"
+    },
+    "静帧": {
+     "motion": "still",
+     "phase": 58
+    }
+   }
+  }
+ },
+ {
+  "slug": "image-measure",
+  "collection": "dot",
+  "category": "media",
+  "title": "Contrast Probe",
+  "titleZh": "对比探针",
+  "date": "2026-12-26",
+  "track": "core",
+  "description": "将文字样本直接放在照片上移动，对探针区域的实际图像亮度取样，比较黑白文字的最低采样对比度。适合图片文字叠放前的可读性检查。",
+  "hint": "拖动文字探针或点照片定位，切换黑白色块，观察区域采样对比度；4.5 为普通文字参考线。",
+  "react": "<ContrastProbe src=\"https://kanice888-max.github.io/motion-daily/assets/photos/terrace.webp\" text=\"Aa\" defaultValue={{x:.32,y:.35}} />",
+  "element": "<md-contrast-probe data-props='{\"src\":\"https://kanice888-max.github.io/motion-daily/assets/photos/terrace.webp\",\"alt\":\"海边拱廊\",\"text\":\"Aa\",\"defaultValue\":{\"x\":0.32,\"y\":0.35}}'></md-contrast-probe>",
+  "tags": [
+   "图像文字",
+   "对比度",
+   "区域采样",
+   "可读性"
+  ]
+ },
  {
   "slug": "muse-fold-tide",
   "collection": "muse",
@@ -929,23 +929,85 @@
    }
   }
  },
-  {
-    "slug": "fold-path",
-    "collection": "dot",
-    "category": "layout",
-    "title": "Fold Path",
-    "titleZh": "折叠路径",
-    "date": "2026-12-26",
-    "track": "core",
-    "description": "深层路径在有限空间保留起点、当前位置和近邻。展开隐藏上级可直接回退；当前节点有已知后续路径时，可从节点内继续导航。",
-    "hint": "点击省略号查看上级；返回上级后，点击带箭头的当前节点进入已知后续路径，全程在导航内完成。",
-    "react": "<FoldPath items={[{\"id\":\"home\",\"label\":\"Workspace\"},{\"id\":\"studio\",\"label\":\"Studio\"},{\"id\":\"library\",\"label\":\"Design library\"},{\"id\":\"foundations\",\"label\":\"Foundations\"},{\"id\":\"type\",\"label\":\"Typography\"},{\"id\":\"scale\",\"label\":\"Type scale\"}]} maxVisible={5} />",
-    "element": "<md-fold-path data-props='{\"items\":[{\"id\":\"home\",\"label\":\"Workspace\"},{\"id\":\"studio\",\"label\":\"Studio\"},{\"id\":\"library\",\"label\":\"Design library\"},{\"id\":\"foundations\",\"label\":\"Foundations\"},{\"id\":\"type\",\"label\":\"Typography\"},{\"id\":\"scale\",\"label\":\"Type scale\"}],\"maxVisible\":5}'></md-fold-path>",
-    "tags": [
-      "面包屑",
-      "层级导航",
-      "折叠",
-      "响应式"
-    ]
+ {
+  "slug": "fold-path",
+  "collection": "dot",
+  "category": "layout",
+  "title": "Fold Path",
+  "titleZh": "折叠路径",
+  "date": "2026-12-26",
+  "track": "core",
+  "description": "深层路径在有限空间保留起点、当前位置和近邻。展开隐藏上级可直接回退；当前节点有已知后续路径时，可从节点内继续导航。",
+  "hint": "点击省略号查看上级；返回上级后，点击带箭头的当前节点进入已知后续路径，全程在导航内完成。",
+  "react": "<FoldPath items={[{\"id\":\"home\",\"label\":\"Workspace\"},{\"id\":\"studio\",\"label\":\"Studio\"},{\"id\":\"library\",\"label\":\"Design library\"},{\"id\":\"foundations\",\"label\":\"Foundations\"},{\"id\":\"type\",\"label\":\"Typography\"},{\"id\":\"scale\",\"label\":\"Type scale\"}]} maxVisible={5} />",
+  "element": "<md-fold-path data-props='{\"items\":[{\"id\":\"home\",\"label\":\"Workspace\"},{\"id\":\"studio\",\"label\":\"Studio\"},{\"id\":\"library\",\"label\":\"Design library\"},{\"id\":\"foundations\",\"label\":\"Foundations\"},{\"id\":\"type\",\"label\":\"Typography\"},{\"id\":\"scale\",\"label\":\"Type scale\"}],\"maxVisible\":5}'></md-fold-path>",
+  "tags": [
+   "面包屑",
+   "层级导航",
+   "折叠",
+   "响应式"
+  ]
+ },
+ {
+  "slug": "muse-search-bloom",
+  "collection": "muse",
+  "category": "inputs",
+  "title": "Search Bloom",
+  "titleZh": "搜索展开",
+  "date": "2026-12-28",
+  "track": "core",
+  "description": "顶栏搜索平时只占一颗胶囊，点开平滑展开成输入框，建议逐条浮现，键盘上下选、回车打开、Esc 收起。",
+  "hint": "点搜索胶囊展开，输入或用上下键选建议。",
+  "tags": [
+   "搜索",
+   "顶栏",
+   "建议列表",
+   "键盘"
+  ],
+  "react": "<SearchBloom suggestions={items} placeholder=\"搜索文档…\" onPick={open} />",
+  "element": "<md-muse-search-bloom duration=\"360\"></md-muse-search-bloom>",
+  "playground": {
+   "component": "SearchBloom",
+   "tag": "md-muse-search-bloom",
+   "files": [
+    "SearchBloom.tsx",
+    "search-bloom.css",
+    "embed.tsx"
+   ],
+   "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+   "fields": [
+    {
+     "key": "duration",
+     "type": "range",
+     "label": "展开时长",
+     "min": 150,
+     "max": 800,
+     "step": 10,
+     "unit": "ms",
+     "default": 360
+    },
+    {
+     "key": "tone",
+     "type": "select",
+     "label": "配色",
+     "options": {
+      "slate": "石板蓝",
+      "forest": "森绿"
+     },
+     "default": "slate"
+    }
+   ],
+   "presets": {
+    "利落": {
+     "duration": 200
+    },
+    "从容": {
+     "duration": 650
+    },
+    "换森绿": {
+     "tone": "forest"
+    }
+   }
   }
+ }
 ]
