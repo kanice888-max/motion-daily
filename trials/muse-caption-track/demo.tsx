@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client"
-import { useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { CaptionTrack, type CaptionLine, type CaptionTrackProps } from "./CaptionTrack"
 
 type Tuning = Partial<CaptionTrackProps>
@@ -21,17 +21,14 @@ const PODCAST: CaptionLine[] = [
   { id: "p6", start: 20, end: 24, speaker: "主持", text: "好，下期我们聊聊深烘和浅烘的脾气。" },
 ]
 
-function Demo() {
+function Demo({ tuning }: { tuning: Tuning }) {
   const [scene, setScene] = useState<"lecture" | "podcast">("lecture")
-  const [tuning, setTuning] = useState<Tuning>({})
   const [playing, setPlaying] = useState(false)
-  if (typeof window !== "undefined" && !(window as any).__captionPreview) {
-    ;(window as any).__captionPreview = true
-    document.getElementById("demo")?.addEventListener("md-preview", e => {
-      setTuning((e as CustomEvent<Tuning>).detail ?? {})
-      setPlaying(true) // speed/tone changes should be seen and heard in motion
-    })
-  }
+  const previousSpeed = useRef(tuning.speed)
+  useEffect(() => {
+    if (previousSpeed.current !== tuning.speed && !matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true)
+    previousSpeed.current = tuning.speed
+  }, [tuning.speed])
   const chip = (active: boolean): CSSProperties => ({
     border: `1px solid ${active ? "#c8502e" : "rgba(128,120,108,.55)"}`,
     background: active ? "#c8502e" : "#f6f1e8", color: active ? "#fff" : "#2b2620",
@@ -56,4 +53,13 @@ function Demo() {
   )
 }
 
-createRoot(document.getElementById("demo")!).render(<Demo />)
+const mount = document.getElementById("demo")!
+const root = createRoot(mount)
+let edition = 0
+const render = (tuning: Tuning) => root.render(<Demo key={edition} tuning={tuning} />)
+mount.addEventListener("md-preview", event => {
+  const update = event as CustomEvent<Tuning> & { replay?: boolean }
+  if (update.replay) edition++
+  render(update.detail)
+})
+render({})

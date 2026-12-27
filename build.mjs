@@ -46,7 +46,17 @@ const promotions={"tuck-card":["dot","dot-check"],"frame-shift":["dot","dot-chec
  "margin-note":["dot","margin-note","2026-12-23"],
  "muse-quiet-toast":["muse","muse-quiet-toast","2026-12-22"],
  "muse-step-rail":["muse","muse-step-rail","2026-12-23"],
- "muse-tag-spring":["muse","muse-tag-spring","2026-12-23"]}
+ "muse-tag-spring":["muse","muse-tag-spring","2026-12-23"],
+ "muse-avatar-stack":["muse","muse-avatar-stack","2026-12-25"],
+ "contour-type":["dot","contour-type","2026-12-25"],
+ "pivot-plate":["dot","pivot-plate","2026-12-25"],
+ "aperture-type":["dot","aperture-type","2026-12-26"],
+ "muse-magnet-button":["muse","muse-magnet-button","2026-12-26"],
+ "muse-save-pulse":["muse","muse-save-pulse","2026-12-26"],
+ "muse-caption-track":["muse","muse-caption-track","2026-12-26"],
+ "shortcut-chord":["dot","shortcut-chord","2026-12-26"],
+ "heading-reel":["dot","heading-reel","2026-12-27"],
+ "palette-proof":["dot","palette-proof","2026-12-27"]}
 function sourcePath(c){
   // Replacements keep the published slug and promotion history, with new source under components/.
   if(c.replaces || (!c.trial && !c.promotedFrom))return "components/"+c.category+"/"+c.slug
@@ -105,6 +115,11 @@ for(const c of entries){
        fields.some(f=>!/^\w+$/.test(f.key)||!["text","range","select"].includes(f.type))||
        files.some(file=>!/^[-\w]+\.(tsx|css)$/.test(file))) throw Error("Invalid playground "+c.slug)
     c.sources=await Promise.all(files.map(file=>readFile(src+"/"+file,"utf8")))
+    if(c.playground.reactExample === true){
+      const example=await readFile(src+"/Example.tsx","utf8")
+      if(!/^const settings = .+ as const$/m.test(example))throw Error("Missing example settings for "+c.slug)
+      c.playground.reactExample=example
+    }
     if(c.playground.gallery)galleryControls(c,esc) // validate the compact gallery configuration
   }
   const dest="dist/"+location(c)

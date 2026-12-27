@@ -1382,5 +1382,598 @@
     ],
     "react": "<RevisionPick original=\"Make room for what matters.\" revision=\"Make space for what matters.\" />",
     "element": "<md-revision-pick data-props='{\"original\":\"Make room for what matters.\",\"revision\":\"Make space for what matters.\"}'></md-revision-pick>"
+  },
+  {
+    "slug": "muse-avatar-stack",
+    "collection": "muse",
+    "category": "cards",
+    "title": "Avatar Stack",
+    "titleZh": "叠层头像",
+    "date": "2026-12-25",
+    "track": "core",
+    "description": "协作者头像叠放占一小块地方，悬停或聚焦时错峰展开，点 +N 钉住全员。",
+    "hint": "悬停或 Tab 聚焦展开，点 +N 钉住。",
+    "tags": [
+      "头像",
+      "协作者",
+      "成员",
+      "展开"
+    ],
+    "react": "<AvatarStack items={team} max={5} onSelect={openProfile} />",
+    "element": "<md-muse-avatar-stack></md-muse-avatar-stack>",
+    "playground": {
+      "component": "AvatarStack",
+      "tag": "md-muse-avatar-stack",
+      "files": [
+        "AvatarStack.tsx",
+        "avatar-stack.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "overlap",
+          "type": "range",
+          "label": "叠压程度",
+          "min": 4,
+          "max": 18,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "key": "size",
+          "type": "range",
+          "label": "头像大小",
+          "min": 30,
+          "max": 54,
+          "step": 2,
+          "unit": "px",
+          "default": 40
+        },
+        {
+          "key": "max",
+          "type": "range",
+          "label": "显示人数",
+          "min": 3,
+          "max": 8,
+          "step": 1,
+          "unit": "人",
+          "default": 5
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "warm": "暖陶",
+            "cool": "青绿",
+            "ink": "墨色"
+          },
+          "default": "warm"
+        }
+      ],
+      "presets": {
+        "紧凑": {
+          "overlap": 12,
+          "size": 36
+        },
+        "舒展": {
+          "overlap": 5,
+          "size": 46
+        }
+      },
+      "reactExample": true
+    },
+    "promotedFrom": "muse-avatar-stack"
+  },
+  {
+    "slug": "contour-type",
+    "collection": "dot",
+    "category": "type",
+    "title": "Contour Type",
+    "titleZh": "曲流排字",
+    "date": "2026-12-25",
+    "track": "original",
+    "description": "两条互补曲线塑造文字的阅读走廊，真实文字随轮廓重排，每个单词从当前位置迁移到新的行列。",
+    "hint": "拖动曲率从负到正，观察文字沿相反弯道重新断行；也可更换文字。",
+    "react": "<ContourType text=\"Language has a shape. Let the empty space move and the words will find their own way. A line can turn, open and return to the breath that started it.\" bend={88} duration={360} />",
+    "element": "<md-contour-type data-props='{\"text\":\"Language has a shape. Let the empty space move and the words will find their own way. A line can turn, open and return to the breath that started it.\",\"bend\":88,\"duration\":360}'></md-contour-type>",
+    "tags": [
+      "动态排版",
+      "曲线轮廓",
+      "文字重排",
+      "负空间"
+    ],
+    "playground": {
+      "component": "ContourType",
+      "tag": "md-contour-type",
+      "files": [
+        "ContourType.tsx",
+        "contour-type.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM · 无外部动效依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "max": 400,
+          "default": "Language has a shape. Let the empty space move and the words will find their own way. A line can turn, open and return to the breath that started it."
+        },
+        {
+          "key": "bend",
+          "type": "range",
+          "label": "曲率",
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 88
+        }
+      ],
+      "presets": {
+        "悬流": {
+          "bend": 88
+        },
+        "逆流": {
+          "bend": -88
+        },
+        "舒展": {
+          "bend": 0
+        }
+      },
+      "gallery": {
+        "fields": [
+          "bend"
+        ]
+      }
+    },
+    "previewElement": "<md-contour-type style=\"--ct-ink:color-mix(in srgb,var(--site-ink,#18191d) 60%,#c64f36)\" data-props='{\"text\":\"Language has a shape. Let the empty space move and the words will find their own way. A line can turn, open and return to the breath that started it.\",\"bend\":88,\"duration\":360}'></md-contour-type>",
+    "promotedFrom": "contour-type"
+  },
+  {
+    "slug": "pivot-plate",
+    "collection": "dot",
+    "category": "cards",
+    "title": "Pivot Plate",
+    "titleZh": "双面转牌",
+    "date": "2026-12-25",
+    "track": "core",
+    "description": "两面信息共用一块有厚度的信息牌。点击或上/下拖动翻面把手，牌体绕水平轴翻转，过中线才提交。",
+    "hint": "点击牌面即可翻转，也可拖动右下角把手向上或向下，松手停在正面或反面。",
+    "react": "<PivotPlate frontTitle=\"Bonjour.\" frontDetail=\"法语 · 常用问候\" backTitle=\"你好。\" backDetail=\"日常见面时的问候语\" />",
+    "element": "<md-pivot-plate data-props='{\"frontTitle\":\"Bonjour.\",\"frontDetail\":\"法语 · 常用问候\",\"backTitle\":\"你好。\",\"backDetail\":\"日常见面时的问候语\"}'></md-pivot-plate>",
+    "tags": [
+      "双面信息",
+      "翻牌",
+      "可中断交互",
+      "触控"
+    ],
+    "promotedFrom": "pivot-plate"
+  },
+  {
+    "slug": "aperture-type",
+    "collection": "dot",
+    "category": "type",
+    "title": "Aperture Type",
+    "titleZh": "光缝展字",
+    "date": "2026-12-26",
+    "track": "original",
+    "description": "斜向光缝从中心展开真实字形，双色暖光前沿与稳定墨色交接，最终收为可读的完整标题。",
+    "hint": "点击重播观察光缝打开；切换静帧后拖动进度，查看每一刻的文字轮廓。",
+    "react": "<ApertureType text={\"Form follows\\nfeeling.\"} />",
+    "element": "<md-aperture-type data-props='{\"text\":\"Form follows\\nfeeling.\",\"phase\":0,\"duration\":1350,\"motion\":\"flow\",\"angle\":105}'></md-aperture-type>",
+    "tags": [
+      "文字揭示",
+      "光缝",
+      "中心扩张",
+      "可控进度"
+    ],
+    "playground": {
+      "component": "ApertureType",
+      "tag": "md-aperture-type",
+      "files": [
+        "ApertureType.tsx",
+        "aperture-type.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM · 无外部动画依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "文字",
+          "max": 100,
+          "default": "Form follows\nfeeling.",
+          "remount": true
+        },
+        {
+          "key": "motion",
+          "type": "select",
+          "label": "播放方式",
+          "options": {
+            "flow": "自动播放",
+            "still": "静帧"
+          },
+          "default": "flow"
+        },
+        {
+          "key": "phase",
+          "type": "range",
+          "label": "静帧 / 起播进度",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0,
+          "unit": "%"
+        },
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "播放时长",
+          "min": 300,
+          "max": 3000,
+          "step": 50,
+          "default": 1350,
+          "unit": "ms"
+        },
+        {
+          "key": "angle",
+          "type": "range",
+          "label": "光缝角度",
+          "min": 45,
+          "max": 135,
+          "step": 1,
+          "default": 105,
+          "unit": "°"
+        }
+      ],
+      "presets": {
+        "起播": {
+          "motion": "flow",
+          "phase": 0
+        },
+        "初启": {
+          "motion": "still",
+          "phase": 16
+        },
+        "半开": {
+          "motion": "still",
+          "phase": 36
+        },
+        "落定": {
+          "motion": "still",
+          "phase": 100
+        }
+      },
+      "gallery": {
+        "replay": true
+      }
+    },
+    "previewElement": "<md-aperture-type style=\"--at-ink:var(--site-ink,currentColor)\" data-props='{\"text\":\"Form follows\\nfeeling.\",\"phase\":0,\"duration\":1350,\"motion\":\"flow\",\"angle\":105}'></md-aperture-type>",
+    "promotedFrom": "aperture-type"
+  },
+  {
+    "slug": "muse-magnet-button",
+    "collection": "muse",
+    "category": "inputs",
+    "title": "Magnet Button",
+    "titleZh": "迎客按钮",
+    "date": "2026-12-26",
+    "track": "original",
+    "description": "指针靠近时按钮表面朝指针轻迎一步、文字多走一点，命中区不动，离开弹性回位。",
+    "hint": "把指针慢慢靠近按钮，再移开。",
+    "tags": [
+      "按钮",
+      "趋近",
+      "主行动",
+      "悬停"
+    ],
+    "react": "<MagnetButton strength={6} onClick={go}>预订首采茶</MagnetButton>",
+    "element": "<md-muse-magnet-button strength=\"6\"></md-muse-magnet-button>",
+    "playground": {
+      "component": "MagnetButton",
+      "tag": "md-muse-magnet-button",
+      "files": [
+        "MagnetButton.tsx",
+        "magnet-button.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "strength",
+          "type": "range",
+          "label": "迎向幅度",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "paper": "朱红",
+            "ink": "墨色"
+          },
+          "default": "paper"
+        }
+      ],
+      "presets": {
+        "静止": {
+          "strength": 0
+        },
+        "轻迎": {
+          "strength": 6
+        },
+        "热情": {
+          "strength": 12
+        }
+      },
+      "reactExample": true
+    },
+    "promotedFrom": "muse-magnet-button"
+  },
+  {
+    "slug": "muse-save-pulse",
+    "collection": "muse",
+    "category": "feedback",
+    "title": "Save Pulse",
+    "titleZh": "保存状态",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "自动保存五态指示：未保存、保存中、已保存时刻、失败重试，旧请求不覆盖新结果。",
+    "hint": "改几个字，看状态走完一圈。",
+    "tags": [
+      "自动保存",
+      "状态",
+      "重试",
+      "编辑器"
+    ],
+    "react": "<SavePulse value={note} onSave={v => api.save(v)} />",
+    "element": "<md-muse-save-pulse latency=\"900\"></md-muse-save-pulse>",
+    "playground": {
+      "component": "SavePulse",
+      "tag": "md-muse-save-pulse",
+      "files": [
+        "SavePulse.tsx",
+        "save-pulse.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "latency",
+          "type": "range",
+          "label": "保存延迟",
+          "min": 200,
+          "max": 2400,
+          "step": 100,
+          "unit": "ms",
+          "default": 900
+        },
+        {
+          "key": "outcome",
+          "type": "select",
+          "label": "保存结果",
+          "options": {
+            "ok": "成功",
+            "fail": "失败"
+          },
+          "default": "ok"
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "paper": "暖纸",
+            "ink": "墨色"
+          },
+          "default": "paper"
+        }
+      ],
+      "presets": {
+        "顺畅": {
+          "latency": 400,
+          "outcome": "ok"
+        },
+        "迟缓": {
+          "latency": 2000,
+          "outcome": "ok"
+        },
+        "失败": {
+          "latency": 700,
+          "outcome": "fail"
+        }
+      },
+      "reactExample": true
+    },
+    "promotedFrom": "muse-save-pulse"
+  },
+  {
+    "slug": "muse-caption-track",
+    "collection": "muse",
+    "category": "media",
+    "title": "Caption Track",
+    "titleZh": "字幕同步轨",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "播放时当前字幕行高亮并自动居中，点任意一行跳到那一刻，窄容器收起时间戳列。",
+    "hint": "点播放，或点任意一行跳转。",
+    "tags": [
+      "字幕",
+      "逐字稿",
+      "同步",
+      "课程",
+      "播客"
+    ],
+    "react": "<CaptionTrack lines={lines} speed={1} onSeek={s => player.seekTo(s)} />",
+    "element": "<md-muse-caption-track speed=\"1\"></md-muse-caption-track>",
+    "playground": {
+      "component": "CaptionTrack",
+      "tag": "md-muse-caption-track",
+      "files": [
+        "CaptionTrack.tsx",
+        "caption-track.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "speed",
+          "type": "range",
+          "label": "倍速",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25,
+          "unit": "×",
+          "default": 1
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "配色",
+          "options": {
+            "paper": "暖纸",
+            "ink": "墨色"
+          },
+          "default": "paper"
+        }
+      ],
+      "presets": {
+        "慢放": {
+          "speed": 0.5
+        },
+        "原速": {
+          "speed": 1
+        },
+        "倍速": {
+          "speed": 2
+        }
+      },
+      "reactExample": true
+    },
+    "promotedFrom": "muse-caption-track"
+  },
+  {
+    "slug": "shortcut-chord",
+    "collection": "dot",
+    "category": "inputs",
+    "title": "Shortcut Chord",
+    "titleZh": "快捷键录入",
+    "date": "2026-12-26",
+    "track": "core",
+    "description": "以独立键帽呈现快捷键组合，按压下沉、松开回弹。支持常用功能键、确认、取消和触屏选择，不完整或不支持的组合不能误提交。",
+    "hint": "点击键帽开始录入，按完整组合键或手动选择；勾选保存，Esc 取消。",
+    "react": "<ShortcutChord defaultValue={{mods:[\"Ctrl\",\"Shift\"],key:\"K\"}} />",
+    "element": "<md-shortcut-chord data-props='{\"defaultValue\":{\"mods\":[\"Ctrl\",\"Shift\"],\"key\":\"K\"}}'></md-shortcut-chord>",
+    "tags": [
+      "快捷键",
+      "键盘",
+      "组合键",
+      "设置",
+      "shortcut",
+      "hotkey"
+    ],
+    "review": {
+      "version": 1,
+      "evidence": "trials/shortcut-chord/README.md#design-review-v3-github-rule",
+      "standalone": true,
+      "visualQuality": true,
+      "independent": "PASS",
+      "gates": {
+        "replaceable": true,
+        "differentHosts": true,
+        "publicAPI": true,
+        "originalWork": true
+      },
+      "scores": {
+        "interaction": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "motion": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "layout": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "accessibility": [
+          10,
+          10,
+          10
+        ],
+        "engineering": [
+          10,
+          10
+        ]
+      },
+      "innovation": 2,
+      "rationale": "成熟快捷键录入，真实键帽反馈、等待主键及明确保存取消改善特定状态。"
+    },
+    "promotedFrom": "shortcut-chord"
+  },
+  {
+    "slug": "heading-reel",
+    "collection": "dot",
+    "category": "physics",
+    "title": "Heading Reel",
+    "titleZh": "方位卷尺",
+    "date": "2026-12-27",
+    "track": "core",
+    "description": "一条可循环的 360° 方位卷尺。轻拖细调，快甩探索，静止后松手即停；随时重新抓住卷尺，将当前朝向精确对准读数。",
+    "hint": "左右拖动卷尺，轻甩后可再抓停；轻点刻度定位，± 或方向键精调。",
+    "react": "<HeadingReel label=\"View heading\" defaultValue={68} />",
+    "element": "<md-heading-reel data-props='{\"label\":\"View heading\",\"defaultValue\":68}'></md-heading-reel>",
+    "tags": [
+      "方位",
+      "卷尺",
+      "惯性",
+      "精准定位",
+      "heading",
+      "compass",
+      "scrub"
+    ],
+    "promotedFrom": "heading-reel"
+  },
+  {
+    "slug": "palette-proof",
+    "collection": "dot",
+    "category": "physics",
+    "title": "Palette Proof",
+    "titleZh": "配色试印",
+    "date": "2026-12-27",
+    "track": "core",
+    "description": "配色像两张可对照的印样：当前方案始终保留在左侧，试用印样在右侧展开。连续点选候选不会立即保存，满意后才应用。",
+    "hint": "点候选色签试用，原配色仍保留；放弃或 Esc 恢复，应用才正式选择。",
+    "react": "<PaletteProof options={[{\"id\":\"paper\",\"name\":\"砂岩\",\"background\":\"#E9DFCB\",\"foreground\":\"#302F29\",\"accent\":\"#BB5638\"},{\"id\":\"iris\",\"name\":\"鸢尾\",\"background\":\"#E9E5FC\",\"foreground\":\"#29234C\",\"accent\":\"#7159CE\"},{\"id\":\"pine\",\"name\":\"松柏\",\"background\":\"#25463B\",\"foreground\":\"#F2F5D7\",\"accent\":\"#BDE277\"},{\"id\":\"oxide\",\"name\":\"陶釉\",\"background\":\"#402C37\",\"foreground\":\"#FBE7D9\",\"accent\":\"#F99773\"}]} defaultValue=\"paper\" />",
+    "element": "<md-palette-proof data-props='{\"options\":[{\"id\":\"paper\",\"name\":\"砂岩\",\"background\":\"#E9DFCB\",\"foreground\":\"#302F29\",\"accent\":\"#BB5638\"},{\"id\":\"iris\",\"name\":\"鸢尾\",\"background\":\"#E9E5FC\",\"foreground\":\"#29234C\",\"accent\":\"#7159CE\"},{\"id\":\"pine\",\"name\":\"松柏\",\"background\":\"#25463B\",\"foreground\":\"#F2F5D7\",\"accent\":\"#BDE277\"},{\"id\":\"oxide\",\"name\":\"陶釉\",\"background\":\"#402C37\",\"foreground\":\"#FBE7D9\",\"accent\":\"#F99773\"}],\"defaultValue\":\"paper\"}'></md-palette-proof>",
+    "tags": [
+      "配色",
+      "主题",
+      "试用",
+      "确认",
+      "palette",
+      "preview",
+      "commit"
+    ],
+    "promotedFrom": "palette-proof"
   }
 ]

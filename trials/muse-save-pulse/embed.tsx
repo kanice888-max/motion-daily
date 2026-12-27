@@ -13,12 +13,12 @@ function EmbedHost({ latency = 900, outcome = "ok", tone, debounce, onStatus }: 
     setTimeout(() => (ref.current.outcome === "fail" ? reject(new Error("模拟失败")) : resolve()), ref.current.latency)
   })
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 14, flexWrap: "wrap", font: "inherit" }}>
+    <span style={{ display: "inline-flex", background: tone === "ink" ? "#211d18" : "#f6f1e8", color: tone === "ink" ? "#f2ede4" : "#2b2620", borderRadius: 14, padding: 14, boxSizing: "border-box", maxWidth: "100%", alignItems: "center", gap: 14, flexWrap: "wrap", font: "inherit" }}>
       <input
         value={value}
         onChange={e => setValue(e.target.value)}
         aria-label="示例文档"
-        style={{ border: "1px solid rgba(128,120,108,.5)", borderRadius: 10, padding: "9px 12px", font: "inherit", fontSize: 14, minWidth: 220, background: "transparent", color: "inherit" }}
+        style={{ border: "1px solid rgba(128,120,108,.5)", borderRadius: 10, padding: "9px 12px", font: "inherit", fontSize: 14, minWidth: 0, maxWidth: "100%", width: 220, boxSizing: "border-box", background: "transparent", color: "inherit" }}
       />
       <SavePulse value={value} onSave={fakeSave} tone={tone} debounce={debounce} onStatusChange={onStatus} />
     </span>

@@ -9,6 +9,12 @@
       }
     }
   }
+  // Local candidates have no published embed URLs; keep copied usage usable on the current machine.
+  if(location.protocol==="file:"||["localhost","127.0.0.1","[::1]"].includes(location.hostname)){
+    const snippet=document.querySelector('pre[data-code-panel="html"]')
+    if(snippet){const local=location.protocol==="file:"?"./":new URL(".",location.href).href
+      snippet.textContent=snippet.textContent.replace(/https:\/\/kanice888-max\.github\.io\/motion-daily\/(?:[a-z0-9-]+\/)+(?=embed\.(?:js|css))/g,local)}
+  }
   const root=document.documentElement
   const toggle=document.getElementById("theme-toggle")
   const themeText=document.getElementById("theme-text")
@@ -276,7 +282,10 @@
       const react=`import { ${spec.component} } from "./${spec.component}"\n\nexport default function Example() {\n  return (\n    <${spec.component}\n${attributes.replace(/^/gm,"    ")}\n    />\n  )\n}`
       // Keep portable demo scripts safe even when inline.
       const html=`<link rel="stylesheet" href="${base}embed.css">\n<script defer src="${base}embed.js"><\/script>\n<${spec.tag} data-props='${encode(json)}'></${spec.tag}>`
-      code("react").textContent=react
+      // Some components also need host data, children or a callback.
+      code("react").textContent=spec.reactExample
+        ? spec.reactExample.replace(/^const settings = .+ as const$/m,()=> "const settings = "+jsx(current)+" as const")
+        : react
       code("html").textContent=html
     }
     // A copy/share action in the same frame must see the latest input.

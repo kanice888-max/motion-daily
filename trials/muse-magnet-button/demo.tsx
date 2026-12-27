@@ -4,16 +4,9 @@ import { MagnetButton, type MagnetButtonProps } from "./MagnetButton"
 
 type Tuning = Partial<MagnetButtonProps>
 
-function Demo() {
+function Demo({ tuning }: { tuning: Tuning }) {
   const [scene, setScene] = useState<"hero" | "empty">("hero")
-  const [tuning, setTuning] = useState<Tuning>({})
   const [clicked, setClicked] = useState(0)
-  if (typeof window !== "undefined" && !(window as any).__magnetPreview) {
-    ;(window as any).__magnetPreview = true
-    document.getElementById("demo")?.addEventListener("md-preview", e => {
-      setTuning((e as CustomEvent<Tuning>).detail ?? {})
-    })
-  }
   const chip = (active: boolean): CSSProperties => ({
     border: `1px solid ${active ? "#c8502e" : "rgba(128,120,108,.55)"}`,
     background: active ? "#c8502e" : "#f6f1e8", color: active ? "#fff" : "#2b2620",
@@ -53,4 +46,13 @@ function Demo() {
   )
 }
 
-createRoot(document.getElementById("demo")!).render(<Demo />)
+const mount = document.getElementById("demo")!
+const root = createRoot(mount)
+let edition = 0
+const render = (tuning: Tuning) => root.render(<Demo key={edition} tuning={tuning} />)
+mount.addEventListener("md-preview", event => {
+  const update = event as CustomEvent<Tuning> & { replay?: boolean }
+  if (update.replay) edition++
+  render(update.detail)
+})
+render({})

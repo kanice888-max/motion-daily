@@ -5,6 +5,10 @@
   --md-stack-name-bg: #2b2620;
   --md-stack-name-fg: #f6f1e8;
   display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  flex-wrap: wrap;
+  row-gap: 8px;
   align-items: center;
   padding: 18px 2px 4px;
   font-family: inherit;

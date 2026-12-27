@@ -58,6 +58,8 @@
 | 2026-12-23 | Dot | Chroma Loupe，以及 Ink Register、Scroll Shutter、Pulse Stamp、Line Reveal、Spine Index、Notice Ledger |
 | 2026-12-24 | Dot | Hinge Nav、Margin Note |
 | 2026-12-24 | Muse | Quiet Toast、Step Rail、Tag Spring |
+| 2026-12-27 | Dot | Contour Type、Pivot Plate、Aperture Type、Shortcut Chord、Heading Reel、Palette Proof |
+| 2026-12-27 | Muse | Avatar Stack、Magnet Button、Save Pulse、Caption Track |
 
 </details>
 

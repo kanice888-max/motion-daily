@@ -23,17 +23,9 @@ const GUESTS: AvatarPerson[] = [
 
 type Tuning = Partial<AvatarStackProps>
 
-function Demo() {
+function Demo({ tuning }: { tuning: Tuning }) {
   const [layout, setLayout] = useState<"toolbar" | "card">("toolbar")
   const [dark, setDark] = useState(false)
-  const [tuning, setTuning] = useState<Tuning>({})
-
-  if (typeof window !== "undefined" && !(window as any).__avatarStackPreview) {
-    ;(window as any).__avatarStackPreview = true
-    document.getElementById("demo")?.addEventListener("md-preview", e => {
-      setTuning((e as CustomEvent<Tuning>).detail ?? {})
-    })
-  }
 
   const ring = dark ? { "--md-stack-ring": "#23201c", "--md-stack-more-bg": "#38332c", "--md-stack-more-fg": "#f2ede4" } as CSSProperties : undefined
   const stack = (items: AvatarPerson[], label: string) => (
@@ -43,11 +35,11 @@ function Demo() {
   return (
     <div style={{
       fontFamily: "inherit", color: dark ? "#f2ede4" : "#2b2620",
-      background: dark ? "#23201c" : "transparent", borderRadius: 16, padding: 16,
+      background: dark ? "#23201c" : "#f6f1e8", borderRadius: 16, padding: 16,
       transition: "background .3s ease, color .3s ease",
     }}>
       {layout === "toolbar" ? (
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "nowrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <strong style={{ fontSize: 15, minWidth: 64, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>产品评审 · Q3 路线图</strong>
           <span style={{ flex: 1, minWidth: 0 }} />
           {stack(TEAM, "协作者")}
@@ -80,4 +72,13 @@ function Demo() {
   )
 }
 
-createRoot(document.getElementById("demo")!).render(<Demo />)
+const mount = document.getElementById("demo")!
+const root = createRoot(mount)
+let edition = 0
+const render = (tuning: Tuning) => root.render(<Demo key={edition} tuning={tuning} />)
+mount.addEventListener("md-preview", event => {
+  const update = event as CustomEvent<Tuning> & { replay?: boolean }
+  if (update.replay) edition++
+  render(update.detail)
+})
+render({})
