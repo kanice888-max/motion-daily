@@ -1009,5 +1009,67 @@
     }
    }
   }
+ },
+ {
+  "slug": "muse-drop-well",
+  "collection": "muse",
+  "category": "feedback",
+  "title": "Drop Well",
+  "titleZh": "文件投放井",
+  "date": "2026-12-28",
+  "track": "original",
+  "description": "把文件拖进井口，松手一圈涟漪确认接收；格式、大小、数量当场校验，被拒的文件说明原因留在队列里。",
+  "hint": "拖文件到虚线框里，或点它选择文件。",
+  "tags": [
+   "上传",
+   "拖放",
+   "校验",
+   "队列"
+  ],
+  "react": "<DropWell accept=\".png,.jpg,.pdf\" maxSizeMB={10} onFiles={upload} />",
+  "element": "<md-muse-drop-well accept=\".png,.jpg,.pdf\" max-size=\"10\"></md-muse-drop-well>",
+  "playground": {
+   "component": "DropWell",
+   "tag": "md-muse-drop-well",
+   "files": [
+    "DropWell.tsx",
+    "drop-well.css",
+    "embed.tsx"
+   ],
+   "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+   "fields": [
+    {
+     "key": "maxSizeMB",
+     "type": "range",
+     "label": "单文件上限",
+     "min": 1,
+     "max": 30,
+     "step": 1,
+     "unit": "MB",
+     "default": 10
+    },
+    {
+     "key": "tone",
+     "type": "select",
+     "label": "配色",
+     "options": {
+      "violet": "紫罗兰",
+      "ocean": "海蓝"
+     },
+     "default": "violet"
+    }
+   ],
+   "presets": {
+    "严格": {
+     "maxSizeMB": 5
+    },
+    "宽松": {
+     "maxSizeMB": 25
+    },
+    "换海蓝": {
+     "tone": "ocean"
+    }
+   }
+  }
  }
 ]
