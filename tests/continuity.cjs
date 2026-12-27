@@ -1,5 +1,5 @@
 // Run after build. --baseline records the old behavior without asserting continuity.
-const { chromium } = require("playwright")
+const {launch} = require("./browser.cjs")
 const { preview } = require("vite")
 const assert = require("node:assert/strict")
 const baseline = process.argv.includes("--baseline")
@@ -9,7 +9,7 @@ async function run() {
   const base = server.resolvedUrls.local[0]
   let browser
   try {
-    browser = await chromium.launch(process.platform==="win32" ? {channel:"msedge"} : {})
+    browser = await launch()
     const page = await browser.newPage({viewport:{width:1440,height:1000}})
     const errors = []
     page.on("pageerror", e=>errors.push(e.message))

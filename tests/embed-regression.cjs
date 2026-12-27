@@ -1,5 +1,5 @@
 // Local integration checks for standalone embeds, trial aliases and demo-only controls.
-const {chromium}=require("playwright")
+const {launch} = require("./browser.cjs")
 const {preview}=require("vite")
 const {build}=require("esbuild")
 const assert=require("node:assert/strict")
@@ -96,26 +96,28 @@ async function run(){
   const server=await preview({preview:{host:"127.0.0.1",port:0}})
   let browser
   try{
-    browser=await chromium.launch(process.platform==="win32"?{channel:"msedge"}:{})
+    browser=await launch()
     const base=server.resolvedUrls.local[0]
-    for(const width of [1440,360]){
+    const checks = {
+      Settle: require("./settle.cjs"),
+      standalone,
+      TideprintHTML: page => verifyTide(page,base,false),
+      TideprintReact: page => verifyTide(page,base,true)
+    }
+    for(const width of [1440,360]) for(const [name,check] of Object.entries(checks)){
       const page=await browser.newPage({viewport:{width,height:900},isMobile:width===360,hasTouch:width===360})
-      page.setDefaultTimeout(5000)
-      const errors=[]
-      page.on("pageerror",e=>errors.push(e.message))
-      await page.route(base+"fixture.html",route=>route.fulfill({contentType:"text/html",body:"<!doctype html>"}))
-      await page.goto(base+"muse-settle-button/")
-      await page.locator("#demo .md-sb").click()
-      await page.locator('#demo [data-status="success"]').waitFor()
-      await page.getByText("场景与测试",{exact:true}).click()
-      await page.getByText("模拟失败",{exact:true}).waitFor()
-      await page.getByText("返回按钮",{exact:true}).click()
-      assert.equal(await page.locator("#demo section").count(),0)
-      await standalone(page,base)
-      for(const react of [false,true])await verifyTide(page,base,react)
-      assert.deepEqual(errors,[])
-      await page.close()
-      console.log(width,"Settle, inline veil, meter, Tideprint pause/resume and detach PASS")
+      try {
+        page.setDefaultTimeout(6000)
+        const errors=[]
+        page.on("pageerror",e=>errors.push(e.message))
+        await page.route(base+"fixture.html",route=>route.fulfill({contentType:"text/html",body:"<!doctype html>"}))
+        await check(page,base)
+        assert.deepEqual(errors,[])
+        console.log(width,name,"PASS")
+      } catch(error) {
+        console.error(width,name,error)
+        process.exitCode=1
+      } finally { await page.close() }
     }
   }finally{await browser?.close();await server.close()}
 }

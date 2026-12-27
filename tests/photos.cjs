@@ -1,5 +1,5 @@
-// npm run build, then node tests/photos.cjs with Playwright on NODE_PATH.
-const {chromium}=require("playwright")
+// npm run build, then node tests/photos.cjs.
+const {launch} = require("./browser.cjs")
 const {preview}=require("vite")
 const assert=require("node:assert/strict")
 const {pathToFileURL}=require("node:url")
@@ -12,7 +12,7 @@ async function run(){
   const base=server.resolvedUrls.local[0]
   let browser
   try{
-    browser=await chromium.launch(process.platform==="win32"?{channel:"msedge"}:{})
+    browser=await launch()
     for(const width of [1440,360]){
       const mobile=width===360
       const page=await browser.newPage({viewport:{width,height:950},isMobile:mobile,hasTouch:mobile,reducedMotion:mobile?"reduce":"no-preference"})
@@ -86,8 +86,10 @@ async function run(){
         await decoded(root)
       }
       await page.goto(base+"docs/?category=layout")
-      const gallery=page.locator("#work-dot-rail-atlas .atlas")
-      await gallery.scrollIntoViewIfNeeded()
+      const stage=page.locator("#work-dot-rail-atlas .gallery-demo")
+      await stage.scrollIntoViewIfNeeded()
+      const gallery=stage.locator(".atlas")
+      await gallery.waitFor()
       await decoded(gallery)
       await page.goto(base+"trials/dot-rail-atlas/")
       const alias=page.locator(".atlas")

@@ -1,6 +1,6 @@
 // Compare the same UI before and after replacing system glyphs with local SVG.
 const assert=require("node:assert/strict")
-const {chromium}=require("playwright")
+const {launch} = require("./browser.cjs")
 const {preview}=require("vite")
 const before=process.argv.includes("--before")
 async function run(){
@@ -8,7 +8,7 @@ async function run(){
   const base=server.resolvedUrls.local[0]
   let browser
   try{
-    browser=await chromium.launch(process.platform==="win32"?{channel:"msedge"}:{})
+    browser=await launch()
     for(const width of [1440,360]){
       const page=await browser.newPage({viewport:{width,height:950},isMobile:width===360,hasTouch:width===360,reducedMotion:"reduce"})
       const errors=[]
@@ -53,8 +53,13 @@ async function run(){
         await shot(slug.replace("/","-"),"#demo")
         if(!before)assert(await page.locator("#demo svg.lucide").count()>0,slug)
         if(!before && slug==="muse-tether-triage")assert(await page.evaluate(()=>{
-          const box=selector=>document.querySelector(".md-tether__"+selector).getBoundingClientRect()
-          return box("edge--archive").right<=box("card").left && box("edge--snooze").left>=box("card").right
+          const card=document.querySelector(".md-tether__card").getBoundingClientRect()
+          // Narrow layouts place the side hints above the card.
+          return ["archive","snooze","pin","later"].every(name=>{
+            const hint=document.querySelector(".md-tether__edge--"+name).getBoundingClientRect()
+            return hint.width>0 && hint.height>0 && (hint.right<=card.left || hint.left>=card.right ||
+              hint.bottom<=card.top || hint.top>=card.bottom)
+          })
         }),"direction icons overlap the resting card")
       }
       assert.deepEqual(errors,[])

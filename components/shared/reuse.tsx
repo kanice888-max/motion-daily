@@ -14,7 +14,8 @@ export function defineWidget<P extends object>(tag:string,Component:ComponentTyp
   set props(p:Partial<P>){this.setProps(p,true)}
   setProps(p:Partial<P>,reset=false){this.custom=p;if(reset)this.edition++;this.draw()}
   replay(){this.edition++;this.draw()}
-  connectedCallback(){if(!this.root)this.root=createRoot(this);this.draw()}
+  // Separately bundled React runtimes can start useId at the same value.
+  connectedCallback(){if(!this.root)this.root=createRoot(this,{identifierPrefix:tag+"-"});this.draw()}
   disconnectedCallback(){this.root?.unmount();this.root=undefined}
   attributeChangedCallback(name:string){if(name==="data-props")this.custom=undefined;this.draw()}
   private draw(){const callbacks=Object.fromEntries(Object.entries(events).map(([key,name])=>[key,(value:unknown)=>this.dispatchEvent(new CustomEvent(name,{detail:detail?detail(key,value):{value},bubbles:true}))]));this.root?.render(<Component key={this.edition} {...{...this.props,...(legacy?.(this)??{}),...callbacks, ...(this.hasAttribute("disabled")?{disabled:true}:{})} as P}/>)}

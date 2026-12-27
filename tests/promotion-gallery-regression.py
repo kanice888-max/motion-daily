@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import sys
-pdir=Path(sys.argv[1] if len(sys.argv)>1 else "/tmp/md-promotion-gallery");pdir.mkdir(exist_ok=True)
+import os,sys
+pdir=Path(sys.argv[1] if len(sys.argv)>1 else os.getenv('REVIEW_DIR','node_modules/.review/promotion-gallery'));pdir.mkdir(parents=True,exist_ok=True)
 import http.server,functools,threading
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -9,7 +9,7 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dire
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{srv.server_port}' 
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox'])
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_BIN') or os.getenv('CHROMIUM'),args=['--no-sandbox'])
  for w in [1440,390]:
   for theme in ['light','dark']:
    page=b.new_page(viewport={'width':w,'height':1000},has_touch=w==390,is_mobile=w==390)

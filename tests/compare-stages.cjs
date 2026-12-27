@@ -1,5 +1,5 @@
 // Run against a build before and after a component or shared style change.
-const { chromium } = require('playwright')
+const {launch} = require("./browser.cjs")
 const { preview } = require('vite')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -13,7 +13,7 @@ async function run() {
   const server = await preview({preview: {host: '127.0.0.1', port: 0}})
   let browser
   try {
-    browser = await chromium.launch({channel: 'msedge'})
+    browser = await launch()
     const base = server.resolvedUrls.local[0]
     const page = await browser.newPage()
     page.setDefaultTimeout(5000)
@@ -32,7 +32,6 @@ async function run() {
         }
         await save('initial')
         if (row.slug === 'muse-settle-button') {
-          if (mode === 'after') await page.getByText('场景与测试', {exact:true}).click()
           await target.getByRole('button', {name:'发布更新'}).click()
         } else if (row.slug === 'dot-light-rake') {
           await target.getByRole('button', {name:'显示'}).click()

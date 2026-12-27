@@ -1,4 +1,4 @@
-const {chromium}=require("playwright")
+const {launch} = require("./browser.cjs")
 const {preview}=require("vite")
 const {build}=require("esbuild")
 const assert=require("node:assert/strict")
@@ -13,7 +13,7 @@ async function run(){
   let browser
   try{
     const base=server.resolvedUrls.local[0]
-    browser=await chromium.launch({channel:"msedge"})
+    browser=await launch()
     const errors=[]
     for(const width of [1440,360]){
       const mobile=width===360
@@ -35,12 +35,13 @@ async function run(){
       await click("#saved")
       assert.equal(await page.locator("#find-results div:visible").count(),1)
       await result.locator("a").click()
-      await page.waitForURL("**/trials/line-reveal/")
+      await page.waitForURL("**/line-reveal/")
       for(const suffix of ["","demo.html"]){
-        const url=base+"trials/line-reveal/"+suffix
+        const url=base+"line-reveal/"+suffix
         await page.goto(url)
         await page.locator(source).waitFor()
-        assert.equal(await page.locator(".site-hero .hero-copy h1 em").innerText(),"Reveal")
+        assert.equal(await page.locator(".hero-copy h1 .work-title-en").innerText(),"Line Reveal")
+        assert.equal(await page.locator(".hero-copy h1 .work-title-zh").innerText(),"逐行浮现")
         assert.equal(await page.locator(".site-hero .site-stage #demo").count(),1)
         assert.equal(await page.locator(".site-hero + .tuning + #usage").count(),1)
         assert.equal(await page.locator("#demo").count(),1)
@@ -102,10 +103,10 @@ async function run(){
         await page.goto(link)
         await page.locator(source).waitFor()
         assert.equal(page.url(),link)
-        const old=new URL(suffix?"adjust-embed.html":"adjust.html",url)
+        const old=new URL(suffix?"adjust-embed.html":"adjust.html",base+"trials/line-reveal/")
         old.hash=new URL(link).hash
         await page.goto(old.href,{waitUntil:"commit"})
-        await page.waitForURL(new URL((suffix||"index.html")+old.hash,url).href)
+        await page.waitForURL(new URL((suffix||"index.html")+old.hash,old).href)
         await page.locator(source).waitFor()
         assert.equal(await page.inputValue("#edit-text"),text)
         assert.equal(await page.inputValue("#edit-delay"),"125")
@@ -222,17 +223,7 @@ async function run(){
       assert.equal(await page.locator(".sp-meter [data-free=true]").count(),1)
       await fit()
       await snapshot("variants")
-      await page.goto(base+"muse-settle-button/")
-      await click("#demo .md-sb")
-      await page.locator('.md-sb.is-loading').waitFor()
-      await page.locator('.md-sb.is-success').waitFor()
-      await page.getByText("场景与测试",{exact:true}).click()
-      await page.getByText("模拟失败",{exact:true}).click()
-      await click("#demo .md-sb")
-      await page.locator('.md-sb.is-error').waitFor()
-      await page.getByText("模拟失败",{exact:true}).click()
-      await click("#demo .md-sb")
-      await page.locator('.md-sb.is-success').waitFor()
+      await require("./settle.cjs")(page,base)
       await page.close()
     }
     const page=await browser.newPage()

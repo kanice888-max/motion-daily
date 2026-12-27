@@ -3,8 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && node build.mjs",
-    "preview": "vite preview --host 127.0.0.1"
+    "typecheck": "node scripts/typecheck.mjs",
+    "typecheck:strict": "tsc --noEmit",
+    "build": "npm run typecheck && node build.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "npm run build && node tests/run.mjs check",
+    "test": "npm run check",
+    "test:unit": "node --test \"tests/*.test.mjs\"",
+    "test:smoke": "node tests/run.mjs smoke",
+    "test:browser": "node tests/run.mjs browser",
+    "test:interaction": "node tests/run.mjs interaction",
+    "test:motion": "node tests/run.mjs motion",
+    "test:all": "npm run build && node tests/run.mjs all",
+    "test:python": "node tests/python.mjs"
   },
   "dependencies": {
     "lucide-react": "1.96.0",
@@ -15,6 +26,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "esbuild": "^0.27.0",
+    "playwright": "1.62.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.0"
   }

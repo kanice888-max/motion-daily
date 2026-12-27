@@ -1,5 +1,5 @@
-/** Run after npm run build with Playwright available on NODE_PATH. */
-const {chromium}=require("playwright")
+/** Run after npm run build. */
+const {launch} = require("./browser.cjs")
 const {preview}=require("vite")
 const assert=require("node:assert/strict")
 const fs=require("node:fs")
@@ -252,8 +252,9 @@ async function main(){
   assert.equal(entries.length,6)
   const server=await preview({preview:{host:"127.0.0.1",port:4356}})
   const base=server.resolvedUrls.local[0]
-  const browser=await chromium.launch(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN}:process.platform==="win32"?{channel:"msedge"}:{})
+  let browser
   try{
+    browser=await launch()
     await Promise.all([1440,360].map(async width=>{
       const mobile=width<500
       const page=await browser.newPage({viewport:{width,height:900},hasTouch:mobile,isMobile:mobile,reducedMotion:mobile?"reduce":"no-preference"})
@@ -280,9 +281,16 @@ async function main(){
         gallery.set(c.slug,await page.getByTestId(keyFor(c)).evaluate(palette))
       }
       const routes=page.locator("#work-route-fork")
+      const revision=page.locator("#work-revision-pick")
+      await revision.scrollIntoViewIfNeeded()
+      const revisionRadio=revision.locator('input[type="radio"]:enabled').first()
+      await revisionRadio.press("Space")
+      assert(await revisionRadio.isChecked())
       await routes.scrollIntoViewIfNeeded()
       const routeRadios=routes.locator('input[type="radio"]:enabled')
+      assert.notEqual(await routeRadios.first().getAttribute("name"),await revisionRadio.getAttribute("name"))
       await routeRadios.last().press("Space")
+      assert(await revisionRadio.isChecked())
       const route=await routes.locator("input:checked").inputValue()
       const slots=page.getByTestId("time-slots")
       await slots.locator("input:enabled").last().click()
@@ -292,15 +300,21 @@ async function main(){
       for(const c of entries){
         for(const html of [false,true]){
           console.log(width,c.title,html?"HTML":"React")
-          await page.goto(base+c.slug+"/"+(html?"demo.html":""))
-          assert.deepEqual(await page.getByTestId(keyFor(c)).evaluate(palette),gallery.get(c.slug),c.title)
-          await check(page,c,mobile,html)
-          assert.deepEqual(errors,[])
+          try {
+            await page.goto(base+c.slug+"/"+(html?"demo.html":""))
+            assert.deepEqual(await page.getByTestId(keyFor(c)).evaluate(palette),gallery.get(c.slug),c.title)
+            await check(page,c,mobile,html)
+            assert.deepEqual(errors,[])
+          } catch(error) {
+            console.error(width,c.title,html?"HTML":"React",error)
+            process.exitCode=1
+            errors.length=0
+          }
         }
       }
       await page.close()
     }))
-    console.log("PASS six replacements")
-  }finally{await browser.close();await server.close()}
+    if(!process.exitCode)console.log("PASS six replacements")
+  }finally{await browser?.close();await server.close()}
 }
 main().catch(err=>{console.error(err);process.exit(1)})

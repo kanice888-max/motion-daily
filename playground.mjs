@@ -1,7 +1,19 @@
 import {icon} from "./icons.mjs"
+
+export function validateFields({slug, playground: {fields, replayWhen, respectReducedMotion}}) {
+  const check = (ok, key) => { if (!ok) throw Error(`Invalid playground ${slug}: ${key}`) }
+  for (const f of fields) if (f.enabledWhen !== undefined) {
+    check(f.type === "range" && f.enabledWhen && Object.keys(f.enabledWhen).length > 0 &&
+      Object.entries(f.enabledWhen).every(([key,value])=>key!==f.key && fields.some(d=>d.key===key && d.type==="select" && Object.hasOwn(d.options,value))), f.key+" enabledWhen")
+  }
+  if(replayWhen!==undefined)check(replayWhen && Object.keys(replayWhen).length>0 && Object.entries(replayWhen).every(([key,value])=>fields.some(f=>f.key===key&&f.type==="select"&&Object.hasOwn(f.options,value))),"replayWhen")
+  if(respectReducedMotion!==undefined)check(typeof respectReducedMotion==="boolean","respectReducedMotion")
+}
+
 // Extend the existing detail template. Both renderers use the same fields and code panels.
 export function inlineControls(c, esc) {
-  const spec=c.playground
+  validateFields(c)
+  const spec=c.reactExample ? {...c.playground,reactExample:c.reactExample} : c.playground
   const arrows={up:0,right:90,down:180,left:270}
   const reset=icon("RotateCcw")
   const link=icon("Link2")

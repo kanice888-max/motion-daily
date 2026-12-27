@@ -1,12 +1,12 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import http.server,functools,threading
-out=Path('/tmp/md-zipper-motion');out.mkdir(exist_ok=True)
+import os,http.server,functools,threading
+out=Path(os.getenv('REVIEW_DIR','node_modules/.review/zipper-motion'));out.mkdir(parents=True,exist_ok=True)
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(Path(__file__).resolve().parents[1]/'dist')));threading.Thread(target=s.serve_forever,daemon=True).start();base=f'http://127.0.0.1:{s.server_port}/zipper-range/demo.html'
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox'])
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_BIN') or os.getenv('CHROMIUM'),args=['--no-sandbox'])
  for width in (1440,390):
   page=b.new_page(viewport={'width':width,'height':900},has_touch=width==390,is_mobile=width==390)
   page.goto(base);w=page.locator('.md-zipper-range');w.wait_for();page.wait_for_timeout(250)

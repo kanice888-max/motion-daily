@@ -1,5 +1,6 @@
 import {icon,iconLicense} from "./icons.mjs"
 import {inlineControls,galleryControls} from "./playground.mjs"
+import {validateCatalog} from "./scripts/catalog.mjs"
 import {landing} from "./landing.mjs"
 import {build} from "esbuild"
 import {readFile,writeFile,mkdir,copyFile,appendFile,readdir} from "node:fs/promises"
@@ -14,6 +15,7 @@ const library=group=>catalog.filter(c=>c.collection===group)
 const homePath=group=>group==="dot"?"docs/":"muse/"
 const trials = JSON.parse(await readFile("trials.json","utf8")).map(c=>({...c,collection:c.collection??"dot",trial:true}))
 const entries = [...catalog,...trials]
+validateCatalog(entries)
 for(const c of entries){
   if(typeof c.titleZh!=="string"||!c.titleZh.trim()||!/[\u3400-\u9fff]/.test(c.titleZh)||typeof c.title!=="string"||!/[A-Za-z]/.test(c.title))throw Error(`Missing bilingual title for ${c.slug}: titleZh (Chinese) and title (English) are required`)
 }
@@ -66,9 +68,7 @@ function sourcePath(c){
 const daily=catalog.filter(c=>!c.promotedFrom)
 if(catalog.some(c=>c.promotedFrom&&(c.date!==(promotions[c.slug]?.[2]??"2026-12-22")||promotions[c.slug]?.[0]!==c.collection||promotions[c.slug]?.[1]!==c.promotedFrom)))throw Error("Unapproved trial promotion")
 if(new Set(catalog.filter(c=>c.promotedFrom).map(c=>c.promotedFrom)).size!==catalog.filter(c=>c.promotedFrom).length||trials.some(t=>catalog.some(c=>c.promotedFrom===t.slug)))throw Error("Duplicate promoted trial")
-if (!catalog.length || new Set(catalog.map(c=>c.slug)).size!==catalog.length || new Set(daily.map(c=>c.collection+"/"+c.date)).size!==daily.length) throw Error("Check globally unique slugs and one work per collection/date")
-if(catalog.some(c=>["dot","muse","trials","docs"].includes(c.slug)))throw Error("Reserved slug")
-if(new Set(trials.map(c=>c.slug)).size!==trials.length)throw Error("Duplicate trial slugs")
+if (!catalog.length || new Set(daily.map(c=>c.collection+"/"+c.date)).size!==daily.length) throw Error("Check one work per collection/date")
 await mkdir("dist",{recursive:true})
 // Shared demo photography stays out of the per-component JavaScript bundles.
 const photoDir="assets/photos"
@@ -107,18 +107,18 @@ const siteJsName="site."+fingerprint(standaloneScript)+".js"
 await writeFile("dist/"+siteCssName,standaloneCss)
 await writeFile("dist/"+siteJsName,standaloneScript)
 for(const c of entries){
-  if(!/^[a-z0-9-]+$/.test(c.slug)||!Object.hasOwn(categories,c.category)||!Object.hasOwn(collections,c.collection))throw Error("Invalid entry")
+  if(!Object.hasOwn(categories,c.category)||!Object.hasOwn(collections,c.collection))throw Error("Invalid entry")
   const src=sourcePath(c)
   if(c.playground){
-    const {component,tag,fields,files}=c.playground
-    if(!/^[A-Z]\w*$/.test(component)||!/^md-[a-z0-9-]+$/.test(tag)||
-       fields.some(f=>!/^\w+$/.test(f.key)||!["text","range","select"].includes(f.type))||
+    const {component,files}=c.playground
+    if(!/^[A-Z]\w*$/.test(component)||!Array.isArray(files)||!files.length||
        files.some(file=>!/^[-\w]+\.(tsx|css)$/.test(file))) throw Error("Invalid playground "+c.slug)
     c.sources=await Promise.all(files.map(file=>readFile(src+"/"+file,"utf8")))
     if(c.playground.reactExample === true){
       const example=await readFile(src+"/Example.tsx","utf8")
       if(!/^const settings = .+ as const$/m.test(example))throw Error("Missing example settings for "+c.slug)
-      c.playground.reactExample=example
+      // The catalog flag stays boolean. Only the detail page needs the example source.
+      c.reactExample=example
     }
     if(c.playground.gallery)galleryControls(c,esc) // validate the compact gallery configuration
   }
@@ -146,6 +146,9 @@ for(const c of entries){
     const old="dist/trials/"+c.promotedFrom
     await mkdir(old,{recursive:true})
     for(const file of ["demo.css","demo.js","embed.css","embed.js"])await copyFile(dest+"/"+file,old+"/"+file)
+    if(c.slug==="line-reveal"){
+      for(const file of ["adjust.html","adjust-embed.html"])await copyFile(dest+"/"+file,old+"/"+file)
+    }
     await writeFile(old+"/index.html",page(c,"detail",c.collection,true))
     await writeFile(old+"/demo.html",page(c,"html",c.collection,true))
   }
