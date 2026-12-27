@@ -1,0 +1,39 @@
+.rp-control{
+ --_rp-paper:var(--rp-paper,#f9f7f0);--_rp-ink:var(--rp-ink,#282e29);--_rp-muted:var(--rp-muted,#5e685e);--_rp-line:var(--rp-line,#d7d3c7);--_rp-ring:var(--rp-ring,#81887e);--_rp-active:var(--rp-active,#e4edda);--_rp-accent:var(--rp-accent,#275b3a);--_rp-change:var(--rp-change,#77501a);--_rp-radius:var(--rp-radius,12px);
+ box-sizing:border-box;position:relative;display:grid;gap:1px;isolation:isolate;
+ background:var(--_rp-line);border:1px solid var(--_rp-line);border-radius:var(--_rp-radius);
+ color:var(--_rp-ink);font:inherit;min-width:0;width:100%;overflow:clip;
+}
+.rp-control *{box-sizing:border-box}
+.rp-control .rp-rail{position:absolute;inset:0 auto 0 0;width:4px;z-index:2;pointer-events:none}
+.rp-control .rp-marker{position:absolute;left:0;width:4px;top:0;height:var(--rp-h,0px);transform:translateY(var(--rp-y,0px));background:var(--_rp-accent);transition:transform 260ms cubic-bezier(.22,.77,.27,1),height 260ms cubic-bezier(.22,.77,.27,1);border-radius:0 3px 3px 0}
+.rp-control .rp-row{margin:0;position:relative;min-height:74px;display:grid;grid-template-columns:minmax(46px,auto) minmax(0,1fr) 26px;align-items:center;gap:14px;padding:15px 17px;background:var(--_rp-paper);cursor:pointer;transition:background 180ms ease;min-width:0}
+.rp-control .rp-row[data-selected=true]{background:var(--_rp-active)}
+.rp-control .rp-row:not([data-selected=true]):hover{background:color-mix(in srgb,var(--_rp-active) 45%,var(--_rp-paper))}
+.rp-control .rp-row:active:not(:has(input:disabled)){background:color-mix(in srgb,var(--_rp-active) 80%,var(--_rp-paper))}
+.rp-control .rp-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.rp-control .rp-row:has(.rp-input:focus-visible){outline:2px solid var(--_rp-accent);outline-offset:-4px;z-index:1}
+.rp-control .rp-caption{font-size:.71em;font-weight:650;letter-spacing:.065em;color:var(--_rp-muted);overflow-wrap:anywhere}
+.rp-control .rp-row[data-selected=true] .rp-caption{color:var(--_rp-accent)}
+.rp-control .rp-text{display:block;min-width:0;font-size:1.12em;font-weight:510;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}
+.rp-control .rp-change{color:var(--_rp-change);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.rp-control .rp-row[data-selected=true] .rp-change{color:var(--_rp-accent)}
+.rp-control .rp-empty{font-style:italic;color:var(--_rp-muted)}
+.rp-control .rp-indicator{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--_rp-ring);border-radius:50%;color:var(--_rp-paper);background:var(--_rp-paper);transition:background 140ms ease,border-color 140ms ease}
+.rp-control .rp-indicator svg{opacity:0;transform:scale(.5);transition:opacity 150ms ease,transform 210ms cubic-bezier(.2,.8,.3,1)}
+.rp-control .rp-row[data-selected=true] .rp-indicator{background:var(--_rp-accent);border-color:var(--_rp-accent)}
+.rp-control .rp-row[data-selected=true] .rp-indicator svg{opacity:1;transform:scale(1)}
+.rp-control[data-disabled=true] .rp-row,.rp-control[data-disabled=true] .rp-input{cursor:default}
+.rp-control[data-disabled=true] .rp-row:not([data-selected=true]){background:var(--_rp-paper)}
+.rp-control{container-type:inline-size}
+@container (max-width:280px){
+ .rp-control .rp-row{grid-template-columns:minmax(0,1fr) 24px;gap:6px 10px;padding:12px 13px}
+ .rp-control .rp-caption{grid-row:1;grid-column:1}
+ .rp-control .rp-text{grid-row:2;grid-column:1}
+ .rp-control .rp-indicator{grid-column:2;grid-row:1 / span 2}
+}
+@media(prefers-reduced-motion:reduce){.rp-control .rp-marker,.rp-control .rp-row,.rp-control .rp-indicator,.rp-control .rp-indicator svg{transition:none}}
+.rp-control .rp-change{text-decoration-skip-ink:none;background:color-mix(in srgb,currentColor 8%,transparent);border-radius:2px}
+.rp-control .rp-limit{font-size:.75em;line-height:1.45;padding:8px 15px;background:var(--_rp-paper);color:var(--_rp-muted);overflow-wrap:anywhere}
+.rp-control[data-disabled=true] .rp-indicator{filter:saturate(.2)}
+.rp-control[data-disabled=true] .rp-marker{filter:saturate(.2)}

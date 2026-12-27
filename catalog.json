@@ -1363,5 +1363,24 @@
         }
       }
     }
+  },
+  {
+    "slug": "revision-pick",
+    "collection": "dot",
+    "category": "type",
+    "title": "Revision Pick",
+    "titleZh": "修订择句",
+    "date": "2026-12-27",
+    "track": "core",
+    "description": "在同一处对照原稿与修订稿，标出改变的片段；直接点选整句，选择轨与校样标记原位同步。",
+    "hint": "点击原稿或修订稿切换保留的版本；聚焦后也可用方向键选择。",
+    "tags": [
+      "文字校对",
+      "修订",
+      "选项",
+      "版本"
+    ],
+    "react": "<RevisionPick original=\"Make room for what matters.\" revision=\"Make space for what matters.\" />",
+    "element": "<md-revision-pick data-props='{\"original\":\"Make room for what matters.\",\"revision\":\"Make space for what matters.\"}'></md-revision-pick>"
   }
 ]
