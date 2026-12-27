@@ -1071,5 +1071,182 @@
     }
    }
   }
- }
+ },
+  {
+    "slug": "gradient-inlay",
+    "title": "Gradient Inlay",
+    "titleZh": "色带嵌点",
+    "collection": "dot",
+    "category": "inputs",
+    "date": "2026-12-28",
+    "track": "core",
+    "description": "直接在真实渐变色带中插入色标，滑动嵌点改变过渡位置；近邻色标自动错层，色值与精确位置可编辑，支持平滑渐变及硬边色带。",
+    "hint": "点色带加入新色标，拖动下方色标的位置；选中色标后编辑色值和百分比。",
+    "react": "<GradientInlay stops={\"0|#152A46\\n35|#3D86A0\\n72|#FED5A4\\n100|#DC5F53\"} mode=\"blend\" />",
+    "element": "<md-gradient-inlay data-props='{\"stops\":\"0|#152A46\\n35|#3D86A0\\n72|#FED5A4\\n100|#DC5F53\",\"mode\":\"blend\"}'></md-gradient-inlay>",
+    "tags": [
+      "渐变",
+      "色标",
+      "颜色编辑",
+      "gradient"
+    ],
+    "playground": {
+      "component": "GradientInlay",
+      "tag": "md-gradient-inlay",
+      "files": [
+        "GradientInlay.tsx",
+        "gradient-inlay.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM ≥18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "stops",
+          "type": "text",
+          "label": "初始色标（每行：位置 | 色值）",
+          "max": 300,
+          "default": "0|#152A46\n35|#3D86A0\n72|#FED5A4\n100|#DC5F53"
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "过渡方式",
+          "default": "blend",
+          "options": {
+            "blend": "平滑渐变",
+            "bands": "阶梯色带"
+          }
+        }
+      ],
+      "presets": {
+        "日落海面": {
+          "stops": "0|#152A46\n35|#3D86A0\n72|#FED5A4\n100|#DC5F53",
+          "mode": "blend"
+        },
+        "风化矿石": {
+          "stops": "0|#29382D\n42|#ADA260\n80|#D47B58\n100|#F4DFB6",
+          "mode": "blend"
+        },
+        "丝网色带": {
+          "stops": "0|#24233F\n27|#6C51AA\n60|#E1B1D5\n100|#FFD48D",
+          "mode": "bands"
+        }
+      }
+    }
+  },
+  {
+    "slug": "sill-light",
+    "title": "Sill Light",
+    "titleZh": "晷窗移光",
+    "category": "fx",
+    "track": "original",
+    "description": "像拱窗投进墙面的日光，四扇明暗光斑保留真实窗框间隙；沿墙移动、倾斜时柔和接续，可独立作为网页背景。",
+    "hint": "拖动光斑位置、倾角与柔度，试试三种光色。",
+    "collection": "dot",
+    "date": "2026-12-28",
+    "react": "<SillLight offset={66} angle={-18} softness={3} palette=\"plaster\" />",
+    "element": "<md-sill-light data-props='{\"offset\":66,\"angle\":-18,\"softness\":3,\"palette\":\"plaster\"}'></md-sill-light>",
+    "tags": [
+      "Sill Light",
+      "fx",
+      "日光",
+      "投影"
+    ],
+    "playground": {
+      "component": "SillLight",
+      "tag": "md-sill-light",
+      "files": [
+        "SillLight.tsx",
+        "sill-light.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM ≥18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "offset",
+          "type": "range",
+          "label": "光斑位置",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 66
+        },
+        {
+          "key": "angle",
+          "type": "range",
+          "label": "投影倾角",
+          "min": -32,
+          "max": 32,
+          "step": 1,
+          "unit": "°",
+          "default": -18
+        },
+        {
+          "key": "softness",
+          "type": "range",
+          "label": "半影柔度",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "default": 3
+        },
+        {
+          "key": "palette",
+          "type": "select",
+          "label": "光色",
+          "default": "plaster",
+          "options": {
+            "plaster": "石灰墙",
+            "honey": "暖阳",
+            "blue-hour": "蓝调"
+          },
+          "swatchStyle": "blocks",
+          "swatches": {
+            "plaster": [
+              "#c9b89d",
+              "#fff7df",
+              "#f7dfac"
+            ],
+            "honey": [
+              "#ab7556",
+              "#ffecc4",
+              "#edbd79"
+            ],
+            "blue-hour": [
+              "#253b50",
+              "#9cb9d7",
+              "#6185a7"
+            ]
+          }
+        }
+      ],
+      "presets": {
+        "石灰日光": {
+          "offset": 66,
+          "angle": -18,
+          "softness": 3,
+          "palette": "plaster"
+        },
+        "低角暖阳": {
+          "offset": 25,
+          "angle": 30,
+          "softness": 1,
+          "palette": "honey"
+        },
+        "阴翳蓝调": {
+          "offset": 85,
+          "angle": -8,
+          "softness": 9,
+          "palette": "blue-hour"
+        }
+      },
+      "gallery": {
+        "fields": [
+          "offset"
+        ]
+      }
+    }
+  }
 ]
