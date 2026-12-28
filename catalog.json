@@ -1975,5 +1975,115 @@
       "commit"
     ],
     "promotedFrom": "palette-proof"
+  },
+  {
+    "slug": "step-relay",
+    "title": "Step Relay",
+    "titleZh": "连阶步进",
+    "collection": "dot",
+    "category": "inputs",
+    "date": "2026-12-28",
+    "track": "core",
+    "description": "数量选择器。轻点精确增减，长按逐级加速，松手立即停止；也可点数字直接输入。",
+    "hint": "轻点加减，长按连续步进，点数字可输入准确数量。",
+    "react": "<StepRelay defaultValue={3} min={1} max={99} unit=\"件\" />",
+    "element": "<md-step-relay data-props='{\"defaultValue\":3,\"min\":1,\"max\":99,\"unit\":\"件\"}'></md-step-relay>",
+    "tags": [
+      "数量",
+      "步进",
+      "长按",
+      "输入"
+    ],
+    "playground": {
+      "component": "StepRelay",
+      "tag": "md-step-relay",
+      "files": [
+        "StepRelay.tsx",
+        "step-relay.css",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM ≥18 · 无额外运行时依赖",
+      "fields": [
+        {
+          "key": "defaultValue",
+          "type": "range",
+          "label": "初始数量",
+          "min": 0,
+          "max": 99,
+          "step": 1,
+          "default": 3,
+          "remount": true
+        },
+        {
+          "key": "max",
+          "type": "range",
+          "label": "最大数量",
+          "min": 1,
+          "max": 999,
+          "step": 1,
+          "default": 99
+        },
+        {
+          "key": "min",
+          "type": "range",
+          "label": "最小数量",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "key": "step",
+          "type": "range",
+          "label": "每步数量",
+          "min": 1,
+          "max": 24,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "key": "unit",
+          "type": "text",
+          "label": "单位",
+          "max": 24,
+          "default": "件"
+        },
+        {
+          "key": "holdDelay",
+          "type": "range",
+          "label": "长按启动 (ms)",
+          "min": 250,
+          "max": 800,
+          "step": 10,
+          "default": 380
+        }
+      ],
+      "presets": {
+        "购物数量": {
+          "defaultValue": 3,
+          "min": 1,
+          "max": 99,
+          "step": 1,
+          "unit": "件",
+          "holdDelay": 380
+        },
+        "团队席位": {
+          "defaultValue": 12,
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": "席",
+          "holdDelay": 450
+        },
+        "整箱订购": {
+          "defaultValue": 24,
+          "min": 0,
+          "max": 240,
+          "step": 12,
+          "unit": "瓶",
+          "holdDelay": 400
+        }
+      }
+    }
   }
 ]
