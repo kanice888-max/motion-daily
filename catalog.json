@@ -2182,5 +2182,129 @@
       "数据归因",
       "累计变化"
     ]
+  },
+  {
+    "slug": "muse-status-glyph",
+    "collection": "muse",
+    "category": "feedback",
+    "title": "Status Glyph",
+    "titleZh": "状态形变标",
+    "date": "2026-12-29",
+    "track": "original",
+    "description": "任务状态图标原位形变：同一描边骨架在排队时钟、进行圆点、完成对勾、失败叉号与暂停双杠之间连续变形，圆环弧长始终表示完成比例，失败停在出错的位置。",
+    "hint": "切换状态，看图标原位变形。",
+    "tags": [
+      "状态图标",
+      "任务队列",
+      "形变",
+      "进度",
+      "同步"
+    ],
+    "react": "<StatusGlyph status={task.state} progress={task.ratio} />",
+    "element": "<md-muse-status-glyph status=\"working\" progress=\"62\" size=\"40\"></md-muse-status-glyph>",
+    "previewElement": "<div style=\"max-width:340px;margin:0 auto;display:grid;gap:14px;padding:10px 0\"><div style=\"display:flex;align-items:center;gap:14px\"><md-muse-status-glyph status=\"working\" progress=\"62\" size=\"64\"></md-muse-status-glyph><div><div style=\"font-size:15px;font-weight:700\">家庭相册备份</div><div style=\"font-size:12.5px;opacity:.6;margin-top:2px\">862 张 · 3.4 GB</div></div></div><div style=\"display:flex;align-items:center;gap:12px;opacity:.85\"><md-muse-status-glyph status=\"done\" progress=\"100\" size=\"26\"></md-muse-status-glyph><span style=\"font-size:13.5px\">海岛旅行原片</span><span style=\"margin-left:auto;font-size:12.5px;opacity:.65\">已完成</span></div><div style=\"display:flex;align-items:center;gap:12px;opacity:.85\"><md-muse-status-glyph status=\"queued\" size=\"26\"></md-muse-status-glyph><span style=\"font-size:13.5px\">录音备忘</span><span style=\"margin-left:auto;font-size:12.5px;opacity:.65\">排队中</span></div></div>",
+    "playground": {
+      "component": "StatusGlyph",
+      "tag": "md-muse-status-glyph",
+      "files": [
+        "StatusGlyph.tsx",
+        "status-glyph.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "status",
+          "type": "select",
+          "label": "状态",
+          "default": "working",
+          "options": {
+            "queued": "排队中",
+            "working": "进行中",
+            "done": "已完成",
+            "error": "失败",
+            "paused": "已暂停"
+          }
+        },
+        {
+          "key": "progress",
+          "type": "range",
+          "label": "完成比例",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 62
+        },
+        {
+          "key": "size",
+          "type": "range",
+          "label": "尺寸",
+          "min": 24,
+          "max": 72,
+          "step": 2,
+          "unit": "px",
+          "default": 56
+        },
+        {
+          "key": "scheme",
+          "type": "select",
+          "label": "配色",
+          "default": "signal",
+          "options": {
+            "signal": "语义色",
+            "mono": "石墨单色",
+            "soft": "柔和色"
+          },
+          "swatches": {
+            "signal": [
+              "#3b5bdb",
+              "#1f9d63",
+              "#d64545"
+            ],
+            "mono": [
+              "#3a4356",
+              "#7c8798",
+              "#c3cad6"
+            ],
+            "soft": [
+              "#7d9bdb",
+              "#5cb98c",
+              "#e08a8a"
+            ]
+          },
+          "swatchStyle": "blocks"
+        }
+      ],
+      "presets": {
+        "排队中": {
+          "status": "queued",
+          "progress": 0
+        },
+        "同步中": {
+          "status": "working",
+          "progress": 62
+        },
+        "失败停住": {
+          "status": "error",
+          "progress": 68
+        },
+        "已完成": {
+          "status": "done",
+          "progress": 100
+        },
+        "单色": {
+          "scheme": "mono",
+          "status": "working",
+          "progress": 45
+        }
+      },
+      "gallery": {
+        "fields": [
+          "status",
+          "progress"
+        ]
+      }
+    }
   }
 ]
