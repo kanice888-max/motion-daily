@@ -2164,5 +2164,23 @@
         }
       }
     }
+  },
+  {
+    "slug": "delta-stair",
+    "collection": "dot",
+    "category": "data",
+    "track": "core",
+    "title": "Delta Stair",
+    "titleZh": "贡献阶线",
+    "date": "2026-12-29",
+    "description": "用相连的累计阶梯展示每项正负贡献，逐项追踪从起始值到结果的变化。",
+    "hint": "点击任意一列查看该项的起止值；聚焦后也可用方向键连续查看。",
+    "react": "<DeltaStair {...{\"label\":\"本周有效席位\",\"start\":48,\"unit\":\"席\",\"items\":[{\"id\":\"new\",\"label\":\"新增\",\"delta\":18},{\"id\":\"lost\",\"label\":\"流失\",\"delta\":-7},{\"id\":\"grow\",\"label\":\"扩容\",\"delta\":9},{\"id\":\"back\",\"label\":\"回退\",\"delta\":-6}]}} />",
+    "element": "<md-delta-stair data-props=\"{&quot;label&quot;:&quot;本周有效席位&quot;,&quot;start&quot;:48,&quot;unit&quot;:&quot;席&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;new&quot;,&quot;label&quot;:&quot;新增&quot;,&quot;delta&quot;:18},{&quot;id&quot;:&quot;lost&quot;,&quot;label&quot;:&quot;流失&quot;,&quot;delta&quot;:-7},{&quot;id&quot;:&quot;grow&quot;,&quot;label&quot;:&quot;扩容&quot;,&quot;delta&quot;:9},{&quot;id&quot;:&quot;back&quot;,&quot;label&quot;:&quot;回退&quot;,&quot;delta&quot;:-6}]}\"></md-delta-stair>",
+    "tags": [
+      "瀑布图",
+      "数据归因",
+      "累计变化"
+    ]
   }
 ]
