@@ -2306,5 +2306,24 @@
         ]
       }
     }
+  },
+  {
+    "slug": "common-window",
+    "collection": "dot",
+    "category": "inputs",
+    "track": "core",
+    "title": "Common Window",
+    "titleZh": "共时窗",
+    "date": "2026-12-30",
+    "description": "多方日程的真实空档交集。所有人均可参加的开始时间才可选择，选中后时间窗贯穿各方空档，完整会议时长一眼对齐。",
+    "hint": "点击绿色开始时间，查看所有参与方共用的完整时间窗。也可用方向键切换。",
+    "react": "<CommonWindow {...{\"participants\":[{\"id\":\"design\",\"label\":\"设计\",\"free\":[{\"start\":540,\"end\":690}]},{\"id\":\"pm\",\"label\":\"产品\",\"free\":[{\"start\":570,\"end\":720}]},{\"id\":\"eng\",\"label\":\"研发\",\"free\":[{\"start\":600,\"end\":690}]}],\"rangeStart\":540,\"rangeEnd\":720,\"step\":30,\"duration\":60,\"defaultValue\":600}} />",
+    "element": "<md-common-window data-props='{\"participants\":[{\"id\":\"design\",\"label\":\"设计\",\"free\":[{\"start\":540,\"end\":690}]},{\"id\":\"pm\",\"label\":\"产品\",\"free\":[{\"start\":570,\"end\":720}]},{\"id\":\"eng\",\"label\":\"研发\",\"free\":[{\"start\":600,\"end\":690}]}],\"rangeStart\":540,\"rangeEnd\":720,\"step\":30,\"duration\":60,\"defaultValue\":600}'></md-common-window>",
+    "tags": [
+      "日程",
+      "空档交集",
+      "会议",
+      "时间选择"
+    ]
   }
 ]
