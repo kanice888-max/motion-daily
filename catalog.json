@@ -2401,5 +2401,141 @@
       },
       "reactExample": true
     }
+  },
+  {
+    "slug": "muse-particle-type",
+    "collection": "muse",
+    "category": "type",
+    "title": "Particle Type",
+    "titleZh": "粒子成字",
+    "date": "2026-12-31",
+    "track": "original",
+    "description": "标题由粒子拼成：静止时是可读的点阵字，指针划过把字推散，点击整行打散，弹簧把每颗粒子拉回原位重新成字；换文案时同一批粒子迁徙成新字。",
+    "hint": "移动指针划过标题，或点击打散，看它重新成字。",
+    "tags": [
+      "粒子标题",
+      "动态排版",
+      "主视觉",
+      "404",
+      "空状态"
+    ],
+    "react": "<ParticleType text={headline} scheme=\"star\" scatter={92} spring={5} onBurst={track} />",
+    "element": "<md-muse-particle-type data-props='{\"text\":\"抬头就有\\n整片星空\",\"scheme\":\"star\",\"scatter\":92}'></md-muse-particle-type>",
+    "previewElement": "<div style=\"max-width:520px;margin:0 auto;padding:10px 0\"><md-muse-particle-type intro-burst=\"true\" data-props='{\"text\":\"抬头就有\\n整片星空\",\"scheme\":\"star\",\"height\":150}'></md-muse-particle-type></div>",
+    "playground": {
+      "component": "ParticleType",
+      "tag": "md-muse-particle-type",
+      "files": [
+        "ParticleType.tsx",
+        "particle-type.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text",
+          "label": "标题文字",
+          "default": "抬头就有\n整片星空",
+          "max": 40
+        },
+        {
+          "key": "scheme",
+          "type": "select",
+          "label": "配色",
+          "default": "star",
+          "options": {
+            "star": "星夜",
+            "ink": "墨纸",
+            "moss": "苔原"
+          },
+          "swatches": {
+            "star": [
+              "#0e1526",
+              "#dbe6ff",
+              "#ffc46b"
+            ],
+            "ink": [
+              "#f5f2ec",
+              "#262a31",
+              "#c2452d"
+            ],
+            "moss": [
+              "#edf2ea",
+              "#24402e",
+              "#7fae4c"
+            ]
+          },
+          "swatchStyle": "blocks"
+        },
+        {
+          "key": "scatter",
+          "type": "range",
+          "label": "散射半径",
+          "min": 40,
+          "max": 160,
+          "step": 4,
+          "unit": "px",
+          "default": 92
+        },
+        {
+          "key": "spring",
+          "type": "range",
+          "label": "回吸强度",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "unit": "档",
+          "default": 5
+        },
+        {
+          "key": "dotSize",
+          "type": "range",
+          "label": "粒子大小",
+          "min": 1,
+          "max": 2.2,
+          "step": 0.2,
+          "unit": "px",
+          "default": 1.6
+        },
+        {
+          "key": "height",
+          "type": "range",
+          "label": "面板高度",
+          "min": 120,
+          "max": 220,
+          "step": 10,
+          "unit": "px",
+          "default": 160
+        }
+      ],
+      "presets": {
+        "星夜": {
+          "scheme": "star",
+          "scatter": 92,
+          "spring": 5
+        },
+        "大散射": {
+          "scatter": 152,
+          "spring": 3
+        },
+        "紧回吸": {
+          "scatter": 56,
+          "spring": 9
+        },
+        "墨纸": {
+          "scheme": "ink",
+          "scatter": 120,
+          "spring": 6
+        }
+      },
+      "gallery": {
+        "fields": [
+          "scatter",
+          "scheme"
+        ]
+      },
+      "reactExample": true
+    }
   }
 ]
