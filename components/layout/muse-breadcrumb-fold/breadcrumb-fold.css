@@ -1,0 +1,160 @@
+.md-crumb {
+  --md-crumb-surface: #eef1f6;
+  --md-crumb-text: #26303f;
+  --md-crumb-muted: #6b7686;
+  --md-crumb-accent: #3d6db5;
+  --md-crumb-border: #d7dee9;
+  --md-crumb-radius: 999px;
+  font: inherit;
+  color: var(--md-crumb-text);
+  min-width: 0;
+}
+.md-crumb[data-scheme="forest"] {
+  --md-crumb-surface: #e9f0e9;
+  --md-crumb-text: #22352a;
+  --md-crumb-muted: #68796c;
+  --md-crumb-accent: #2e7d52;
+  --md-crumb-border: #cfded2;
+}
+.md-crumb[data-scheme="plum"] {
+  --md-crumb-surface: #f1eaf3;
+  --md-crumb-text: #382a40;
+  --md-crumb-muted: #7d6f88;
+  --md-crumb-accent: #7c4d9e;
+  --md-crumb-border: #ddd0e6;
+}
+.md-crumb-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  gap: 2px;
+  margin: 0;
+  padding: 6px 8px;
+  list-style: none;
+  background: var(--md-crumb-surface);
+  border: 1px solid var(--md-crumb-border);
+  border-radius: min(var(--md-crumb-radius), 22px);
+  min-width: 0;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.md-crumb-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  flex: none;
+}
+.md-crumb-item:last-child {
+  flex: 0 1 auto;
+}
+/* Folded middle levels collapse their width so neighbours glide together. */
+.md-crumb-item[data-folded] {
+  max-width: 11em;
+  opacity: 1;
+  overflow: hidden;
+  transition:
+    max-width 0.48s cubic-bezier(0.32, 0.72, 0.24, 1),
+    opacity 0.3s ease;
+}
+.md-crumb-item[data-hidden] {
+  max-width: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.md-crumb-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  color: var(--md-crumb-muted);
+  font-size: 12px;
+  user-select: none;
+}
+.md-crumb-link,
+.md-crumb-current {
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.35;
+  padding: 4px 8px;
+  border-radius: calc(var(--md-crumb-radius) - 4px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 11em;
+}
+.md-crumb-link {
+  border: 0;
+  background: transparent;
+  color: var(--md-crumb-muted);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.md-crumb-link:hover {
+  color: var(--md-crumb-accent);
+  background: color-mix(in srgb, var(--md-crumb-accent) 10%, transparent);
+}
+.md-crumb-link:focus-visible,
+.md-crumb-ellipsis:focus-visible {
+  outline: 2px solid var(--md-crumb-accent);
+  outline-offset: 1px;
+}
+.md-crumb-current {
+  font-weight: 650;
+  color: var(--md-crumb-text);
+  background: color-mix(in srgb, var(--md-crumb-accent) 13%, transparent);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.md-crumb-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border: 1px dashed color-mix(in srgb, var(--md-crumb-muted) 55%, transparent);
+  border-radius: calc(var(--md-crumb-radius) - 4px);
+  background: transparent;
+  color: var(--md-crumb-muted);
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.md-crumb-ellipsis:hover {
+  color: var(--md-crumb-accent);
+  border-color: var(--md-crumb-accent);
+}
+.md-crumb-ellipsis[aria-expanded="true"] {
+  color: var(--md-crumb-accent);
+  background: color-mix(in srgb, var(--md-crumb-accent) 10%, transparent);
+}
+.md-crumb-dots {
+  display: inline-flex;
+  gap: 2.5px;
+}
+.md-crumb-dots i {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+.md-crumb-ellipsis[aria-expanded="true"] .md-crumb-dots i:nth-child(1) { transform: translateY(2px); }
+.md-crumb-ellipsis[aria-expanded="true"] .md-crumb-dots i:nth-child(3) { transform: translateY(-2px); }
+.md-crumb-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-crumb-item[data-folded],
+  .md-crumb-dots i,
+  .md-crumb-link,
+  .md-crumb-ellipsis {
+    transition: none;
+  }
+}

@@ -2325,5 +2325,81 @@
       "会议",
       "时间选择"
     ]
+  },
+  {
+    "slug": "muse-breadcrumb-fold",
+    "collection": "muse",
+    "category": "layout",
+    "title": "Breadcrumb Fold",
+    "titleZh": "面包屑折叠",
+    "date": "2026-12-30",
+    "track": "core",
+    "description": "长路径面包屑折叠中段：根与最近上级常驻，被藏层级收进带计数的省略号，点开原位展开，点击上级返回该层。",
+    "hint": "点省略号展开中间层级，点任意上级返回。",
+    "tags": [
+      "面包屑",
+      "路径",
+      "导航",
+      "折叠",
+      "文件管理器"
+    ],
+    "react": "<BreadcrumbFold items={path} maxVisible={4} onNavigate={(item, i) => goUp(i)} />",
+    "element": "<md-muse-breadcrumb-fold data-props='{\"items\":[{\"id\":\"root\",\"label\":\"全部文件\"},{\"id\":\"shared\",\"label\":\"团队共享\"},{\"id\":\"spring\",\"label\":\"春季发布\"},{\"id\":\"visual\",\"label\":\"视觉稿\"},{\"id\":\"final\",\"label\":\"终稿\"},{\"id\":\"poster\",\"label\":\"海报终稿.fig\"}]}'></md-muse-breadcrumb-fold>",
+    "previewElement": "<div style=\"max-width:440px;margin:0 auto;padding:10px 0\"><md-muse-breadcrumb-fold data-props='{\"items\":[{\"id\":\"root\",\"label\":\"全部文件\"},{\"id\":\"shared\",\"label\":\"团队共享\"},{\"id\":\"spring\",\"label\":\"春季发布\"},{\"id\":\"visual\",\"label\":\"视觉稿\"},{\"id\":\"final\",\"label\":\"终稿\"},{\"id\":\"poster\",\"label\":\"海报终稿.fig\"}]}'></md-muse-breadcrumb-fold></div>",
+    "playground": {
+      "component": "BreadcrumbFold",
+      "tag": "md-muse-breadcrumb-fold",
+      "files": [
+        "BreadcrumbFold.tsx",
+        "breadcrumb-fold.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "default": 4,
+          "key": "maxVisible",
+          "label": "可见层级",
+          "max": 6,
+          "min": 3,
+          "step": 1,
+          "type": "range",
+          "unit": "级"
+        },
+        {
+          "default": "slate",
+          "key": "scheme",
+          "label": "配色",
+          "options": {
+            "forest": "松绿",
+            "plum": "紫李",
+            "slate": "冷灰蓝"
+          },
+          "type": "select"
+        },
+        {
+          "default": "chevron",
+          "key": "separator",
+          "label": "分隔符",
+          "options": {
+            "chevron": "箭头",
+            "slash": "斜杠"
+          },
+          "type": "select"
+        }
+      ],
+      "presets": {
+        "全展开": {
+          "maxVisible": 6
+        },
+        "标准": {
+          "maxVisible": 4
+        },
+        "紧凑": {
+          "maxVisible": 3
+        }
+      },
+      "reactExample": true
+    }
   }
 ]
