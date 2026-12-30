@@ -2401,5 +2401,21 @@
       },
       "reactExample": true
     }
+  },
+  {
+    "slug": "muse-bridge-test",
+    "collection": "muse",
+    "category": "layout",
+    "title": "Bridge Test",
+    "titleZh": "桥接测试",
+    "date": "2026-12-31",
+    "track": "core",
+    "description": "仅用于隔离桥接测试，不入正式库。",
+    "hint": "点击测试按钮。",
+    "tags": [
+      "隔离测试"
+    ],
+    "react": "<BridgeTest label=\"Host fixture\" />",
+    "element": "<md-muse-bridge-test label=\"Host fixture\"></md-muse-bridge-test>"
   }
 ]
