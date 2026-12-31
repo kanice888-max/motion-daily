@@ -2561,5 +2561,111 @@
       "数据可视化"
     ],
     "replaces": "Change Beacon"
+  },
+  {
+    "slug": "muse-sort-glide",
+    "collection": "muse",
+    "category": "data",
+    "title": "Sort Glide",
+    "titleZh": "滑行排序表",
+    "date": "2027-01-01",
+    "track": "core",
+    "description": "可排序数据表：点表头换排法时，每一行滑行到新名次而不是瞬跳，当前排序列整列染色，名次徽章随行一起走；支持受控与非受控、键盘左右切换表头。",
+    "hint": "点任意表头，看行滑到新名次；再点一次反序。",
+    "tags": [
+      "排序表格",
+      "数据表",
+      "榜单",
+      "FLIP",
+      "后台列表"
+    ],
+    "react": "<SortGlide columns={columns} rows={rows} defaultSortKey=\"sales\" scheme=\"ledger\" onSortChange={saveSort} />",
+    "element": "<md-muse-sort-glide data-props='{\"columns\":[{\"key\":\"title\",\"label\":\"书名\",\"align\":\"left\"},{\"key\":\"sales\",\"label\":\"本周销量\",\"format\":\"number\",\"suffix\":\" 本\"},{\"key\":\"rating\",\"label\":\"评分\",\"format\":\"decimal\"}],\"rows\":[{\"id\":\"b1\",\"title\":\"山外有山\",\"sales\":412,\"rating\":4.8},{\"id\":\"b2\",\"title\":\"海岛来信\",\"sales\":351,\"rating\":4.9},{\"id\":\"b3\",\"title\":\"慢煮生活\",\"sales\":386,\"rating\":4.6},{\"id\":\"b4\",\"title\":\"夜航船\",\"sales\":264,\"rating\":4.7}],\"sortKey\":\"sales\"}'></md-muse-sort-glide>",
+    "previewElement": "<div style=\"max-width:520px;margin:0 auto;padding:10px 0\"><md-muse-sort-glide data-props='{\"columns\":[{\"key\":\"title\",\"label\":\"书名\",\"align\":\"left\"},{\"key\":\"sales\",\"label\":\"本周销量\",\"format\":\"number\",\"suffix\":\" 本\"},{\"key\":\"rating\",\"label\":\"评分\",\"format\":\"decimal\"}],\"rows\":[{\"id\":\"b1\",\"title\":\"山外有山\",\"sales\":412,\"rating\":4.8},{\"id\":\"b2\",\"title\":\"海岛来信\",\"sales\":351,\"rating\":4.9},{\"id\":\"b3\",\"title\":\"慢煮生活\",\"sales\":386,\"rating\":4.6},{\"id\":\"b4\",\"title\":\"夜航船\",\"sales\":264,\"rating\":4.7}],\"sortKey\":\"sales\"}'></md-muse-sort-glide></div>",
+    "playground": {
+      "component": "SortGlide",
+      "tag": "md-muse-sort-glide",
+      "files": [
+        "SortGlide.tsx",
+        "sort-glide.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "fields": [
+        {
+          "key": "scheme",
+          "type": "select",
+          "label": "配色",
+          "default": "ledger",
+          "options": {
+            "ledger": "账本蓝",
+            "ink": "墨夜",
+            "pine": "松绿"
+          },
+          "swatches": {
+            "ledger": [
+              "#fbfcfe",
+              "#1c2733",
+              "#2563eb"
+            ],
+            "ink": [
+              "#171b21",
+              "#e8edf3",
+              "#7aa7ff"
+            ],
+            "pine": [
+              "#f4f8f4",
+              "#1e2e24",
+              "#1d7a4f"
+            ]
+          },
+          "swatchStyle": "blocks"
+        },
+        {
+          "key": "density",
+          "type": "select",
+          "label": "行密度",
+          "default": "comfortable",
+          "options": {
+            "comfortable": "舒展",
+            "compact": "紧凑"
+          }
+        },
+        {
+          "key": "duration",
+          "type": "range",
+          "label": "滑行时长",
+          "min": 200,
+          "max": 1100,
+          "step": 50,
+          "unit": "ms",
+          "default": 550
+        }
+      ],
+      "presets": {
+        "账本蓝": {
+          "scheme": "ledger",
+          "density": "comfortable",
+          "duration": 550
+        },
+        "墨夜紧凑": {
+          "scheme": "ink",
+          "density": "compact",
+          "duration": 450
+        },
+        "松绿慢滑": {
+          "scheme": "pine",
+          "density": "comfortable",
+          "duration": 900
+        }
+      },
+      "gallery": {
+        "fields": [
+          "density",
+          "scheme"
+        ]
+      },
+      "reactExample": true
+    }
   }
 ]
