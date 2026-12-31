@@ -1,0 +1,3 @@
+import {ChangeBeacon} from './ChangeBeacon'
+import {mountExamples} from '../../shared/demo-shell'
+mountExamples(ChangeBeacon,[{label:'版本差异',length:240,marks:[{id:'a',label:'引言',start:12,end:28,kind:'add'},{id:'b',label:'删除过期声明',start:45,end:54,kind:'remove'},{id:'c',label:'更新术语表',start:89,end:106,kind:'edit'},{id:'d',label:'补充流程说明',start:142,end:166,kind:'add'},{id:'e',label:'移除重复段落',start:173,end:185,kind:'remove'},{id:'f',label:'修订附录',start:215,end:230,kind:'edit'}],defaultSelectedId:'c'},{label:'配置文件差异',length:96,marks:[{id:'x',label:'新增缓存策略',start:5,end:9,kind:'add'},{id:'y',label:'删除旧环境变量',start:52,end:65,kind:'remove'},{id:'z',label:'修改网络设置',start:88,end:93,kind:'edit'}]}])

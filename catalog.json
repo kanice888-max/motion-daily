@@ -2537,5 +2537,23 @@
       },
       "reactExample": true
     }
+  },
+  {
+    "slug": "change-beacon",
+    "collection": "dot",
+    "category": "layout",
+    "track": "core",
+    "title": "Change Beacon",
+    "titleZh": "变更航标",
+    "date": "2026-12-31",
+    "description": "将长文档或代码差异按实际位置映射到上下分轨的变更标记，直接定位新增、删除与修改。",
+    "hint": "点击轨道中的标记定位变更，也可用左右箭头逐处浏览。",
+    "react": "<ChangeBeacon {...{\"label\":\"版本差异\",\"length\":240,\"marks\":[{\"id\":\"a\",\"label\":\"引言\",\"start\":12,\"end\":28,\"kind\":\"add\"},{\"id\":\"b\",\"label\":\"删除过期声明\",\"start\":45,\"end\":54,\"kind\":\"remove\"},{\"id\":\"c\",\"label\":\"更新术语表\",\"start\":89,\"end\":106,\"kind\":\"edit\"},{\"id\":\"d\",\"label\":\"补充流程说明\",\"start\":142,\"end\":166,\"kind\":\"add\"},{\"id\":\"e\",\"label\":\"移除重复段落\",\"start\":173,\"end\":185,\"kind\":\"remove\"},{\"id\":\"f\",\"label\":\"修订附录\",\"start\":215,\"end\":230,\"kind\":\"edit\"}],\"defaultSelectedId\":\"c\"}} />",
+    "element": "<md-change-beacon data-props=\"{&quot;label&quot;:&quot;版本差异&quot;,&quot;length&quot;:240,&quot;marks&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;label&quot;:&quot;引言&quot;,&quot;start&quot;:12,&quot;end&quot;:28,&quot;kind&quot;:&quot;add&quot;},{&quot;id&quot;:&quot;b&quot;,&quot;label&quot;:&quot;删除过期声明&quot;,&quot;start&quot;:45,&quot;end&quot;:54,&quot;kind&quot;:&quot;remove&quot;},{&quot;id&quot;:&quot;c&quot;,&quot;label&quot;:&quot;更新术语表&quot;,&quot;start&quot;:89,&quot;end&quot;:106,&quot;kind&quot;:&quot;edit&quot;},{&quot;id&quot;:&quot;d&quot;,&quot;label&quot;:&quot;补充流程说明&quot;,&quot;start&quot;:142,&quot;end&quot;:166,&quot;kind&quot;:&quot;add&quot;},{&quot;id&quot;:&quot;e&quot;,&quot;label&quot;:&quot;移除重复段落&quot;,&quot;start&quot;:173,&quot;end&quot;:185,&quot;kind&quot;:&quot;remove&quot;},{&quot;id&quot;:&quot;f&quot;,&quot;label&quot;:&quot;修订附录&quot;,&quot;start&quot;:215,&quot;end&quot;:230,&quot;kind&quot;:&quot;edit&quot;}],&quot;defaultSelectedId&quot;:&quot;c&quot;}\"></md-change-beacon>",
+    "tags": [
+      "差异导航",
+      "文档",
+      "定位"
+    ]
   }
 ]
