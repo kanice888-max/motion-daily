@@ -29,13 +29,13 @@
 | 009 | Light Rake | [Privacy Veil](components/fx/dot-light-rake/) | 遮挡和复制联系方式，失焦收起 |
 | 008 | Proof Lens | [Image Drop](components/media/dot-proof-lens/) | 校验、预览并返回本地图片文件 |
 | 003 | Frame Shift | [Time Slots](components/inputs/frame-shift/) | 跨日浏览并选择可预约时段 |
-| 037 | Change Beacon | [Kern Joint](components/type/change-beacon/) | 直接调整相邻字形间距，返回各字偶的字距值 |
-| 036 | Common Window | [Corner Cut](components/physics/common-window/) | 拖动切角，返回四角配置及可复用的剪切轮廓 |
-| 035 | Delta Stair | [Eclipse Screen](components/fx/delta-stair/) | 双向线屏、分区遮罩形成随运动变化的光学构图 |
+| 037 | Change Beacon | [Flow Weave](components/data/change-beacon/) | 数量守恒流向，返回实际匹配路径及总量 |
+| 036 | Common Window | [Reconcile Pair](components/data/common-window/) | 双栏记录选配、差额核验并返回实际配对 ID |
+| 035 | Delta Stair | [Signature Pair](components/media/delta-stair/) | 骑马订物理印张正反面对页映射，返回可用页序 |
 
 构建后可运行 `node tests/dot-replacements.cjs`。环境见[工程测试](#工程测试)。设置 `REVIEW_DIR` 后可保留过程截图。复制测试在浏览器中替换剪贴板接口，不读写系统剪贴板。
 
-这批旧作的历史来源保存在[当时的版本](https://github.com/kanice888-max/motion-daily/blob/a7a4a3a1f0c32162b4a9a64d3cb9bdd387a75fea/README.md#L31)，不作为创作依据。Privacy Veil 仅用于已获准查看的字段，不负责访问控制。2026-12-31 的三件换题重做保留原日期、正式编号与页面 URL；旧版的 [Delta Stair](https://github.com/kanice888-max/motion-daily/tree/74994021c4c78b3dc7636c4a388bda875d26d205/components/data/delta-stair)、[Common Window](https://github.com/kanice888-max/motion-daily/tree/74994021c4c78b3dc7636c4a388bda875d26d205/components/inputs/common-window)、[Change Beacon](https://github.com/kanice888-max/motion-daily/tree/74994021c4c78b3dc7636c4a388bda875d26d205/components/layout/change-beacon) 源码仍可按旧提交固定使用。新旧 React 导出与自定义元素不同。
+这批旧作的历史来源保存在[当时的版本](https://github.com/kanice888-max/motion-daily/blob/a7a4a3a1f0c32162b4a9a64d3cb9bdd387a75fea/README.md#L31)，不作为创作依据。Privacy Veil 仅用于已获准查看的字段，不负责访问控制。2026-12-31 的三件换题重做保留原日期、正式编号与页面 URL；旧版的 [Delta Stair](https://github.com/kanice888-max/motion-daily/tree/74994021c4c78b3dc7636c4a388bda875d26d205/components/data/delta-stair)、[Common Window](https://github.com/kanice888-max/motion-daily/tree/74994021c4c78b3dc7636c4a388bda875d26d205/components/inputs/common-window)、[Change Beacon](https://github.com/kanice888-max/motion-daily/tree/74994021c4c78b3dc7636c4a388bda875d26d205/components/layout/change-beacon) 源码仍可按旧提交固定使用。新旧 React 导出与自定义元素不同。 同日第二次换题重做仍保留编号、原发布日期和网址，不新增正式名额；上一版的 [Eclipse Screen](https://github.com/kanice888-max/motion-daily/tree/a39ac1f81a09449f63d65e71a7df93bcb2ff0b4d/components/fx/delta-stair)、[Corner Cut](https://github.com/kanice888-max/motion-daily/tree/a39ac1f81a09449f63d65e71a7df93bcb2ff0b4d/components/physics/common-window)、[Kern Joint](https://github.com/kanice888-max/motion-daily/tree/a39ac1f81a09449f63d65e71a7df93bcb2ff0b4d/components/type/change-beacon) 源码与接入方式保存在固定提交，当前版本接口需按新说明使用。
 
 ## 双作品库
 

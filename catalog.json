@@ -2168,80 +2168,22 @@
   {
     "slug": "delta-stair",
     "collection": "dot",
-    "category": "fx",
-    "track": "original",
-    "title": "Eclipse Screen",
-    "titleZh": "交映蚀版",
+    "category": "media",
+    "track": "core",
+    "title": "Signature Pair",
+    "titleZh": "页序拼版",
     "date": "2026-12-29",
     "replaces": "Delta Stair",
-    "description": "交错的弧形蚀版随相位旋转滑移，重叠区域显露反相朱砂曲线，构成流动的折纸般光学版画。",
-    "hint": "观看两块印版交映，点击重播可回到初始构图。",
-    "react": "<EclipseScreen phase={12} period={12} motion=\"flow\" />",
-    "element": "<md-eclipse-screen data-props='{\"phase\":12,\"period\":12,\"motion\":\"flow\"}'></md-eclipse-screen>",
+    "description": "骑马订小册子按印张正反面展示实际左右页序，自动标出补齐空白页。换印张或翻面时，宿主获得可直接用于印刷预检的页序。",
+    "hint": "选择印张或正反面，核对纸张左右两页与空白页。",
+    "react": "<SignaturePair pageCount={10} titles={{1:\"FIELD NOTES / 封面\",2:\"目录\",9:\"出版信息\",10:\"后记\"}} />",
+    "element": "<md-signature-pair data-props='{\"pageCount\":10,\"titles\":{\"1\":\"FIELD NOTES / 封面\",\"2\":\"目录\",\"9\":\"出版信息\",\"10\":\"后记\"}}'></md-signature-pair>",
     "tags": [
-      "光学版画",
-      "负形",
-      "动态插图"
-    ],
-    "playground": {
-      "gallery": {
-        "replay": true
-      },
-      "fields": [
-        {
-          "key": "phase",
-          "label": "相位",
-          "type": "range",
-          "min": 0,
-          "max": 100,
-          "step": 1,
-          "default": 12,
-          "unit": "%"
-        },
-        {
-          "key": "period",
-          "label": "周期（秒）",
-          "type": "range",
-          "min": 4,
-          "max": 24,
-          "step": 1,
-          "default": 12,
-          "unit": "s"
-        },
-        {
-          "key": "motion",
-          "label": "运动",
-          "type": "select",
-          "options": {
-            "flow": "流动",
-            "still": "静止"
-          },
-          "default": "flow"
-        }
-      ],
-      "component": "EclipseScreen",
-      "tag": "md-eclipse-screen",
-      "files": [
-        "EclipseScreen.tsx",
-        "eclipse-screen.css",
-        "embed.tsx"
-      ],
-      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
-      "presets": {
-        "初始构图": {
-          "phase": 12,
-          "motion": "still"
-        },
-        "最大交叠": {
-          "phase": 50,
-          "motion": "still"
-        },
-        "慢速错版": {
-          "period": 24,
-          "motion": "flow"
-        }
-      }
-    }
+      "印刷拼版",
+      "骑马订",
+      "页序",
+      "预检"
+    ]
   },
   {
     "slug": "muse-status-glyph",
@@ -2370,55 +2312,23 @@
   {
     "slug": "common-window",
     "collection": "dot",
-    "category": "physics",
+    "category": "data",
     "track": "core",
-    "title": "Corner Cut",
-    "titleZh": "切角牵引",
+    "title": "Reconcile Pair",
+    "titleZh": "双向对账",
     "date": "2026-12-30",
     "replaces": "Common Window",
-    "description": "直接牵引四个斜切角的中点。切线、读数和实际轮廓严密联动，返回独立可复用的 CSS clip-path 多边形。",
-    "hint": "拖动四角圆点改变切线。方向键微调，读数可输入，Esc 取消。",
-    "react": "<CornerCut {...{\"label\":\"Corner chamfer\",\"aspect\":1.36,\"defaultValue\":{\"tl\":18,\"tr\":6,\"br\":32,\"bl\":0}}} />",
-    "element": "<md-corner-cut data-props='{\"label\":\"Corner chamfer\",\"aspect\":1.36,\"defaultValue\":{\"tl\":18,\"tr\":6,\"br\":32,\"bl\":0}}'></md-corner-cut>",
+    "description": "让流水与凭证在并置账本中逐条配对：原位核验差额，只有金额一致才能确认，返回可供宿主保存的双向 ID 配对。",
+    "hint": "点击左右两侧各一笔，核对差额，再确认配对。点击已配对行可解除。",
+    "react": "<ReconcilePair {...{\"left\":[{\"id\":\"b08\",\"label\":\"Northline Paper\",\"reference\":\"12 Dec · B-008\",\"amount\":12800},{\"id\":\"b09\",\"label\":\"Studio Transit\",\"reference\":\"14 Dec · B-009\",\"amount\":4200},{\"id\":\"b10\",\"label\":\"Aster Press\",\"reference\":\"15 Dec · B-010\",\"amount\":9600}],\"right\":[{\"id\":\"r21\",\"label\":\"Aster Press\",\"reference\":\"R-021 · Print\",\"amount\":9600},{\"id\":\"r22\",\"label\":\"Northline Paper\",\"reference\":\"R-022 · Stock\",\"amount\":12800},{\"id\":\"r23\",\"label\":\"Studio Transit\",\"reference\":\"R-023 · Travel\",\"amount\":4100}]}} />",
+    "element": "<md-reconcile-pair data-props='{\"left\":[{\"id\":\"b08\",\"label\":\"Northline Paper\",\"reference\":\"12 Dec · B-008\",\"amount\":12800},{\"id\":\"b09\",\"label\":\"Studio Transit\",\"reference\":\"14 Dec · B-009\",\"amount\":4200},{\"id\":\"b10\",\"label\":\"Aster Press\",\"reference\":\"15 Dec · B-010\",\"amount\":9600}],\"right\":[{\"id\":\"r21\",\"label\":\"Aster Press\",\"reference\":\"R-021 · Print\",\"amount\":9600},{\"id\":\"r22\",\"label\":\"Northline Paper\",\"reference\":\"R-022 · Stock\",\"amount\":12800},{\"id\":\"r23\",\"label\":\"Studio Transit\",\"reference\":\"R-023 · Travel\",\"amount\":4100}]}'></md-reconcile-pair>",
     "tags": [
-      "四角",
-      "切角",
-      "轮廓编辑",
-      "直接操作",
-      "clip-path"
-    ],
-    "playground": {
-      "component": "CornerCut",
-      "tag": "md-corner-cut",
-      "files": [
-        "CornerCut.tsx",
-        "corner-cut.css",
-        "Example.tsx",
-        "embed.tsx"
-      ],
-      "dependencies": "React / React DOM ≥ 18 · 无其他运行依赖",
-      "fields": [
-        {
-          "key": "aspect",
-          "type": "range",
-          "label": "宽高比",
-          "min": 0.8,
-          "max": 2,
-          "step": 0.01,
-          "default": 1.36,
-          "unit": ":1"
-        }
-      ],
-      "reactExample": true,
-      "presets": {
-        "竖版": {
-          "aspect": 0.8
-        },
-        "宽版": {
-          "aspect": 2
-        }
-      }
-    }
+      "流水对账",
+      "凭证核验",
+      "差额",
+      "配对",
+      "财务"
+    ]
   },
   {
     "slug": "muse-breadcrumb-fold",
@@ -2635,20 +2545,20 @@
   {
     "slug": "change-beacon",
     "collection": "dot",
-    "category": "type",
+    "category": "data",
     "track": "core",
-    "title": "Kern Joint",
-    "titleZh": "字偶校距",
+    "title": "Flow Weave",
+    "titleZh": "流向织桥",
     "date": "2026-12-31",
-    "description": "字标与标题的局部间距编辑。选中字偶，直接拖动红色接点，在大字样上看到精确的局部间距变化，同时查看完整排字。",
-    "hint": "拖动红色接点调整邻字间距；点击下方字偶切换对象，也可用方向键或 ± 微调。",
-    "react": "<KernJoint text=\"AVANT\" defaultValue={[ -7, 0, 3, -4 ]} label=\"Typography / Optical spacing\" />",
-    "element": "<md-kern-joint data-props='{\"text\":\"AVANT\",\"defaultValue\":[-7,0,3,-4],\"label\":\"Typography / Optical spacing\"}'></md-kern-joint>",
+    "description": "用等比例流带看见数量从多个来源分流到不同去向；点击来源、去向或具体路径，保留精确数量与可供宿主筛选的真实记录。",
+    "hint": "点击任一来源、去向或中间流带查看其数量；再次点击恢复全部。展开精确路径明细可选择细流。",
+    "react": "<FlowWeave label={\"订单渠道 / 最终状态\"} sourceLabel={\"订单渠道\"} targetLabel={\"最终状态\"} unit={\"单\"} sources={[{\"id\":\"search\",\"label\":\"自然搜索\"},{\"id\":\"social\",\"label\":\"社交推荐\"},{\"id\":\"email\",\"label\":\"邮件\"}]} targets={[{\"id\":\"renew\",\"label\":\"已购买\"},{\"id\":\"ask\",\"label\":\"已咨询\"},{\"id\":\"exit\",\"label\":\"已离开\"}]} links={[{\"id\":\"a\",\"source\":\"search\",\"target\":\"renew\",\"value\":320},{\"id\":\"b\",\"source\":\"search\",\"target\":\"ask\",\"value\":120},{\"id\":\"c\",\"source\":\"search\",\"target\":\"exit\",\"value\":40},{\"id\":\"d\",\"source\":\"social\",\"target\":\"renew\",\"value\":80},{\"id\":\"e\",\"source\":\"social\",\"target\":\"ask\",\"value\":180},{\"id\":\"f\",\"source\":\"social\",\"target\":\"exit\",\"value\":60},{\"id\":\"g\",\"source\":\"email\",\"target\":\"renew\",\"value\":130},{\"id\":\"h\",\"source\":\"email\",\"target\":\"exit\",\"value\":70}]} />",
+    "element": "<md-flow-weave data-props='{\"label\":\"订单渠道 / 最终状态\",\"sourceLabel\":\"订单渠道\",\"targetLabel\":\"最终状态\",\"unit\":\"单\",\"sources\":[{\"id\":\"search\",\"label\":\"自然搜索\"},{\"id\":\"social\",\"label\":\"社交推荐\"},{\"id\":\"email\",\"label\":\"邮件\"}],\"targets\":[{\"id\":\"renew\",\"label\":\"已购买\"},{\"id\":\"ask\",\"label\":\"已咨询\"},{\"id\":\"exit\",\"label\":\"已离开\"}],\"links\":[{\"id\":\"a\",\"source\":\"search\",\"target\":\"renew\",\"value\":320},{\"id\":\"b\",\"source\":\"search\",\"target\":\"ask\",\"value\":120},{\"id\":\"c\",\"source\":\"search\",\"target\":\"exit\",\"value\":40},{\"id\":\"d\",\"source\":\"social\",\"target\":\"renew\",\"value\":80},{\"id\":\"e\",\"source\":\"social\",\"target\":\"ask\",\"value\":180},{\"id\":\"f\",\"source\":\"social\",\"target\":\"exit\",\"value\":60},{\"id\":\"g\",\"source\":\"email\",\"target\":\"renew\",\"value\":130},{\"id\":\"h\",\"source\":\"email\",\"target\":\"exit\",\"value\":70}]}'></md-flow-weave>",
     "tags": [
-      "光学校距",
-      "动态排版",
-      "文字编辑",
-      "直接操作"
+      "流量分配",
+      "数量守恒",
+      "交叉分析",
+      "数据可视化"
     ],
     "replaces": "Change Beacon"
   }
