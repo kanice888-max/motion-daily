@@ -2168,20 +2168,80 @@
   {
     "slug": "delta-stair",
     "collection": "dot",
-    "category": "data",
-    "track": "core",
-    "title": "Delta Stair",
-    "titleZh": "贡献阶线",
+    "category": "fx",
+    "track": "original",
+    "title": "Eclipse Screen",
+    "titleZh": "交映蚀版",
     "date": "2026-12-29",
-    "description": "用相连的累计阶梯展示每项正负贡献，逐项追踪从起始值到结果的变化。",
-    "hint": "点击任意一列查看该项的起止值；聚焦后也可用方向键连续查看。",
-    "react": "<DeltaStair {...{\"label\":\"本周有效席位\",\"start\":48,\"unit\":\"席\",\"items\":[{\"id\":\"new\",\"label\":\"新增\",\"delta\":18},{\"id\":\"lost\",\"label\":\"流失\",\"delta\":-7},{\"id\":\"grow\",\"label\":\"扩容\",\"delta\":9},{\"id\":\"back\",\"label\":\"回退\",\"delta\":-6}]}} />",
-    "element": "<md-delta-stair data-props=\"{&quot;label&quot;:&quot;本周有效席位&quot;,&quot;start&quot;:48,&quot;unit&quot;:&quot;席&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;new&quot;,&quot;label&quot;:&quot;新增&quot;,&quot;delta&quot;:18},{&quot;id&quot;:&quot;lost&quot;,&quot;label&quot;:&quot;流失&quot;,&quot;delta&quot;:-7},{&quot;id&quot;:&quot;grow&quot;,&quot;label&quot;:&quot;扩容&quot;,&quot;delta&quot;:9},{&quot;id&quot;:&quot;back&quot;,&quot;label&quot;:&quot;回退&quot;,&quot;delta&quot;:-6}]}\"></md-delta-stair>",
+    "replaces": "Delta Stair",
+    "description": "交错的弧形蚀版随相位旋转滑移，重叠区域显露反相朱砂曲线，构成流动的折纸般光学版画。",
+    "hint": "观看两块印版交映，点击重播可回到初始构图。",
+    "react": "<EclipseScreen phase={12} period={12} motion=\"flow\" />",
+    "element": "<md-eclipse-screen data-props='{\"phase\":12,\"period\":12,\"motion\":\"flow\"}'></md-eclipse-screen>",
     "tags": [
-      "瀑布图",
-      "数据归因",
-      "累计变化"
-    ]
+      "光学版画",
+      "负形",
+      "动态插图"
+    ],
+    "playground": {
+      "gallery": {
+        "replay": true
+      },
+      "fields": [
+        {
+          "key": "phase",
+          "label": "相位",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 12,
+          "unit": "%"
+        },
+        {
+          "key": "period",
+          "label": "周期（秒）",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "default": 12,
+          "unit": "s"
+        },
+        {
+          "key": "motion",
+          "label": "运动",
+          "type": "select",
+          "options": {
+            "flow": "流动",
+            "still": "静止"
+          },
+          "default": "flow"
+        }
+      ],
+      "component": "EclipseScreen",
+      "tag": "md-eclipse-screen",
+      "files": [
+        "EclipseScreen.tsx",
+        "eclipse-screen.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无额外运行时依赖",
+      "presets": {
+        "初始构图": {
+          "phase": 12,
+          "motion": "still"
+        },
+        "最大交叠": {
+          "phase": 50,
+          "motion": "still"
+        },
+        "慢速错版": {
+          "period": 24,
+          "motion": "flow"
+        }
+      }
+    }
   },
   {
     "slug": "muse-status-glyph",
@@ -2310,21 +2370,55 @@
   {
     "slug": "common-window",
     "collection": "dot",
-    "category": "inputs",
+    "category": "physics",
     "track": "core",
-    "title": "Common Window",
-    "titleZh": "共时窗",
+    "title": "Corner Cut",
+    "titleZh": "切角牵引",
     "date": "2026-12-30",
-    "description": "多方日程的真实空档交集。所有人均可参加的开始时间才可选择，选中后时间窗贯穿各方空档，完整会议时长一眼对齐。",
-    "hint": "点击绿色开始时间，查看所有参与方共用的完整时间窗。也可用方向键切换。",
-    "react": "<CommonWindow {...{\"participants\":[{\"id\":\"design\",\"label\":\"设计\",\"free\":[{\"start\":540,\"end\":690}]},{\"id\":\"pm\",\"label\":\"产品\",\"free\":[{\"start\":570,\"end\":720}]},{\"id\":\"eng\",\"label\":\"研发\",\"free\":[{\"start\":600,\"end\":690}]}],\"rangeStart\":540,\"rangeEnd\":720,\"step\":30,\"duration\":60,\"defaultValue\":600}} />",
-    "element": "<md-common-window data-props='{\"participants\":[{\"id\":\"design\",\"label\":\"设计\",\"free\":[{\"start\":540,\"end\":690}]},{\"id\":\"pm\",\"label\":\"产品\",\"free\":[{\"start\":570,\"end\":720}]},{\"id\":\"eng\",\"label\":\"研发\",\"free\":[{\"start\":600,\"end\":690}]}],\"rangeStart\":540,\"rangeEnd\":720,\"step\":30,\"duration\":60,\"defaultValue\":600}'></md-common-window>",
+    "replaces": "Common Window",
+    "description": "直接牵引四个斜切角的中点。切线、读数和实际轮廓严密联动，返回独立可复用的 CSS clip-path 多边形。",
+    "hint": "拖动四角圆点改变切线。方向键微调，读数可输入，Esc 取消。",
+    "react": "<CornerCut {...{\"label\":\"Corner chamfer\",\"aspect\":1.36,\"defaultValue\":{\"tl\":18,\"tr\":6,\"br\":32,\"bl\":0}}} />",
+    "element": "<md-corner-cut data-props='{\"label\":\"Corner chamfer\",\"aspect\":1.36,\"defaultValue\":{\"tl\":18,\"tr\":6,\"br\":32,\"bl\":0}}'></md-corner-cut>",
     "tags": [
-      "日程",
-      "空档交集",
-      "会议",
-      "时间选择"
-    ]
+      "四角",
+      "切角",
+      "轮廓编辑",
+      "直接操作",
+      "clip-path"
+    ],
+    "playground": {
+      "component": "CornerCut",
+      "tag": "md-corner-cut",
+      "files": [
+        "CornerCut.tsx",
+        "corner-cut.css",
+        "Example.tsx",
+        "embed.tsx"
+      ],
+      "dependencies": "React / React DOM ≥ 18 · 无其他运行依赖",
+      "fields": [
+        {
+          "key": "aspect",
+          "type": "range",
+          "label": "宽高比",
+          "min": 0.8,
+          "max": 2,
+          "step": 0.01,
+          "default": 1.36,
+          "unit": ":1"
+        }
+      ],
+      "reactExample": true,
+      "presets": {
+        "竖版": {
+          "aspect": 0.8
+        },
+        "宽版": {
+          "aspect": 2
+        }
+      }
+    }
   },
   {
     "slug": "muse-breadcrumb-fold",
@@ -2541,19 +2635,21 @@
   {
     "slug": "change-beacon",
     "collection": "dot",
-    "category": "layout",
+    "category": "type",
     "track": "core",
-    "title": "Change Beacon",
-    "titleZh": "变更航标",
+    "title": "Kern Joint",
+    "titleZh": "字偶校距",
     "date": "2026-12-31",
-    "description": "将长文档或代码差异按实际位置映射到上下分轨的变更标记，直接定位新增、删除与修改。",
-    "hint": "点击轨道中的标记定位变更，也可用左右箭头逐处浏览。",
-    "react": "<ChangeBeacon {...{\"label\":\"版本差异\",\"length\":240,\"marks\":[{\"id\":\"a\",\"label\":\"引言\",\"start\":12,\"end\":28,\"kind\":\"add\"},{\"id\":\"b\",\"label\":\"删除过期声明\",\"start\":45,\"end\":54,\"kind\":\"remove\"},{\"id\":\"c\",\"label\":\"更新术语表\",\"start\":89,\"end\":106,\"kind\":\"edit\"},{\"id\":\"d\",\"label\":\"补充流程说明\",\"start\":142,\"end\":166,\"kind\":\"add\"},{\"id\":\"e\",\"label\":\"移除重复段落\",\"start\":173,\"end\":185,\"kind\":\"remove\"},{\"id\":\"f\",\"label\":\"修订附录\",\"start\":215,\"end\":230,\"kind\":\"edit\"}],\"defaultSelectedId\":\"c\"}} />",
-    "element": "<md-change-beacon data-props=\"{&quot;label&quot;:&quot;版本差异&quot;,&quot;length&quot;:240,&quot;marks&quot;:[{&quot;id&quot;:&quot;a&quot;,&quot;label&quot;:&quot;引言&quot;,&quot;start&quot;:12,&quot;end&quot;:28,&quot;kind&quot;:&quot;add&quot;},{&quot;id&quot;:&quot;b&quot;,&quot;label&quot;:&quot;删除过期声明&quot;,&quot;start&quot;:45,&quot;end&quot;:54,&quot;kind&quot;:&quot;remove&quot;},{&quot;id&quot;:&quot;c&quot;,&quot;label&quot;:&quot;更新术语表&quot;,&quot;start&quot;:89,&quot;end&quot;:106,&quot;kind&quot;:&quot;edit&quot;},{&quot;id&quot;:&quot;d&quot;,&quot;label&quot;:&quot;补充流程说明&quot;,&quot;start&quot;:142,&quot;end&quot;:166,&quot;kind&quot;:&quot;add&quot;},{&quot;id&quot;:&quot;e&quot;,&quot;label&quot;:&quot;移除重复段落&quot;,&quot;start&quot;:173,&quot;end&quot;:185,&quot;kind&quot;:&quot;remove&quot;},{&quot;id&quot;:&quot;f&quot;,&quot;label&quot;:&quot;修订附录&quot;,&quot;start&quot;:215,&quot;end&quot;:230,&quot;kind&quot;:&quot;edit&quot;}],&quot;defaultSelectedId&quot;:&quot;c&quot;}\"></md-change-beacon>",
+    "description": "字标与标题的局部间距编辑。选中字偶，直接拖动红色接点，在大字样上看到精确的局部间距变化，同时查看完整排字。",
+    "hint": "拖动红色接点调整邻字间距；点击下方字偶切换对象，也可用方向键或 ± 微调。",
+    "react": "<KernJoint text=\"AVANT\" defaultValue={[ -7, 0, 3, -4 ]} label=\"Typography / Optical spacing\" />",
+    "element": "<md-kern-joint data-props='{\"text\":\"AVANT\",\"defaultValue\":[-7,0,3,-4],\"label\":\"Typography / Optical spacing\"}'></md-kern-joint>",
     "tags": [
-      "差异导航",
-      "文档",
-      "定位"
-    ]
+      "光学校距",
+      "动态排版",
+      "文字编辑",
+      "直接操作"
+    ],
+    "replaces": "Change Beacon"
   }
 ]
