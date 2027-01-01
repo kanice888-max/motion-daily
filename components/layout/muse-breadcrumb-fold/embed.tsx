@@ -20,6 +20,7 @@ class BreadcrumbFoldElement extends HTMLElement {
   static observedAttributes = ["data-props", "max-visible", "scheme", "separator", "label"]
   private root?: Root
   private propsValue: Record<string, unknown> = {}
+  private cachedItems: BreadcrumbItem[] = []
 
   get props() { return this.propsValue }
   set props(next: Record<string, unknown>) { this.propsValue = next ?? {}; this.renderCrumb() }
@@ -51,7 +52,10 @@ class BreadcrumbFoldElement extends HTMLElement {
         href: typeof x.href === "string" ? x.href : undefined,
       }))
       .filter(x => x.label.length > 0)
-    if (items.length === 0) return
+    // Tuning panels may replace data-props with tuning fields only; keep
+    // the last real items so scheme/maxVisible/separator edits still apply.
+    if (items.length > 0) this.cachedItems = items
+    if (this.cachedItems.length === 0) return
     const schemeRaw = typeof p.scheme === "string" ? p.scheme : this.getAttribute("scheme")
     const scheme = SCHEMES.includes(schemeRaw as BreadcrumbFoldScheme)
       ? (schemeRaw as BreadcrumbFoldScheme)
@@ -66,7 +70,7 @@ class BreadcrumbFoldElement extends HTMLElement {
     }
     this.root.render(
       <BreadcrumbFold
-        items={items}
+        items={this.cachedItems}
         maxVisible={Number.isFinite(mvRaw) && mvRaw > 0 ? mvRaw : 4}
         expanded={typeof p.expanded === "boolean" ? p.expanded : undefined}
         scheme={scheme}
