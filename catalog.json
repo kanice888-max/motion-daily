@@ -2743,5 +2743,109 @@
       },
       "respectReducedMotion": true
     }
+  },
+  {
+    "slug": "muse-fan-pick",
+    "collection": "muse",
+    "category": "cards",
+    "title": "Fan Pick",
+    "titleZh": "扇面选卡",
+    "date": "2027-01-02",
+    "track": "original",
+    "description": "一叠候选卡共享低位轴心：靠近展开成扇一眼比较，点选后选中卡转正上抬定版，离开收拢；预览与决定是两个分开的动作。适合相册封面、模板与卡面选择。",
+    "hint": "靠近或点一下展开成扇，再点一张定版。",
+    "tags": [
+      "卡片选择",
+      "封面选择",
+      "扇形展开",
+      "模板选择"
+    ],
+    "react": "<FanPick items={covers} value={cover} onChange={setCover} spread={12} scheme=\"slate\" label=\"选择相册封面\" />",
+    "element": "<md-muse-fan-pick data-props='{\"items\":[{\"id\":\"dawn\",\"title\":\"雾港清晨\",\"meta\":\"128 张 · 海边\",\"from\":\"#7fb2d9\",\"to\":\"#2c5f8a\"},{\"id\":\"pine\",\"title\":\"松林小径\",\"meta\":\"86 张 · 山里\",\"from\":\"#7fae7a\",\"to\":\"#2e5d3a\"},{\"id\":\"dusk\",\"title\":\"晚霞站台\",\"meta\":\"64 张 · 城市\",\"from\":\"#e8a37c\",\"to\":\"#9c4a2f\"},{\"id\":\"snow\",\"title\":\"雪原列车\",\"meta\":\"52 张 · 北方\",\"from\":\"#b9c9d9\",\"to\":\"#5b7a99\"},{\"id\":\"night\",\"title\":\"夜市灯火\",\"meta\":\"97 张 · 街巷\",\"from\":\"#8b7fc7\",\"to\":\"#3d2f73\"}],\"value\":\"dusk\",\"label\":\"选择相册封面\"}'></md-muse-fan-pick>",
+    "previewElement": "<div style=\"max-width:520px;margin:0 auto;padding:10px 0\"><md-muse-fan-pick data-props='{\"items\":[{\"id\":\"dawn\",\"title\":\"雾港清晨\",\"meta\":\"128 张 · 海边\",\"from\":\"#7fb2d9\",\"to\":\"#2c5f8a\"},{\"id\":\"pine\",\"title\":\"松林小径\",\"meta\":\"86 张 · 山里\",\"from\":\"#7fae7a\",\"to\":\"#2e5d3a\"},{\"id\":\"dusk\",\"title\":\"晚霞站台\",\"meta\":\"64 张 · 城市\",\"from\":\"#e8a37c\",\"to\":\"#9c4a2f\"},{\"id\":\"snow\",\"title\":\"雪原列车\",\"meta\":\"52 张 · 北方\",\"from\":\"#b9c9d9\",\"to\":\"#5b7a99\"},{\"id\":\"night\",\"title\":\"夜市灯火\",\"meta\":\"97 张 · 街巷\",\"from\":\"#8b7fc7\",\"to\":\"#3d2f73\"}],\"value\":\"dusk\",\"label\":\"选择相册封面\",\"expanded\":true,\"spread\":11,\"size\":\"compact\"}'></md-muse-fan-pick></div>",
+    "playground": {
+      "component": "FanPick",
+      "tag": "md-muse-fan-pick",
+      "files": [
+        "FanPick.tsx",
+        "fan-pick.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · 无其他运行时依赖",
+      "reactExample": true,
+      "fields": [
+        {
+          "key": "scheme",
+          "type": "select",
+          "label": "配色",
+          "default": "slate",
+          "options": {
+            "slate": "石板",
+            "ink": "墨夜",
+            "moss": "苔绿"
+          },
+          "swatches": {
+            "slate": [
+              "#eef1f4",
+              "#1d2733",
+              "#4f46e5"
+            ],
+            "ink": [
+              "#171c24",
+              "#e8edf3",
+              "#a5b4fc"
+            ],
+            "moss": [
+              "#edf2ec",
+              "#22301f",
+              "#2f7d4f"
+            ]
+          },
+          "swatchStyle": "blocks"
+        },
+        {
+          "key": "spread",
+          "type": "range",
+          "label": "扇面角度",
+          "min": 6,
+          "max": 18,
+          "step": 1,
+          "unit": "°",
+          "default": 12
+        },
+        {
+          "key": "size",
+          "type": "select",
+          "label": "卡片尺寸",
+          "default": "comfortable",
+          "options": {
+            "comfortable": "舒展",
+            "compact": "紧凑"
+          }
+        }
+      ],
+      "presets": {
+        "石板舒展": {
+          "scheme": "slate",
+          "spread": 12,
+          "size": "comfortable"
+        },
+        "墨夜大扇": {
+          "scheme": "ink",
+          "spread": 17,
+          "size": "comfortable"
+        },
+        "苔绿紧凑": {
+          "scheme": "moss",
+          "spread": 9,
+          "size": "compact"
+        }
+      },
+      "gallery": {
+        "fields": [
+          "spread"
+        ]
+      }
+    }
   }
 ]
