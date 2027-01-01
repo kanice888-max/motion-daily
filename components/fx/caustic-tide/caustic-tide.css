@@ -1,0 +1,2 @@
+.caustic-tide{display:block;width:100%;max-width:100%;aspect-ratio:var(--caustic-aspect,8/5);height:auto;border-radius:var(--caustic-radius,0px);background:var(--caustic-base,#0c1c23);pointer-events:none;object-fit:fill}
+md-caustic-tide{display:block;width:100%;min-width:0}

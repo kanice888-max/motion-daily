@@ -2667,5 +2667,81 @@
       },
       "reactExample": true
     }
+  },
+  {
+    "slug": "caustic-tide",
+    "collection": "dot",
+    "category": "fx",
+    "track": "original",
+    "title": "Caustic Tide",
+    "titleZh": "潮光折影",
+    "date": "2027-01-01",
+    "description": "缓慢变化的折射光密度在暗水般的底色上凝聚成发光脊线，保留一片安静的前景位置。可作为不拦截输入的网页主视觉或卡片背景。",
+    "hint": "观察光脊聚合、分离；切换留白位置或静态模式。",
+    "tags": [
+      "折射光",
+      "氛围背景",
+      "生成视觉",
+      "低频运动"
+    ],
+    "react": "<CausticTide quiet=\"left\" motion=\"flow\" />",
+    "element": "<md-caustic-tide data-props='{\"quiet\":\"left\",\"motion\":\"flow\"}'></md-caustic-tide>",
+    "playground": {
+      "component": "CausticTide",
+      "tag": "md-caustic-tide",
+      "files": [
+        "CausticTide.tsx",
+        "caustic-tide.css",
+        "embed.tsx"
+      ],
+      "dependencies": "react / react-dom ≥ 18 · Canvas 2D",
+      "fields": [
+        {
+          "key": "quiet",
+          "type": "select",
+          "label": "留白位置",
+          "default": "left",
+          "options": {
+            "left": "左侧",
+            "right": "右侧",
+            "center": "中央",
+            "none": "全幅"
+          }
+        },
+        {
+          "key": "motion",
+          "type": "select",
+          "label": "运动",
+          "default": "flow",
+          "options": {
+            "flow": "流动",
+            "still": "静态"
+          }
+        }
+      ],
+      "gallery": {
+        "fields": [
+          "motion"
+        ]
+      },
+      "presets": {
+        "编辑标题": {
+          "quiet": "left",
+          "motion": "flow"
+        },
+        "居中海报": {
+          "quiet": "center",
+          "motion": "flow"
+        },
+        "静态底纹": {
+          "quiet": "none",
+          "motion": "still"
+        }
+      },
+      "replayWhen": {
+        "motion": "flow"
+      },
+      "respectReducedMotion": true
+    }
   }
 ]
