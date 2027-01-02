@@ -320,7 +320,8 @@ test('invalid exclusions and excessive supplemental requests fail before fetchin
   assert.equal(config('--exclude', ten).count, 2)
   assert.throws(() => config('--exclude', ten, '--limit', '3'))
   assert.throws(() => config('--exclude', row.id, '--random', '5'))
-  for (const ids of ['', 'nope', '2026-02-29-03', '2027-01-02-01', row.id + ',',
+  const futureId = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10) + '-01'
+  for (const ids of ['', 'nope', '2026-02-29-03', futureId, row.id + ',',
     row.id + ',' + row.id, mixed.slice(0, 12).map(c => c.id).join(',')]) {
     await assert.rejects(run([...author, '--exclude', ids], () => assert.fail('unexpected fetch')))
   }

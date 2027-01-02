@@ -2745,6 +2745,25 @@
     }
   },
   {
+    "slug": "field-stitch",
+    "collection": "dot",
+    "category": "physics",
+    "track": "core",
+    "title": "Field Stitch",
+    "titleZh": "字段织接",
+    "date": "2027-01-02",
+    "description": "导入字段之间直接拖接，细线保留真实映射关系。可单击点选、替换或解除映射，宿主获取可用于数据转换的字段 ID。",
+    "hint": "拖接任意两侧端口，或依次点选两个字段；虚线预示新连接，× 解除映射。",
+    "tags": [
+      "字段映射",
+      "拖接",
+      "数据导入",
+      "键盘"
+    ],
+    "react": "<FieldStitch sources={[{\"id\":\"name\",\"label\":\"full_name\",\"detail\":\"Avery Chen\"},{\"id\":\"company\",\"label\":\"organization\",\"detail\":\"Northline\"},{\"id\":\"email\",\"label\":\"email_addr\",\"detail\":\"avery@example.test\"},{\"id\":\"phone\",\"label\":\"mobile\",\"detail\":\"+1 555 0100\"}]} targets={[{\"id\":\"email\",\"label\":\"Email address\"},{\"id\":\"name\",\"label\":\"Contact name\"},{\"id\":\"phone\",\"label\":\"Phone number\"},{\"id\":\"company\",\"label\":\"Company\"}]} defaultValue={[{\"source\":\"name\",\"target\":\"name\"},{\"source\":\"email\",\"target\":\"email\"}]} sourceLabel=\"CSV columns\" targetLabel=\"Contact fields\" onChange={handleChange} />",
+    "element": "<md-field-stitch data-props='{\"sources\":[{\"id\":\"name\",\"label\":\"full_name\",\"detail\":\"Avery Chen\"},{\"id\":\"company\",\"label\":\"organization\",\"detail\":\"Northline\"},{\"id\":\"email\",\"label\":\"email_addr\",\"detail\":\"avery@example.test\"},{\"id\":\"phone\",\"label\":\"mobile\",\"detail\":\"+1 555 0100\"}],\"targets\":[{\"id\":\"email\",\"label\":\"Email address\"},{\"id\":\"name\",\"label\":\"Contact name\"},{\"id\":\"phone\",\"label\":\"Phone number\"},{\"id\":\"company\",\"label\":\"Company\"}],\"defaultValue\":[{\"source\":\"name\",\"target\":\"name\"},{\"source\":\"email\",\"target\":\"email\"}],\"sourceLabel\":\"CSV columns\",\"targetLabel\":\"Contact fields\"}'></md-field-stitch>"
+  },
+  {
     "slug": "muse-fan-pick",
     "collection": "muse",
     "category": "cards",
